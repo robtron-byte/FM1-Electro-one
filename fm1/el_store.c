@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception */
 #include "el_store.h"
+#include "el_live.h"
 #include "fm1.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -29,10 +30,12 @@
  * every area (S16), appended (a record of 26 is its first part: no chains);
  * 28 the transposition of RHYTHM, STRINGS and BASS (N27), appended (a record
  * of 27 is its first part: no transposition). */
+/* 30 (MKS-50 build) / 31 (JX-8P build): the live loops of RHYTHM, STRINGS and BASS (docs/adr/0058), appended; a
+ * record of 28 / 29 is its first part (no loops). */
 /* 29: as 28, written by the JX-8P builds (EL_SYNTH_JX, docs/adr/0039): engine 0 is the JX-8P. A JX-8P build
  * reads a 28 (or older) with its MKS-50 sounds replaced by the area's start sound; an MKS-50 build does not
  * read a 29 (its sounds would be another engine's). */
-enum { MAGIC = 0x43444c45u /* "ELDC" */, VERSION = 28 + EL_SYNTH_JX, VERSION_28 = 28, VERSION_27 = 27, VERSION_26 = 26, VERSION_25 = 25, VERSION_24 = 24, VERSION_23 = 23, VERSION_22 = 22, VERSION_21 = 21, VERSION_20 = 20, VERSION_19 = 19, VERSION_18 = 18, VERSION_17 = 17, VERSION_16 = 16, VERSION_15 = 15,
+enum { MAGIC = 0x43444c45u /* "ELDC" */, VERSION = 30 + EL_SYNTH_JX, VERSION_29 = 29, VERSION_28 = 28, VERSION_27 = 27, VERSION_26 = 26, VERSION_25 = 25, VERSION_24 = 24, VERSION_23 = 23, VERSION_22 = 22, VERSION_21 = 21, VERSION_20 = 20, VERSION_19 = 19, VERSION_18 = 18, VERSION_17 = 17, VERSION_16 = 16, VERSION_15 = 15,
        VERSION_14 = 14, VERSION_13 = 13, VERSION_12 = 12, PARAMS = 10, KIT_PARAMS = 4, OLD_SLOTS = 24, OLD_USER = 16 };
 
 typedef struct {
@@ -138,6 +141,8 @@ typedef struct {
     /* version 28: the transposition of each synth area in semitones (N27) */
     int8_t transpose[EL_TRACKS];
 } payload_t;
+/* versions 28 / 29: the payload alone; 30 / 31 add the live loops behind it (record_t.loops) */
+#define V29_BYTES sizeof(payload_t)
 #define V26_BYTES offsetof(payload_t, chain)
 /* version 27 ended after the chains, padded to the payload's alignment (the
  * transposition may sit in that padding: a record of 27 loads it as 0) */
@@ -187,7 +192,11 @@ typedef struct {
     uint16_t version, bytes;
     uint32_t crc;
     payload_t data;
+    /* version 30 / 31: the live loops (el_live_image, docs/adr/0058), right behind the payload, in its CRC */
+    uint32_t loops[EL_LIVE_BYTES / 4];
 } record_t;
+#define REC_BYTES (offsetof(record_t, loops) + sizeof(((record_t *)0)->loops) - offsetof(record_t, data))
+_Static_assert(offsetof(record_t, loops) == offsetof(record_t, data) + sizeof(payload_t), "the loops follow the payload");
 /* Each copy spans SECTORS sectors; two copies alternate. Where they lie
  * depends on the user partition:
  * - larger than FM1 Open's 536576 bytes (GROOVE_FLASH_BYTES; the simulators):
@@ -294,8 +303,9 @@ static uint32_t read_valid(unsigned which)
 {
     if (fm1_flash_read(el_store_address(which), &buffer, sizeof buffer) != FM1_FLASH_OK) return 0;
     if (record.magic != MAGIC) return 0;
-    int current = (record.version == VERSION && record.bytes == sizeof(payload_t)) ||
-                  (EL_SYNTH_JX && record.version == VERSION_28 && record.bytes == sizeof(payload_t)) ||
+    int current = (record.version == VERSION && record.bytes == REC_BYTES) ||
+                  (EL_SYNTH_JX && record.version == VERSION_29 && record.bytes == V29_BYTES) ||
+                  (record.version == VERSION_28 && record.bytes == V29_BYTES) ||
                   (record.version == VERSION_27 && record.bytes == V27_BYTES) ||
                   (record.version == VERSION_26 && record.bytes == V26_BYTES) ||
                   (record.version == VERSION_25 && record.bytes == V25_BYTES) ||
@@ -446,7 +456,7 @@ static int el_store_load_held(el_engine_t *e)
     }
     dr_machine_t *m = &e->drums;
     int old_chords = version < VERSION_16;
-    int mks_gone = EL_SYNTH_JX && version < VERSION;   /* an MKS-50 build's record in a JX-8P build */
+    int mks_gone = EL_SYNTH_JX && version <= VERSION_28;   /* an MKS-50 build's record in a JX-8P build */
     for (unsigned i = 0; i < DR_PATTERNS; ++i) {
         dr_pattern_t p = d->pattern[i];
         p.name[DR_NAME] = 0;
@@ -580,6 +590,7 @@ static int el_store_load_held(el_engine_t *e)
     }
     /* the transposition (N27; 0 before version 28) */
     for (unsigned i = 0; i < EL_TRACKS; ++i) e->track[i].transpose = (int8_t)el_clampi(d->transpose[i], -36, 36);
+    el_live_load(version == VERSION ? (const void *)record.loops : 0);   /* older records: no loops (docs/adr/0058) */
     return 0;
 }
 
@@ -665,11 +676,12 @@ static int el_store_save_held(el_engine_t *e)
         memcpy(&d->chain[a][1], slots, DR_CHAIN);
     }
     for (unsigned i = 0; i < EL_TRACKS; ++i) d->transpose[i] = e->track[i].transpose;   /* N27 */
+    el_live_image(record.loops);   /* docs/adr/0058 */
     record.magic = MAGIC;
     record.sequence = sequence ? sequence : 1u;
     record.version = VERSION;
-    record.bytes = sizeof(payload_t);
-    record.crc = crc32(d, sizeof *d);
+    record.bytes = (uint16_t)REC_BYTES;
+    record.crc = crc32(d, REC_BYTES);
     uint32_t address = el_store_address(target);
     int r = 0;
     if (!blank)   /* erased ahead (el_store_prepare): no gap in the sound */

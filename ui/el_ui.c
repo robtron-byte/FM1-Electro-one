@@ -63,6 +63,7 @@
 #include "el_ui.h"
 #include "el_fmt.h"
 #include "el_editor.h"
+#include "el_live.h"
 #include "dsp_math.h"
 #include <stdio.h>
 #include <string.h>
@@ -985,6 +986,14 @@ static int rec_step_mode(const el_ui_t *ui)
     return synth_area(ui) && (ui->engine->option[EL_OPT_REC_STEP] >> (ui->area - 1u)) & 1u;
 }
 
+/* The live loop takes this area's live takes (docs/adr/0058): a synth area in LIVE mode. */
+static int loop_area(const el_ui_t *ui)
+{
+    return EL_LIVE_LOOP && synth_area(ui) && !rec_step_mode(ui);
+}
+static int loop_overlay(const el_ui_t *ui);
+static int loop_busy(const el_ui_t *ui) { return EL_LIVE_LOOP && ui->area != EL_AREA_BEAT && el_live_busy(ui->area - 1u); }
+
 static void step_record(el_ui_t *ui, unsigned key, int note, unsigned hold)
 {
     el_engine_t *e = ui->engine;
@@ -1184,6 +1193,7 @@ static unsigned bar_length(el_ui_t *ui, unsigned length, unsigned spb, unsigned 
     unsigned bars = (length + spb - 1u) / spb, most = max / spb;
     bars = (unsigned)el_clampi((int)bars + (delta > 0 ? 1 : -1), 1, (int)most);
     ui->bars_shown = (uint8_t)(spb > 1u ? bars : 0u);
+    ui->bars_loop = 0;
     ui->bars_at = (ui->now ? ui->now : 1u);
     return bars * spb;
 }
@@ -1200,6 +1210,7 @@ static unsigned strings_length(el_ui_t *ui, const st_pattern_t *p, int delta)
     if (n * unit > ST_STEPS) n = ST_STEPS / unit;
     unsigned steps = n * unit, ticks = 1u << (p->rate < ST_RATES ? p->rate : 0);
     ui->bars_shown = (uint8_t)el_clampi((int)(steps * ticks / 16u), 1, 255);
+    ui->bars_loop = 0;
     ui->bars_at = (ui->now ? ui->now : 1u);
     return steps;
 }
@@ -1296,6 +1307,11 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
         }
     }
     if (pressed & BIT(BTN_HOME)) { ui->overview = !ui->overview; ui->editor = 0; }
+    if ((pressed & BIT(BTN_PLAY)) && loop_busy(ui)) {   /* docs/adr/0058: PLAY drops the take's pass, the groove runs on */
+        el_live_drop(ui->area - 1u);
+        notice(ui, "LOOP: PASS DROPPED");
+        pressed &= ~BIT(BTN_PLAY);
+    }
     if (pressed & BIT(BTN_PLAY)) {
         el_post(e, e->transport.running ? EL_CMD_STOP : EL_CMD_START, 0, 0);
         ui->follow = 1;
@@ -1312,10 +1328,24 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
         pressed &= ~BIT(BTN_REC);
     }
     if (pressed & BIT(BTN_REC)) {
-        if (hold & HOLD_EDIT) {
+        if ((hold & HOLD_EDIT) && loop_area(ui) && el_live_bars(ui->area - 1u)) {   /* the loop first (docs/adr/0058) */
+            el_live_clear(ui->area - 1u);
+            notice(ui, "LOOP CLEARED");
+        } else if (hold & HOLD_EDIT) {
             if (ui->area == EL_AREA_BEAT) dr_post(m, DR_CMD_CLEAR_PART, DR_PARTS, 0, 0, 0);
             else el_post3(e, EL_CMD_TRACK_CLEAR, (uint8_t)(ui->area - 1u), 0, 0, 0);
             notice(ui, "PATTERN CLEARED");
+        } else if (loop_area(ui)) {
+            /* Live take after the RK-008 (docs/adr/0058): REC at once, REC twice a bar's count-in, REC again keeps,
+             * PLAY drops the pass. An empty loop: the first take sets its length in whole bars. */
+            uint8_t track = (uint8_t)(ui->area - 1u);
+            int r = el_live_rec(track, ui->now ? ui->now : 1u);
+            if (r && !e->transport.running) el_post(e, EL_CMD_START, 0, 0);   /* stopped: the groove starts */
+            ui->rec_at = (ui->now ? ui->now : 1u);   /* held on: a new take (N28) */
+            ui->rec_renewed = 0;
+            if (r == 2) notice(ui, "LOOP: COUNT-IN, ONE BAR");
+            else if (r) notice(ui, el_live_bars(track) ? "LOOP OVERDUB: REC KEEPS, PLAY DROPS" : "LOOP REC: REC SETS THE LENGTH, PLAY DROPS");
+            else notice(ui, "LOOP KEPT");
         } else {
             int armed = ui->area == EL_AREA_BEAT ? m->recording : track_of(ui)->recording;
             int grid = !armed && ui->area != EL_AREA_BEAT && !rec_step_mode(ui) &&
@@ -1339,6 +1369,11 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
         if (ui->area == EL_AREA_BEAT) {
             dr_post(m, DR_CMD_CLEAR_PART, DR_PARTS, 0, 0, 0);
             el_post3(e, EL_CMD_RECORD_AREA, ui->area, 1, 0, 0);
+        } else if (loop_area(ui)) {   /* docs/adr/0058: the loop emptied, a new first take */
+            el_live_new(ui->area - 1u, ui->now ? ui->now : 1u);
+            if (!e->transport.running) el_post(e, EL_CMD_START, 0, 0);
+            notice(ui, "NEW TAKE: LOOP CLEARED, REC ON");
+            ui->rec_at = 0;
         } else {
             uint8_t track = (uint8_t)(ui->area - 1u);
             el_post3(e, EL_CMD_RECORD_AREA, ui->area, 0, 0, 0);   /* a running take ends ... */
@@ -1552,7 +1587,14 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
         } else {
             const st_pattern_t *p = &track_of(ui)->pattern[track_of(ui)->current];
             uint8_t track = (uint8_t)(ui->area - 1u);
-            if ((hold & HOLD_GLO) && (ui->area == EL_AREA_STRINGS || ui->area == EL_AREA_BASS))   /* 1, 2, 4, 8 ... bars only */
+            unsigned loop_bars = loop_area(ui) ? el_live_bars(track) : 0u;
+            if ((hold & HOLD_GLO) && loop_bars) {   /* the live loop (docs/adr/0058); EDIT too: longer empty, shorter the end */
+                unsigned bars = (unsigned)el_clampi((int)loop_bars + (algo > 0 ? 1 : -1), 1, (int)el_live_max_bars());
+                el_live_set_bars(track, bars, (hold & HOLD_EDIT) != 0);
+                ui->bars_shown = (uint8_t)bars;
+                ui->bars_loop = 1;
+                ui->bars_at = (ui->now ? ui->now : 1u);
+            } else if ((hold & HOLD_GLO) && (ui->area == EL_AREA_STRINGS || ui->area == EL_AREA_BASS))   /* 1, 2, 4, 8 ... bars only */
                 el_post3(e, EL_CMD_TRACK_LENGTH, track, (uint8_t)strings_length(ui, p, algo), 0, 0);
             else if ((hold & HOLD_GLO) && ui->step_mode[ui->area])   /* odd lengths only here */
                 el_post3(e, EL_CMD_TRACK_LENGTH, track, (uint8_t)el_clampi(p->length + algo, 1, ST_STEPS), 0, 0);
@@ -1642,7 +1684,12 @@ static void signatures(el_ui_t *ui, uint32_t sig[3])
         mix(&sig[1], 0x70000000u | punch_shown(ui) | (ui->now / 80u) << 8 | (uint32_t)e->punch << 24 | (uint32_t)e->punch_div[3] << 16);
     mix(&sig[2], ui->mute_mode | (uint32_t)ui->fill_edit << 1 | (uint32_t)e->drums.fill_now << 2 | (uint32_t)e->drums.fill_auto << 3 |
                  (uint32_t)(e->drums.fill_auto ? e->drums.bars % e->drums.fill_auto : 0) << 10);
-    mix(&sig[1], bars_overlay(ui) ? 0x40000000u | ui->bars_shown : 0u);
+    mix(&sig[1], bars_overlay(ui) ? 0x40000000u | ui->bars_shown | (uint32_t)ui->bars_loop << 8 : 0u);
+    if (loop_overlay(ui)) {   /* docs/adr/0058 */
+        unsigned bar, bars, state;
+        el_live_status(ui->area - 1u, &bar, &bars, &state);
+        mix(&sig[1], 0x20000000u | bar | bars << 8 | state << 16);
+    }
     mix(&sig[1], step_overlay(ui) ? 0x80000000u | ui->sh_step | ui->sh_cond << 8 | (uint32_t)ui->sh_prob << 12 | (uint32_t)ui->sh_show_prob << 16 |
                                       (uint32_t)((ui->sh_pitch + 16) & 31) << 17 | (uint32_t)ui->sh_vol << 22 | (uint32_t)ui->sh_lock << 25 : 0u);
     mix(&sig[0], (uint32_t)(uint16_t)ui->load | (uint32_t)ui->load_drops << 16);
@@ -1780,7 +1827,8 @@ static void update_leds(el_ui_t *ui)
         if ((step & 3u) < 2u) leds |= 1ull << EL_LED_PLAY_GREEN;
         blink |= 1ull << BTN_PLAY;
     }
-    int recording = m->recording || e->track[0].recording || e->track[1].recording || e->track[2].recording;
+    int recording = m->recording || e->track[0].recording || e->track[1].recording || e->track[2].recording ||
+                    (EL_LIVE_LOOP && (el_live_busy(0) || el_live_busy(1) || el_live_busy(2)));
     if (recording && fast) blink |= 1ull << BTN_REC;
     if (!recording) dim |= 1ull << BTN_REC;   /* N5: dimmed until it records */
     if (!e->transport.running) dim |= 1ull << BTN_PLAY;   /* N4: dimmed while stopped (the LEDs have no colour) */
@@ -2606,11 +2654,36 @@ static void draw_bars_overlay(el_ui_t *ui, gfx_band_t *b)
     char text[12];
     gfx_fill(b, OX, OY, OW, OH, BACK);
     gfx_frame(b, OX, OY, OW, OH, color);
-    gfx_text(b, OX + 8, OY + 6, "LENGTH", DIM, 1);
+    gfx_text(b, OX + 8, OY + 6, ui->bars_loop ? "LOOP LENGTH" : "LENGTH", DIM, 1);
     el_snprintf(text, sizeof text, "%u", ui->bars_shown);
     gfx_text(b, OX + (OW - gfx_text_width(text, 4)) / 2, OY + 20, text, AMBER, 4);
     const char *unit = ui->bars_shown == 1 ? "BAR" : "BARS";
     gfx_text(b, OX + (OW - gfx_text_width(unit, 2)) / 2, OY + 56, unit, TEXT, 2);
+}
+
+/* The live take in this area, big (docs/adr/0058): COUNT-IN, the bar of a first take, bar / length while overdubbing. */
+static int loop_overlay(const el_ui_t *ui)
+{
+    return loop_busy(ui) && !ui->options && !ui->overview && !ui->editor;
+}
+
+static void draw_loop_overlay(el_ui_t *ui, gfx_band_t *b)
+{
+    enum { OX = 50, OY = 70, OW = 140, OH = 80 };
+    if (!gfx_touches(b, OY, OH)) return;
+    unsigned bar, bars, state;
+    el_live_status(ui->area - 1u, &bar, &bars, &state);
+    char text[12];
+    const char *title = state == EL_LIVE_COUNT ? "COUNT-IN" : state == EL_LIVE_FIRST ? "LOOP REC" : "LOOP OVERDUB";
+    if (state == EL_LIVE_COUNT) el_snprintf(text, sizeof text, "-");
+    else if (state == EL_LIVE_FIRST || !bars) el_snprintf(text, sizeof text, "%u", bar);
+    else el_snprintf(text, sizeof text, "%u/%u", bar, bars);
+    gfx_fill(b, OX, OY, OW, OH, BACK);
+    gfx_frame(b, OX, OY, OW, OH, RED);
+    gfx_text(b, OX + 8, OY + 6, title, DIM, 1);
+    gfx_text(b, OX + (OW - gfx_text_width(text, 4)) / 2, OY + 20, text, AMBER, 4);
+    const char *unit = state == EL_LIVE_FIRST ? "BAR, REC = LENGTH" : "REC KEEP  PLAY DROP";
+    gfx_text(b, OX + (OW - gfx_text_width(unit, 1)) / 2, OY + 62, unit, TEXT, 1);
 }
 
 /* STRINGS and RHYTHM, GLO held (feedback 07.11. / 12.11.): the chord the keys play, chosen with
@@ -2676,6 +2749,7 @@ void el_ui_draw_band(el_ui_t *ui, unsigned band)
     }
     if (step_overlay(ui)) draw_step_overlay(ui, b);
     else if (bars_overlay(ui)) draw_bars_overlay(ui, b);
+    else if (loop_overlay(ui)) draw_loop_overlay(ui, b);
     else if (chord_board(ui)) draw_chord_board(ui, b);
     if (gfx_touches(b, FOOT_Y - 4, GFX_H)) draw_footer(ui, b);
 }

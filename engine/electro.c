@@ -7,6 +7,7 @@
 #pragma const_seg(".volatile_ram.fm1")
 #endif
 #include "electro.h"
+#include "el_live.h"
 #include "dsp_math.h"
 #include <string.h>
 
@@ -17,6 +18,7 @@ EL_CTRL_CODE void el_init(el_engine_t *e)
     bus_reset();
     memset(e, 0, sizeof *e);
     el_transport_init(&e->transport);
+    el_live_load(0);   /* the live loops empty (docs/adr/0058); el_store_load brings the saved ones */
     el_queue_init(&e->queue);
     el_queue_init(&e->midi_queue);
     dr_init(&e->drums);
@@ -268,6 +270,9 @@ static EL_DSP_CODE void apply_track(el_engine_t *e, const el_cmd_t *c)
         if (c->c) t->recording = 0;   /* step record listens only */
         st_live(t, c->b, el_clampi(c->value, 0, 127) / 127.0f);
         t->recording = armed;
+#if EL_LIVE_LOOP
+        if (!c->c) el_live_hear(c->a, c->b, el_clampi(c->value, 0, 127));   /* the live loop listens (docs/adr/0058) */
+#endif
         break;
     }
     case EL_CMD_STEP_TOGGLE:
@@ -413,6 +418,9 @@ static EL_DSP_CODE void apply(el_engine_t *e, const el_cmd_t *c)
             st_track_t *rt = &e->track[i];
             int was = rt->recording;
             rt->recording = c->a == i + 1u && c->b;
+#if EL_LIVE_LOOP   /* live takes go to the loop (docs/adr/0058); the steps record only in STEP mode */
+            if (!(e->option[EL_OPT_REC_STEP] & (1 << i))) rt->recording = 0;
+#endif
             if (was && !rt->recording) st_take_end(rt);
             if (rt->recording && !was && st_live_grid_needed(&rt->pattern[rt->current], rt->area, !(e->option[EL_OPT_REC_STEP] & (1 << i)))) {
                 rt->pattern[rt->current].rate = (uint8_t)st_take_rate(rt->area);   /* STRINGS 8ths, BASS 16ths */
@@ -440,9 +448,11 @@ static EL_DSP_CODE void apply(el_engine_t *e, const el_cmd_t *c)
         dr_rewind(&e->drums);
         for (unsigned i = 0; i < EL_TRACKS; ++i) st_rewind(&e->track[i]);
         el_transport_start(t);
+        el_live_rewind();
         break;
     case EL_CMD_STOP:
         el_transport_stop(t);
+        el_live_stop();
         dr_rewind(&e->drums);
         for (unsigned i = 0; i < EL_TRACKS; ++i) st_rewind(&e->track[i]);
         break;
@@ -966,6 +976,7 @@ static EL_DSP_CODE void render_bus(el_engine_t *e, unsigned frames)
     while (el_queue_pop(&e->midi_queue, &c)) apply(e, &c);
     dr_process_commands(&e->drums);
     el_transport_t *t = &e->transport;
+    el_live_begin(e->track, t->running);
     t->swing = e->drums.pattern[e->drums.current].swing;
     for (unsigned i = 0; i < frames; ++i)
         kick[i] = drum_l[i] = drum_r[i] = bass_l[i] = bass_r[i] = synth_l[i] = synth_r[i] = rev[i] = gate[i] = dly[i] =
@@ -994,6 +1005,10 @@ static EL_DSP_CODE void render_bus(el_engine_t *e, unsigned frames)
                 dr_step(&e->drums, step, t->last_length);
                 for (unsigned i = 0; i < EL_TRACKS; ++i) st_step(&e->track[i], step, t->last_length);
             }
+        }
+        if (t->running && t->step) {   /* the live loops: 6 ticks a 16th, as far as the 16th has gone (docs/adr/0058) */
+            uint32_t sub = (uint32_t)(t->since_step * 6.0f / dsp_max(t->last_length, 1.0f));
+            el_live_ticks((t->step - 1u) * 6u + (sub > 5u ? 5u : sub) + 1u);
         }
         pos += (unsigned)n;
     }

@@ -492,6 +492,22 @@ EL_DSP_CODE void st_live(st_track_t *t, int note, float velocity)
     }
 }
 
+EL_DSP_CODE void st_play_key(st_track_t *t, int note, float velocity)
+{
+    int vel = el_clampi((int)(velocity * 127.0f + 0.5f), 0, 127);
+    if (arp_active(&t->arp)) {
+        t->arp.chord = t->chord;
+        arp_play(t, arp_key(&t->arp, note, vel));
+        return;
+    }
+    int16_t notes[MKS_CHORD_NOTES];
+    unsigned count = chord_notes(note, t->chord, notes);
+    for (unsigned i = 0; i < count; ++i) {
+        if (velocity <= 0) syn_note_off(&t->part, notes[i]);
+        else syn_note_on(&t->part, notes[i], velocity, 0);
+    }
+}
+
 /* ---- generator (control side), after the iOS app's SequenceGenerator ----- */
 
 static const char *const style_names[2][ST_STYLES] = {

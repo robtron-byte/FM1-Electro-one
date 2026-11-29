@@ -49,3 +49,4 @@ wiederholen oder leer, kürzen: Anfang oder Ende behalten); Höchstlänge nach S
 ## Verlauf
 
 - 2026-11-28: angelegt (jx8p-Chat): Modul, Gerüst, JX-8P/MKS-50 0.2.7, JP-6 0.1.1.
+- 2026-11-29: FM1-Electro nimmt jetzt auch so auf (ADR 0058): eine Schleife je Synth-Bereich, im Takt der Drums; dafür bekam `syn_live.h` die Haken `LV_COUNT_TICKS` und `LV_COMMIT_POS` (Vorgaben wie bisher).

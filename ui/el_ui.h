@@ -47,6 +47,7 @@ typedef struct {
     uint8_t rec_renewed;                /* the hold has cleared and armed already */
     uint8_t preview_off;                /* BEAT: OCT+ switched the drum preview off (N2) */
     uint8_t bars_shown;                 /* GLO + ALGORITHM: the length in bars shown big (N11) */
+    uint8_t bars_loop;                  /* ... of the live loop (docs/adr/0058): titled LOOP */
     uint32_t bars_at;
     uint8_t options, opt_item;          /* OPTIONS menu (HOME + SAVE) */
     /* Synth editor (EDIT + area button): section and page per area. */

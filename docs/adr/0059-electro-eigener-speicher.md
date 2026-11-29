@@ -42,9 +42,12 @@ Pool in Ruhe lassen. Außerdem stand die Frage im Raum, ob FM1-Electro einen eig
 
 - Ältere Pakete der Solo-Firmwares (vor ADR 0056) beschreiben 0x97000 weiterhin. Wer sie installiert, kann FM1-Electros
   Speicher verlieren. Die neuen Pakete tun das nicht.
-- Braucht FM1-Electro einmal mehr als 8 Sektoren, dann bis 0xA6FFF wachsen (16 Sektoren frei bis zum Verzeichnis). Dazu
-  `EL_STORE_BYTES` und `EL_STORE_SECT` gemeinsam ändern.
+- Braucht FM1-Electro einmal mehr als 8 Sektoren: Bis zum Verzeichnis liegen noch 8 Sektoren (0x9F000–0xA6FFF). Sie sind
+  aber die hintere Hälfte des alten 16-Sektor-Journals, das die neueren Solo-Firmwares bei der Übernahme noch lesen
+  (ADR 0056). Erst prüfen, dann `EL_STORE_BYTES` und `EL_STORE_SECT` gemeinsam ändern. Die Live-Schleifen (ADR 0058)
+  passen noch in die 8 Sektoren.
 
 ## Verlauf
 
 - 2026-11-29: angelegt (Bau-Chat-Vertretung), geprüft im Emulator, abgesichert für 0.5.7-alpha.
+- 2026-11-29: Folgen berichtigt: bis zum Verzeichnis sind 8 Sektoren frei, nicht 16, und sie gehören zum alten Journal.

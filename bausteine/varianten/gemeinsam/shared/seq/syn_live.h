@@ -38,6 +38,15 @@
 #ifndef LV_RT_ATTR
 #define LV_RT_ATTR                      /* Ablage der Laufzeitdaten (z. B. section(".pool"); lv_load_done nullt sie) */
 #endif
+/* Haken für Firmwares mit eigenem Takt (FM1-Electro, docs/adr/0058); die Vorgaben verhalten sich wie bisher:
+ *   LV_COUNT_TICKS()     Ticks des Einzählens (Vorgabe ein Takt ab dem Tippen)
+ *   LV_COMMIT_POS(p, n)  Stelle der Schleife (Ticks, n = Länge) nach der ersten Aufnahme (Vorgabe 0: sie beginnt jetzt) */
+#ifndef LV_COUNT_TICKS
+#define LV_COUNT_TICKS() ((uint32_t)LV_TPB)
+#endif
+#ifndef LV_COMMIT_POS
+#define LV_COMMIT_POS(p, n) 0u
+#endif
 enum {
     LV_BARS = 16,                       /* höchstens (Ziel des Nutzers 8–16) */
     LV_TPB = 96,                        /* Ticks je Takt (4/4, 24 je Viertel) */
@@ -227,7 +236,7 @@ static LV_DSP void lv_commit(void)
         n16 = bars * 16u;
         for (unsigned i = 0; i < lv_store.p[p].n; i++) lv_store.ev[p][i].at = (uint8_t)(lv_store.ev[p][i].at % n16);
         lv_store.p[p].bars = (uint8_t)bars; lv_store.p[p].on = 1;
-        lv.pos[p] = 0;                  /* die Schleife beginnt jetzt */
+        lv.pos[p] = LV_COMMIT_POS(p, n16 * LV_T16);   /* Vorgabe: die Schleife beginnt jetzt */
     } else if (lv_state == LV_OVER) lv_close_held(p);
     lv_commit_flags(p);
     lv_state = LV_OFF;
@@ -277,7 +286,7 @@ static LV_DSP void lv_block(unsigned ticks)
         case LVC_REC: if (lv_state != LV_OFF) lv_discard(); lv_start_rec(c.part); break;
         case LVC_COUNT:
             if (lv_state != LV_OFF) lv_discard();
-            lv_part = c.part; lv.count = LV_TPB; lv_state = LV_COUNT;
+            lv_part = c.part; lv.count = LV_COUNT_TICKS(); lv_state = LV_COUNT;
             break;
         case LVC_COMMIT: if (lv_state == LV_COUNT) lv_state = LV_OFF; else lv_commit(); break;
         case LVC_DISCARD: if (lv_state == LV_COUNT) lv_state = LV_OFF; else lv_discard(); break;

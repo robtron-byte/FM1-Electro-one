@@ -8,7 +8,7 @@ CPPFLAGS += -DFM1_HOST_TEST -DFM1_OPEN_WEB -Iengine -Iui -Ifm1 -Ithird_party/dai
 MKS_CPPFLAGS := $(CPPFLAGS)
 CPPFLAGS += -DEL_SYNTH_JX=0
 
-ENGINE = engine/transport.c engine/drums.c engine/drum_factory.c engine/electro.c \
+ENGINE = engine/transport.c engine/drums.c engine/drum_factory.c engine/electro.c engine/el_live.c \
          engine/tr808.c engine/mks.c engine/mixbus.c engine/mks_presets.c engine/synth_track.c engine/fx.c \
          engine/synth.c engine/jp6.c engine/jp6_presets.c engine/extra_presets.c engine/dist.c engine/po12.c \
          engine/arp.c engine/dr_fixed.c engine/chords.c engine/jx8p.c engine/jx8p_names.c engine/jx8p_presets.c
@@ -25,7 +25,7 @@ UI = ui/gfx.c ui/el_ui.c ui/el_editor.c ui/el_fmt.c fm1/el_store.c
 
 build/ui_sim: host/ui_sim.c $(ENGINE) $(UI) $(wildcard engine/*.h ui/*.h)
 	@mkdir -p build
-	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ host/ui_sim.c $(ENGINE) $(UI) -lm
+	$(CC) $(CPPFLAGS) -DEL_LIVE_LOOP=0 $(CFLAGS) -o $@ host/ui_sim.c $(ENGINE) $(UI) -lm
 
 screens: build/ui_sim
 	@mkdir -p build/screens
@@ -117,13 +117,20 @@ build/jx/render_demo: host/render_demo.c $(ENGINE) $(wildcard engine/*.h)
 
 build/jx/ui_sim: host/ui_sim.c $(ENGINE) $(UI) $(wildcard engine/*.h ui/*.h)
 	@mkdir -p build/jx
-	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) $(CFLAGS) -o $@ host/ui_sim.c $(ENGINE) $(UI) -lm
+	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) -DEL_LIVE_LOOP=0 $(CFLAGS) -o $@ host/ui_sim.c $(ENGINE) $(UI) -lm
 
 build/jx/jx8p_test: host/jx8p_test.c $(ENGINE) $(wildcard engine/*.h)
 	@mkdir -p build/jx
 	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) $(CFLAGS) -o $@ host/jx8p_test.c $(ENGINE) -lm
 
-test-jx: build/jx/render_demo build/jx/ui_sim build/jx/jx8p_test
+# docs/adr/0058: ui_sim checks the takes of up to 0.5.6 (N6, N16: EL_LIVE_LOOP=0); live_test the loop (the default)
+build/jx/live_test: host/live_test.c $(ENGINE) $(UI) $(wildcard engine/*.h ui/*.h)
+	@mkdir -p build/jx
+	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) $(CFLAGS) -o $@ host/live_test.c $(ENGINE) $(UI) -lm
+
+test-jx: build/jx/render_demo build/jx/ui_sim build/jx/jx8p_test build/jx/live_test
+	./build/jx/live_test > build/jx/live_test.log; s=$$?; cat build/jx/live_test.log; \
+	  [ $$s -eq 0 ] && ! grep -q "FAIL" build/jx/live_test.log
 	@mkdir -p build/jx/wav build/jx/screens
 	./build/jx/jx8p_test build/jx/wav > build/jx/jx8p_test.log; s=$$?; cat build/jx/jx8p_test.log; \
 	  [ $$s -eq 0 ] && ! grep -q "FAIL" build/jx/jx8p_test.log

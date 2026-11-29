@@ -133,6 +133,8 @@ EL_DSP_CODE void st_render(st_track_t *t, float *left, float *right, float *dly,
 /* Live note from the keys or MIDI: plays (with the live chord) and records
  * when armed and running. velocity 0 = note off. */
 EL_DSP_CODE void st_live(st_track_t *t, int note, float velocity);
+/* The same, never recorded: the notes of the live loop (docs/adr/0058). */
+EL_DSP_CODE void st_play_key(st_track_t *t, int note, float velocity);
 EL_DSP_CODE void st_mute(st_track_t *t, int on);
 EL_DSP_CODE void st_arp_set(st_track_t *t, unsigned param, int value);
 /* REC ended for this track: the held keys keep their lengths so far; a take
