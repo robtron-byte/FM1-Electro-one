@@ -16,9 +16,9 @@
 /* Teile in der Reihenfolge der schwarzen Tasten von BEAT (ZAP und PULSE von FM1-Electro: Laser Gun und Claves), dann
  * die übrigen fünf (GLO + SELECT) */
 /* (Mid Tom und Mid Conga gestrichen, Wunsch des Nutzers 28.11.: es bleiben je zwei, Low und High) */
-#if defined(DB_COMBO) && DB_COMBO               /* Kombis (ADR 0049): BD SD RS CP CB CY OH CH, LT/HT, LC/HC; ohne LG, CL, MA */
-enum { P_BD, P_SD, P_RS, P_CP, P_CB, P_CY, P_OH, P_CH, P_LT, P_HT, P_LC, P_HC, DB_PARTS };
-enum { P_LG = 255, P_CL = 255, P_MA = 255 };   /* (nicht dabei) */
+#if defined(DB_COMBO) && DB_COMBO               /* Kombis (ADR 0049): BD SD RS CP CB CY OH CH, LT/HT = die zehn schwarzen Tasten */
+enum { P_BD, P_SD, P_RS, P_CP, P_CB, P_CY, P_OH, P_CH, P_LT, P_HT, DB_PARTS };
+enum { P_LG = 255, P_CL = 255, P_MA = 255, P_LC = 255, P_HC = 255 };   /* (nicht dabei) */
 #else
 enum { P_BD, P_SD, P_RS, P_CP, P_CB, P_CY, P_OH, P_CH, P_LG, P_CL, P_LT, P_HT, P_LC, P_HC, P_MA, DB_PARTS };
 #endif

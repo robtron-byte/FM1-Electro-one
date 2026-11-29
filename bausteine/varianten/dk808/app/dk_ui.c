@@ -54,7 +54,7 @@ static void PC(int32_t cx, int32_t y, int32_t s, const char *t, uint16_t c) { P(
 enum { BACK = 0x0000, PANEL = 0x18e3, GRID = 0x2945, TEXT = 0xef5d, DIM = 0x738e, FAINT = 0x4208,
        ACCENTC = 0x07ff, RED = 0xf9a6, AMBER = 0xfd20, GREEN = 0x37e6, BEATC = 0xfb44 };
 #if defined(DB_COMBO) && DB_COMBO
-static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0xfc40, 0xfc40, 0xfd8c, 0xfd8c};
+static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0xfc40, 0xfc40};
 #else
 static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0x87f0, 0xffff,
                                               0xfc40, 0xfc40, 0xfd8c, 0xfd8c, 0xffff};
@@ -434,6 +434,7 @@ static int home_punch_key(unsigned key)
 {
     int w = key_white(key), b = key_black(key);
     unsigned held = punch_held();
+    if (!DK_PUNCH) return 0;                    /* (Kombis: ohne Punch-ins) */
     if (w >= 0 && held) {
         unsigned shown = punch_last, any = 0;
         for (unsigned n = 0; n < PN_PUNCHES; n++)
@@ -520,7 +521,7 @@ static void lights(void)
             if (next != now && (ui.now / 250u) & 1u) fm1_led_key(KEY_LED(white_keys[next]), 1);
         }
         fm1_led_key(KEY_LED(black_keys[0]), !db.muted);
-        for (unsigned n = 0; n < PN_PUNCHES; n++) {
+        for (unsigned n = 0; n < PN_PUNCHES && DK_PUNCH; n++) {
             fm1_led_key(KEY_LED(black_keys[4 + n]), (pn.punch >> n & 1u) != 0);
             if (!(pn.punch >> n & 1u)) fm1_led_key_glow(KEY_LED(black_keys[4 + n]), 1);
         }
@@ -562,19 +563,40 @@ static void draw_header(void)
     char t[24], *q;
     int playing = xport == 1 && db.playing;
     R(0, 0, 240, HEADER_H, PANEL);
+#if DK_WITH_SH
+    {   /* Reiter wie FM1-Electro: BEAT (FX) und BASS (LFO); der aktive voll */
+        int beat = ui.area == 0u || ui.overview;
+        if (beat) R(1, 0, 70, 15, BEATC); else R(1, 13, 70, 2, BEATC);
+        Q(5, 4, 1, "BEAT", beat ? BACK : BEATC);
+        if (!beat) R(170, 0, 66, 15, 0x3f3b); else R(170, 13, 66, 2, 0x3f3b);
+        Q(174, 4, 1, "BASS", beat ? 0x3f3b : BACK);
+        t[0] = (char)('A' + db.next); t[1] = 0;
+        P(46, 4, 1, t, db.next != db.current ? AMBER : beat ? BACK : BEATC);
+    }
+#else
     R(1, 0, 70, 15, BEATC);
     Q(5, 4, 1, "TR-808", BACK);
     t[0] = (char)('A' + db.next); t[1] = 0;
     P(46, 4, 1, t, db.next != db.current ? AMBER : BACK);
+#endif
     if (db.chain_len) { q = t; for (unsigned i = 0; i < db.chain_len; ++i) { if (i) *q++ = '>'; *q++ = (char)('A' + db.chain[i]); } *q = 0; Q(80, 5, 1, t, AMBER); }
+#if DK_WITH_SH
+    if (db.recording) P(140, 4, 1, "REC", RED);
+    else if (db.muted) Q(140, 5, 1, "MUTE", RED);
+#else
     if (db.recording) P(110, 4, 1, "REC", RED);
     if (db.muted) Q(140, 5, 1, "MUTE", RED);
+#endif
     P(4, 19, 1, db.s.pattern[db.next].name, TEXT);
     q = t; fmt_int(q, (int32_t)(us.bpm_x10 / 10u)); q += str_len(q); *q = 0;
     P(140, 19, 1, t, TEXT);
     Q(140 + P_W(t, 1) + 3, 21, 1, "BPM", DIM);
     P(206, 19, 1, playing ? "PLAY" : "STOP", playing ? GREEN : DIM);
-    Q(206, 5, 1, db_kit_names[db.s.kit_index & 3u], DIM);
+#if !DK_WITH_SH
+    Q(206, 5, 1, db_kit_names[db.s.kit_index % DB_KITS], DIM);
+#else
+    Q(110, 5, 1, db_kit_names[db.s.kit_index % DB_KITS], DIM);
+#endif
 }
 static void draw_grid(void)
 {
@@ -639,8 +661,8 @@ static void draw_home(void)
         for (unsigned i = 0; i < PN_PUNCHES; i++) n += bits >> i & 1u;
         if (!n) {
             QC(120, 136, 1, "WHITE 1-4: PATTERN  HELD + MORE: CHAIN", DIM);
-            QC(120, 148, 1, "BLACK 1: MUTE   BLACK 5-11: PUNCH-IN", DIM);
-            QC(120, 160, 1, "STUT THROW TAPE REPT DLY CRSH PHSR", FAINT);
+            QC(120, 148, 1, DK_PUNCH ? "BLACK 1: MUTE   BLACK 5-11: PUNCH-IN" : "BLACK 1: BEAT MUTE", DIM);
+            if (DK_PUNCH) QC(120, 160, 1, "STUT THROW TAPE REPT DLY CRSH PHSR", FAINT);
             return;
         }
         int gap = 4, w = (232 - (int)(n - 1u) * gap) / (int)n, x = 4;

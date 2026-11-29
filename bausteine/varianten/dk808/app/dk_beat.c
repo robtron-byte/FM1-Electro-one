@@ -25,16 +25,16 @@ dk808_bs_t db_engB POOL;   /* Kern 1 */
 enum { DB_METAL_MAX = 64 };
 static dk_real db_metal[DB_METAL_MAX];               /* die Metallbank des Blocks (Kern 0 schreibt vor dem Start von Kern 1) */
 
+const char *const db_kit_names[DB_KITS] = {"TR-808", "ELECTRO", "MIAMI", "KRAFT", "INIT KIT"};
 #if defined(DB_COMBO) && DB_COMBO
-const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LT", "HT", "LC", "HC"};
-const uint8_t db_part_dk[DB_PARTS] DSPD = {DK_BD, DK_SD, DK_RS, DK_CP, DK_CB, DK_CY, DK_OH, DK_CH, DK_LT, DK_HT, DK_LC, DK_HC};
-static const uint8_t part_notes[DB_PARTS] = {36, 38, 37, 39, 56, 49, 46, 42, 41, 43, 64, 62};
+const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LT", "HT"};
+const uint8_t db_part_dk[DB_PARTS] DSPD = {DK_BD, DK_SD, DK_RS, DK_CP, DK_CB, DK_CY, DK_OH, DK_CH, DK_LT, DK_HT};
+static const uint8_t part_notes[DB_PARTS] = {36, 38, 37, 39, 56, 49, 46, 42, 41, 43};
 #else
 const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LG", "CL",
                                               "LT", "HT", "LC", "HC", "MA"};
 const uint8_t db_part_dk[DB_PARTS] DSPD = {DK_BD, DK_SD, DK_RS, DK_CP, DK_CB, DK_CY, DK_OH, DK_CH, DK_LG, DK_CL,
                                            DK_LT, DK_HT, DK_LC, DK_HC, DK_MA};
-const char *const db_kit_names[DB_KITS] = {"TR-808", "ELECTRO", "MIAMI", "KRAFT", "INIT KIT"};
 static const uint8_t part_notes[DB_PARTS] = {36, 38, 37, 39, 56, 49, 46, 42, 58, 75, 41, 43, 64, 62, 70};
 #endif
 

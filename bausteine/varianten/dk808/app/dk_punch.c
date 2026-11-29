@@ -69,7 +69,14 @@ static inline float dsp_tanh(float x) {
 
 enum { PN_PUNCHES = 7, PN_DIVS = 6 };
 enum { PN_STUTTER = 1, PN_THROW = 2, PN_TAPE = 4, PN_REPEAT = 8, PN_DELAY = 16, PN_CRUSH = 32, PN_PHASER = 64 };
+#ifndef DK_PUNCH
+#define DK_PUNCH (!DK_WITH_SH)                  /* Kombis: ohne Punch-ins (Last, ADR 0049) */
+#endif
+#if DK_PUNCH
 enum { PN_TAPE_REGION = 6144, PN_DELAY_REGION = 8192 };   /* (wie FM1-Electro: DELAY 8192, TAPE eine Viertelsekunde Verzug) */
+#else
+enum { PN_TAPE_REGION = 2, PN_DELAY_REGION = 2 };        /* (ohne Punch-ins: kein Speicher) */
+#endif
 static const char *const pn_names[PN_PUNCHES] = {"STUTTER", "REVERB THROW", "TAPE STOP", "REPEAT", "DELAY", "BITCRUSH", "PHASER"};
 static const char *const pn_div_names[PN_DIVS] = {"1/4", "1/8", "1/8T", "1/16", "1/16T", "1/32"};
 static const float pn_div_16ths[PN_DIVS] = {4.0f, 2.0f, 4.0f / 3.0f, 1.0f, 2.0f / 3.0f, 0.5f};

@@ -121,9 +121,9 @@ static DSPF void dk_last_pattern(void)
 {
 #if defined(DB_COMBO) && DB_COMBO
     static const uint32_t pat[16] = {
-        1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 1u << P_LC, 1u << P_CH | 1u << P_RS,
-        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 1u << P_HC, 1u << P_CH | 1u << P_BD,
-        1u << P_BD | 1u << P_CH, 1u << P_CH | 1u << P_HC, 1u << P_OH | 1u << P_LT, 1u << P_CH | 0,
+        1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 0, 1u << P_CH | 1u << P_RS,
+        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 0, 1u << P_CH | 1u << P_BD,
+        1u << P_BD | 1u << P_CH, 1u << P_CH | 0, 1u << P_OH | 1u << P_LT, 1u << P_CH | 0,
         1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_LT, 1u << P_OH | 1u << P_HT | 0, 1u << P_CH | 1u << P_SD | 0};
 #else
     static const uint32_t pat[16] = {
@@ -148,7 +148,7 @@ static DSPF void dk_last_pattern(void)
 #ifndef DK_LAST_PUNCH
 #define DK_LAST_PUNCH 1
 #endif
-        if (DK_LAST_PUNCH) pn.punch = 0x7Fu & ~(8u | 2u);          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
+        if (DK_LAST_PUNCH && DK_PUNCH) pn.punch = 0x7Fu & ~(8u | 2u);          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
     }
     if (k == 0) db_post(DB_PANIC, 0, 0, 0, 0);
     if (ph && ph < DK_NPH && k % DK_STEP == 0)
