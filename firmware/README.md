@@ -2,12 +2,17 @@
 
 **Aufspielen ohne Terminal, ohne dass Presets gelöscht werden:** [Web-Installer](https://robtron-byte.github.io/FM1-Electro-one/) in Chrome oder Edge öffnen, FM-1 per USB anschließen, „Verbinden“, Firmware wählen, „Installieren“. Dort stehen die Pakete dieses Ordners mit Version im Namen (`NAME-X.Y.Z-alpha.fwsc`); `FM1_ELECTRO.fwsc` aus dem alten SDK-Build fehlt (kein Update-Lader darin).
 
-## Neu: `FM1_ELECTRO-0.5.6-alpha.fwsc` (eigene Plattform, Version 0.5.6-alpha, 21.11.2026)
+## Neu: `FM1_ELECTRO-0.5.7-alpha.fwsc` (eigene Plattform, Version 0.5.7-alpha, 29.11.2026)
 
-Ab jetzt mit Versionsnummer statt Build-Zählung (`docs/adr/0035`); die Version steht im Dateinamen und unten rechts auf der Seite OPTIONS (HOME halten + SAVE). Kennung `FM-1_965`.
+Version im Dateinamen und unten rechts auf der Seite OPTIONS (HOME halten + SAVE), Kennung `FM-1_965`. Neu in 0.5.7-alpha:
+- **Live-Aufnahme nach RK-008 (N31, ADR 0058):** Jeder Synth-Bereich hat eine Schleife, taktgleich mit den Drums. REC nimmt sofort auf (der Groove startet, wenn er stand), REC zweimal = ein Takt Einzählen. Die erste Aufnahme legt die Länge in ganzen Takten fest (bis 16). Danach Overdub auf 1/16, Noten so lang wie gehalten. REC übernimmt, PLAY verwirft den Durchgang. REC 1 s halten = neue Aufnahme, EDIT + REC leert, GLO + ALGORITHM ändert die Länge. Ersetzt die Aufnahme in Steps (N6/N16); der Modus SH-101-Step heißt jetzt `MONO STEP` und bleibt, wie er war.
+- **JP-6 ohne eigene Verzerrung (N32, ADR 0057):** Verzerrung nur noch über den Distortion-Send. Dort steht TUBE zuerst (OFF, TUBE, OD, DIST, RAT), Startwert TUBE; gespeicherte Sets behalten ihren Typ.
+- **Version für den Web-Installer (P19, ADR 0060):** Der Installer zeigt nach „Verbinden“ die installierte Version.
+- **Speicher (ADR 0059):** FM1-Electro schreibt nur in seinen eigenen Bereich (0x97000–0x9EFFF) und das Update-Fenster, nie in den Bereich der anderen Firmwares. Im Emulator belegt, im Flash-Treiber gesperrt. Gespeichert wird als Version 31 (mit den Schleifen); Grooves aus 0.5.6 laden, ältere Firmware liest den neuen Stand nicht.
+- **Neutrale Namen im Display:** Engines POLY-8P und JUPI-6, Kits 808 und POCKET.
+- Geprüft: `make test` (mit `host/live_test.c`), `make -C bausteine test`, Hardware-Prüfung im Emulator (`check.sh`, auch mit einer Schleifen-Aufnahme). Last im Emulator (Messbau mit Lastanzeige, Groove ROTHER aus dem Generator): 41 %; mit Hall, Delay und allen vier Distortion-Sends fast voll (OD) und einer Schleifen-Aufnahme in STRINGS: 47 %. Gerät: RAM 74 768 von 98 304 Byte.
 
-
-Build auf der eigenen Plattform ohne SDK von FM1 Open (ADR 0021): zwei Kerne, Audio-Code im SRAM, STRINGS mit 3 Stimmen. Neu in 0.5.6-alpha:
+Aus 0.5.6-alpha (21.11.2026): Build auf der eigenen Plattform ohne SDK von FM1 Open (ADR 0021): zwei Kerne, Audio-Code im SRAM, STRINGS mit 3 Stimmen.
 - **JX-8P statt MKS-50 (Y9, ADR 0039):** Die Synth-Engine von RHYTHM, STRINGS und BASS ist jetzt der JX-8P aus fm1-synths (zwei DCOs, X-MOD und Sync, zwei ADSR, Chorus). In PRESETS die 64 Werkstöne des JX-8P nach Bereichen und INIT RHY / INIT STR / INIT BASS; die JP-6-Sounds bleiben. Seiten und Editor folgen dem JX-8P-Panel (DC1 DC2 MIX VCF VCA EN1 EN2 LFO KEY FX). Startsounds: SYNC PLUK, HI STRINGS, SYNTH BASS.
 - **Entfallen:** die MKS-50-Werkstöne und die eigenen MKS-Zusatzsounds (PLAIN …, INIT+ aus 0.5.4).
 - **Speicher:** Grooves aus älteren Versionen laden; ein MKS-50-Sound darin wird zum Startsound des Bereichs. Eigene MKS-Sounds (GLO + SAVE) gelten als leer. Gespeichert wird als Version 29; ältere Firmware (0.5.5 und davor) liest diesen Stand nicht.
