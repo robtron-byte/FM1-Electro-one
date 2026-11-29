@@ -264,10 +264,15 @@ async function json(url) { const r = await fetch(url, { cache: "no-cache" }); if
 // live: firmware/ und beschreibungen.json aus main; je Name nur die neueste Version; Kennung aus den ersten 1 KB
 async function liveList() {
   const files = await json(`https://api.github.com/repos/${REPO}/contents/firmware?ref=main`);
-  // Beschreibungen live aus main, Felder der mitgelieferten Datei als Rückfall (raw.githubusercontent.com cacht 5 Minuten)
+  // Beschreibungen live aus main, Felder der mitgelieferten Datei als Rückfall
   let local = {}, live = {};
   try { local = await json("beschreibungen.json"); } catch (_) { /* ohne */ }
-  try { live = await json(RAW + "web/installer/beschreibungen.json"); } catch (_) { /* ohne */ }
+  // über die API statt raw.githubusercontent.com: deren Kanten liefern bis zu 5 Minuten alte Fassungen aus
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/web/installer/beschreibungen.json?ref=main`,
+      { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-cache" });
+    if (r.ok) live = await r.json();
+  } catch (_) { /* ohne: mitgelieferte Datei */ }
   meta = {};
   for (const k of new Set([...Object.keys(local), ...Object.keys(live)])) meta[k] = k.startsWith("_") ? live[k] || local[k] : { ...local[k], ...live[k] };
   let dates = {};
