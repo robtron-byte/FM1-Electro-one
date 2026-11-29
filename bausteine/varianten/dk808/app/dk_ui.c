@@ -70,11 +70,15 @@ static struct {
     uint8_t dly_send, rev_send, dist_send, dist_mode, dist_drive, dist_tone, dist_level, level;
     uint8_t fx[FX_COUNT];
     uint8_t clk_src, clk_send, gen_style, gen_density, gen_keep, preview_off;
+#if DK_WITH_SH                                  /* der SH-101 (Kombi 808 + 101) */
+    uint8_t sh_v[SH_NP], sh_idx, sh_level, sh_send[2], sh_dist, sh_arp[ARP_N];
+    int8_t sh_oct;
+#endif
 } us;
 #include "dk_punch.c"
 static struct {
     uint32_t now, buttons_prev, keys_prev;
-    uint8_t part, acc_lane, page, overview, mute_mode, step_page, fill_edit, hold;
+    uint8_t part, acc_lane, page, overview, mute_mode, step_page, fill_edit, hold, area;   /* area: 0 BEAT, 1 BASS */
     uint8_t glo_tap, arp_tap, edit_tap, ask, seq_held_fill;
     uint32_t ask_until, seq_at, rec_at;
     uint8_t rec_renewed;
@@ -125,6 +129,11 @@ static int dk_save(void)
     memcpy(b + n, db.s.kit_mem, sizeof db.s.kit_mem); n += sizeof db.s.kit_mem;
     b[n++] = db.s.kit_mem_used; b[n++] = db.s.kit_index; b[n++] = db.s.level_value; b[n++] = db.s.fill_auto;
     memcpy(b + n, db.s.fill, sizeof db.s.fill); n += sizeof db.s.fill;
+#if DK_WITH_SH
+    memcpy(b + n, &sq, sizeof sq); n += sizeof sq;
+    _Static_assert(sizeof(dk_head_t) + sizeof us + sizeof db.s.pattern + sizeof db.s.sound + sizeof db.s.kit_mem + 4u +
+                   sizeof db.s.fill + sizeof sq <= 4000u, "Blob 1 fasst auch die Folge des SH-101");
+#endif
     if (blob_save(1, b, n)) return -1;
     n = 0;
     memcpy(b + n, &h, sizeof h); n += sizeof h;
@@ -149,7 +158,12 @@ static int dk_load(void)
     memcpy(&db.s.sound, b + n, sizeof db.s.sound); n += sizeof db.s.sound;
     memcpy(db.s.kit_mem, b + n, sizeof db.s.kit_mem); n += sizeof db.s.kit_mem;
     db.s.kit_mem_used = b[n++]; db.s.kit_index = b[n++]; db.s.level_value = b[n++]; db.s.fill_auto = b[n++];
-    memcpy(db.s.fill, b + n, sizeof db.s.fill);
+    memcpy(db.s.fill, b + n, sizeof db.s.fill); n += sizeof db.s.fill;
+#if DK_WITH_SH
+    memcpy(&sq, b + n, sizeof sq);
+    if (sq.ver != SQ_VER) memset(&sq, 0, sizeof sq);
+    for (unsigned p = 0; p < GM_PARTS; p++) { if (sq.len[p] > SEQ_STEPS) sq.len[p] = 0; sq.cfg[p][SQ_ON] = 0; }
+#endif
     if (!blob_load(2, b, 4000u)) {
         memcpy(&h, b, sizeof h);
         if (h.magic == DK_BLOB_MAGIC && h.ver == DK_BLOB_VER) {
@@ -259,6 +273,12 @@ static void knob_turn(unsigned i, int d)
     knob_set(i, k.value + step);
 }
 
+#if DK_WITH_SH
+enum { FOOT_Y_ = 186 };
+#define FOOT_Y FOOT_Y_
+#include "dk_bass.c"
+#undef FOOT_Y
+#endif
 /* ---- Generator (ARP gehalten): zweimal dieselbe Taste */
 enum { ASK_NONE, ASK_VARY, ASK_NEW };
 static int confirmed(unsigned ask, const char *q)
@@ -429,6 +449,9 @@ static void keys_poll(void)
 {
     uint32_t keys = fm1_in.notes, down = keys & ~keys_seen;
     punch_release(keys);
+#if DK_WITH_SH
+    if (ui.area == 1u && !ui.overview && !(ui.hold & HOLD_GEN)) { keys_seen = keys; bass_keys(keys); if (down) keep_later(); return; }
+#endif
     unsigned hold = ui.hold;
     keys_seen = keys;
     step_hold_release(keys);
@@ -442,7 +465,12 @@ static void keys_poll(void)
             if (home_punch_key(key)) continue;
             if (w >= 0 && w < DB_PATTERNS) home_slot_key((unsigned)w);
             else if (b == 0) db_post(DB_AREA_MUTE, 0, !db.muted, 0, 0);
-        } else keys_beat(key, hold);
+        } else {
+#if DK_WITH_SH
+            if (ui.area == 1u) continue;        /* (BASS: bass_keys unten, mit dem ganzen Tastenstand) */
+#endif
+            keys_beat(key, hold);
+        }
         keep_later();
     }
 }
@@ -467,6 +495,9 @@ static void lights(void)
     if (us.preview_off) { fm1_led_key(BTN_OCT_UP, 0); fm1_led_key_glow(BTN_OCT_UP, 1); }
     if (p->length > 16 && ui.step_page && slow) fm1_led_key(BTN_OCT_DOWN, 0);
     for (uint32_t k = 0; k < 27u; k++) { fm1_led_key(KEY_LED(k), 0); fm1_led_key_glow(KEY_LED(k), 0); }
+#if DK_WITH_SH
+    if (ui.area == 1u && !ui.overview) { bass_lights(); return; }
+#endif
     if (ui.overview) {
         unsigned now = db.current, next = db.next;
         if (db.chain_len) for (unsigned i = 0; i < db.chain_len; ++i) {
@@ -659,8 +690,16 @@ static void draw_footer(void)
 static void draw_all(void)
 {
     draw_header();
-    if (ui.overview) draw_home(); else draw_grid();
-    draw_footer();
+#if DK_WITH_SH
+    if (ui.area == 1u && !ui.overview) {
+        bass_draw();
+        if (ui.hold & HOLD_GEN) draw_footer(); else bass_footer();
+    } else
+#endif
+    {
+        if (ui.overview) draw_home(); else draw_grid();
+        draw_footer();
+    }
     if ((int32_t)(ui.now - ui.notice_until) < 0 && ui.notice) {
         R(0, 222, 240, 18, TEXT);
         QC(120, 228, 1, ui.notice, BACK);
@@ -699,10 +738,23 @@ static void buttons(uint32_t pressed, uint32_t released, uint32_t cur)
     }
     if (pressed & (1u << BTN_FX)) {
         if (hold & HOLD_GLO) db_post(DB_AREA_MUTE, 0, !db.muted, 0, 0);
-        else if (ui.overview) { ui.overview = 0; ui.page = PG_PART; }
+        else if (ui.overview || ui.area != 0u) { ui.overview = 0; ui.area = 0; ui.page = PG_PART; }
         else ui.page = (uint8_t)((ui.page + 1u) % NPG);
     }
+#if DK_WITH_SH
+    if (pressed & (1u << BTN_LFO)) {   /* BASS wie in FM1-Electro (die vierte Bereichstaste) */
+        if (ui.overview || ui.area != 1u) { ui.overview = 0; ui.area = 1; if (ui.fill_edit) { ui.fill_edit = 0; db_post(DB_FILL_EDIT, 0, 0, 0, 0); } }
+        else bs.page = (uint8_t)((bs.page + 1u) % SHP_N);
+    }
+    if (pressed & ((1u << BTN_SEL) | (1u << BTN_ENV))) notice("FX = BEAT, LFO = BASS");
+    if (ui.area == 1u && !ui.overview) {   /* BASS: REC, SEQ, ARP, OCT gehören dem SH-101 */
+        bass_buttons(pressed, hold);
+        pressed &= ~((1u << BTN_REC) | (1u << BTN_SEQ) | (1u << BTN_ARP) | (1u << BTN_OCT_DOWN) | (1u << BTN_OCT_UP));
+        cur &= ~((1u << BTN_REC) | (1u << BTN_SEQ));
+    }
+#else
     if (pressed & ((1u << BTN_SEL) | (1u << BTN_ENV) | (1u << BTN_LFO))) notice("808 SOLO: ONE AREA (FX)");
+#endif
     if (pressed & (1u << BTN_HOME)) { ui.overview = (uint8_t)!ui.overview; if (ui.fill_edit) { ui.fill_edit = 0; db_post(DB_FILL_EDIT, 0, 0, 0, 0); } }
     if (pressed & (1u << BTN_PLAY)) {
         if (ext_follow) notice("FOLLOWS MIDI CLOCK");
@@ -797,6 +849,9 @@ static void encoders(void)
             db_post(DB_SWING, 0, (uint8_t)clampi(p->swing + algo, 50, 75), 0, 0);
         }
     }
+#if DK_WITH_SH
+    if (ui.area == 1u && !ui.overview && !(hold & HOLD_GEN)) { bass_encoders(pre, k); return; }
+#endif
     if (hold & HOLD_GEN) {
         if (k[0]) us.gen_style = (uint8_t)clampi(us.gen_style + k[0], 0, DB_STYLES - 1);
         if (k[1]) us.gen_density = (uint8_t)clampi(us.gen_density + k[1] * 4, 0, 127);
@@ -819,9 +874,19 @@ static void app_main(void)
     uint32_t t_frame = 0;
     db_init();
     settings_default();
+#if DK_WITH_SH
+    bass_defaults();
+    memset(&sq, 0, sizeof sq); sq.ver = SQ_VER;
+    for (unsigned p = 0; p < GM_PARTS; p++) { sq.cfg[p][SQ_DIV] = 2; sq.cfg[p][SQ_GATE] = 80; sq.cfg[p][SQ_SHIFT] = 24; sqr[p].sounding = -1; sqr[p].fresh = 1; }
+#endif
     if (dk_load() == 0) settings_check();
     db_restore();
     push_settings();
+#if DK_WITH_SH
+    if (us.sh_oct < -3 || us.sh_oct > 3) us.sh_oct = 0;
+    if (us.sh_idx > NREC) us.sh_idx = 0;
+    bass_push();
+#endif
     ui.saved_rev = ui.seen_rev = db.revision;
     ui.part = P_BD;
     lcd_fill(0, 0, 240, 240, BACK);

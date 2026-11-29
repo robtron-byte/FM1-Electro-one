@@ -15,7 +15,11 @@
 #endif
 #define SR 44100.0f
 
+#if defined(DB_RAM) && DB_RAM                  /* (Kombis: der Pool ist voll, die Drum-Machine liegt im RAM) */
+db_machine_t db;
+#else
 db_machine_t db POOL;
+#endif
 dk808_bs_t db_engA POOL;   /* Kern 0 */
 dk808_bs_t db_engB POOL;   /* Kern 1 */
 enum { DB_METAL_MAX = 64 };
