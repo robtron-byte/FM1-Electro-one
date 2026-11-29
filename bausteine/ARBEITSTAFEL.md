@@ -101,6 +101,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   Hersteller- und Produktnamen und nicht den Namen des Nutzers. Namen dort: FM1-ELECTRO, MONO-101 (SH101), POLY-8P (JX8P),
   JUPI-6 (JP6), ALPHA ULTRA (MKSULTRA), ALPHA-50 (MKS50), POLY-8P + MONO-101 (JXSH), DRUM-808 (DK808); Kombis entsprechend.
   Das Vorbild nur als Gerätebeschreibung mit Jahr („Klang nach: …“). Beim Nachführen der Anleitungen beibehalten.
+- **808-Instrumente sparen (Wunsch des Nutzers 29.11.):** Die Cowbell bleibt immer. Wird es knapp, zuerst Toms, dann Congas
+  weglassen; Punch-ins sind wichtiger als Toms/Congas.
 - **Feste Werte für alle Firmwares (Wunsch des Nutzers 28.11.):** Delay höchstens **0,6 s** in jeder Firmware.
   Polyphone Synths (MKS Ultra, JX-8P, MKS-50, JP-6, auch in Kombis) spielen mit **4 Stimmen** (Pool), SH-101 mono.
   Damit entfällt das Einmessen der Stimmenzahl; gemessen wird nur noch, dass 4 Stimmen sicher < 70 % je Kern bleiben.
