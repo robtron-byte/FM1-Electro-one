@@ -244,11 +244,14 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### FM1-Electro (Gerätebuild, Bau-Chat)
 
-- **In Arbeit:** Bau-Chat-Vertretung (Unterchat des Koordinators, vorher mksultra-Chat), 29.11.2026. Der bisherige Bau-Chat
-  ist nicht erreichbar.
-- **Auftrag (Wünsche des Nutzers):** JP-6-Distortion in der Engine weg (Schalter, Standard an); Distortion-Send TUBE zuerst;
-  Live-Aufnahme nach RK-008 statt N6; Speicher nur im eigenen Bereich (ADR 0056); Versionsabfrage cmd 0x12; Hüllkurven mit
-  Zeit 0 senkrecht; Anleitungen; neue Version nach ADR 0035.
+- **In Arbeit:** frei (Bau-Chat-Vertretung fertig, 29.11.2026)
+- **Stand 0.5.7-alpha** (`firmware/FM1_ELECTRO-0.5.7-alpha.fwsc`): JP-6 ohne eigene Distortion (`EL_JP6_DIST` 0, ADR 0057);
+  Distortion-Send TUBE zuerst; Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich (`engine/el_live.c`, ADR 0058, N31,
+  Test `host/live_test.c`); Versionsabfrage cmd 0x12 (ADR 0060); Speicher nur 0x97000–0x9EFFF + Update-Fenster (ADR 0059);
+  neutrale Anzeigenamen; Anleitungen nachgeführt. `make test`, `check.sh` ok; Last im Emulator 41 % / 47 % mit Effekten.
+- **Bauen auf dem Mac:** `python3 bausteine/varianten/gemeinsam/tools/mac_docker.py "$PWD" tools/build_platform.py`
+  (mit `JIELI_TOOLCHAIN`, `AC79_SDK`); `build_platform.py` allein findet `engine/` im Container nicht.
+- **Offen:** Gerätetest (Schleife, Versionsanzeige im Installer, Laden eines 0.5.6-Stands am Gerät).
 
 ### Live-Aufnahme nach RK-008 in jeder Firmware (Wunsch des Nutzers 28.11.)
 
@@ -256,7 +259,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **Stand:** Modul `varianten/gemeinsam/shared/seq/syn_live.h` (Host-Test in `make -C bausteine test`), im Gerüst (REC, Seite
   LOOP über `ST_LIVE`/`LVK`, Blob 4) und in den fm1-synths-Apps. Pakete JX-8P 0.2.7, MKS-50 0.2.7, JP-6 0.1.1 (Emulator ok,
   Gerät offen). ADR 0053, S20. **Offen:** SH-101 und MKS Ultra: Seite LOOP eintragen und neu bauen (sh101-Chat);
-  FM1-Electro (Bau-Chat).
+  FM1-Electro: erledigt in 0.5.7-alpha (ADR 0058).
 - **Ziel:** spontan kurze Sequenzen aufnehmen, standardmäßig in jeder Firmware (Gerüst `varianten/gemeinsam/`, die
   fm1-synths-abgeleiteten Solo-Firmwares jx8p/mks50/jp6 und FM1-Electro; dort als Schalter nach ADR 0006 über den Bau-Chat).
 - **Verhalten (Logik des Retrokits RK-008, Handbuch; Code ist nicht öffentlich):**
