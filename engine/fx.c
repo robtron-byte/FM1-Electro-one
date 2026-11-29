@@ -23,7 +23,7 @@ static const unsigned diff_lengths[2] EL_DSP_DATA = {379, 277};
 
 void fx_init(el_fx_t *fx)
 {
-    static const uint8_t defaults[FX_PARAMS] = {6, 52, 70, 100, 70, 72, 50, 100, DIST_RAT, 60, 70, 0, 0, 0, 0};
+    static const uint8_t defaults[FX_PARAMS] = {6, 52, 70, 100, 70, 72, 50, 100, DIST_TUBE, 60, 70, 0, 0, 0, 0};
     memset(fx, 0, sizeof *fx);
     memcpy(fx->v, defaults, sizeof defaults);
     fx->lfo[1] = 0.25f; fx->lfo[2] = 0.5f; fx->lfo[3] = 0.75f;
@@ -36,6 +36,15 @@ int fx_param_max(unsigned param)
     return param == FX_DELAY_DIV ? 11 : param == FX_DIST_MODE ? DIST_MODES - 1 : param < FX_PARAMS ? 127 : 0;
 }
 const char *fx_dist_mode_name(int value) { return dist_names[el_clampi(value, 0, DIST_MODES - 1)]; }
+/* docs/adr/0057: the types in the order the knob shows them, TUBE first (the user's wish 28.11.). The stored numbers
+ * (DIST_*) stay as they were, so saved sets keep their type; only the order on the knob changed. */
+static const uint8_t dist_order[DIST_MODES] = {DIST_OFF, DIST_TUBE, DIST_OD, DIST_DIST, DIST_RAT};
+int fx_dist_mode_step(int mode, int dir)
+{
+    int pos = 0;
+    for (int i = 0; i < DIST_MODES; ++i) if (dist_order[i] == mode) pos = i;
+    return dist_order[el_clampi(pos + (dir > 0 ? 1 : dir < 0 ? -1 : 0), 0, DIST_MODES - 1)];
+}
 const char *fx_param_name(unsigned param) { return param < FX_PARAMS ? names[param] : ""; }
 const char *fx_delay_division_name(int value) { return division_names[el_clampi(value, 0, 11)]; }
 

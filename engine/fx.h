@@ -107,6 +107,7 @@ const char *fx_delay_division_name(int value);
 /* Add the wet signal of the sends to left/right. gate is the send to the
  * non-linear reverb (claps and snares, after TC's NonLin2 that Rother uses). */
 const char *fx_dist_mode_name(int value);
+int fx_dist_mode_step(int mode, int dir);   /* next / previous type in knob order (TUBE first), docs/adr/0057 */
 /* The distortion send: send (mono, frames <= EL_BLOCK) is distorted in
  * place and added to left/right. Skipped while all sends are at 0. */
 EL_DSP_CODE void fx_distortion(el_fx_t *fx, float *send, float *left, float *right, int frames);

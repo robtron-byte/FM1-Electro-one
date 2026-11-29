@@ -16,6 +16,13 @@
 #define EL_SYNTH_JX 1
 #endif
 
+/* docs/adr/0057: FM1-Electro rechnet keine eigene JP-6-Distortion mehr (Wunsch des Nutzers 28.11.); Distortion gibt es
+ * nur als Send DIST für alle Parts (engine/fx.c). 0 = ohne (Standard, der Nutzer hat entschieden), 1 = wie bis 0.5.6
+ * (Bausteine für die Prüfung gegen die Vorlage, make jp6dist-ab zum Anhören). */
+#ifndef EL_JP6_DIST
+#define EL_JP6_DIST 0
+#endif
+
 /* Everything called from the audio interrupt must live in internal SRAM on
  * the device (see FM1_AUDIO_CODE in the SDK). Host builds ignore placement. */
 /* EL_PLATFORM: the build on our own platform (platform/, docs/adr/0021): the

@@ -141,10 +141,20 @@ jx-ab: build/render_demo build/jx/render_demo build/jx/jx8p_test
 	./build/jx/jx8p_test build/jx_ab/jx > /dev/null
 	@echo "A/B: build/jx_ab/mks (MKS-50) and build/jx_ab/jx (JX-8P), the same grooves"
 
+# docs/adr/0057: every JP-6 preset with its own distortion (an, as up to 0.5.6) and without (aus, the default).
+JP6_AB_SRC = host/jp6_test.c engine/jp6.c engine/jp6_presets.c engine/dist.c engine/mks.c engine/mks_presets.c engine/chords.c
+jp6dist-ab: $(JP6_AB_SRC) engine/jp6.h engine/dist.h engine/el_config.h
+	@mkdir -p build/jp6dist_ab/an build/jp6dist_ab/aus
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DEL_JP6_DIST=1 -o build/jp6dist_ab/test_an $(JP6_AB_SRC) -lm
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DEL_JP6_DIST=0 -o build/jp6dist_ab/test_aus $(JP6_AB_SRC) -lm
+	./build/jp6dist_ab/test_an build/jp6dist_ab/an > /dev/null
+	./build/jp6dist_ab/test_aus build/jp6dist_ab/aus > /dev/null
+	@echo "A/B: build/jp6dist_ab/an (mit JP-6-Distortion) und build/jp6dist_ab/aus (ohne, Standard)"
+
 clean:
 	rm -rf build
 
-.PHONY: test-jx jx-ab demo test screens presets soundcheck clean web bass-check kick-ab metal-ab clap-ab gate-ab metal-fixed-check ch-ab dist-fixed-check mb-fixed-check
+.PHONY: test-jx jx-ab jp6dist-ab demo test screens presets soundcheck clean web bass-check kick-ab metal-ab clap-ab gate-ab metal-fixed-check ch-ab dist-fixed-check mb-fixed-check
 
 # The fixed-point mix bus (engine/mixbus.c, MB_FIXED, own platform) against
 # the float one: MASTER FX on, off, and hot into the limiter; within -60 dB.

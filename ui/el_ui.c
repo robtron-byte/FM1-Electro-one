@@ -1508,7 +1508,7 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
     if (dist_page) {
         /* HOME + EDIT: KNOB 1-4 send per area, PRESETS type, ALGORITHM drive, SELECT tone. */
         const uint8_t *fv = e->fx.v;
-        if (presets) el_post(e, EL_CMD_FX, FX_DIST_MODE, (int16_t)el_clampi(fv[FX_DIST_MODE] + (presets > 0 ? 1 : -1), 0, DIST_MODES - 1));
+        if (presets) el_post(e, EL_CMD_FX, FX_DIST_MODE, (int16_t)fx_dist_mode_step(fv[FX_DIST_MODE], presets));
         if (algo) el_post(e, EL_CMD_FX, FX_DIST_DRIVE, (int16_t)el_clampi(fv[FX_DIST_DRIVE] + algo * 2, 0, 127));
         if (select) el_post(e, EL_CMD_FX, FX_DIST_TONE, (int16_t)el_clampi(fv[FX_DIST_TONE] + select * 2, 0, 127));
     }

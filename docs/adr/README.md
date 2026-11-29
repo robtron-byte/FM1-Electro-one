@@ -61,5 +61,6 @@ Hier steht, **was** an FM1-Electro grundsätzlich entschieden wurde, **warum**, 
 | [0054](0054-web-installer.md) | Web-Installer im Browser: Web MIDI (M-UPGRADE wie `fm1_install.py`), Liste aus `firmware/`, GitHub Pages | vorgeschlagen | 2026-11-28 |
 | [0055](0055-grafik-kopf.md) | Grafik-Kopf je Seite (LFO, Hüllkurve mit Punkt der Note, Filterkurve, Delay, Hall, Distortion, gedrehter Wert): Modul `gemeinsam/app/gm_viz.c`, Haken `GM_VIZ` | vorgeschlagen | 2026-11-28 |
 | [0056](0056-speicher-je-firmware.md) | Speicher je Firmware: Verzeichnis 0xA7000 (Einträge nur angehängt, Zustand durch Bitlöschen), Pool 0xA8000–0xDFFFF, je Firmware Journal + Blobs, Übernahme beim ersten Start, MEMORY FULL mit Freigeben; alte Orte und FM1-Electro nur lesen | vorgeschlagen | 2026-11-29 |
+| [0057](0057-jp6-ohne-distortion-tube-zuerst.md) | FM1-Electro: JP-6 ohne eigene Distortion (`EL_JP6_DIST`, Standard 0, `make jp6dist-ab`), Distortion-Send mit TUBE zuerst (TUBE, OD, DIST, RAT; Startwert TUBE, gespeicherte Nummern bleiben) | angenommen | 2026-11-29 |
 
 Neue Records: `TEMPLATE.md` kopieren, nächste freie Nummer, Zeile in diese Tabelle.

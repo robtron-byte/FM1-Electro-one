@@ -7,7 +7,8 @@
 CC ?= cc
 CFLAGS ?= -std=c99 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-misleading-indentation
 TOP := ../..
-CPPFLAGS += -DFM1_HOST_TEST -DFM1_OPEN_WEB -DEL_SYNTH_JX=0 -I. -I.. -I$(TOP)/engine -I$(TOP)/sdk_include \
+# EL_JP6_DIST=1: der Kern mit seiner Distortion wie die Vorlage (FM1-Electro baut ohne, docs/adr/0057)
+CPPFLAGS += -DFM1_HOST_TEST -DFM1_OPEN_WEB -DEL_SYNTH_JX=0 -DEL_JP6_DIST=1 -I. -I.. -I$(TOP)/engine -I$(TOP)/sdk_include \
             -I$(TOP)/third_party/daisy808 -D_DEFAULT_SOURCE
 KERN := $(TOP)/engine/jp6.c $(TOP)/engine/jp6_presets.c $(TOP)/engine/dist.c $(TOP)/engine/chords.c
 SRC := jp6_bs.c jp6_eigene.c $(KERN)

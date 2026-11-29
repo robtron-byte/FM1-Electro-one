@@ -493,12 +493,21 @@ int main(int argc, char **argv)
     run(300);
     shot(dir, "08a_home_dist_off");
     int send_locked = engine.fx.v[FX_DIST_MODE] == DIST_OFF && engine.fx.v[FX_DIST_SEND_BEAT] == 0 && engine.fx.v[FX_DIST_SEND_BASS] == 0;
-    for (int i = 0; i < 4; ++i) turn(6, 1);    /* PRESETS: type TUBE */
+    char dist_order[48] = "";          /* docs/adr/0057: TUBE first, then OD, DIST, RAT (one a turn) */
+    for (int i = 0; i < 4; ++i) {
+        turn(6, 1);
+        run(20);
+        strcat(dist_order, fx_dist_mode_name(engine.fx.v[FX_DIST_MODE]));
+        strcat(dist_order, " ");
+    }
+    for (int i = 0; i < 3; ++i) turn(6, -1);   /* PRESETS: back to TUBE */
     turn(2, 20);                      /* BEAT send */
     turn(5, 30);                      /* BASS send */
     run(300);
     shot(dir, "08b_home_distortion");
     hold(BTN_EDIT, 0);
+    send_locked = send_locked && !strcmp(dist_order, "TUBE OD DIST RAT ");
+    printf("dist: order %s\n", dist_order);
     printf("dist: send beat %u bass %u type %s, locked while OFF %s\n", engine.fx.v[FX_DIST_SEND_BEAT], engine.fx.v[FX_DIST_SEND_BASS],
            fx_dist_mode_name(engine.fx.v[FX_DIST_MODE]),
            send_locked && engine.fx.v[FX_DIST_SEND_BEAT] > 0 && engine.fx.v[FX_DIST_SEND_BASS] > 0 && engine.fx.v[FX_DIST_MODE] == DIST_TUBE ? "ok" : "FAIL");
@@ -979,6 +988,9 @@ int main(int argc, char **argv)
             int want = !(engine == SYN_MKS && ((prm >= JX_BENDER && prm <= JX_AFTER_VOL) || prm == JX_MOD_SENS));
 #else
             int want = !(engine == SYN_MKS && (prm == MP_DCO_AFTER || prm == MP_VCF_AFTER || prm == MP_VCA_AFTER));
+#endif
+#if !EL_JP6_DIST   /* docs/adr/0057: JP-6 without its own distortion, no DIST knobs */
+            if (engine == SYN_JP6 && prm >= JP_DIST_MODE && prm <= JP_DIST_MIX) want = 0;
 #endif
             if ((int)seen[prm] != want) { printf("  editor: %s %s seen %u\n", syn_engine_names[engine], syn_param_name(engine, prm), seen[prm]); ed_ok = 0; }
         }

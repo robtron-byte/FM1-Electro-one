@@ -844,8 +844,10 @@ EL_DSP_CODE void jp6_render(jp6_part_t *p, float *left, float *right, float *dly
         l[i] = yl * g;
         r[i] = yr * g;
     }
+#if EL_JP6_DIST   /* docs/adr/0057: Standard ohne; die Werte bleiben im Sound gespeichert */
     dist_process(&p->dist, l, r, frames, p->v[JP_DIST_MODE], p->v[JP_DIST_DRIVE], p->v[JP_DIST_TONE],
                  p->v[JP_DIST_LEVEL], p->v[JP_DIST_MIX], d.stereo);
+#endif
     chorus(&p->chorus, l, r, frames, p->v[JP_CHORUS], p->v[JP_CHORUS_MODE], curve_exp(curve_chorus, p->v[JP_CHORUS_RATE]));
     float level = p->level;
     float ds = powf_fast(p->v[JP_DELAY_SEND] / 127.0f, 1.5f) * level, rs = powf_fast(p->v[JP_REVERB_SEND] / 127.0f, 1.5f) * level;

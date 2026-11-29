@@ -56,8 +56,12 @@ static const ed_section_t jp6_sections[] = {
     {"ENVELOPE 2", "EN2", ED_ENV, 6, {JP_ENV2_A, JP_ENV2_D, JP_ENV2_S, JP_ENV2_R, JP_ENV2_KEY, JP_ENV_RETRIG}},
     {"LFO", "LFO", ED_LFO, 6, {JP_LFO_RATE, JP_LFO_DELAY, JP_LFO_WAVE, JP_LFO_SYNC, JP_LFO_DIV, JP_LFO_KEYSYNC}},
     {"KEY / PORTAMENTO", "KEY", ED_LIST, 6, {JP_KEY_MODE, JP_PORTA, JP_PORTA_TIME, JP_KEY_SHIFT, JP_UNISON_DETUNE, JP_CHORD}},
+#if EL_JP6_DIST
     {"CHORUS / DISTORTION", "FX", ED_LIST, 10, {JP_CHORUS, JP_CHORUS_RATE, JP_CHORUS_MODE, JP_DELAY_SEND, JP_DIST_MODE,
                                                 JP_DIST_DRIVE, JP_DIST_TONE, JP_DIST_LEVEL, JP_DIST_MIX, JP_REVERB_SEND}},
+#else   /* docs/adr/0057: ohne eigene Distortion keine DIST-Regler auf der Seite (Distortion: Send DIST) */
+    {"CHORUS / SENDS", "FX", ED_LIST, 5, {JP_CHORUS, JP_CHORUS_RATE, JP_CHORUS_MODE, JP_DELAY_SEND, JP_REVERB_SEND}},
+#endif
 };
 #undef N
 

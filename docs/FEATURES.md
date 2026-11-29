@@ -139,6 +139,7 @@ Stand: 0.5.6-alpha (21.11.2026). ADR = Entscheidung in `docs/adr/`. Erste Runde 
 | N28 | Neu | Neue Aufnahme: REC eine Sekunde halten löscht das Pattern des Bereichs und nimmt neu auf (Live: wächst wie N6/N16; SH-101: neue Sequenz); kurz REC bleibt Overdub, EDIT + REC löscht nur (Wunsch 20.11.) | ◐ umgesetzt (0.5.4-alpha) | 0037 |
 | N29 | Neu | INIT+-Sounds je Bereich, die schon passen (INIT RHY+: Pluck mit Chorus und etwas Delay; INIT STR+: Fläche mit weichem Einsatz, Chorus, Hall; INIT BASS+: mono, 4', Filterhüllkurve): in PRESETS gleich nach den eigenen Sounds, zum Verändern und als eigenen Sound speichern (GLO + SAVE) (Wunsch 20.11.) – entfällt mit dem JX-8P (Y9, Wunsch 21.11.) | ✗ entfallen mit dem JX-8P (Y9, 0.5.6-alpha), war 0.5.4-alpha | 0037 |
 | N30 | Neu | Stand bleibt beim Firmware-Update (Wunsch 20.11.): fragt der Installer ein Update an, speichert FM1-Electro vorher alles wie SAVE („SAVING BEFORE UPDATE“); der Speicher (0x97000..) liegt außerhalb dessen, was das Update schreibt, neuere Firmwares laden ältere Stände | ◐ umgesetzt (0.5.4-alpha) | 0038 |
+| N32 | Neu | JP-6 ohne eigene Distortion (Wunsch 28.11.): Verzerrung nur über den Send DIST für alle Parts; die JP-6-Seite FX zeigt keine DIST-Regler mehr. Im Send DIST steht TUBE zuerst (PRESETS: OFF, TUBE, OD, DIST, RAT), Startwert TUBE; gespeicherte Sets behalten ihren Typ | ◐ umgesetzt (0.5.7-alpha), Gerät offen | 0057 |
 
 ## Gestrichen
 
