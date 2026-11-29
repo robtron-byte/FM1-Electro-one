@@ -39,9 +39,14 @@
 #define SETTINGS_AT 0x000FC000u                 /* (Felucca's globals area) */
 #define BLOBS_AT 0x000F4000u
 #define SLOTS_AT 0x00097000u                    /* (Felucca's main store, FL_DATA) */
+#if defined(EL_STORE_SECT)   /* FM1-Electro (docs/adr/0059): nur der eigene Bereich ab 0x97000 und das Update-Fenster */
+#define FL_RANGE_OK(off, n) (FL_IN(off, n, FL_OTA_LO, FL_OTA_HI) || FL_IN(off, n, SLOTS_AT, SLOTS_AT + EL_STORE_SECT * 0x1000u))
+_Static_assert(SLOTS_AT + EL_STORE_SECT * 0x1000u <= 0x000A7000u, "FM1-Electro: store reaches the directory of ADR 0056");
+#else
 #define FL_RANGE_OK(off, n) (FL_IN(off, n, FL_OTA_LO, FL_OTA_HI) || FL_IN(off, n, SETTINGS_AT, SETTINGS_AT + 0x1000u) || \
                              FL_IN(off, n, BLOBS_AT, BLOBS_AT + NBLOB * 0x1000u) || \
                              FL_IN(off, n, SLOTS_AT, SLOTS_AT + NSLOT * SLOT_SECT * 0x1000u))
+#endif
 #endif
 #include "fm1_flash_map.h"
 #define SECTOR_MAX (4096u - 12u)                /* settings, a blob: the sector minus the header */

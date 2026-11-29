@@ -120,6 +120,14 @@ int fm1_screen_pending(void)
  * slots (store.h, 0x97000.., inside its allow-list FL_RANGE_OK) */
 #define EL_STORE_AT SLOTS_AT
 #define EL_STORE_BYTES (8u * 0x1000u)
+/* docs/adr/0059: nur diese 8 Sektoren (0x97000..0x9EFFF) und das Update-Fenster; das Verzeichnis 0xA7000 und der Pool
+ * 0xA8000..0xDFFFF der anderen Firmwares (ADR 0056) liegen dahinter. tools/build_platform.py setzt EL_STORE_SECT, der
+ * Flash-Treiber verweigert dann alles andere (store.h FL_RANGE_OK). */
+#if defined(EL_STORE_SECT)
+_Static_assert(EL_STORE_BYTES == EL_STORE_SECT * 0x1000u, "FM1-Electro: EL_STORE_SECT and the store disagree");
+#endif
+_Static_assert(EL_STORE_AT + EL_STORE_BYTES <= 0x000A7000u && OTA_AREA >= 0x000E0000u,
+               "FM1-Electro: store or update window inside the directory / pool of the other firmwares (ADR 0056)");
 _Static_assert(EL_STORE_BYTES <= NSLOT * SLOT_SECT * 0x1000u, "FM1-Electro's store fits the slots");
 uint32_t fm1_flash_size(void) { return flash_ok ? EL_STORE_BYTES : 0u; }
 int fm1_flash_read(uint32_t offset, void *data, size_t bytes)

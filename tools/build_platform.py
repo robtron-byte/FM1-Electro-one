@@ -48,7 +48,7 @@ def build_app():
     tc = b.toolchain()
     flags = [*b.CFLAGS, *b.BOARD_DEFS[b.BOARD], "-Ifirmware/hal", "-Ifirmware/src", "-Ifirmware/gen",
              f'-DFELUCCA_ID="{b.PRODUCT}"', f'-DAPP_VER="{FULL_VER}"', f'-DAPP_DATE="{APP_DATE}"', *([f'-DAPP_PKG="{APP_PKG}"'] if APP_PKG else []),
-             "-DSTORE_MAGIC=0x43454C45u",
+             "-DSTORE_MAGIC=0x43454C45u", "-DEL_STORE_SECT=8u",   # docs/adr/0059: flash writes only 0x97000..0x9EFFF + update
              *INC, "-DEL_PLATFORM=1",
              "-DLCD_BAUD=1"]   # display SPI 60 / 2 = 30 MHz (the platform's 12 MHz: ~77 ms a frame; ST7789 up to ~60 MHz)
     eng = ["-O2", "-ffunction-sections", "-fdata-sections", "-fno-common", "-fno-builtin", *FPU, *INC,

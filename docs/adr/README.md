@@ -63,5 +63,6 @@ Hier steht, **was** an FM1-Electro grundsätzlich entschieden wurde, **warum**, 
 | [0056](0056-speicher-je-firmware.md) | Speicher je Firmware: Verzeichnis 0xA7000 (Einträge nur angehängt, Zustand durch Bitlöschen), Pool 0xA8000–0xDFFFF, je Firmware Journal + Blobs, Übernahme beim ersten Start, MEMORY FULL mit Freigeben; alte Orte und FM1-Electro nur lesen | vorgeschlagen | 2026-11-29 |
 | [0057](0057-jp6-ohne-distortion-tube-zuerst.md) | FM1-Electro: JP-6 ohne eigene Distortion (`EL_JP6_DIST`, Standard 0, `make jp6dist-ab`), Distortion-Send mit TUBE zuerst (TUBE, OD, DIST, RAT; Startwert TUBE, gespeicherte Nummern bleiben) | angenommen | 2026-11-29 |
 | [0060](0060-versionsabfrage.md) | FM1-Electro: Versionsabfrage cmd 0x12 (Version, Build-Datum; `platform/firmware/src/ota.c` wie im Gerüst), Bauen auf dem Mac über `mac_docker.py` | angenommen | 2026-11-29 |
+| [0059](0059-electro-eigener-speicher.md) | FM1-Electro schreibt nur 0x97000–0x9EFFF und das Update-Fenster (Emulator-Spur, `EL_STORE_SECT` sperrt den Rest), kein Eintrag im Verzeichnis von ADR 0056 | angenommen | 2026-11-29 |
 
 Neue Records: `TEMPLATE.md` kopieren, nächste freie Nummer, Zeile in diese Tabelle.

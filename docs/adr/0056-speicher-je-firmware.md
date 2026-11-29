@@ -55,3 +55,4 @@ Gerüst-, JX- und MKS-Firmware überschrieb ihn also bisher, und umgekehrt.
 ## Verlauf
 
 - 2026-11-29: angelegt (sh101-Chat), Auftrag des Koordinators nach Wunsch des Nutzers
+- 2026-11-29: Gegenseite FM1-Electro geprüft und abgesichert (ADR 0059): schreibt nur 0x97000–0x9EFFF und das Update-Fenster, kein Eintrag im Verzeichnis.
