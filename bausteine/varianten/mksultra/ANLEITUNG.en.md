@@ -1,6 +1,8 @@
-# MKS Ultra
+# ALPHA ULTRA
 
-This firmware turns the M-VAVE FM-1 into the MKS Ultra, an Alpha Juno recreation (Alpha Juno / MKS-50) with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.0-alpha.
+On the display the firmware is called `MKS ULTRA`.
+
+This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.3-alpha.
 
 ## Controls at a glance
 
@@ -66,10 +68,10 @@ Held buttons:
 
 ## Sounds and presets
 
-- 213 presets in five groups: **RON** (the 6 own presets, first: 041 Lead 6 short ron, Bass Hit 01, Micro Ticks, R2 Random, Short Hit, Stringer), **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT** (the preset "default").
-- After the very first start, the first RON preset plays.
+- 213 presets: 6 own presets first, then four groups: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT** (the preset "default").
+- After the very first start, the first of the own presets plays.
 - 36 places for your own sounds.
-- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: INIT, RON, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
+- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: INIT, the own presets, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
 - **SEL** shows the list of the current group.
 - If you leave an edited sound without saving, hold **HOME** for 1 s to bring the edits back.
 

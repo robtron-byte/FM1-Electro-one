@@ -1,4 +1,6 @@
-# TR-808
+# DRUM-808
+
+Im Display heißt die Firmware `TR-808`.
 
 Diese Firmware macht aus dem M-VAVE FM-1 einen Drum-Computer. Er wird bedient wie der Bereich **BEAT** von FM1-Electro, hat aber **15 Instrumente** des DrumKern:
 

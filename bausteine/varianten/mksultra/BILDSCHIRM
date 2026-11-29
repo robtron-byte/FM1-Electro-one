@@ -1,0 +1,4 @@
+# Display-Bild für den Web-Installer (web/installer/bildschirme/make_bildschirme.sh, ADR 0054):
+# sieben Klänge weiter (über die eigenen Presets hinaus in BANK A), Bild nach 1,5 s.
+KEYS='700:PRESET:+7'
+MS=1500

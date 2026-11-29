@@ -1,6 +1,8 @@
-# JX-8P
+# POLY-8P
 
-Firmware für das M-VAVE FM-1 mit dem Klang des Roland JX-8P (Fassung 0.2.8-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Im Display heißt die Firmware `JX-8P`.
+
+Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.2.8-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 

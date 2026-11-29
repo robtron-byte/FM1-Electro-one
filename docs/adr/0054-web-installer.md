@@ -146,3 +146,8 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   Vorbilder nur als Gerätebeschreibung mit Jahr („der kleine graue 101er Mono-Synth (1982)“). Paketnamen, Kennungen
   und die Displays der Firmwares bleiben, wie sie sind. Schrift: Text in VT323, Überschriften, Namen und Knöpfe in
   Silkscreen; Fett gibt es in Pixelschrift nicht, Hervorhebungen über Farbe. Die Anleitungsseiten ebenso.
+- 2026-11-29: Anleitungen ebenso neutral (Wunsch des Nutzers): Überschriften mit den Namen der Seite (MONO-101,
+  POLY-8P, JUPI-6, ALPHA ULTRA, ALPHA-50, POLY-8P + MONO-101, DRUM-808) und dem Satz „Im Display heißt die Firmware
+  `…`“; keine Hersteller- und Produktnamen im Fließtext (Vorbilder als Gerätebeschreibung mit Jahr). Bezeichnungen,
+  die das Display zeigt (Seiten, Kits), bleiben. Der Name des Nutzers steht nicht mehr auf der Seite (MKS Ultra:
+  „eigene Presets zuerst“, Display-Bild jetzt mit einem Klang aus BANK A, `mksultra/BILDSCHIRM`).

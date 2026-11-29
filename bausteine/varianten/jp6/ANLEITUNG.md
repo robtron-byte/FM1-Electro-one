@@ -1,6 +1,8 @@
-# JP-6
+# JUPI-6
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen JP-6 nach dem Jupiter-6: zwei VCOs mit Cross-Mod und Sync, Filter (Tiefpass, Bandpass, Hochpass) und zusätzlichem Hochpass (HPF), zwei Hüllkurven, LFO, Chorus, Akkord- und Unisono-Modus. **4 Stimmen**. Dazu Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Delay und Hall. Keine Distortion. Fassung 0.1.4-alpha.
+Im Display heißt die Firmware `JP-6`.
+
+Diese Firmware macht aus dem M-VAVE FM-1 einen JUPI-6 nach dem großen Analog-Poly von 1983: zwei VCOs mit Cross-Mod und Sync, Filter (Tiefpass, Bandpass, Hochpass) und zusätzlichem Hochpass (HPF), zwei Hüllkurven, LFO, Chorus, Akkord- und Unisono-Modus. **4 Stimmen**. Dazu Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Delay und Hall. Keine Distortion. Fassung 0.1.4-alpha.
 
 ## Überblick der Bedienung
 

@@ -1,6 +1,8 @@
-# MKS Ultra
+# ALPHA ULTRA
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen MKS Ultra, einen Alpha-Juno-Nachbau (Alpha Juno / MKS-50) mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.3-alpha.
+Im Display heißt die Firmware `MKS ULTRA`.
+
+Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.3-alpha.
 
 ## Überblick der Bedienung
 
@@ -66,10 +68,10 @@ Gehaltene Tasten:
 
 ## Sounds und Presets
 
-- 213 Presets in fünf Gruppen: **RON** (die 6 eigenen Presets, vorn: 041 Lead 6 short ron, Bass Hit 01, Micro Ticks, R2 Random, Short Hit, Stringer), **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT** (das Preset „default“).
-- Nach dem ersten Einschalten klingt das erste RON-Preset.
+- 213 Presets: vorn 6 eigene Presets, dann vier Gruppen: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT** (das Preset „default“).
+- Nach dem ersten Einschalten klingt das erste der eigenen Presets.
 - 36 Plätze für eigene Sounds.
-- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: INIT, RON, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
+- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: INIT, die eigenen Presets, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
 - **SEL** zeigt die Liste der aktuellen Gruppe.
 - Wer einen geänderten Sound verlässt, ohne zu speichern, holt die Änderungen mit **HOME** (1 s halten) zurück.
 

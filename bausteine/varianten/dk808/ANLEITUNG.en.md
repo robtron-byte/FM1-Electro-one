@@ -1,4 +1,6 @@
-# TR-808
+# DRUM-808
+
+On the display the firmware is called `TR-808`.
 
 This firmware turns the M-VAVE FM-1 into a drum computer. It is played like the **BEAT** area of FM1-Electro, but with **15 instruments** of the DrumKern:
 
