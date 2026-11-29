@@ -2,11 +2,11 @@
 
 On the display the firmware is called `JX+SH`.
 
-Firmware for the M-VAVE FM-1 (version 0.1.1-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **JX-8P** or the **SH-101**. All JX parts share a pool of **4 voices**; the SH-101 is **monophonic** and may run on at most one part. On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
+Firmware for the M-VAVE FM-1 (version 0.1.5-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on at most one part. On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
 
 ## Operation overview
 
-- **ALGORITHM** selects the part (A–D, highlighted at the top of the display). Keys, knobs and pages always act on the selected part; the pages follow its sound engine (JX-8P or SH-101).
+- **ALGORITHM** selects the part (A–D, highlighted at the top of the display). Keys, knobs and pages always act on the selected part; the pages follow its sound engine (POLY-8P or MONO-101).
 - **KNOB 1–4** set the four fields at the bottom of the display. Left = less, right = more; a knob starts at the current value; turning fast takes bigger steps.
 - **SELECT** steps through all pages, **PRESETS** chooses the sound of the selected part.
 - **HOME, EDIT, ENV, LFO, FX, ARP, SEQ, GLO, SEL**: tap = the page of this button used last, tap again = its next page. **Hold** (EDIT, ENV, LFO, FX, ARP, SEQ, GLO) puts the four most important values on KNOB 1–4 (`HOLD: …` at the bottom).
@@ -20,8 +20,8 @@ Firmware for the M-VAVE FM-1 (version 0.1.1-alpha, shown as `JX+SH`). Four parts
 
 `—` = empty field. The pages are grouped by button here; SELECT steps through them in this order:
 
-- **JX-8P part:** PLAY, PARTS, MIX, EDIT pages, ENV pages, LFO pages, CHORUS (2), ARP (2), VOICE (2), SEQUENCER, LOOP, DIST, DIST SEND, DELAY, DELAY 2, REVERB, REVERB 2, TEMPO, MIDI, SYSTEM, SOUNDS. So FX first leads to CHORUS, GLO first to VOICE.
-- **SH-101 part:** PLAY, PARTS, MIX, EDIT, ENV, LFO pages, ARP, ARP 2, SEQUENCER, LOOP, DIST … SYSTEM, SOUNDS, finally SENDS (last FX page).
+- **POLY-8P part:** PLAY, PARTS, MIX, EDIT pages, ENV pages, LFO pages, CHORUS (2), ARP (2), VOICE (2), SEQUENCER, LOOP, DIST, DIST SEND, DELAY, DELAY 2, REVERB, REVERB 2, TEMPO, MIDI, SYSTEM, SOUNDS. So FX first leads to CHORUS, GLO first to VOICE.
+- **MONO-101 part:** PLAY, PARTS, MIX, EDIT, ENV, LFO pages, ARP, ARP 2, SEQUENCER, LOOP, DIST … SYSTEM, SOUNDS, finally SENDS (last FX page).
 
 ### Pages for both engines
 
@@ -44,7 +44,7 @@ Firmware for the M-VAVE FM-1 (version 0.1.1-alpha, shown as `JX+SH`). Four parts
 
 PARTS: sound engine per part. MIX: level per part (0–127). MIDI: channel per part (OMNI, 1–16). SYSTEM: LEVEL is the level of the selected part; also version and load of both cores.
 
-### JX-8P part
+### POLY-8P part
 
 | Button | Page | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ PARTS: sound engine per part. MIX: level per part (0–127). MIDI: channel per p
 
 JX values are shown as numbers. VOICE MODE: 2 = mono, 3 = unison, 0 and 1 play polyphonically.
 
-### SH-101 part
+### MONO-101 part
 
 | Button | Page | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
@@ -97,7 +97,7 @@ Slider values show 0.0–10.0.
 
 ### Held buttons
 
-| Hold | JX-8P part | SH-101 part |
+| Hold | POLY-8P part | MONO-101 part |
 |---|---|---|
 | EDIT | X-MOD, 2 TUNE, MIX 1, MIX 2 | PULSE, SAW, SUB, PW |
 | ENV | 1 ATTACK, 1 DECAY, 2 ATTACK, 2 RELEASE | ATTACK, DECAY, SUSTAIN, RELEASE |
@@ -110,17 +110,18 @@ Slider values show 0.0–10.0.
 ## Sounds and presets
 
 - Turn **PRESETS**: next or previous sound; at the end of a group it moves into the next one. Only sounds of the engine the selected part plays are offered.
-- Groups in this order: INIT, **EIGENE** (the user's own JX-8P presets, e.g. STRINGS 01, HI STRI 01, SYNTH B 01), the JX factory groups (BASS, LEAD, PAD …), JX INIT, SH BASS, SH LEAD, SH SEQ, SH FX, finally OWN (all sounds you saved).
+- **INIT** per engine, the neutral starting point for your own sounds: `INIT JX` or `INIT SH` (one saw oscillator, filter open without resonance, envelope attack 0 / decay medium / sustain full / release short, no modulation, sends 0). Hold **EDIT** and turn **PRESETS** to load the INIT of the selected part's engine at once.
+- Groups in this order: **EIGENE** (the user's own POLY-8P presets, e.g. STRINGS 01, HI STRI 01, SYNTH B 01), INIT, the JX factory groups (BASS, LEAD, PAD …), JX INIT, SH BASS, SH LEAD, SH SEQ, SH FX, finally OWN (all sounds you saved).
 - **SEL** shows the sound list (page SOUNDS) with the group name at the top right; PRESETS scrolls through it.
-- Without a saved state the unit starts with A STRINGS 01, B HI STRI 01, C SYNTH B 01 (JX-8P) and D SAW BASS (SH-101).
+- Without a saved state the unit starts with A STRINGS 01, B HI STRI 01, C SYNTH B 01 (POLY-8P) and D SAW BASS (MONO-101).
 - Edited sound: dot in the header, `EDITED` on the page, SAVE blinks. If you switch sounds, **HOME long** brings the edits back (`EDITS BROUGHT BACK`).
-- Pitch bend and mod wheel (MIDI) only affect the SH-101.
+- Pitch bend and mod wheel (MIDI) only affect the MONO-101.
 
 ## Parts
 
-- Page **PARTS** (HOME): KNOB 1–4 sets JX-8P or SH-101 for part A–D. On a change the part loads the INIT sound of the new engine. A second SH-101 is refused with `SH-101 IN USE`.
+- Page **PARTS** (HOME): KNOB 1–4 sets POLY-8P or MONO-101 for part A–D. On a change the part loads the INIT sound of the new engine. A second MONO-101 is refused with `SH-101 IN USE`.
 - The JX parts share 4 voices.
-- Page **MIX**: levels A–D (start 100). The SH-101 is much louder than the JX-8P; balance with MIX.
+- Page **MIX**: levels A–D (start 100). The MONO-101 is much louder than the POLY-8P; balance with MIX.
 - Page **MIDI** (GLO): receive channel per part, start A = 1, B = 2, C = 3, D = 4; OMNI = all channels. MIDI over USB and TRS: notes, pitch bend, CC 1, CC 120/123 (all notes off), clock, start/stop/continue, song position.
 - The FM-1 keys play the selected part.
 
@@ -150,17 +151,19 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 
 ## Saving
 
+- **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
+- **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
 - **SAVE short**: if the sound is one of your own, it is overwritten in its place (`SAVED`). Otherwise the dialog opens.
 - **SAVE long** (1 s): `save as` dialog. KNOB 1 = CURSOR, KNOB 2 = LETTER (space, A–Z, 0–9, - + .), KNOB 3 = GROUP (only groups of the part's engine), KNOB 4 = PLACE (01–40). `THIS PLACE IS TAKEN: SAVE REPLACES IT` warns before overwriting. **SAVE** = OK, **HOME** = cancel. Names up to 10 characters; without a name `A NAME, PLEASE`.
-- 40 places for your own sounds, shared by JX-8P and SH-101.
+- 40 places for your own sounds, shared by POLY-8P and MONO-101.
 - Automatic: parts, sounds including unsaved edits, levels, channels, effects, arp, tempo and the page are stored 1.5 s after the last change during a pause in playing and restored at power-on. Step sequences and loops are stored as well when nothing is playing.
 
 ## Effects
 
 - **DIST** (FX): one distortion for all parts. MODE TUBE / OD / DIST / RAT, DRIVE, TONE, LEVEL (start TUBE, 60, 70, 64).
-- **DIST SEND** (FX): amount per part A–D, 0–127 (start 0 = off). The JX parts go into the distortion together: the highest DIST SEND of all JX parts applies. DRIVE on the SH page FM + DRIVE is the SH-101 sound's own overdrive.
+- **DIST SEND** (FX): amount per part A–D, 0–127 (start 0 = off). The JX parts go into the distortion together: the highest DIST SEND of all JX parts applies. DRIVE on the SH page FM + DRIVE is the MONO-101 sound's own overdrive.
 - **DELAY / DELAY 2** (up to 0.6 s): TIME, FEEDBK, TONE, LEVEL; SYNC, NOTE, PING, MOD. **REVERB / REVERB 2**: SIZE, DECAY, DAMP, LEVEL; TYPE, MOD. Delay and reverb serve all parts and are on as soon as their LEVEL is above 0. On the very first start both LEVELs are 0.
-- **Sends**: JX-8P parts have their sends in the sound (page CHORUS: DELAY, REVERB, plus CHORUS, MODE, RATE). SH-101 part: page SENDS, DLY SEND and REV SEND (start 40).
+- **Sends**: POLY-8P parts have their sends in the sound (page CHORUS: DELAY, REVERB, plus CHORUS, MODE, RATE). MONO-101 part: page SENDS, DLY SEND and REV SEND (start 40).
 
 ## Tips
 

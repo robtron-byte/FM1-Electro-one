@@ -10,7 +10,10 @@
  * Hall und die Distortion (GM_FX_EXTRA). DK_LAST=1: eingebautes Messmuster (README). */
 #define GM_TITLE "TR-808"
 #define GM_ACCENT RGB(255, 120, 0)
-#define GM_PARTS 1u
+#ifndef DK_WITH_SH
+#define DK_WITH_SH 0                            /* 1: Kombi 808 + 101 (varianten/dk101, ADR 0049): Part 1 = SH-101 */
+#endif
+#define GM_PARTS (DK_WITH_SH ? 2u : 1u)
 #define GM_NAMEMAX 10u
 #define GM_SOUND_VER 1u
 #define GM_JR_MAGIC 0x54534B44u                 /* "DKST" (das Journal des Gerüsts bleibt hier ungenutzt) */
@@ -19,6 +22,7 @@
 #define GM_STORE_DIR 1                          /* Speicher je Firmware (ADR 0056): Blob 1 (Einstellungen, Pattern, Kits, Fills), */
 #define STORE_BLOBS (1u << 1 | 1u << 2)         /* Blob 2 (Step-Werte); kein Journal, von 0.1.0 wird absichtlich nichts übernommen */
 #define STORE_JR_MAGIC 0u
+#define LV_EV_MAX 16                            /* (die Live-Schleife des Gerüsts bleibt ungenutzt: REC nimmt ins Pattern auf, wie BEAT) */
 #include "gm_types.h"
 #include "dk_beat.h"
 
@@ -36,15 +40,20 @@ static const layer_t gm_layers[NGROUP] __attribute__((unused)) = {{0}};
 
 #define DSPF __attribute__((section(".dsp_text"), noinline))
 #include "gm_dist.h"
+#if DK_WITH_SH                                  /* (Kombis: der Pool ist voll, die kleinen Puffer liegen im RAM) */
+#define DKPOOL
+#else
+#define DKPOOL __attribute__((section(".pool")))
+#endif
 #ifndef DK_GAIN
 #define DK_GAIN 1.6f                            /* Velocity 100: Spitzen 0,2 (CB) bis 0,6 (HC); BD so etwa -13 dBFS */
 #endif
 /* Distortion (FM1-Electro: HOME + EDIT): Modus, Drive, Tone, Level; der Send der 808 steht in db_engA/B.dist */
 static volatile uint8_t dist_v[4] = {0, 60, 70, 64};
-static float dist_buf[2][GM_BLOCK] __attribute__((section(".pool")));   /* Send von Kern 0: Block n schreibt [n & 1] */
-static float dist_k1[GM_BLOCK] __attribute__((section(".pool")));       /* Send von Kern 1 (Block davor) */
+static float dist_buf[2][GM_BLOCK] DKPOOL;   /* Send von Kern 0: Block n schreibt [n & 1] */
+static float dist_k1[GM_BLOCK] DKPOOL;       /* Send von Kern 1 (Block davor) */
 static float k1_l[GM_BLOCK], k1_r[GM_BLOCK];
-static float k1_snd[2][GM_BLOCK] __attribute__((section(".pool")));     /* Delay/Hall-Send von Kern 1 (Block davor) */
+static float k1_snd[2][GM_BLOCK] DKPOOL;     /* Delay/Hall-Send von Kern 1 (Block davor) */
 static void dk_fx_pre(float *sl, float *sr);
 static void dk_k1(float *wl, float *wr);
 static void dk_pre_c1(void);
@@ -55,13 +64,47 @@ static void dk_pre_c1(void);
 static void dk_post_mix(float *ml, float *mr, float *wl, float *wr);
 #define GM_POST_MIX(ml, mr, wl, wr) dk_post_mix(ml, mr, wl, wr)
 
-static void kern_boot(void) { gm_dist_init(); }   /* (der Klang: db_init/db_restore in app_main, vor dem Audio) */
+#if DK_WITH_SH
+#include "sh101/sh101.h"
+#include "dk_sh.c"
+static sh101_t sh __attribute__((section(".pool"), aligned(16)));
+#define SH_GAIN (4.0f * 0.5f)                   /* wie JXSH (SH-101 solo 4,0, in der Kombi -6 dB) */
+static volatile float sh_dist;                  /* Anteil des SH-101 im Distortion-Send */
+static DSPF void sh_set(unsigned i, uint8_t v)  /* (wie jxsh_app.c) */
+{
+    if (i >= SH_NP || i >= P_DIST_SEND) return;
+    if (v > prm_sh[i].max) v = prm_sh[i].max;
+    if (i == P_FM_SRC) { for (unsigned k = 0; k < 4u; k++) sh101_set(&sh, SH101_FM_PULSE + k, v == k + 1u ? 1.0f : 0.0f); return; }
+    sh101_set(&sh, sh_id[i], (float)v / (float)prm_sh[i].max);
+}
+#endif
+static void kern_boot(void)
+{
+    gm_dist_init();
+#if DK_WITH_SH
+    sh101_init(&sh, 44100.0);
+#endif
+}   /* (der Klang: db_init/db_restore in app_main, vor dem Audio) */
+#if DK_WITH_SH
+static DSPF void kern_set(unsigned p, unsigned i, uint8_t v) { if (p == 1u) sh_set(i, v); }
+#else
 static DSPF void kern_set(unsigned p, unsigned i, uint8_t v) { (void)p; (void)i; (void)v; }
+#endif
 static DSPF void kern_load(unsigned p, const uint8_t *v) { (void)p; (void)v; }
 /* MIDI-Noten (und die Live-Schleife des Gerüsts): das Teil nach der Drum-Map, aufgenommen, wenn REC an ist */
+#if DK_WITH_SH
+static DSPF void kern_on(unsigned p, int note, int vel, int legato)
+{
+    (void)legato;
+    if (p == 1u) sh101_note_on(&sh, note, (float)vel * (1.0f / 127.0f)); else db_note(note, vel);
+}
+static DSPF void kern_off(unsigned p, int note) { if (p == 1u) sh101_note_off(&sh, note); }
+static DSPF void kern_all_off(unsigned p) { if (p == 1u) sh101_all_notes_off(&sh); else db_post(DB_PANIC, 0, 0, 0, 0); }
+#else
 static DSPF void kern_on(unsigned p, int note, int vel, int legato) { (void)p; (void)legato; db_note(note, vel); }
 static DSPF void kern_off(unsigned p, int note) { (void)p; (void)note; }
 static DSPF void kern_all_off(unsigned p) { (void)p; db_post(DB_PANIC, 0, 0, 0, 0); }
+#endif
 static DSPF void kern_bend(unsigned p, float b) { (void)p; (void)b; }
 static DSPF void kern_mod(unsigned p, float m) { (void)p; (void)m; }
 static void kern_render(unsigned p, float *l, float *r, unsigned n);
@@ -79,17 +122,36 @@ volatile uint32_t dk_last_peak1[DK_NPH], dk_last_sum1[DK_NPH];
 static volatile uint32_t dk_blk, dk_t1, dk_k0;   /* dk_k0: Takte auf Kern 0 in diesem Block (Sequencer, A, Punch-ins) */
 static DSPF void dk_last_pattern(void)
 {
+#if defined(DB_COMBO) && DB_COMBO
+    static const uint32_t pat[16] = {
+        1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 0, 1u << P_CH | 1u << P_RS,
+        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 0, 1u << P_CH | 1u << P_BD,
+        1u << P_BD | 1u << P_CH, 1u << P_CH | 0, 1u << P_OH | 1u << P_LT, 1u << P_CH | 0,
+        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_LT, 1u << P_OH | 1u << P_HT | 0, 1u << P_CH | 1u << P_SD | 0};
+#else
     static const uint32_t pat[16] = {
         1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 1u << P_LC, 1u << P_CH | 1u << P_RS,
         1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 1u << P_HC, 1u << P_CH | 1u << P_BD,
         1u << P_BD | 1u << P_CH, 1u << P_CH | 1u << P_HC, 1u << P_OH | 1u << P_LT, 1u << P_CH | 1u << P_MA,
         1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_LT, 1u << P_OH | 1u << P_HT | 1u << P_CL, 1u << P_CH | 1u << P_SD | 1u << P_LG};
+#endif
     uint32_t ph = dk_blk / DK_PH, k = dk_blk % DK_PH, hit = 0;
     if (dk_blk == 100u) {
         syn_fx_set(FX_DLY_LEVEL, 100); syn_fx_set(FX_REV_LEVEL, 100); fx_on = 1;
         part_send[0][0] = part_send[0][1] = 0.5f;
         db_engA.dist = db_engB.dist = 0.3f;
-        pn.punch = 0x7Fu & ~(8u | 2u);          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
+#if DK_WITH_SH
+        {   /* SH-101 im schwersten Fall (wie JXSH_LAST: SQUELCH mit Drive, hohe Resonanz), Note gehalten */
+            sh101_set(&sh, SH101_FILTER_CUTOFF, 0.15f); sh101_set(&sh, SH101_FILTER_RESONANCE, 0.95f);
+            sh101_set(&sh, SH101_FILTER_ENVELOPE_VALUE, 0.85f); sh101_set(&sh, SH101_DISTORTION_AMOUNT, 0.4f);
+            sh101_set(&sh, SH101_SUB_OSC_VOLUME, 0.3f); sh101_set(&sh, SH101_VCA_MODE, 0.0f);
+            sh101_note_on(&sh, 36, 0.8f);
+        }
+#endif
+#ifndef DK_LAST_PUNCH
+#define DK_LAST_PUNCH 1
+#endif
+        if (DK_LAST_PUNCH && DK_PUNCH) pn.punch = 0x7Fu & ~(8u | 2u);          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
     }
     if (k == 0) db_post(DB_PANIC, 0, 0, 0, 0);
     if (ph && ph < DK_NPH && k % DK_STEP == 0)
@@ -118,9 +180,21 @@ static DSPF void dk_pre_c1(void)
 static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
 {
     uint32_t q = block_no & 1u;
-    (void)p;
 #if defined(DK_LAST) && DK_LAST
     uint32_t t0 = fm1_ticks();
+#endif
+#if DK_WITH_SH
+    if (p == 1u) {                              /* der SH-101 auf Kern 0 */
+        float g = sh_dist * part_level[1];
+        sh101_prepare(&sh);
+        for (unsigned i = 0; i < n; i++) { float y = sh101_sample(&sh) * SH_GAIN; l[i] += y; r[i] += y; dist_buf[q][i] += y * g; }
+#if defined(DK_LAST) && DK_LAST
+        dk_k0 += fm1_ticks() - t0;
+#endif
+        return;
+    }
+#else
+    (void)p;
 #endif
     for (unsigned i = 0; i < n; i++) dist_buf[q][i] = 0;
     db_render_k0(l, r, dist_buf[q], (int)n);
@@ -142,7 +216,11 @@ static DSPF void dk_fx_pre(float *sl, float *sr)
 static DSPF void dk_k1(float *wl, float *wr)
 {
     uint32_t q = (block_no - 1u) & 1u;
+#if DK_WITH_SH
+    if (db_engA.dist > 0.0f || db_engB.dist > 0.0f || sh_dist > 0.0f) {
+#else
     if (db_engA.dist > 0.0f || db_engB.dist > 0.0f) {
+#endif
         for (unsigned i = 0; i < GM_BLOCK; i++) dist_k1[i] += dist_buf[q][i];
         gm_dist_process(dist_k1, (int)GM_BLOCK, dist_v[0], dist_v[1], dist_v[2], dist_v[3]);
         for (unsigned i = 0; i < GM_BLOCK; i++) { wl[i] += dist_k1[i]; wr[i] += dist_k1[i]; }

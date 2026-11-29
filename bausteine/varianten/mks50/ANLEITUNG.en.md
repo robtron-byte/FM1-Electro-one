@@ -2,7 +2,7 @@
 
 On the display the firmware is called `MKS-50`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1986 Alpha rack module “50” (version 0.2.8-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1986 Alpha rack module “50” (version 0.2.9-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 
@@ -153,6 +153,8 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 
 ## Saving
 
+- **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
+- **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
 - **SAVE short**: saves the selected part's sound to its place. A factory sound (an iOS preset too) stays unchanged; it is copied to the next free own place ("SAVED: USER 03"). A changed INIT TONE opens the dialog.
 - **Hold SAVE 1 s**: save as. KNOB 1 CURSOR, KNOB 2 LETTER, KNOB 3 GROUP, KNOB 4 PLACE; SAVE = OK, HOME = cancel.
 - 48 places for own sounds, names up to 10 characters. "MEMORY FULL": no place free.

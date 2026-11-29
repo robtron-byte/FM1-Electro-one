@@ -18,7 +18,7 @@ It adds:
 - the **punch-in effects** of FM1-Electro
 - distortion as a send (TUBE, OD, DIST, RAT), delay and reverb
 
-Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.1-alpha.
+Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.3-alpha.
 
 ## Controls at a glance
 
@@ -28,7 +28,7 @@ Both cores work: core 0 plays most instruments and the punch-ins, core 1 the ope
 | REC | live recording on/off (EDIT + REC: clear the pattern; hold REC 1 s: clear and record anew) |
 | SELECT | pattern slot A–D (switches at the end of the pattern); GLO + SELECT: pick an instrument without playing it |
 | ALGORITHM | tempo (1 BPM per detent); GLO + ALGORITHM: length 1 or 2 bars; EDIT + ALGORITHM: swing (50–75) |
-| PRESETS | kit (TR-808, ELECTRO, MIAMI, KRAFT); EDIT + PRESETS: the kit's factory sound |
+| PRESETS | kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT); EDIT + PRESETS: the kit's factory sound |
 | KNOB 1–4 | LEVEL and the three knobs of the selected instrument |
 | FX | next knob page: instrument, SENDS, DIST, DELAY, REVERB |
 | HOME | overview: slots, level and sends |
@@ -113,6 +113,7 @@ A knob starts from the current value; turning fast takes bigger steps.
 - **ELECTRO:** longer kick, snappy snare, short hats.
 - **MIAMI:** long, deep kick, darker snare.
 - **KRAFT:** short, clicky kick, high snare.
+- **INIT KIT:** the starting point for a sound of your own: all instruments equally loud, all knobs centred. Turned knobs apply while it is selected, and SAVE stores them. Choosing another kit and coming back finds it neutral again.
 
 Each kit remembers how it was last set. **EDIT + PRESETS** brings back the kit's factory sound.
 
@@ -143,6 +144,7 @@ An unused fill is made from the groove (a run on snare or clap towards the end o
 | KNOB 3 | keep kick / new |
 | white key 1 | variation of the pattern |
 | white key 2 | new pattern in the style |
+| white key 16 | empty pattern on this slot; in HOME: empty start (all slots empty, INIT KIT) |
 
 Press the same key again within 3 s to confirm. The styles are FM1-Electro's; their tom rows (low, high) play here.
 
@@ -194,6 +196,8 @@ Other notes follow the DrumKern drum map. Incoming MIDI clock sets tempo and sta
 
 ## Saving
 
+- **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
+- **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
 - **SAVE:** save everything: slots A–D with all step values, the fills, the kit with its settings, tempo, effects and generator.
 - It also saves by itself 2 s after a change, but only while stopped (writing makes the sound drop out briefly). So stop and wait a moment before switching off.
 - States of version 0.1.0 are not taken over; 0.2.0 starts with the basic groove (ROTHER on slot A).

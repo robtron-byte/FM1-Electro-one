@@ -2,7 +2,7 @@
 
 On the display the firmware is called `MKS ULTRA`.
 
-This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.3-alpha.
+This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.4-alpha.
 
 ## Controls at a glance
 
@@ -68,10 +68,10 @@ Held buttons:
 
 ## Sounds and presets
 
-- 213 presets: 6 own presets first, then four groups: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT** (the preset "default").
+- 213 presets: 6 own presets first, then four groups: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT**: the neutral starting point for your own sounds (saw only, filter open without resonance, envelope attack 0 / decay medium / sustain full / release short, no modulation, sends 0). Hold **EDIT** and turn **PRESETS** to load INIT at once (display `INIT`).
 - After the very first start, the first of the own presets plays.
 - 36 places for your own sounds.
-- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: INIT, the own presets, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
+- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: the own presets, INIT, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
 - **SEL** shows the list of the current group.
 - If you leave an edited sound without saving, hold **HOME** for 1 s to bring the edits back.
 
@@ -105,6 +105,8 @@ Held buttons:
 
 ## Saving
 
+- **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
+- **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
 - **SAVE** short: one of your own sounds is overwritten in its place (`SAVED`). For a preset, "save as" opens.
 - **SAVE** long (1 s): save as. KNOB 1 = CURSOR, KNOB 2 = LETTER (space, A–Z, 0–9, `-`, `+`, `.`), KNOB 3 = GROUP, KNOB 4 = PLACE (01–36). The display warns when the place is taken. **SAVE** = OK, **HOME** = cancel. Name up to 10 characters, not empty.
 - Stored in the sound: all sound values including chorus, EQ, delay, reverb and arpeggiator.

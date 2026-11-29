@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JP-6`.
 
-This firmware turns the M-VAVE FM-1 into a JUPI-6 modelled on the big 1983 analogue poly: two VCOs with cross-mod and sync, a filter (low-pass, band-pass, high-pass) plus an extra high-pass (HPF), two envelopes, LFO, chorus, chord and unison modes. **4 voices**. On top come an arpeggiator, step sequencer, live recording (LOOP), delay and reverb. No distortion. Version 0.1.2-alpha.
+This firmware turns the M-VAVE FM-1 into a JUPI-6 modelled on the big 1983 analogue poly: two VCOs with cross-mod and sync, a filter (low-pass, band-pass, high-pass) plus an extra high-pass (HPF), two envelopes, LFO, chorus, chord and unison modes. **4 voices**. On top come an arpeggiator, step sequencer, live recording (LOOP), delay and reverb. No distortion. Version 0.1.5-alpha.
 
 ## Controls at a glance
 
@@ -68,10 +68,10 @@ Held buttons:
 
 ## Sounds and presets
 
-- 79 sounds in groups: **EIGENE** (the 5 own presets, first: 12 VCO 01, JUPI UN 01, JUPI UN 02, JUPI BA 01, INIT TO 01), then the factory sounds of the JP-6 app: **BASS** (10), **LEAD** (9), **SEQUENCE** (10), **ZAPS** (6), **STAB** (7), **KEYS** (5), **STR+BRASS** (14), **PAD** (6), **FX+PERC** (7). Plus **INIT** (the app's INIT TONE).
+- 79 sounds in groups: **EIGENE** (the 5 own presets, first: 12 VCO 01, JUPI UN 01, JUPI UN 02, JUPI BA 01, INIT TO 01), then the factory sounds of the JUPI-6 app: **BASS** (10), **LEAD** (9), **SEQUENCE** (10), **ZAPS** (6), **STAB** (7), **KEYS** (5), **STR+BRASS** (14), **PAD** (6), **FX+PERC** (7). Plus **INIT**: the neutral starting point for your own sounds (saw only, filter open without resonance, envelope attack 0 / decay medium / sustain full / release short, no modulation, sends 0). Hold **EDIT** and turn **PRESETS** to load INIT at once (display `INIT`).
 - After the very first start, 12 VCO 01 plays.
 - 40 places for your own sounds.
-- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: INIT, the groups as above, then OWN (all your own). Your own sounds also appear in the group they were saved under.
+- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: EIGENE, INIT, the other groups, then OWN (all your own). Your own sounds also appear in the group they were saved under.
 - **SEL** shows the list of the current group.
 - If you leave an edited sound without saving, hold **HOME** for 1 s to bring the edits back.
 
@@ -105,6 +105,8 @@ Held buttons:
 
 ## Saving
 
+- **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
+- **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
 - **SAVE** short: one of your own sounds is overwritten in its place (`SAVED`). For a factory sound, "save as" opens.
 - **SAVE** long (1 s): save as. KNOB 1 = CURSOR, KNOB 2 = LETTER (space, A–Z, 0–9, `-`, `+`, `.`), KNOB 3 = GROUP, KNOB 4 = PLACE (01–40). The display warns when the place is taken. **SAVE** = OK, **HOME** = cancel. Name up to 10 characters, not empty.
 - Stored in the sound: all sound values including chorus and the DELAY and REVERB amounts.
