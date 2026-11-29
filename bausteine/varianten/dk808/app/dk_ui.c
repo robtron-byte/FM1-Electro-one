@@ -53,8 +53,12 @@ static void PC(int32_t cx, int32_t y, int32_t s, const char *t, uint16_t c) { P(
 /* Farben wie el_ui.c (RGB565) */
 enum { BACK = 0x0000, PANEL = 0x18e3, GRID = 0x2945, TEXT = 0xef5d, DIM = 0x738e, FAINT = 0x4208,
        ACCENTC = 0x07ff, RED = 0xf9a6, AMBER = 0xfd20, GREEN = 0x37e6, BEATC = 0xfb44 };
+#if defined(DB_COMBO) && DB_COMBO
+static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0xfc40, 0xfc40, 0xfd8c, 0xfd8c};
+#else
 static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0x87f0, 0xffff,
                                               0xfc40, 0xfc40, 0xfd8c, 0xfd8c, 0xffff};
+#endif
 enum { HOLD_EDIT = 1, HOLD_GLO = 2, HOLD_GEN = 4 };
 enum { UI_WHITE = 16, UI_BLACK = 11 };
 static const uint8_t white_keys[UI_WHITE] = {0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26};
@@ -280,7 +284,7 @@ enum { FOOT_Y_ = 186 };
 #undef FOOT_Y
 #endif
 /* ---- Generator (ARP gehalten): zweimal dieselbe Taste */
-enum { ASK_NONE, ASK_VARY, ASK_NEW };
+enum { ASK_NONE, ASK_VARY, ASK_NEW, ASK_BLANK };
 static int confirmed(unsigned ask, const char *q)
 {
     if (ui.ask == ask && (int32_t)(ui.now - ui.ask_until) < 0) { ui.ask = ASK_NONE; return 1; }
@@ -292,6 +296,14 @@ static void generator_key(unsigned key)
 {
     int w = key_white(key);
     static db_pattern_t g;
+    if (w == UI_WHITE - 1) {   /* weiße Taste 16 zweimal: leer (BEAT: dieser Platz; HOME: alles, INIT KIT; FM1-Electro S11) */
+        if (!confirmed(ASK_BLANK, ui.overview ? "EMPTY START, ALL ERASED? KEY 16 AGAIN" : "EMPTY PATTERN? KEY 16 AGAIN")) return;
+        if (ui.overview) { if (db_post(DB_BLANK, 0, 0, 0, 0) == 0) { notice("EMPTY START, INIT KIT"); keep_later(); } return; }
+        db_empty_pattern(&g, "EMPTY");
+        g.length = db.s.pattern[db.current].length; g.kit = db.s.kit_index;
+        if (db_post_pattern(db.current, &g, 0) == 0) { notice("EMPTY PATTERN"); keep_later(); } else notice("BUSY, TRY AGAIN");
+        return;
+    }
     if (w != 0 && w != 1) { ui.ask = ASK_NONE; return; }
     if (w == 0) {
         if (!confirmed(ASK_VARY, "VARY THIS PATTERN? KEY 1 AGAIN")) return;
@@ -663,7 +675,7 @@ static void draw_footer(void)
     }
     if (ui.hold & HOLD_GEN) {
         static const char *const keep[2] = {"NEW", "KEEP"};
-        Q(4, FOOT_Y + 2, 1, "GENERATOR: WHITE 1 VARY, WHITE 2 NEW", AMBER);
+        Q(4, FOOT_Y + 2, 1, "WHITE 1 VARY  2 NEW  16 EMPTY", AMBER);
         Q(4, FOOT_Y + 14, 1, "STYLE", DIM); P(4, FOOT_Y + 22, 1, db_style_names[us.gen_style % DB_STYLES], TEXT);
         Q(84, FOOT_Y + 14, 1, "AMOUNT", DIM); fmt_int(t, us.gen_density); P(84, FOOT_Y + 22, 2, t, TEXT);
         Q(164, FOOT_Y + 14, 1, "KICK", DIM); P(164, FOOT_Y + 22, 2, keep[us.gen_keep & 1u], TEXT);

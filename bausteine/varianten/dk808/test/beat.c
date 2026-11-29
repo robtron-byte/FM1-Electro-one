@@ -47,11 +47,11 @@ int main(void)
     run(&t, 120, 1, (unsigned)(2.2 * 44100 / B), &pk);
     chk(db.current == 1, "B spielt nach dem Ende");
     /* Step setzen, Akzent, Länge, Mute */
-    db_post(DB_TOGGLE, P_SD, 4, 0, 0); db_post(DB_ACCENT, 0, 4, 0, 0); db_post(DB_LENGTH, 0, 32, 0, 0); db_post(DB_MUTE, P_MA, 1, 0, 0);
+    db_post(DB_TOGGLE, P_SD, 4, 0, 0); db_post(DB_ACCENT, 0, 4, 0, 0); db_post(DB_LENGTH, 0, 32, 0, 0); db_post(DB_MUTE, DB_PARTS - 1, 1, 0, 0);
     run(&t, 120, 1, 1, &pk);
     chk(db.s.pattern[1].hit[P_SD] == (1u << 4 | 1u << 20) && db.s.pattern[1].accent == (1u << 4 | 1u << 20), "Step und Akzent (Länge 32 wiederholt den Takt)");
     chk(db.s.pattern[1].length == 32, "Länge 32");
-    chk(db.mute == (1u << P_MA), "Mute Teil 16 (32 Bit)");
+    chk(db.mute == (1u << (DB_PARTS - 1)), "Mute des letzten Teils (32 Bit)");
     /* Stop, Kit, Regler */
     run(&t, 120, 0, 2, &pk);
     chk(!db.playing, "Stop");
@@ -70,6 +70,11 @@ int main(void)
     db_note(38, 100);
     run(&t, 120, 1, 1, &pk);
     chk(db.s.pattern[2].hit[P_SD] != 0, "Live-Aufnahme");
+    /* INIT KIT: alle Regler in der Mitte; leerer Start: alles leer, INIT KIT */
+    db_post(DB_KIT, DB_KITS - 1, 0, 0, 0); run(&t, 120, 0, 1, &pk);
+    chk(db.s.kit_index == DB_KITS - 1 && db.s.sound.v[P_BD][2] == 50 && db.s.sound.v[P_CY][1] == 50, "INIT KIT");
+    db_post(DB_BLANK, 0, 0, 0, 0); run(&t, 120, 0, 1, &pk);
+    { unsigned any = 0; for (unsigned i = 0; i < DB_PATTERNS; i++) for (unsigned p = 0; p < DB_PARTS; p++) any |= db.s.pattern[i].hit[p] != 0; chk(!any && db.s.kit_index == DB_KITS - 1, "leerer Start"); }
     /* MIDI-Noten aller 17 Teile */
     for (unsigned p = 0; p < DB_PARTS; p++) chk(db_part_of_note((int)db_part_note(p)) == (int)p, db_part_names[p]);
     printf("beat: %s\n", fails ? "FEHLER" : "ok");

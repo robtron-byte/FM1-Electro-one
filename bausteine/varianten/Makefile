@@ -6,10 +6,11 @@ CC ?= cc
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror -Wno-unused-function
 BUILD := ../build/varianten
 .PHONY: test
-test: $(BUILD)/test_live $(BUILD)/test_pat $(BUILD)/test_beat
+test: $(BUILD)/test_live $(BUILD)/test_pat $(BUILD)/test_beat $(BUILD)/test_beat_combo
 	$(BUILD)/test_live
 	$(BUILD)/test_pat
 	$(BUILD)/test_beat
+	$(BUILD)/test_beat_combo
 
 $(BUILD)/test_live: gemeinsam/shared/seq/test_live.c gemeinsam/shared/seq/syn_live.h
 	@mkdir -p $(BUILD)
@@ -22,3 +23,7 @@ $(BUILD)/test_pat: gemeinsam/shared/seq/test_pat.c gemeinsam/shared/seq/syn_pat.
 $(BUILD)/test_beat: dk808/test/beat.c dk808/app/dk_beat.c dk808/app/dk_beat.h ../dk808/dk808.c ../dk808/dk808_bs.c ../dk808/dk808.h
 	@mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -DDK808_FLOAT=1 -I.. -I../dk808 -Idk808/app -o $@ dk808/test/beat.c dk808/app/dk_beat.c ../dk808/dk808.c ../dk808/dk808_bs.c -lm
+
+$(BUILD)/test_beat_combo: dk808/test/beat.c dk808/app/dk_beat.c dk808/app/dk_beat.h ../dk808/dk808.c ../dk808/dk808_bs.c ../dk808/dk808.h
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) -DDK808_FLOAT=1 -DDB_COMBO=1 -I.. -I../dk808 -Idk808/app -o $@ dk808/test/beat.c dk808/app/dk_beat.c ../dk808/dk808.c ../dk808/dk808_bs.c -lm

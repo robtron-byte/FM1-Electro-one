@@ -25,7 +25,7 @@ g.build(dict(name="DK101", root=R, app=R / "app" / "dk101_app.c",
              flash=[G / "fx" / "gm_dist_tab.c"],
              double=[B / "sh101" / "sh101.c"],
              inc=[R / "app", D, B / "dk808", B, G / "fx", B.parent / "sdk_include"],
-             defs=SH101 + ["-DDK808_FLOAT=1", MASK, "-DDB_RAM=1", f"-DDK_LAST={LAST}", "-DSYN_FX_DLY_MAX_S=0.6f", "-DGM_DIST_ROM=1",
+             defs=SH101 + ["-DDK808_FLOAT=1", MASK, "-DDB_RAM=1", "-DDB_COMBO=1", f"-DDK_LAST={LAST}", "-DSYN_FX_DLY_MAX_S=0.6f", "-DGM_DIST_ROM=1",
                                    # Speicher wie JXSH: Hall-Diffusoren ins RAMTEXT, Bildpuffer ins NOINIT
                                    "-DSYN_FX_DIFF_ATTR=__attribute__((section(\".ram_bss.rvdiff\")))", "-DCV_SECTION=\".noinit.cv\""],
              product="FM-1_910", prefix="FM-1_91", screen="808+101", colour=0xFBC0, family="DK101",

@@ -119,11 +119,19 @@ volatile uint32_t dk_last_peak1[DK_NPH], dk_last_sum1[DK_NPH];
 static volatile uint32_t dk_blk, dk_t1, dk_k0;   /* dk_k0: Takte auf Kern 0 in diesem Block (Sequencer, A, Punch-ins) */
 static DSPF void dk_last_pattern(void)
 {
+#if defined(DB_COMBO) && DB_COMBO
+    static const uint32_t pat[16] = {
+        1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 1u << P_LC, 1u << P_CH | 1u << P_RS,
+        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 1u << P_HC, 1u << P_CH | 1u << P_BD,
+        1u << P_BD | 1u << P_CH, 1u << P_CH | 1u << P_HC, 1u << P_OH | 1u << P_LT, 1u << P_CH | 0,
+        1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_LT, 1u << P_OH | 1u << P_HT | 0, 1u << P_CH | 1u << P_SD | 0};
+#else
     static const uint32_t pat[16] = {
         1u << P_BD | 1u << P_CH | 1u << P_CY, 1u << P_CH, 1u << P_OH | 1u << P_LC, 1u << P_CH | 1u << P_RS,
         1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_CB, 1u << P_OH | 1u << P_HC, 1u << P_CH | 1u << P_BD,
         1u << P_BD | 1u << P_CH, 1u << P_CH | 1u << P_HC, 1u << P_OH | 1u << P_LT, 1u << P_CH | 1u << P_MA,
         1u << P_SD | 1u << P_CP | 1u << P_CH, 1u << P_CH | 1u << P_LT, 1u << P_OH | 1u << P_HT | 1u << P_CL, 1u << P_CH | 1u << P_SD | 1u << P_LG};
+#endif
     uint32_t ph = dk_blk / DK_PH, k = dk_blk % DK_PH, hit = 0;
     if (dk_blk == 100u) {
         syn_fx_set(FX_DLY_LEVEL, 100); syn_fx_set(FX_REV_LEVEL, 100); fx_on = 1;

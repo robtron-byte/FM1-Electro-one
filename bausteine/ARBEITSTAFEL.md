@@ -127,7 +127,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 - **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: als Nächstes die Kombis 808 + 101 und
   808 + 101 + JX (ADR 0049, P15)
-- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.1-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
+- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.2-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
   - eigene App `varianten/dk808/app` (dk_ui.c, dk_beat.c, dk_punch.c)
   - 15 Instrumente (ohne MT/MC), CH auf Kern 0
   - Emulator mit allen Effekten, volles Pattern: Kern 0 51 %, Kern 1 57 %

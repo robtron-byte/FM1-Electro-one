@@ -18,7 +18,7 @@ Dazu kommen:
 - die **Punch-in-Effekte** von FM1-Electro
 - eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall
 
-Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.1-alpha.
+Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.2-alpha.
 
 ## Überblick der Bedienung
 
@@ -28,7 +28,7 @@ Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-
 | REC | Live-Aufnahme an/aus (EDIT + REC: Pattern löschen; REC 1 s halten: löschen und neu aufnehmen) |
 | SELECT | Pattern-Platz A–D (wechselt am Ende des Patterns); GLO + SELECT: Instrument wählen, ohne es zu spielen |
 | ALGORITHM | Tempo (1 BPM pro Raste); GLO + ALGORITHM: Länge 1 oder 2 Takte; EDIT + ALGORITHM: Swing (50–75) |
-| PRESETS | Kit (TR-808, ELECTRO, MIAMI, KRAFT); EDIT + PRESETS: Werksklang des Kits |
+| PRESETS | Kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT); EDIT + PRESETS: Werksklang des Kits |
 | KNOB 1–4 | LEVEL und die drei Regler des gewählten Instruments |
 | FX | nächste Regler-Seite: Instrument, SENDS, DIST, DELAY, REVERB |
 | HOME | Übersicht: Plätze, Pegel und Sends |
@@ -113,6 +113,7 @@ Ein Regler startet am aktuellen Wert. Schnell gedreht macht er größere Schritt
 - **ELECTRO:** längere Bassdrum, knackige Snare, kurze Hats.
 - **MIAMI:** lange, tiefe Bassdrum, dunklere Snare.
 - **KRAFT:** kurze, klickige Bassdrum, hohe Snare.
+- **INIT KIT:** der Startpunkt für einen eigenen Klang: alle Instrumente gleich laut, alle Regler in der Mitte. Gedrehte Regler gelten, solange es gewählt ist, und SAVE speichert sie mit. Wer ein anderes Kit wählt und zurückkommt, findet es wieder neutral.
 
 Jedes Kit merkt sich, wie es zuletzt eingestellt war. **EDIT + PRESETS** holt den Werksklang des Kits zurück.
 
@@ -143,6 +144,7 @@ Ein unbenutzter Fill entsteht aus dem Groove (ein Lauf auf Snare oder Clap zum E
 | KNOB 3 | Kick behalten / neu |
 | weiße Taste 1 | Variation des Patterns |
 | weiße Taste 2 | neues Pattern im Stil |
+| weiße Taste 16 | leeres Pattern auf diesem Platz; in HOME: leerer Start (alle Plätze leer, INIT KIT) |
 
 Zur Bestätigung dieselbe Taste innerhalb von 3 s noch einmal drücken. Die Stile sind die von FM1-Electro; ihre Tom-Zeilen (tief, hoch) spielen hier mit.
 

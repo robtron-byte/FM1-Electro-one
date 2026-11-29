@@ -91,7 +91,7 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
      - HOME zeigt die Plätze.
      - keine Tonhöhe je Step (der DrumKern hat keinen Eingang dafür)
      - kein OPTIONS-Menü
-     - Kits als Abwandlungen des DrumKern
+     - Kits als Abwandlungen des DrumKern, dazu ein INIT KIT als neutraler Startpunkt (0.2.2)
    - **Gespeichert** in Blob 1 (Einstellungen, Pattern, Kits, Fills) und Blob 2 (Step-Werte), mit eigener Kennung
      „DKB1“. 0.1.0-Stände gelten nicht.
    - **Pegel:** `DK_GAIN` 1,6 (BD etwa −13 dBFS bei Velocity 100). Der Nutzer entscheidet nach Gehör.
@@ -128,3 +128,5 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
 - 2026-11-28: 808 solo 0.2.0: Bedienung wie BEAT (eigene App), Drum-Machine aus FM1-Electro, Punch-ins, 15 Instrumente,
   CH auf Kern 0, `vca` bitgleich schneller
 - 2026-11-29: 808 solo 0.2.1: eine Metallbank für beide Zustände (bitgleich)
+- 2026-11-29: 808 solo 0.2.2: INIT KIT (alle gleich laut, Regler in der Mitte; Wunsch des Nutzers), leeres Pattern
+  (ARP + weiße 16 zweimal; in HOME leerer Start wie S11 in FM1-Electro); Speicherformat unverändert
