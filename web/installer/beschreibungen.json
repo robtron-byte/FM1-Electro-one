@@ -80,5 +80,13 @@
     "reihe": 95,
     "vorbild_de": "Der 808-Drumcomputer (1980)",
     "vorbild_en": "The 808 drum machine (1980)"
+  },
+  "DK101": {
+    "titel": "DRUM-808 + MONO-101",
+    "de": "Drum-Computer mit 10 Instrumenten und Mono-Bass-Synth mit Step-Sequencer, bedient wie die Groovebox.",
+    "en": "Drum computer with 10 instruments and a mono bass synth with step sequencer, played like the groovebox.",
+    "stimmen_de": "10 Instrumente + 1 Stimme",
+    "stimmen_en": "10 instruments + 1 voice",
+    "reihe": 21
   }
 }

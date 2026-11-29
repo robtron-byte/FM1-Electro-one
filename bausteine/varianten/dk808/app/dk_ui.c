@@ -463,7 +463,7 @@ static void keys_poll(void)
     uint32_t keys = fm1_in.notes, down = keys & ~keys_seen;
     punch_release(keys);
 #if DK_WITH_SH
-    if (ui.area == 1u && !ui.overview && !(ui.hold & HOLD_GEN)) { keys_seen = keys; bass_keys(keys); if (down) keep_later(); return; }
+    if (ui.area == 1u && !ui.overview) { keys_seen = keys; bass_keys(keys); if (down) keep_later(); return; }   /* (BASS: ARP ist der Arpeggiator) */
 #endif
     unsigned hold = ui.hold;
     keys_seen = keys;
@@ -727,7 +727,7 @@ static void draw_all(void)
 #if DK_WITH_SH
     if (ui.area == 1u && !ui.overview) {
         bass_draw();
-        if (ui.hold & HOLD_GEN) draw_footer(); else bass_footer();
+        bass_footer();
     } else
 #endif
     {
@@ -884,7 +884,7 @@ static void encoders(void)
         }
     }
 #if DK_WITH_SH
-    if (ui.area == 1u && !ui.overview && !(hold & HOLD_GEN)) { bass_encoders(pre, k); return; }
+    if (ui.area == 1u && !ui.overview) { bass_encoders(pre, k); return; }
 #endif
     if (hold & HOLD_GEN) {
         if (k[0]) us.gen_style = (uint8_t)clampi(us.gen_style + k[0], 0, DB_STYLES - 1);

@@ -104,7 +104,7 @@ static void bass_rec(int on)
     if (on) {
         bs.rec = 1; bs.rec_cur = 0; bs.rec_key = bs.rec_note = 0xff;
         ev_put(EV_SEQ, 1, SQ_ON, 0);
-        notice("STEP REC: KEYS = STEPS, REC = DONE");
+        notice("STEP REC: KEYS = STEPS  REC = DONE");
         return;
     }
     bs.rec = 0;
