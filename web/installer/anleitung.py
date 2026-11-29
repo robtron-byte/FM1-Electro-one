@@ -96,27 +96,28 @@ PAGE = """<!doctype html>
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <style>
   /* wie der Installer: Farben aus gm_theme.h, Pixelschrift nur für Überschriften */
   :root {{ --bg:#f3f2ee; --ink:#151517; --mute:#5c5c63; --line:#d9d8d2; --acc:#6b3fd1; --th:#ecebe6; --px:"Silkscreen", ui-monospace, monospace; }}
   @media (prefers-color-scheme: dark) {{ :root {{ --bg:#000; --ink:#ededeb; --mute:#a2a2a9; --line:#303034; --acc:#a878ff; --th:#1b1b1e; }} }}
   * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }}
+  body {{ margin:0; background:var(--bg); color:var(--ink); font:21px/1.3 "VT323", ui-monospace, monospace; }}
+  b {{ font-weight:400; color:var(--acc); }}
   main {{ max-width:780px; margin:0 auto; padding:16px 16px 48px; }}
   nav {{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }}
   nav a {{ color:var(--acc); }}
-  button {{ font:inherit; font-size:15px; min-height:36px; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }}
+  button {{ font:400 12px/1 var(--px); min-height:36px; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }}
   h1 {{ font:400 28px/1.2 var(--px); margin:16px 0 8px; }} h2 {{ font:400 19px/1.3 var(--px); margin:32px 0 8px; border-bottom:2px solid var(--acc); padding-bottom:8px; }}
   h3 {{ font-size:18px; margin:24px 0 8px; }}
-  .tw {{ overflow-x:auto; }} table {{ border-collapse:collapse; width:100%; font-size:15px; margin:8px 0; }}
+  .tw {{ overflow-x:auto; }} table {{ border-collapse:collapse; width:100%; font-size:20px; margin:8px 0; }}
   th, td {{ border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }} th {{ background:var(--th); }}
   code {{ font-size:.92em; background:var(--th); padding:0 4px; border-radius:4px; }}
   .pic {{ float:right; width:150px; height:150px; image-rendering:pixelated; border:3px solid #111; border-radius:6px; margin:0 0 8px 12px; }}
-  .meta {{ color:var(--mute); font-size:14px; }}
+  .meta {{ color:var(--mute); font-size:18px; }}
   [hidden] {{ display:none !important; }}
   @media (max-width:520px) {{ .pic {{ width:110px; height:110px; }} }}
-  @media print {{ nav {{ display:none; }} body {{ font-size:11pt; background:#fff; color:#000; }} main {{ max-width:none; padding:0; }}
+  @media print {{ nav {{ display:none; }} body {{ font-size:14pt; background:#fff; color:#000; }} main {{ max-width:none; padding:0; }}
     h2 {{ break-after:avoid; }} table, tr {{ break-inside:avoid; }} .pic {{ border-color:#000; }} }}
 </style>
 </head>

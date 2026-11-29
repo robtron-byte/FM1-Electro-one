@@ -55,6 +55,7 @@ def liste(fw_dir):
         out.append({
             "name": m["name"], "titel": d.get("titel", m["name"]), "version": m["ver"], "kennung": product,
             "de": d.get("de", ""), "en": d.get("en", ""),
+            "vorbild_de": d.get("vorbild_de", ""), "vorbild_en": d.get("vorbild_en", ""),
             "stimmen_de": d.get("stimmen_de", ""), "stimmen_en": d.get("stimmen_en", ""),
             "datei": "firmware/" + f.name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
         })

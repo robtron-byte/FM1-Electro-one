@@ -1,68 +1,84 @@
 {
-  "_hinweis": "Beschreibung und Stimmenzahl je Paketname (Dateiname vor der Version). Die Seite liest diese Datei und den Ordner firmware/ direkt aus dem Repository (Zweig main): neue Pakete und Texte erscheinen ohne neues Deploy, je Firmware nur die neueste Version. Ein Name ohne Eintrag hier erscheint trotzdem, nur ohne Beschreibung. Feld reihe: feste Reihenfolge der Liste (kleiner = weiter oben): FM1-Electro 10, Kombis 20–49 (JX-8P + SH-101 20, 808 + 101 und 808 + 101 + JX danach), Solos 50–99 (SH-101 50, JX-8P 60, MKS-50 70, JP-6 80, MKS Ultra 90, 808 95). Nach dem Verbinden steht die installierte Firmware oben. Feld versteckt: true nimmt eine Firmware aus der Liste (Paket bleibt in firmware/, eine abgelegte eigene Datei lässt sich weiter installieren); MKS50 seit 28.11. (Wunsch des Nutzers).",
+  "_hinweis": "Titel, Vorbild (vorbild_de/en: das echte Gerät, nach dem der Klang gebaut ist, mit leicht geänderten Namen ohne Herstellernamen, Wunsch des Nutzers 29.11.), Beschreibung (was man bekommt) und Stimmenzahl je Paketname (Dateiname vor der Version). Die Seite liest diese Datei und den Ordner firmware/ direkt aus dem Repository (Zweig main): neue Pakete und Texte erscheinen ohne neues Deploy, je Firmware nur die neueste Version. Ein Name ohne Eintrag hier erscheint trotzdem, nur ohne Beschreibung. Feld reihe: feste Reihenfolge der Liste (kleiner = weiter oben): FM1-Electro 10, Kombis 20–49 (JX-8P + SH-101 20, 808 + 101 und 808 + 101 + JX danach), Solos 50–99 (SH-101 50, JX-8P 60, MKS-50 70, JP-6 80, MKS Ultra 90, 808 95). Nach dem Verbinden steht die installierte Firmware oben. Feld versteckt: true nimmt eine Firmware aus der Liste (Paket bleibt in firmware/, eine abgelegte eigene Datei lässt sich weiter installieren); MKS50 seit 28.11. (Wunsch des Nutzers).",
   "FM1_ELECTRO": {
-    "titel": "FM1-Electro",
-    "de": "808-Drums mit Groove-Generator, dazu RHYTHM, STRINGS und BASS mit JX-8P- und JP-6-Klängen, Sequencer und Effekte.",
-    "en": "808 drums with a groove generator plus RHYTHM, STRINGS and BASS with JX-8P and JP-6 sounds, sequencer and effects.",
+    "titel": "FM1-ELECTRO",
+    "de": "Eine ganze Groovebox: Drums mit Groove-Generator, dazu Akkorde, Flächen und Bass, Sequencer und Effekte.",
+    "en": "A whole groovebox: drums with a groove generator plus chords, pads and bass, sequencer and effects.",
     "stimmen_de": "Drums + 3 Stimmen STRINGS",
     "stimmen_en": "drums + 3 STRINGS voices",
-    "reihe": 10
+    "reihe": 10,
+    "vorbild_de": "808-Drumcomputer (1980) + 8P-Poly (1985) + Jupi-6 (1983)",
+    "vorbild_en": "808 drum machine (1980) + 8P poly (1985) + Jupi-6 (1983)"
   },
   "SH101": {
-    "titel": "SH-101",
-    "de": "Monophoner SH-101-Bass mit Arpeggiator, SH-101-Sequencer, Delay und Hall.",
-    "en": "Monophonic SH-101 bass with arpeggiator, SH-101 sequencer, delay and reverb.",
+    "titel": "MONO-101",
+    "de": "Ein Bass- und Lead-Synth: Sub-Oszillator, Filter, Arpeggiator, Step-Sequencer, Drive, Delay und Hall.",
+    "en": "A bass and lead synth: sub oscillator, filter, arpeggiator, step sequencer, drive, delay and reverb.",
     "stimmen_de": "1 Stimme (mono)",
     "stimmen_en": "1 voice (mono)",
-    "reihe": 50
+    "reihe": 50,
+    "vorbild_de": "Der kleine graue 101er Mono-Synth (1982)",
+    "vorbild_en": "The little grey 101 mono synth (1982)"
   },
   "JX8P": {
-    "titel": "JX-8P",
-    "de": "JX-8P mit zwei DCOs, Chorus, 4 Parts und deinen eigenen Presets zuerst.",
-    "en": "JX-8P with two DCOs, chorus, 4 parts and your own presets first.",
+    "titel": "POLY-8P",
+    "de": "Flächen, Pads und Bässe: 4 Parts gleichzeitig, Chorus, Arpeggiator, Sequencer, deine eigenen Presets zuerst.",
+    "en": "Pads, strings and basses: 4 parts at once, chorus, arpeggiator, sequencer, your own presets first.",
     "stimmen_de": "4 Stimmen",
     "stimmen_en": "4 voices",
-    "reihe": 60
+    "reihe": 60,
+    "vorbild_de": "Der 8P-Analog-Poly mit zwei DCOs (1985)",
+    "vorbild_en": "The 8P analogue poly with two DCOs (1985)"
   },
   "MKS50": {
-    "titel": "MKS-50",
-    "de": "MKS-50 / Alpha Juno mit 4 Parts und deinen eigenen Presets zuerst.",
-    "en": "MKS-50 / Alpha Juno with 4 parts and your own presets first.",
+    "titel": "ALPHA-50",
+    "de": "4 Parts, deine eigenen Presets zuerst.",
+    "en": "4 parts, your own presets first.",
     "stimmen_de": "4 Stimmen",
     "stimmen_en": "4 voices",
     "reihe": 70,
-    "versteckt": true
+    "versteckt": true,
+    "vorbild_de": "Das Alpha-Rackmodul „50“ (1986)",
+    "vorbild_en": "The Alpha rack module “50” (1986)"
   },
   "JP6": {
-    "titel": "JP-6",
-    "de": "Jupiter-6 mit deinen eigenen Presets zuerst, ohne Distortion.",
-    "en": "Jupiter-6 with your own presets first, without distortion.",
+    "titel": "JUPI-6",
+    "de": "Fette Flächen und Leads: zwei VCOs mit Sync und Cross-Mod, Filter LP/BP/HP, Arpeggiator, Sequencer.",
+    "en": "Fat pads and leads: two VCOs with sync and cross-mod, LP/BP/HP filter, arpeggiator, sequencer.",
     "stimmen_de": "4 Stimmen",
     "stimmen_en": "4 voices",
-    "reihe": 80
+    "reihe": 80,
+    "vorbild_de": "Der große Jupi-6 Analog-Poly (1983)",
+    "vorbild_en": "The big Jupi-6 analogue poly (1983)"
   },
   "MKSULTRA": {
-    "titel": "MKS Ultra",
-    "de": "Alpha Juno „Ultra“ (Rust-Nachbau) mit vollem Filter, die Ron-Presets zuerst.",
-    "en": "Alpha Juno “Ultra” (Rust recreation) with the full filter, Ron's presets first.",
+    "titel": "ALPHA ULTRA",
+    "de": "Eine Stimme in voller Qualität: DCO mit Sub und Rauschen, Filter mit Hochpass, 213 Klänge, Rons Presets zuerst.",
+    "en": "One voice at full quality: DCO with sub and noise, filter with high-pass, 213 sounds, Ron's presets first.",
     "stimmen_de": "1 Stimme",
     "stimmen_en": "1 voice",
-    "reihe": 90
+    "reihe": 90,
+    "vorbild_de": "Der Alpha-Synth von 1985 und sein Rackmodul „50“",
+    "vorbild_en": "The 1985 Alpha synth and its rack module “50”"
   },
   "JXSH": {
-    "titel": "JX-8P + SH-101",
-    "de": "Kombi: JX-8P und SH-101 in Parts, Distortion als Send, eigene Presets zuerst, Sequencer und LOOP.",
-    "en": "Combo: JX-8P and SH-101 in parts, distortion as a send, your own presets first, sequencer and LOOP.",
-    "stimmen_de": "4 Stimmen JX-8P + 1 Stimme SH-101",
-    "stimmen_en": "4 JX-8P voices + 1 SH-101 voice",
-    "reihe": 20
+    "titel": "POLY-8P + MONO-101",
+    "de": "Flächen und Bass zusammen: 4 Parts, jeder als 8P oder 101, Distortion, Sequencer und Live-Loop.",
+    "en": "Pads and bass together: 4 parts, each an 8P or a 101, distortion, sequencer and live loop.",
+    "stimmen_de": "4 Stimmen 8P + 1 Stimme 101",
+    "stimmen_en": "4 voices 8P + 1 voice 101",
+    "reihe": 20,
+    "vorbild_de": "8P-Analog-Poly (1985) + 101er Mono-Synth (1982)",
+    "vorbild_en": "8P analogue poly (1985) + 101 mono synth (1982)"
   },
   "DK808": {
-    "titel": "TR-808",
-    "de": "808-Drum-Machine mit allen 17 Instrumenten, 16 Steps je Instrument, Distortion als Send.",
-    "en": "808 drum machine with all 17 instruments, 16 steps per instrument, distortion as a send.",
+    "titel": "DRUM-808",
+    "de": "Drum-Machine mit allen 17 Instrumenten, 16 Steps je Instrument, Akzent, Distortion, Delay und Hall.",
+    "en": "Drum machine with all 17 instruments, 16 steps per instrument, accent, distortion, delay and reverb.",
     "stimmen_de": "17 Instrumente",
     "stimmen_en": "17 instruments",
-    "reihe": 95
+    "reihe": 95,
+    "vorbild_de": "Der 808-Drumcomputer (1980)",
+    "vorbild_en": "The 808 drum machine (1980)"
   }
 }

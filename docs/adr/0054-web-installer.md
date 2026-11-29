@@ -139,3 +139,10 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
 - 2026-11-28: MKS-50 (solo) nicht mehr gelistet (Wunsch des Nutzers, er baut mit MKS Ultra eine neuere): Feld
   `versteckt: true` in `beschreibungen.json`, beachtet in der Live-Liste (`visible`/Filter in `app.js`) und in
   `make_site.py`. Das Paket bleibt in `firmware/`, eine abgelegte eigene Datei lässt sich weiter installieren.
+- 2026-11-29: Beschreibungen eindeutiger und alles in Pixelschrift (Wunsch des Nutzers): je Firmware eine Zeile
+  „Klang nach: …“ mit dem echten Gerät als Vorbild (Feld `vorbild_de/en`) und darunter, was man bekommt. Namen auf
+  der Seite leicht geändert, ohne Hersteller- und Produktnamen: FM1-ELECTRO, MONO-101 (SH101), POLY-8P (JX8P),
+  JUPI-6 (JP6), ALPHA ULTRA (MKSULTRA), ALPHA-50 (MKS50, versteckt), POLY-8P + MONO-101 (JXSH), DRUM-808 (DK808);
+  Vorbilder nur als Gerätebeschreibung mit Jahr („der kleine graue 101er Mono-Synth (1982)“). Paketnamen, Kennungen
+  und die Displays der Firmwares bleiben, wie sie sind. Schrift: Text in VT323, Überschriften, Namen und Knöpfe in
+  Silkscreen; Fett gibt es in Pixelschrift nicht, Hervorhebungen über Farbe. Die Anleitungsseiten ebenso.

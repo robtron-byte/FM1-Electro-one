@@ -15,8 +15,8 @@ const $ = (id) => document.getElementById(id);
 // Kennungen der Firmwares (bausteine/ARBEITSTAFEL.md). Die Kennung ändert sich nicht mit jeder Version: das Gerät
 // meldet also nur, welche Firmware läuft; die Seite nennt dazu die neueste verfügbare Version.
 const FAMILIES = {
-  "96": "FM1-Electro", "94": "SH-101", "95": "MKS-50", "97": "JX-8P", "93": "MKS Ultra", "92": "JP-6",
-  "91": "808 / 808 + SH-101", "90": "808 + SH-101 + JX-8P", "99": "JX-8P + SH-101", "98": "MKS-50 + JX-8P",
+  "96": "FM1-ELECTRO", "94": "MONO-101", "95": "ALPHA-50", "97": "POLY-8P", "93": "ALPHA ULTRA", "92": "JUPI-6",
+  "91": "DRUM-808 / DRUM-808 + MONO-101", "90": "DRUM-808 + MONO-101 + POLY-8P", "99": "POLY-8P + MONO-101", "98": "ALPHA-50 + POLY-8P",
 };
 
 const EN = {
@@ -175,7 +175,7 @@ function renderList() {
     lab.dataset.kennung = e.kennung;
     const desc = lang === "en" ? e.en : e.de, voices = lang === "en" ? e.stimmen_en : e.stimmen_de;
     lab.innerHTML = `<div class="media"><img class="pic" alt="" width="112" height="75"><img class="screen" alt="" width="112" height="112"></div>`
-      + `<div class="txt"><div class="title"><h3 class="name"></h3><span class="ver"></span></div><p class="d"></p><ul class="tags"></ul></div><div class="actions"></div>`;
+      + `<div class="txt"><div class="title"><h3 class="name"></h3><span class="ver"></span></div><p class="model"></p><p class="d"></p><ul class="tags"></ul></div><div class="actions"></div>`;
     const pic = lab.querySelector(".pic");
     pic.onerror = () => { pic.onerror = null; pic.src = `bilder/allgemein.svg${BILD_V}`; };
     pic.src = `bilder/${encodeURIComponent(e.name)}.svg${BILD_V}`;
@@ -186,6 +186,10 @@ function renderList() {
     lab.querySelector(".name").textContent = e.titel;
     lab.querySelector(".ver").textContent = e.version;
     lab.querySelector(".d").textContent = desc;
+    // Vorbild: das echte Gerät, nach dem der Klang gebaut ist (beschreibungen.json vorbild_de/en)
+    const model = lang === "en" ? e.vorbild_en : e.vorbild_de;
+    if (model) lab.querySelector(".model").textContent = `${lang === "en" ? "Sound of" : "Klang nach"}: ${model}`;
+    else lab.querySelector(".model").remove();
     for (const t of [voices, e.date ? fmtDate(e.date) : "", e.kennung]) {
       if (!t) continue;
       const li = document.createElement("li"); li.textContent = t; lab.querySelector(".tags").append(li);
@@ -288,7 +292,7 @@ async function liveList() {
     if (!date) {
       try { date = (await json(`https://api.github.com/repos/${REPO}/commits?path=firmware/${encodeURIComponent(file.name)}&per_page=1`))[0].commit.committer.date.slice(0, 10); } catch (_) { /* ohne Datum */ }
     }
-    return { name, titel: d.titel || name, version, kennung, date, de: d.de || "", en: d.en || "",
+    return { name, titel: d.titel || name, version, kennung, date, vorbild_de: d.vorbild_de || "", vorbild_en: d.vorbild_en || "", de: d.de || "", en: d.en || "",
       stimmen_de: d.stimmen_de || "", stimmen_en: d.stimmen_en || "", url, gitsha: file.sha };
   }));
   return out.filter(Boolean);
