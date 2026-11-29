@@ -137,7 +137,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### dk808: TR-808 (DrumKern)
 
 - **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: Kombi 808 + 101 + JX (`varianten/dkjxsh`,
-  ADR 0049, P15). Gemessen: passt nicht unter 70 % (JX 2 Stimmen: Kern 0 81 %, Kern 1 82 %); wartet auf Entscheidung.
+  ADR 0049, P15). Stufen nach Entscheidung des Koordinators gemessen (Tabelle im ADR); Pause bis 30.11., 13:01.
+  Weiter: passende Stufe als Paket DKJXSH 0.1.0 (Bereich STRINGS, Icon, BILDSCHIRM, Anleitung, Reihe 22), dann JX-8P.
 - **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.1-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“).
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %

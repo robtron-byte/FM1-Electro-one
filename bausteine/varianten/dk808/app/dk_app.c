@@ -92,7 +92,7 @@ static DSPF void sh_set(unsigned i, uint8_t v)  /* (wie jxsh_app.c) */
 #define JX_POOL 3
 #endif
 #define DK_TRIM_JX 4.2f                         /* wie JXSH */
-static jx_t synth __attribute__((aligned(16)));   /* (im RAM: der Pool ist voll) */
+static jx_t synth __attribute__((section(".pool"), aligned(16)));
 static float jx_l[GM_BLOCK], jx_r[GM_BLOCK];
 #endif
 static void kern_boot(void)
@@ -230,6 +230,9 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
     }
 #else
     (void)p;
+#endif
+#if DK_WITH_JX
+    if (p == 2u) return;                        /* der JX rechnet auf Kern 1 (dk_k1) */
 #endif
     for (unsigned i = 0; i < n; i++) dist_buf[q][i] = 0;
     db_render_k0(l, r, dist_buf[q], (int)n);

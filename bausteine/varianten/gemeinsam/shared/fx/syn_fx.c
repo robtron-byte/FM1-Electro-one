@@ -35,7 +35,10 @@ static inline EL_DSP_HELPER float xs_next(uint32_t *s)
 static inline EL_DSP_HELPER int floor_i(float x) { int i = (int)x; return (float)i > x ? i - 1 : i; }
 
 /* ==== delay (StereoDelay) ============================================================================ */
-enum { DL_SIZE = 1 << 15, DL_MASK = DL_SIZE - 1 };
+#ifndef SYN_FX_DL_BITS
+#define SYN_FX_DL_BITS 15                       /* Delay-Puffer 2^15 (0,74 s); 14: halb so groß, höchstens 0,35 s (808 + 101 + JX, ADR 0049) */
+#endif
+enum { DL_SIZE = 1 << SYN_FX_DL_BITS, DL_MASK = DL_SIZE - 1 };
 static int16_t dl_l[DL_SIZE] EL_POOL, dl_r[DL_SIZE] EL_POOL;
 static struct {
     unsigned w;
@@ -180,6 +183,11 @@ static EL_DSP_CODE void reverb_process(const float *in, float *out_l, float *out
         gain[i] = dsp_exp2(-3.0f * 3.321928f * len[i] / (t60 * sr));
         incs[i] = lfo_rates[i] / sr;
     }
+#if defined(SYN_FX_RV_CHEAP) && SYN_FX_RV_CHEAP
+    unsigned ilen[RV_LINES];
+    for (int i = 0; i < RV_LINES; i++) ilen[i] = (unsigned)(int)len[i];
+    (void)incs;
+#endif
     int dsize[4];
     float dscale = 0.35f + 1.4f * sz;
     for (int d = 0; d < 4; d++) { int s = (int)(diff_len[d] * dscale); dsize[d] = s < 1 ? 1 : s > RV_DCAP - 1 ? RV_DCAP - 1 : s; }
@@ -194,6 +202,9 @@ static EL_DSP_CODE void reverb_process(const float *in, float *out_l, float *out
     float damp = v[FX_REV_DAMP] / 127.0f;
     float dcoef = 1.0f - dsp_exp(-2.0f * DSP_PI * dsp_min(damp_top - damp * (damp_top - 1500.0f), sr * 0.45f) / sr);
     float mdepth = v[FX_REV_MOD] / 127.0f * mod_scale * (1.5f + 14.0f * sz);
+#if defined(SYN_FX_RV_CHEAP) && SYN_FX_RV_CHEAP
+    (void)mdepth;
+#endif
     float er_level = kind == 1 ? 0.35f : 0.0f;
     int tl[6] = {0}, tr[6] = {0};
     if (kind == 1) {
@@ -223,6 +234,14 @@ static EL_DSP_CODE void reverb_process(const float *in, float *out_l, float *out
             x = del - diffusion * u;
         }
         float y[RV_LINES], sum = 0;
+#if defined(SYN_FX_RV_CHEAP) && SYN_FX_RV_CHEAP
+        /* billiger Hall (808 + 101 + JX, ADR 0049): ohne Modulation der Leitungen, ganzzahlig gelesen */
+        for (int l = 0; l < RV_LINES; l++) {
+            rv.damp[l] += (rv_lines[l][(rv.w - ilen[l]) & RV_MASK] - rv.damp[l]) * dcoef;
+            y[l] = rv.damp[l];
+            sum += y[l] * gain[l];
+        }
+#else
         for (int l = 0; l < RV_LINES; l++) {
             float p = rv.lfo[l] + incs[l];
             if (p >= 1) p -= 1;
@@ -235,6 +254,7 @@ static EL_DSP_CODE void reverb_process(const float *in, float *out_l, float *out
             y[l] = rv.damp[l];
             sum += y[l] * gain[l];
         }
+#endif
         sum *= hh;
         for (int l = 0; l < RV_LINES; l++)
             rv_lines[l][rv.w & RV_MASK] = y[l] * gain[l] - sum + x * (l & 1 ? -0.35f : 0.35f);
