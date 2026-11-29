@@ -54,37 +54,50 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
    Kern 1 (Delay, Hall und Distortion-Send TUBE mit Send 40) braucht 7,5 %. Der ganze Block kostet höchstens 87 % (bei
    allen 17 zugleich), und es gab keinen verspäteten Block.
 
-6. **Firmware 808 solo** (`bausteine/varianten/dk808`, Paket `firmware/DK808-<Version>.fwsc`, B20):
-   - **Zwei Kerne statt Klang sparen:** zwei Zustände des Kerns mit Laufzeitmaske (`dk808_set_run`). Kern 0 rechnet
-     alles außer CH/OH/CY, Kern 1 CH/OH/CY mit der Metallbank neben Delay, Hall und Distortion. Zusammen klingen sie
-     wie einer (Test: Abweichung ≤ 2e-7 der Spitze). Choke wirkt je Zustand; Hats, Congas und Toms bleiben je
-     zusammen.
-   - **Gerüst-Haken** (abwärtskompatibel): `GM_FX_PRE` (Sends von Kern 1 in den nächsten Block), `GM_KEY` und
-     `GM_LIGHTS` (Tasten und LEDs für die Variante).
-   - **Gleichzeitige Anschläge:** Tasten und MIDI kommen vor dem Start von Kern 1 in beide Zustände. Die Steps des
-     Sequencers legt Kern 0 in einen Puffer je Block, beide Kerne schlagen sie im nächsten Block an (1,45 ms später).
-     So greift Kern 0 nie in den Zustand, den Kern 1 gerade rechnet.
-   - **Last** (Emulator, Messfassung `DK_LAST=1`):
-     - volles Pattern: Kern 0 Spitze 26 %, Kern 1 50 % (mit Delay, Hall, TUBE)
-     - alle 17 zugleich: 43 % / 51 %
-     - Ziel < 70 % je Kern erreicht; eine billigere Metallquelle ist nicht nötig
-   - **Für die Kombis vorbereitet:** `DK_K1_MASK=DK808_MASK_ALL` legt die ganze 808 auf Kern 1.
-   - **Sequencer wie BEAT:** 16 Steps je Instrument und eine Akzent-Zeile (127 statt 100), Länge 1–16. Gespeichert im
-     Set des Gerüsts (`GM_SET_EXTRA`, Journal), nicht im Kit: PRESETS wechselt den Klang, das Pattern bleibt.
-     Bedienung:
-     - Seite STEPS: weiße Tasten = Steps, schwarze = Instrument
-     - EDIT + weiß = Akzent, EDIT + schwarz = Zeile löschen
-     - auf den anderen Seiten spielen die Tasten die Instrumente
-     - Live-Aufnahme LOOP aus dem Gerüst mit 512 Ereignissen
+6. **Firmware 808 solo 0.2.0** (`bausteine/varianten/dk808`, Paket `firmware/DK808-<Version>.fwsc`, B20): ein
+   Drum-Computer wie der Bereich BEAT von FM1-Electro. Der Nutzer fand 0.1.0 am Gerät „völlig falsch“, weil sie wie ein
+   Synth bedient wurde.
+   - **Eigene Bedienung** `app/dk_ui.c` statt `gm_ui.c` (Gerüst-Schalter `GM_UI_FILE`). Ablauf und Tasten sind aus
+     `ui/el_ui.c` übernommen (keys_beat, Step halten, Generator, Fills, Plätze, Ketten, Mute-Modus, Vorschau, LEDs,
+     Raster). Vom Gerüst bleiben Audio, Takt, MIDI, Kern 1, Effekte und Plattform.
+   - **Drum-Machine** `app/dk_beat.c`: kopiert aus `engine/drums.c` und `engine/drum_factory.c` (dort unverändert).
+     Sie hat Plätze A–D mit Wechsel am Pattern-Ende, bis 32 Steps, Akzent, Rolls, Swing, Fills, Bedingungen,
+     Wahrscheinlichkeit, Velocity je Step, Ketten, Generator mit den 16 Stilen und vier Kits. Sie läuft im Audio-Takt vor
+     dem Start von Kern 1 (Haken `GM_PRE_C1`) und schlägt so beide Zustände im selben Block an, ohne dass Kern 0 in den
+     Zustand greift, den Kern 1 gerade rechnet. Host-Test: `test/beat.c`.
+   - **Punch-in-Effekte** (Wunsch des Nutzers) `app/dk_punch.c`, 1:1 aus `engine/electro.c`: STUTTER, REVERB THROW,
+     TAPE STOP, REPEAT, DELAY, BITCRUSH und PHASER, mit derselben Bedienung (HOME + schwarze 5–11 halten, weiße Tasten
+     setzen den Wert). Sie rechnen auf Kern 0 auf der fertigen Summe (Haken `GM_POST_MIX`). TAPE und DELAY haben eigene
+     Puffer im RAM (28 KB), statt den Hall-Speicher zu leihen. THROW öffnet den Hall des Gerüsts.
+   - **Instrumente:** 15. Mid Tom und Mid Conga sind gestrichen (Freigabe des Nutzers; der Kern wird ohne sie gebaut).
+     Laser Gun und Claves liegen auf den Plätzen von ZAP und PULSE, die übrigen fünf erreicht GLO + SELECT.
+   - **Kerne:** Kern 0 rechnet alles außer OH und CY (CH kam vom Kern 1 herüber, damit die Last gleicher ist), dazu
+     Sequencer und Punch-ins. Kern 1 rechnet OH und CY, Delay, Hall und Distortion. Den Choke CH → OH über die beiden
+     Zustände gleicht der Sequencer aus.
+   - **Last** (Emulator, Messbau `DK_LAST=1`: Delay und Hall an, Distortion-Send an, alle Punch-ins außer REPEAT und
+     THROW dauernd an):
+     - volles Pattern: Kern 0 Spitze 51,3 %, Kern 1 56,6 %
+     - alle 15 zugleich: 64,0 % / 56,9 %
+     - Ziel ≤ 60 % je Kern im vollen Pattern erreicht
+     - Ein dauernd gehaltenes THROW blendet die Summe aus. Delay und Hall ruhen dann; es misst also zu wenig. Darum
+       ist THROW im Messbau aus.
+     - Kurz nach dem Start bis 36 % auf Kern 0: Die Puffer von TAPE und DELAY werden einmal geleert.
+     - RAM 86,5 KB von 96 (Reserve 11,8 KB; die Punch-in-Puffer nehmen 28 KB), Pool 333,7 KB
+   - **Abweichungen von BEAT** (begründet in der ANLEITUNG):
+     - FX blättert durch Instrument, SENDS, DIST, DELAY, REVERB, denn es gibt nur einen Bereich.
+     - HOME zeigt die Plätze.
+     - keine Tonhöhe je Step (der DrumKern hat keinen Eingang dafür)
+     - kein OPTIONS-Menü
+     - Kits als Abwandlungen des DrumKern
+   - **Gespeichert** in Blob 1 (Einstellungen, Pattern, Kits, Fills) und Blob 2 (Step-Werte), mit eigener Kennung
+     „DKB1“. 0.1.0-Stände gelten nicht.
    - **Pegel:** `DK_GAIN` 1,6 (BD etwa −13 dBFS bei Velocity 100). Der Nutzer entscheidet nach Gehör.
-   - **Kennung:** FM-1_91, geteilt mit 808 + 101 (keine 9x mehr frei). Getrennt durch `STORE_MAGIC` „DK01“ und das
-     Journal „DKST“. Geprüft:
+   - **Kennung:** FM-1_91, geteilt mit 808 + 101 (keine 9x mehr frei). Getrennt durch `STORE_MAGIC` „DK01“. Der
+     Web-Installer erkennt das Paket am Namen in der Info-Antwort (cmd 0x12, `APP_PKG`). Geprüft:
      - `fm1pkg_make.py` schreibt nur den Namen.
-     - Der Lader und der Web-Installer (`fm1ota.js` `sameKeyboard`, `OWN_LOADER_RE`, Liste `FM-1_9xx`) vergleichen
-       nur das Modell FM-1.
-     - Die Liste des Installers geht nach dem Dateinamen; also erscheinen beide Pakete.
-     - Eine Firmware mit fremder `STORE_MAGIC` lädt den Speicher nicht (`area_load`) und beginnt mit ihren
-       Werkseinstellungen.
+     - Der Lader und der Web-Installer vergleichen nur das Modell FM-1.
+     - Die Liste des Installers geht nach dem Dateinamen.
+     - Eine fremde `STORE_MAGIC` lädt nicht (`area_load`), die Firmware beginnt mit Werkseinstellungen.
 
 ## Alternativen
 
@@ -97,16 +110,17 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
 
 ## Folgen
 
-- Auf einem Kern kostete ein volles Pattern in der Spitze 70 %. Verteilt auf zwei Kerne sind es 26 % und 50 %.
-- Für die Kombis (808 + 101, 808 + 101 + JX) reicht Kern 0 nicht für 808 und Synth zusammen. Mögliche Wege:
-  - die 808 auf Kern 1 neben die Effekte legen,
-  - die Becken-/Hat-Pfade sparsamer machen (eigener Schalter, nach Gehör, ADR 0006),
-  - die Instrumente abwählen (`DK808_INSTRUMENTS`).
-
-  Das entscheidet der Kombi-Chat mit dem sh101-Chat.
-- 808 solo hat noch keine Pattern-Plätze A–D, kein Swing und keine Fills wie BEAT; das wären eigene Aufträge.
+- Die bitgleiche Beschleunigung von `vca()` (kein `expm1f`, wo das float-Ergebnis feststeht) gilt für alle Firmwares
+  mit dk808.
+- Für die Kombis (808 + 101, 808 + 101 + JX) gilt dieselbe Reihenfolge: erst Instrumente bzw. Stimmen auf die Kerne
+  verteilen, dann bitgleich beschleunigen, zuletzt am Klang sparen. Die ganze 808 auf Kern 1 kam mit Delay und Hall auf
+  93 %, das geht nicht; sie wird geteilt werden müssen.
+- Die Bedienung von 808 solo ist die Vorlage für den 808-Part der Kombis.
 
 ## Verlauf
 
 - 2026-11-28: angelegt (float-Schalter, Adapter, Messvariante, Last im Emulator)
-- 2026-11-28: Firmware 808 solo 0.1.0 (zwei Kerne, Sequencer, Kennung FM-1_91 geteilt)
+- 2026-11-28: Firmware 808 solo 0.1.0 (zwei Kerne, Seite STEPS auf dem Gerüst, Kennung FM-1_91 geteilt). Ihre Lastzahl
+  für Kern 1 (50 %) war ohne Delay und Hall gemessen, die ab Werk zu sind; mit ihnen waren es 68,5 %.
+- 2026-11-28: 808 solo 0.2.0: Bedienung wie BEAT (eigene App), Drum-Machine aus FM1-Electro, Punch-ins, 15 Instrumente,
+  CH auf Kern 0, `vca` bitgleich schneller
