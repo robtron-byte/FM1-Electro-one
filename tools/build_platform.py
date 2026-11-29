@@ -13,6 +13,7 @@ and store (-O2, the FPU on). Output: platform/build/fm1-electro.fwsc, identity F
 import importlib.util
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,10 @@ if "--release" not in sys.argv:
 else:
     FULL_VER = sys.argv[sys.argv.index("--release") + 1]
 
+# cmd 0x12 (docs/adr/0060, wie das Gerüst ADR 0054): Version, Build-Datum und, wenn alles in 32 Byte passt, der Paketname
+APP_DATE = os.environ.get("EL_APP_DATE") or time.strftime("%Y-%m-%d")
+APP_PKG = "FM1_ELECTRO" if len(FULL_VER) + len(APP_DATE) + len("FM1_ELECTRO") + 2 <= 32 else ""
+
 FPU = ["-mcpu=r3", "-mfprev1", "-ffp-contract=off", "-cl-single-precision-constant"]
 ENGINE = sorted((ROOT / "engine").glob("*.c")) + sorted((ROOT / "ui").glob("*.c")) + [ROOT / "fm1" / "el_store.c",
                                                                                      ROOT / "fm1" / "el_glue.c"]
@@ -42,7 +47,8 @@ def build_app():
     out, fw = b.OUT, b.FW
     tc = b.toolchain()
     flags = [*b.CFLAGS, *b.BOARD_DEFS[b.BOARD], "-Ifirmware/hal", "-Ifirmware/src", "-Ifirmware/gen",
-             f'-DFELUCCA_ID="{b.PRODUCT}"', f'-DAPP_VER="{FULL_VER}"', "-DSTORE_MAGIC=0x43454C45u",
+             f'-DFELUCCA_ID="{b.PRODUCT}"', f'-DAPP_VER="{FULL_VER}"', f'-DAPP_DATE="{APP_DATE}"', *([f'-DAPP_PKG="{APP_PKG}"'] if APP_PKG else []),
+             "-DSTORE_MAGIC=0x43454C45u",
              *INC, "-DEL_PLATFORM=1",
              "-DLCD_BAUD=1"]   # display SPI 60 / 2 = 30 MHz (the platform's 12 MHz: ~77 ms a frame; ST7789 up to ~60 MHz)
     eng = ["-O2", "-ffunction-sections", "-fdata-sections", "-fno-common", "-fno-builtin", *FPU, *INC,
