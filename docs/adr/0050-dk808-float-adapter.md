@@ -71,12 +71,15 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
      Puffer im RAM (28 KB), statt den Hall-Speicher zu leihen. THROW öffnet den Hall des Gerüsts.
    - **Instrumente:** 15. Mid Tom und Mid Conga sind gestrichen (Freigabe des Nutzers; der Kern wird ohne sie gebaut).
      Laser Gun und Claves liegen auf den Plätzen von ZAP und PULSE, die übrigen fünf erreicht GLO + SELECT.
+   - **Eine Metallbank für beide Zustände** (0.2.1, bitgleich, `dk808_metal_fill`/`dk808_metal_use`): Zustand A
+     rechnet die sechs Oszillatoren einmal je Block vor dem Start von Kern 1, A und B lesen sie. Der Test vergleicht
+     Byte für Byte mit der eigenen Metallbank. Spart auf Kern 1 etwa 4 Punkte.
    - **Kerne:** Kern 0 rechnet alles außer OH und CY (CH kam vom Kern 1 herüber, damit die Last gleicher ist), dazu
      Sequencer und Punch-ins. Kern 1 rechnet OH und CY, Delay, Hall und Distortion. Den Choke CH → OH über die beiden
      Zustände gleicht der Sequencer aus.
    - **Last** (Emulator, Messbau `DK_LAST=1`: Delay und Hall an, Distortion-Send an, alle Punch-ins außer REPEAT und
      THROW dauernd an):
-     - volles Pattern: Kern 0 Spitze 51,3 %, Kern 1 56,6 %
+     - volles Pattern: Kern 0 Spitze 51,3 %, Kern 1 56,6 % (0.2.1 mit gemeinsamer Metallbank: 51,9 % / 52,6 %)
      - alle 15 zugleich: 64,0 % / 56,9 %
      - Ziel ≤ 60 % je Kern im vollen Pattern erreicht
      - Ein dauernd gehaltenes THROW blendet die Summe aus. Delay und Hall ruhen dann; es misst also zu wenig. Darum
@@ -124,3 +127,4 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
   für Kern 1 (50 %) war ohne Delay und Hall gemessen, die ab Werk zu sind; mit ihnen waren es 68,5 %.
 - 2026-11-28: 808 solo 0.2.0: Bedienung wie BEAT (eigene App), Drum-Machine aus FM1-Electro, Punch-ins, 15 Instrumente,
   CH auf Kern 0, `vca` bitgleich schneller
+- 2026-11-29: 808 solo 0.2.1: eine Metallbank für beide Zustände (bitgleich)

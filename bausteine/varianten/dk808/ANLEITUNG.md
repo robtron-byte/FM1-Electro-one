@@ -16,7 +16,7 @@ Dazu kommen:
 - die **Punch-in-Effekte** von FM1-Electro
 - eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall
 
-Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.0-alpha.
+Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.1-alpha.
 
 ## Überblick der Bedienung
 

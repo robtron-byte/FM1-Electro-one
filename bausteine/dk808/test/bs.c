@@ -65,6 +65,24 @@ int main(void)
         }
         for (int k = 0; k < N; k++) { pk = fmaxf(pk, fabsf(l[k])); e = fmaxf(e, fabsf(l[k] - al[k])); }
         chk(pk > 0.1f && e <= 1e-5f * pk, "Aufteilung A + B = alle");
+        {   /* dieselbe Aufteilung mit einer Metallbank für beide (dk808_metal_fill/use): bitgleich mit der eigenen */
+            static dk808_bs_t a2, b3;
+            static float bl[N], br[N];
+            static dk_real mb[B];
+            dk808_bs_init(&a2, SR); dk808_bs_init(&b3, SR);
+            dk808_set_run(&a2.k, DK808_MASK_ALL & ~DK808_METAL_USERS); dk808_set_run(&b3.k, DK808_METAL_USERS);
+            memset(bl, 0, sizeof bl); memset(br, 0, sizeof br);
+            for (int p = 0; p < N; p += B) {
+                if (p % 1024 == 0)
+                    for (unsigned i = 0; i < DK_COUNT; i++)
+                        if ((p / 1024 + i) % 3 == 0) { dk808_trigger(&a2.k, i, 90 + (int)i); dk808_trigger(&b3.k, i, 90 + (int)i); }
+                dk808_metal_fill(&a2.k, mb, B);
+                dk808_metal_use(&a2.k, mb); dk808_metal_use(&b3.k, mb);
+                dk808_bs_render(&a2, bl + p, br + p, 0, B);
+                dk808_bs_render(&b3, bl + p, br + p, 0, B);
+            }
+            chk(!memcmp(bl, al, sizeof bl), "gemeinsame Metallbank bitgleich");
+        }
         printf("dk808_bs: Aufteilung auf zwei Zustände: größte Abweichung %.1e der Spitze\n", (double)(e / pk));
     }
     printf("dk808_bs: Adapter %s (%u Werte je Kit)\n", fails ? "FEHLER" : "ok", DK_BS_NP);

@@ -18,6 +18,8 @@
 db_machine_t db POOL;
 dk808_bs_t db_engA POOL;   /* Kern 0 */
 dk808_bs_t db_engB POOL;   /* Kern 1 */
+enum { DB_METAL_MAX = 64 };
+static dk_real db_metal[DB_METAL_MAX];               /* die Metallbank des Blocks (Kern 0 schreibt vor dem Start von Kern 1) */
 
 const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LG", "CL",
                                               "LT", "HT", "LC", "HC", "MA"};
@@ -476,6 +478,12 @@ void db_block(int running, float ticks, float bpm, unsigned frames)
     if (db.oh_short > 0.0f) {
         db.oh_short -= (float)frames;
         if (db.oh_short <= 0.0f) { db.oh_short = 0.0f; v_choke(P_OH); }
+    }
+    /* die Metallbank einmal für beide Zustände (bitgleich): Zustand A rechnet sie hier, A und B lesen sie im Block */
+    if (frames <= DB_METAL_MAX) {
+        dk808_metal_fill(&db_engA.k, db_metal, (int)frames);
+        dk808_metal_use(&db_engA.k, db_metal);
+        dk808_metal_use(&db_engB.k, db_metal);
     }
     if (db.roll_pending) {
         db.roll_countdown -= (float)frames;

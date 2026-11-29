@@ -896,6 +896,22 @@ void dk808_set_run(dk808_t *d, uint32_t mask)
     d->run = mask & DK808_MASK_ALL;
     for (unsigned i = 0; i < DK_COUNT; ++i) if (!(d->run >> i & 1u)) d->active[i] = 0;
 }
+void dk808_metal_fill(dk808_t *d, dk_real *out, int n)
+{
+#if DK808_NEEDS_METAL
+    for (int i = 0; i < n; ++i) { metal_tick(&d->metal); out[i] = d->metal.out; }
+#else
+    (void)d; for (int i = 0; i < n; ++i) out[i] = 0;
+#endif
+}
+void dk808_metal_use(dk808_t *d, const dk_real *buf)
+{
+#if DK808_NEEDS_METAL
+    d->metal_ext = buf; d->metal_pos = 0;
+#else
+    (void)d; (void)buf;
+#endif
+}
 static void choke(dk808_t *d, unsigned i);
 void dk808_choke(dk808_t *d, unsigned i) { if (i < DK_COUNT && (d->run >> i & 1u)) choke(d, i); }
 void dk808_set_level(dk808_t *d, unsigned i, double level)
@@ -995,7 +1011,8 @@ dk_real dk808_tick(dk808_t *d)
     if (d->run & DK808_NOISE_USERS) noise_tick(&d->noise);
 #endif
 #if DK808_NEEDS_METAL
-    if (d->run & DK808_METAL_USERS) metal_tick(&d->metal);
+    if (d->metal_ext) d->metal.out = d->metal_ext[d->metal_pos++];
+    else if (d->run & DK808_METAL_USERS) metal_tick(&d->metal);
 #endif
     dk_real out = 0.0;
 #if DK808_HAS(DK_BD)
