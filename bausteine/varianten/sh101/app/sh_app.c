@@ -254,6 +254,16 @@ static int kern_stage(unsigned stage, unsigned p);
 static int sh_viz(unsigned stage, unsigned p, float *v);
 #define GM_VIZ(stage, p, v) sh_viz(stage, p, v)   /* Grafik-Kopf (ADR 0055) */
 
+#ifdef SH_LAST   /* nur Messung im Emulator (-DSH_LAST, nie ins Paket): SQUELCH mit Drive, Distortion RAT, Folge läuft */
+#define GM_LAST 1
+static void sh_last(void)
+{
+    for (unsigned s = 0; s < GM_NFAC; s++)
+        if (gm_factory[s].name[1] == 'Q') for (unsigned i = 0; i < GM_NP; i++) kern_set(0, i, gm_factory[s].v[i]);   /* SQUELCH */
+    kern_set(0, P_DIST_SEND, 100); kern_set(0, P_DIST_MODE, 3); kern_set(0, P_DIST_DRIVE, 127);
+}
+#define GM_LAST_NOTES() sh_last()
+#endif
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): Werte des Sounds und der Zustand des Bausteins (Phase des LFO, Hüllkurve der Stimme) */

@@ -44,6 +44,16 @@ Distortion-Send (TUBE zuerst); der SH-101 behält seinen Drive; eigene Presets v
 |---|---|---|---|
 | SH-101 SQUELCH + 4 JX-Stimmen (Chorus voll) + Delay + Hall + Distortion RAT | 60 % (Spitze 61 %) | 36 % | 0 |
 | dasselbe ohne Distortion | 60 % | 28 % | 0 |
+
+**Nachmessung 29.11.2026 (Messbau `-DGM_LAST`, Hinweis des jx8p-Chats):** Die Messungen oben schalteten die Effekte ein,
+setzten aber den Pegel von Delay und Hall nicht. Jetzt hörbar: Delay TIME 100, FEEDBACK 90, LEVEL 110, MOD 127, PING;
+Hall SIZE 127, DECAY 127, LEVEL 110, MOD 127; Sends aller Parts 0,6 (JX: im Sound 100); dazu läuft eine 16er-Folge.
+
+| Fall (Nachmessung) | Kern 0 | Kern 1 | verspätet |
+|---|---|---|---|
+| SQUELCH mit Drive + 4 JX-Stimmen mit Chorus + Folge auf Part B + Delay + Hall + Distortion RAT | 60,2 % (Spitze 61,0 %) | **56,5 %** (Spitze 58,8 %) | 0 |
+
+Kern 1 liegt also deutlich höher als oben gemessen, bleibt aber unter 70 %.
 | nur 4 JX-Stimmen + Effekte | 23 % | 36 % | 0 |
 | nur SH-101 + Effekte | 60 % | 8 % | 0 |
 
@@ -65,5 +75,6 @@ Distortion-Send (TUBE zuerst); der SH-101 behält seinen Drive; eigene Presets v
 - 2026-11-28: angelegt, 0.1.0-alpha gebaut und im Emulator gemessen
 - 2026-11-28: 0.1.1-alpha: FX-Ebene des SH-Parts (DIST) gilt dem gewählten Part, Meldung beim abgewiesenen SH-101,
   Lauf mit Tasten durch PARTS/DIST SEND/MIDI, Distortion-Kosten gemessen
+- 2026-11-29: Nachmessung mit hörbarem Delay und Hall und laufender Folge (`GM_LAST`): Kern 1 56,5 % statt 36 %
 - 2026-11-28: 0.1.2-alpha: Gain-Staging JX/SH, Sequencer der iOS-Apps (Abnahme 0.1.1 durch den Koordinator: beides
   gefordert); im Emulator NEW, SEQ, STORE, Platzwechsel am Folgenende geprüft

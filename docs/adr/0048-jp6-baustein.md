@@ -44,7 +44,9 @@ Baustein mit `baustein.h` werden, ohne `engine/` zu ändern.
 - Neue eigene Presets nur, wenn die JP-6-App wieder auf das iPhone kommt; bis dahin ist die Sicherung vom 05.11. die Quelle.
 
 **Last:** Mit 6 Stimmen Unisono (12 VCO 01) brauchte Kern 0 im Emulator bis 66 %, Kern 1 nur 7 % (Delay und Hall).
-Nach der Regel des Nutzers (28.11.: 4 Stimmen, Delay ≤ 0,6 s) sind es 41 % auf Kern 0. Stimmen eines Parts auf Kern 1 zu legen, geht
+Nach der Regel des Nutzers (28.11.: 4 Stimmen, Delay ≤ 0,6 s) sind es 41 % auf Kern 0. Nachmessung 29.11. (`-DJP_LAST`: 4 Stimmen
+12 VCO 01 gehalten, Chorus, Sends 100, Delay und Hall hörbar, Folge läuft): Kern 0 30,3 % im Mittel (Spitze 44,6 %),
+Kern 1 18,4 %, keine verspäteten Blöcke (die frühere Messung setzte den Pegel von Delay und Hall nicht). Stimmen eines Parts auf Kern 1 zu legen, geht
 mit `engine/jp6.c` nur mit einem Umbau (Steuerwerte je Schritt vorab festlegen, wie im verworfenen Pool-Kern) und ist
 deshalb nicht gemacht. Am Gerät die Seite SYSTEM prüfen.
 
@@ -57,3 +59,4 @@ deshalb nicht gemacht. Am Gerät die Seite SYSTEM prüfen.
 - 2026-11-28: Regel des Nutzers: 4 Stimmen, Delay höchstens 0,6 s. `firmware/JP6-0.1.0-alpha.fwsc`, Emulator ≤ 41 %.
 - 2026-11-28 (sh101-Chat): 0.1.2-alpha: Delay und Hall waren stumm (Wettlauf um `fx_in` im Gerüst, ADR 0044, behoben über
   `fx_src`); im Emulator nachgestellt: 0.1.1 nach der Note Pegel 0, 0.1.2 klingt nach.
+- 2026-11-29 (sh101-Chat): Nachmessung mit hörbarem Delay und Hall und laufender Folge: Kern 0 ≤ 44,6 %, Kern 1 18,4 %

@@ -178,6 +178,15 @@ static int kern_stage(unsigned stage, unsigned p);
 static int jp_viz(unsigned stage, unsigned p, float *v);
 #define GM_VIZ(stage, p, v) jp_viz(stage, p, v)   /* Grafik-Kopf (ADR 0055) */
 
+#ifdef JP_LAST   /* nur Messung im Emulator (-DJP_LAST, nie ins Paket): 4 Stimmen gehalten, Chorus, Sends, Folge läuft */
+#define GM_LAST 1
+static void jp_last(void)
+{
+    kern_set(0, JP_DELAY_SEND, 100); kern_set(0, JP_REVERB_SEND, 100); kern_set(0, JP_CHORUS, 1);
+    for (int k = 0; k < 4; k++) kern_on(0, 60 + 4 * k, 100, 0);
+}
+#define GM_LAST_NOTES() jp_last()
+#endif
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): LFO und VCF aus dem Sound; Delay und Hall nimmt das Gerüst aus seinen Effekten */

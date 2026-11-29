@@ -61,6 +61,9 @@ Anteil der FPU-Befehle (SH-101 37 Mio./s gegen MKS-50 18 Mio./s).
   Seite FX/DIST (SEND, MODE, DRIVE, TONE) und DIST 2 (LEVEL); gehaltene FX-Taste: DLY SEND, REV SEND, DST SEND, TIME.
   Er läuft auf Kern 1 neben Delay und Hall (Gerüst-Haken `GM_FX_EXTRA`), auf den Send des Blocks davor (1,45 ms).
 - **Delay höchstens 0,6 s** (`SYN_FX_DELAY_MAX_S=0.6f`).
+- Nachmessung 29.11. (`-DSH_LAST`: SQUELCH mit Drive, Distortion RAT mit Drive 127, Delay und Hall hörbar, Folge läuft):
+  Kern 0 47,0 % im Mittel (Spitze 58,3 %), Kern 1 25,2 % (Spitze 25,9 %), keine verspäteten Blöcke. Die frühere Messung
+  setzte den Pegel von Delay und Hall nicht.
 - Last im Emulator (SQUELCH mit Drive, Distortion, Delay, Hall): Kern 0 57,5 % (Spitze 58,2 %), Kern 1 13,9 %
   (Distortion allein 7,4 %), keine verspäteten Blöcke.
 - Speicher (0.1.3, mit der Live-Aufnahme des Gerüsts): RAM 4 044 Bytes frei, Pool 2 kB. Dafür liest das Gerüst die eigenen
@@ -88,3 +91,4 @@ Anteil der FPU-Befehle (SH-101 37 Mio./s gegen MKS-50 18 Mio./s).
   Flash (`GM_DIST_ROM`).
 - 2026-11-28: 0.1.2-alpha: Distortion-Send (TUBE, OD, DIST, RAT) auf Kern 1, Drive bleibt, mono, Delay 0,6 s.
 - 2026-11-28: 0.1.1-alpha: Clipper ohne bewachte Division (Nenner nie 0), Abgleich der Lastzahlen mit der MKS-50.
+- 2026-11-29: Nachmessung mit hörbarem Delay und Hall und laufender Folge: Kern 0 ≤ 58,3 %, Kern 1 25,2 %

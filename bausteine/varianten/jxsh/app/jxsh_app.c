@@ -15,6 +15,10 @@
 #define GM_JR_MAGIC 0x48535854u                 /* "TXSH": Journal dieser Firmware */
 #define GM_FAC_FUNCS 1
 #define GM_SET_EXTRA 8u
+#ifdef JXSH_LAST
+#define GM_LAST 1                               /* (Messbau: Effekte hörbar, Folge auf Part B) */
+#define GM_LAST_SEQ 1u
+#endif
 #define GM_SEQ_IOS 1                            /* Sequencer der iOS-Apps: Akzent, Tie, G.VAR, NEW/VARY, Bank (ADR 0052) */
 #include "gm_types.h"
 #include "sh101/sh101.h"
@@ -529,6 +533,8 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
         for (unsigned i = 0; i < fac_n; i++)
             if (fac_src[i] >= 2000u && recipes[fac_src[i] - 2000u].name[1] == 'Q') kern_load(3, gm_fac_v(i));   /* SQUELCH */
         jx_part_set(&synth, 0, JP_CHORUS, (uint8_t)jx_param_max(JP_CHORUS));
+        jx_part_set(&synth, 0, JP_DELAY_SEND, 100); jx_part_set(&synth, 0, JP_REVERB_SEND, 100);   /* JX-Sends im Sound */
+        jx_part_set(&synth, 1, JP_DELAY_SEND, 100); jx_part_set(&synth, 1, JP_REVERB_SEND, 100);
         if (JXSH_LAST != 2) kern_on(3, 36, 100, 0);                                  /* 2: nur JX */
         if (JXSH_LAST != 3) for (int k = 0; k < 4; k++) kern_on(0, 60 + 4 * k, 100, 0);   /* 3: nur SH */
     }

@@ -679,6 +679,32 @@ static DSP void app_audio(int32_t *out, uint32_t n)
         lv_block(xport == 2 ? 0 : ticks);
     }
     GM_PRE_C1();                                /* (Variante: vor dem Start von Kern 1, der Block davor ist fertig) */
+#ifdef GM_LAST   /* nur Messung im Emulator (-DGM_LAST, nie ins Paket): Delay und Hall hörbar, Sends an, Folge läuft */
+    if (block_no == 300u) {
+#if GM_FX
+        static const uint8_t fx[][2] = {{FX_DLY_TIME, 100}, {FX_DLY_FB, 90}, {FX_DLY_LEVEL, 110}, {FX_DLY_MOD, 127},
+                                        {FX_DLY_PING, 1}, {FX_REV_SIZE, 127}, {FX_REV_DECAY, 127}, {FX_REV_LEVEL, 110}, {FX_REV_MOD, 127}};
+        for (unsigned i = 0; i < sizeof fx / sizeof fx[0]; i++) syn_fx_set(fx[i][0], fx[i][1]);
+        fx_on = 1;
+#endif
+        for (unsigned p = 0; p < GM_PARTS; p++) part_send[p][0] = part_send[p][1] = 0.6f;
+        {
+#ifndef GM_LAST_SEQ
+#define GM_LAST_SEQ 0u
+#endif
+            unsigned p = GM_LAST_SEQ;
+            for (unsigned i = 0; i < 16u; i++) {
+                sq.note[p][i] = (uint8_t)(48u + (i * 7u) % 12u);
+                sq.flag[p][i] = (uint8_t)(i % 4u == 3u ? SQ_REST : (i % 2u ? SQ_TIE : 0u) | (i % 4u == 0u ? SQ_ACC : 0u));
+            }
+            sq.len[p] = 16; sq.cfg[p][SQ_DIV] = 2; sq.cfg[p][SQ_GATE] = 100; sq.cfg[p][SQ_SHIFT] = 24; sq.cfg[p][SQ_ON] = 1;
+            sqr[p].fresh = 1; sqr[p].sounding = -1;
+        }
+#ifdef GM_LAST_NOTES
+        GM_LAST_NOTES();
+#endif
+    }
+#endif
     block_no++;
     c1_fx_t = 0;
     for (uint32_t i = 0; i < GM_BLOCK; i++) { fx_src[0][i] = fx_in[0][i]; fx_src[1][i] = fx_in[1][i]; }

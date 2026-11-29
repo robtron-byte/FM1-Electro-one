@@ -13,7 +13,7 @@ Gerüst [`../gemeinsam`](../gemeinsam/). Entscheidungen: [ADR 0042](../../../doc
 | 0.1.4 | Fehler behoben (Gerätetest 0.1.3: Delay und Hall stumm, leises Knacksen): Kern 1 las die Sends, während Kern 0 sie für den nächsten Block schon löschte; jetzt liest er einen Abzug (`fx_src`, ADR 0044). Emulator: Note mit Delay/Hall klingt nach (0,1.3: nach 0,1 s Pegel 0, Spitze 59; 0.1.4: Ausklang über 3 s) |
 | Klang | eine Stimme in voller Gerätequalität: 4× Ladder, 8× Clipper, BLEP; float und Polynome (`SH101_FLOAT`, `SH101_FASTMATH`), RMS ≤ 6e-5 neben der Vorlage |
 | 0.1.2 | Distortion-Send wie FM1-Electro (TUBE, OD, DIST, RAT; Seite FX/DIST), Kern 1; Drive bleibt; mono; Delay ≤ 0,6 s. Kern 0 57,5 %, Kern 1 13,9 % mit allen Effekten |
-| Last (Emulator) | eine Note 44 %, mit Drive und hoher Resonanz 58,5 % Spitze (Kern 0); Delay + Hall 6,6 % (Kern 1); keine verspäteten Blöcke. Kostenmodell des Emulators: 98 % Laufzeit mit Note (MKS-50 zum Abgleich 80 %, dort Gerät = Zeitgeber), Einordnung in ADR 0042. **Am Gerät nicht gemessen** |
+| Last (Emulator) | Nachmessung 29.11. (`-DSH_LAST`, alle Effekte hörbar, Folge läuft): Kern 0 47 % (Spitze 58,3 %), Kern 1 25,2 %. Früher: eine Note 44 %, mit Drive und hoher Resonanz 58,5 % Spitze (Kern 0); Delay + Hall 6,6 % (Kern 1); keine verspäteten Blöcke. Kostenmodell des Emulators: 98 % Laufzeit mit Note (MKS-50 zum Abgleich 80 %, dort Gerät = Zeitgeber), Einordnung in ADR 0042. **Am Gerät nicht gemessen** |
 | Am Gerät | nicht geprüft |
 
 ## Bedienung
