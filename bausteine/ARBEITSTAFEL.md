@@ -73,6 +73,13 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | S20 | Live-Aufnahme nach RK-008 | vergeben (jx8p-Chat) |
 | FEATURES | P17 | Web-Installer | vergeben (Web-Installer-Chat) |
 | FEATURES | P18 | Speicher je Firmware | vergeben (sh101-Chat) |
+| ADR | 0057 | FM1-Electro: JP-6 ohne eigene Distortion, Distortion-Send mit TUBE zuerst | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0058 | FM1-Electro: Live-Aufnahme nach RK-008 (ersetzt N6) | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0059 | FM1-Electro: eigener Speicherbereich, Eintrag im Verzeichnis (ADR 0056) | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0060 | FM1-Electro: Versionsabfrage cmd 0x12 (APP_PKG/APP_DATE) | vergeben (Bau-Chat-Vertretung) |
+| FEATURES | N31 | FM1-Electro: Live-Aufnahme nach RK-008 | vergeben (Bau-Chat-Vertretung) |
+| FEATURES | N32 | FM1-Electro: JP-6 ohne eigene Distortion, TUBE zuerst | vergeben (Bau-Chat-Vertretung) |
+| FEATURES | P19 | FM1-Electro: Versionsabfrage für den Web-Installer | vergeben (Bau-Chat-Vertretung) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -231,6 +238,14 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   auf das Gerüst `varianten/gemeinsam/` (dessen Sequencer erweitern, abwärtskompatibel). Eigene Patterns des Nutzers aus den
   Apps (falls in den App-Daten auf dem iPhone, siehe `tools/iphone_presets_pull.sh`) wie die eigenen Presets mitnehmen.
 - **Nummern/Kennung:** ADR 0052, FEATURES P16, FM-1_99, Paket `firmware/JXSH-<Version>.fwsc`, Code in `bausteine/varianten/jxsh/`.
+
+### FM1-Electro (Gerätebuild, Bau-Chat)
+
+- **In Arbeit:** Bau-Chat-Vertretung (Unterchat des Koordinators, vorher mksultra-Chat), 29.11.2026. Der bisherige Bau-Chat
+  ist nicht erreichbar.
+- **Auftrag (Wünsche des Nutzers):** JP-6-Distortion in der Engine weg (Schalter, Standard an); Distortion-Send TUBE zuerst;
+  Live-Aufnahme nach RK-008 statt N6; Speicher nur im eigenen Bereich (ADR 0056); Versionsabfrage cmd 0x12; Hüllkurven mit
+  Zeit 0 senkrecht; Anleitungen; neue Version nach ADR 0035.
 
 ### Live-Aufnahme nach RK-008 in jeder Firmware (Wunsch des Nutzers 28.11.)
 
