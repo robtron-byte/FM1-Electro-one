@@ -34,6 +34,8 @@ enum { ENG = JP_COUNT, GM_NP = JP_COUNT + 1 };
 #define GM_CAT_ENG(c) ((unsigned)((c) >= CAT_SH0 ? E_SH : E_JX))
 #define GM_ENG_OK(p, e) jxsh_eng_ok(p, e)
 #define GM_ENG_NAME(e) ((e) == E_SH ? "SH-101" : "JX-8P")
+#define GM_INIT_NAME(e) ((e) == E_SH ? "INIT SH" : "INIT JX")   /* EDIT + PRESETS: INIT des Erzeugers des Parts */
+#define GM_INIT_AFTER 1u                        /* INIT nach EIGENE */
 #define GM_FIRST_IDX(p) jxsh_first_idx(p)
 #define GM_FIRST_ENG(p) ((p) == 3u ? E_SH : E_JX)
 enum { ST_PARTS_PG = ST_PARTS, ST_ENV_PIC = ST_NAME };
@@ -138,10 +140,18 @@ static const uint8_t sh_id[SH_NP] = {
     [P_MOD_WHEEL] = SH101_CONTROL_BENDER_MODULATION, [P_FM_AMT] = SH101_FM_INTENSITY, [P_FM_SRC] = SH101_FM_PULSE,
 };
 /* INIT: die Vorgaben des Bausteins (Säge und Sub voll, Filter offen, Gate+Trig) */
-static const uint8_t init_sh[GM_NP] = {
+static const uint8_t rec_sh[GM_NP] = {   /* Grundlage der SH-Werkssounds (unverändert) */
     [P_RANGE] = 1, [P_SAW] = 200, [P_SUB] = 200, [P_CUTOFF] = 200, [P_KYBD] = 200, [P_DECAY] = 100, [P_TRIGGER] = 2,
     [P_LFO_RATE] = 100, [P_GLIDE_MODE] = 1, [P_TRANSPOSE] = 1, [P_FINE] = 100, [P_VOLUME] = 100,
     [P_DIST_MODE] = 0, [P_DIST_DRIVE] = 60, [P_DIST_TONE] = 70, [P_DIST_LEVEL] = 64,   /* TUBE (Wunsch 28.11.) */
+    [GM_NP - 1] = 1,
+};
+/* INIT SH, der neutrale Startpunkt (Wunsch des Nutzers): nur Säge, Filter offen, VCA über die Hüllkurve A 0 / D mittel /
+ * S voll / R kurz, keine Modulation, Distortion-Send 0 */
+static const uint8_t init_sh[GM_NP] = {
+    [P_RANGE] = 1, [P_SAW] = 200, [P_CUTOFF] = 200, [P_KYBD] = 200, [P_VCA] = 1, [P_DECAY] = 100, [P_SUSTAIN] = 200,
+    [P_RELEASE] = 20, [P_TRIGGER] = 2, [P_LFO_RATE] = 100, [P_GLIDE_MODE] = 1, [P_TRANSPOSE] = 1, [P_FINE] = 100, [P_VOLUME] = 100,
+    [P_DIST_MODE] = 0, [P_DIST_DRIVE] = 60, [P_DIST_TONE] = 70, [P_DIST_LEVEL] = 64,
     [GM_NP - 1] = 1,
 };
 
@@ -213,7 +223,7 @@ static const uint8_t *gm_fac_v(unsigned i)
         fac_buf[ENG] = 0;
     } else {
         const sh_recipe_t *r = &recipes[s - 2000u];
-        for (unsigned k = 0; k < GM_NP; k++) fac_buf[k] = init_sh[k];
+        for (unsigned k = 0; k < GM_NP; k++) fac_buf[k] = rec_sh[k];
         for (unsigned k = 0; k < r->n; k++) fac_buf[r->kv[k][0]] = r->kv[k][1];
     }
     return fac_buf;

@@ -86,11 +86,10 @@ static const gm_param_t gm_params[GM_NP] = {
     [JP_DELAY_SEND] = {"DELAY", 127, C_FX, 0}, [JP_REVERB_SEND] = {"REVERB", 127, C_FX, 0},
     [JP_CHORD] = {"CHORD", JP6_CHORDS - 1, C_AMP, T(JP_CHORD)},
 };
-/* INIT: INIT TONE der JP-6-App (Param.defaultValue, wie bausteine/jp6/tools/eigene2c.py) */
-static const uint8_t gm_init_v[GM_NP] = {
-    0, 1, 0, 0, 2, 0, 0, 0, 1, 0, 0, 3, 12, 64, 0, 1, 0, 0, 2, 64, 0, 0, 127, 0, 0, 0, 0, 0, 0, 110, 0, 0, 64, 0, 0,
-    0, 64, 64, 40, 0, 0, 0, 64, 127, 30, 0, 0, 0, 30, 0, 100, 12, 16, 40, 0, 8, 0, 0, 0, 60, 0, 0, 64, 80, 64, 127,
-    0, 0, 0};
+/* INIT: INIT TONE der JP-6-App (Param.defaultValue, wie bausteine/jp6/tools/eigene2c.py), aber nur VCO-1 (MIX 0; Wunsch
+ * des Nutzers: ein Oszillator Säge) */
+#define GM_INIT_AFTER 1u                        /* INIT nach EIGENE */
+static const uint8_t gm_init_v[GM_NP] = {0,1,0,0,2,0,0,0,1,0,0,3,12,64,0,1,0,0,2,0,0,0,127,0,0,0,0,0,0,110,0,0,64,0,0,0,64,64,40,0,0,0,64,127,30,0,0,0,30,0,100,12,16,40,0,8,0,0,0,60,0,0,64,80,64,127,0,0,0};
 
 /* ---- Sounds: die Liste des Bausteins (eigene zuerst), Gruppen aus jp_sounds.h */
 #define GM_NCAT JP_NCAT
@@ -217,8 +216,8 @@ static int kern_stage(unsigned stage, unsigned p)
     if (stage != ST_ENV1 && stage != ST_ENV2) return 0;
     const uint8_t *v = up[p].v;
     unsigned b = stage == ST_ENV1 ? JP_ENV1_A : JP_ENV2_A;
-    int32_t xa = 10 + v[b] * 50 / 127, xd = xa + 6 + v[b + 1] * 60 / 127, xs = xd + 40,
-            xr = xs + 6 + v[b + 3] * 60 / 127, yb = 140, yt = 44, ys = yb - (yb - yt) * v[b + 2] / 127;
+    int32_t xa = 10 + v[b] * 52 / 127, xd = xa + v[b + 1] * 64 / 127, xs = xd + 40,   /* Zeit 0: senkrecht */
+            xr = xs + v[b + 3] * 64 / 127, yb = 140, yt = 44, ys = yb - (yb - yt) * v[b + 2] / 127;
     LN(10, yb, xa, yt, T_SEL); LN(xa, yt, xd, ys, T_SEL); LN(xd, ys, xs, ys, T_SEL); LN(xs, ys, xr, yb, T_SEL);
     R(10, yb + 1, 220, 1, T_LINE);
     if (stage == ST_ENV1 && v[JP_ENV1_POL]) Q(4, 30, 2, "ENV-1: INV", T_DIM);

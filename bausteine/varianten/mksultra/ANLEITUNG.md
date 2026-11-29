@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `MKS ULTRA`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.3-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.4-alpha.
 
 ## Überblick der Bedienung
 
@@ -68,10 +68,10 @@ Gehaltene Tasten:
 
 ## Sounds und Presets
 
-- 213 Presets: vorn 6 eigene Presets, dann vier Gruppen: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT** (das Preset „default“).
+- 213 Presets: vorn 6 eigene Presets, dann vier Gruppen: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT**: der neutrale Startpunkt (nur Säge, Filter offen ohne Resonanz, Hüllkurve Attack 0 / Decay mittel / Sustain voll / Release kurz, keine Modulation, Effekte 0). **EDIT** halten und **PRESETS** drehen lädt INIT sofort (Anzeige `INIT`).
 - Nach dem ersten Einschalten klingt das erste der eigenen Presets.
 - 36 Plätze für eigene Sounds.
-- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: INIT, die eigenen Presets, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
+- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: die eigenen Presets, INIT, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
 - **SEL** zeigt die Liste der aktuellen Gruppe.
 - Wer einen geänderten Sound verlässt, ohne zu speichern, holt die Änderungen mit **HOME** (1 s halten) zurück.
 
@@ -118,6 +118,8 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 
 ## Speichern
 
+- **Speicher je Firmware:** Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen Sounds, Sequenzen, Schleifen und den letzten Stand wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.
+- **MEMORY FULL** beim Einschalten: Alle Speicherbereiche sind belegt. **OCT −/+** wählt eine andere Firmware, deren Daten frei werden dürfen, **SAVE** zweimal gibt sie frei (sie startet danach leer). **HOME** startet ohne Speichern.
 - **SAVE** kurz: Ein eigener Sound wird auf seinem Platz überschrieben (`SAVED`). Bei einem Preset öffnet sich „Speichern unter“.
 - **SAVE** lang (1 s): Speichern unter. KNOB 1 = CURSOR, KNOB 2 = LETTER (Leerzeichen, A–Z, 0–9, `-`, `+`, `.`), KNOB 3 = GROUP, KNOB 4 = PLACE (01–36). Das Display warnt, wenn der Platz belegt ist. **SAVE** = OK, **HOME** = Abbruch. Name höchstens 10 Zeichen, nicht leer.
 - Im Sound gespeichert: alle Klangwerte einschließlich Chorus, EQ, Delay, Hall und Arpeggiator.

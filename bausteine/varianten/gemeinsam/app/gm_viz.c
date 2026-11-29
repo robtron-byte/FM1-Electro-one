@@ -71,7 +71,7 @@ static void viz_lfo(const float *v)
 static void viz_env(const float *v)
 {
     float a = viz_clamp01(v[0]), d = viz_clamp01(v[1]), s = viz_clamp01(v[2]), r = viz_clamp01(v[3]);
-    int32_t xa = VZ_X0 + 4 + (int32_t)(a * 52.0f), xd = xa + 4 + (int32_t)(d * 56.0f), xs = xd + 40, xr = xs + 4 + (int32_t)(r * 60.0f);
+    int32_t xa = VZ_X0 + (int32_t)(a * 56.0f), xd = xa + (int32_t)(d * 60.0f), xs = xd + 40, xr = xs + (int32_t)(r * 64.0f);   /* Zeit 0: senkrecht */
     int32_t yb = VZ_Y1, yt = VZ_Y0, ys = yb - (int32_t)((float)(yb - yt) * s);
     R(VZ_X0, yb + 1, VZ_X1 - VZ_X0, 1, T_LINE);
     LN(VZ_X0, yb, xa, yt, viz_c(0)); LN(xa, yt, xd, ys, viz_c(1)); LN(xd, ys, xs, ys, viz_c(2)); LN(xs, ys, xr, yb, viz_c(3));

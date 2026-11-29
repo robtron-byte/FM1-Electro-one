@@ -42,3 +42,4 @@ Streifen (`GM_BAND_H`).
 ## Verlauf
 
 - 2026-11-28: angelegt (sh101-Chat), Wunsch des Nutzers über den Koordinator
+- 2026-11-29: Hüllkurvenbilder ohne Mindestbreite: Zeit 0 = senkrechte Linie (Gerüst, JP-6, MKS Ultra; Wunsch des Nutzers)

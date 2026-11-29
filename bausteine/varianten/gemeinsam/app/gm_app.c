@@ -34,6 +34,26 @@ static void gm_boot(void);
 #define GM_BAND_H 30u                           /* das Bild in Streifen von so vielen Zeilen (240 / GM_BAND_H ganz) */
 #endif
 #define CV_MAX (240u * GM_BAND_H)
+/* Speicher je Firmware (ADR 0056): eigener Bereich mit Journal (4 Sektoren) und den Blobs 0, 3, 4 (+5 Bank); die
+ * Plattform öffnet ihn beim Start und übernimmt die alten Stände. Varianten mit eigener Bedienung (GM_UI_FILE) erst nach
+ * Absprache (GM_STORE_DIR, STORE_BLOBS) */
+#ifndef GM_STORE_DIR
+#ifdef GM_UI_FILE
+#define GM_STORE_DIR 0
+#else
+#define GM_STORE_DIR 1
+#endif
+#endif
+#if GM_STORE_DIR
+#define STORE_DIR 1
+#ifndef STORE_BLOBS
+#define STORE_BLOBS (1u | 1u << 3 | 1u << 4 | (GM_SEQ_IOS ? 1u << 5 : 0u))
+#endif
+#ifndef STORE_JR_MAGIC
+#define STORE_JR_MAGIC GM_JR_MAGIC
+#endif
+#define STORE_JR_REC 512u
+#endif
 #include "platform.c"
 #include "syn_fx.h"
 /* GM_FX 0: eine Variante mit eigenen Effekten (MKS Ultra, ADR 0045) baut syn_fx nicht (spart ~190 kB Pool); die Seiten
@@ -735,15 +755,23 @@ static void app_idle(void) { if (idle_keys) keys_poll(); }
 #define GM_NOWN 40                              /* Plätze für eigene Sounds (weniger, wenn ein Sound viele Parameter hat) */
 #endif
 enum { NOWN = GM_NOWN, CAT_OWN = GM_NCAT, CAT_INIT = GM_NCAT + 1, NCAT_ALL = GM_NCAT + 2 };
+/* INIT (Wunsch des Nutzers): der neutrale Startpunkt, in der Liste nach den ersten GM_INIT_AFTER Gruppen (die eigenen
+ * Presets), Name je Erzeuger (GM_INIT_NAME); Kurzweg EDIT + PRESETS */
+#ifndef GM_INIT_AFTER
+#define GM_INIT_AFTER 0u
+#endif
+#ifndef GM_INIT_NAME
+#define GM_INIT_NAME(e) "INIT"
+#endif
 #define FAC_N (GM_NFAC + 1u)                    /* die Werkssounds, dann INIT (zuletzt, damit die anderen ihre Nummer behalten) */
 /* GM_FAC_FUNCS: die Variante liefert die Werkssounds über gm_fac_name/gm_fac_v/gm_fac_cat (i < GM_NFAC) statt der Tabelle
  * gm_factory, z. B. aus Presets im Flash (MKS Ultra). gm_fac_v darf in einen eigenen Puffer schreiben (sofort kopiert). */
 #ifdef GM_FAC_FUNCS
-static const char *fac_name(unsigned i) { return i < GM_NFAC ? gm_fac_name(i) : "INIT"; }
+static const char *fac_name(unsigned i) { return i < GM_NFAC ? gm_fac_name(i) : GM_INIT_NAME(gm_eng); }
 static const uint8_t *fac_v(unsigned i) { return i < GM_NFAC ? gm_fac_v(i) : GM_INIT_E(gm_eng); }
 static unsigned fac_cat(unsigned i) { return i < GM_NFAC ? gm_fac_cat(i) : CAT_INIT; }
 #else
-static const char *fac_name(unsigned i) { return i < GM_NFAC ? gm_factory[i].name : "INIT"; }
+static const char *fac_name(unsigned i) { return i < GM_NFAC ? gm_factory[i].name : GM_INIT_NAME(gm_eng); }
 static const uint8_t *fac_v(unsigned i) { return i < GM_NFAC ? gm_factory[i].v : GM_INIT_E(gm_eng); }
 static unsigned fac_cat(unsigned i) { return i < GM_NFAC ? gm_factory[i].cat : CAT_INIT; }
 #endif
@@ -793,7 +821,10 @@ static int cat_pos(unsigned c, unsigned kind, unsigned idx)
     }
     return -1;
 }
-static unsigned cat_order(unsigned r) { return r == 0 ? CAT_INIT : r <= GM_NCAT ? r - 1u : CAT_OWN; }   /* INIT, Gruppen, OWN */
+static unsigned cat_order(unsigned r)   /* die ersten GM_INIT_AFTER Gruppen (eigene Presets), INIT, die übrigen Gruppen, OWN */
+{
+    return r < GM_INIT_AFTER ? r : r == GM_INIT_AFTER ? CAT_INIT : r <= GM_NCAT ? r - 1u : CAT_OWN;
+}
 static unsigned next_cat(unsigned c, int dir)
 {
     unsigned r = 0;

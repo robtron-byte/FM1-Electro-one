@@ -248,8 +248,19 @@ static int sector_load(uint32_t at, void *p, uint32_t n)
 }
 static int settings_load(void *p, uint32_t n) { return sector_load(SETTINGS_AT, p, n); }
 static int settings_save(const void *p, uint32_t n) { return area_save(SETTINGS_AT, 1u, STORE_MAGIC, p, n); }
+#if STORE_DIR && !BOARD_SMK37
+/* Speicher je Firmware (ADR 0056): die Blobs im eigenen Bereich (store_dir.h); ohne Bereich (MEMORY FULL) nichts */
+#include "store_dir.h"
+static int blob_load(uint32_t i, void *p, uint32_t n) { uint32_t at = sd_blob_at(i); return at ? sector_load(at, p, n) : -1; }
+static int blob_save(uint32_t i, const void *p, uint32_t n) { uint32_t at = sd_blob_at(i); return at ? area_save(at, 1u, STORE_MAGIC, p, n) : -1; }
+#define STORE_JR_AT sd_jr_at()                  /* das Journal der App (0: keins, der Treiber verweigert es) */
+#define STORE_JR_SECT ((uint32_t)SD_JR)
+#else
 static int blob_load(uint32_t i, void *p, uint32_t n) { return i < NBLOB ? sector_load(BLOBS_AT + i * 0x1000u, p, n) : -1; }
 static int blob_save(uint32_t i, const void *p, uint32_t n) { return i < NBLOB ? area_save(BLOBS_AT + i * 0x1000u, 1u, STORE_MAGIC, p, n) : -1; }
+#define STORE_JR_AT SLOTS_AT
+#define STORE_JR_SECT 16u
+#endif
 /* slot i: SLOT_SECT sectors, up to SLOT_MAX bytes. slot_load reads straight into p (no buffer that big): on -1 p holds
  * rubbish, start afresh */
 #define SLOT_MAGIC 0x544F4C53u                  /* "SLOT" */
@@ -446,6 +457,64 @@ static void fm1_fault(const fm1_crash_t *c)
     fm1_reboot();
 }
 
+#if STORE_DIR && !BOARD_SMK37
+/* beim Start den eigenen Bereich öffnen (mit Übernahme der alten Stände). Kein Platz: MEMORY FULL, eine andere
+ * Firmware bewusst freigeben (OCT -/+ wählen, SAVE zweimal) oder ohne Speichern weiter (HOME) */
+#ifndef STORE_BLOBS
+#define STORE_BLOBS 0xFFu
+#endif
+#ifndef STORE_JR_MAGIC
+#define STORE_JR_MAGIC 0u
+#endif
+#ifndef STORE_JR_REC
+#define STORE_JR_REC 512u
+#endif
+#ifndef STORE_JR_N
+#define STORE_JR_N (STORE_JR_MAGIC ? SD_JR : 0)
+#endif
+#ifdef APP_PKG
+#define STORE_PKG APP_PKG
+#else
+#define STORE_PKG ""
+#endif
+static void store_boot(void)
+{
+    static const sd_cfg_t cfg = {STORE_MAGIC, STORE_PKG, STORE_BLOBS, STORE_JR_N, STORE_JR_MAGIC, STORE_JR_REC};
+    int rc = sd_open(&cfg);
+    while (rc == SD_FULL) {
+        uint8_t t[SD_LIVE_MAX];
+        unsigned n = sd_others(STORE_MAGIC, t, SD_LIVE_MAX), at = 0, armed = 0, drawn = 0xFFFFu;
+        uint32_t prev = fm1_in.buttons;
+        if (!n) return;
+        for (;;) {
+            uint32_t b = fm1_in.buttons, down = b & ~prev;
+            prev = b;
+            if (down & (1u << BTN_HOME)) { lcd_fill(0, 0, 240, 240, C_BLACK); return; }   /* ohne Speichern weiter */
+            if (down & (1u << BTN_OCT_DOWN)) { at = at ? at - 1u : n - 1u; armed = 0; }
+            if (down & (1u << BTN_OCT_UP)) { at = at + 1u < n ? at + 1u : 0u; armed = 0; }
+            if (down & (1u << BTN_SAVE)) {
+                if (armed) { lcd_fill(0, 0, 240, 240, C_BLACK); draw_text_box(0, 108, 240, &FONT_S, "RELEASING...", C_WHITE, 1); sd_release(t[at]); break; }
+                armed = 1;
+            }
+            if (drawn != at * 2u + armed) {
+                char nm[SD_NAME + 1];
+                memcpy(nm, sd_tab[t[at]].e.name, SD_NAME); nm[SD_NAME] = 0;
+                if (!nm[0]) { nm[0] = '?'; nm[1] = 0; }
+                lcd_fill(0, 0, 240, 240, C_BLACK);
+                draw_text_box(0, 24, 240, &FONT_S, "MEMORY FULL", C_WHITE, 1);
+                draw_text_box(0, 60, 240, &FONT_S, "RELEASE THE DATA OF", C_WHITE, 1);
+                draw_text_box(0, 92, 240, &FONT_S, nm, C_WHITE, 1);
+                draw_text_box(0, 140, 240, &FONT_S, armed ? "SAVE AGAIN: DELETE IT" : "OCT -/+ CHOOSE  SAVE", C_WHITE, 1);
+                draw_text_box(0, 180, 240, &FONT_S, "HOME: GO ON, NO SAVING", C_WHITE, 1);
+                drawn = at * 2u + armed;
+            }
+            platform_poll();
+        }
+        rc = sd_open(&cfg);
+    }
+    if (rc == SD_OK) return;
+}
+#endif
 void fm1_cstart(void)
 {
     extern uint32_t _data_start[], _data_end[], _data_load[], _bss_start[], _bss_end[];
@@ -503,6 +572,9 @@ void fm1_cstart(void)
     fm1_timer5_start(isr_timer5, 4);
     fm1_guard_lock_top();
     fm1_irq_enable_all();
+#if STORE_DIR && !BOARD_SMK37
+    store_boot();                               /* Speicher je Firmware (ADR 0056) */
+#endif
     app_main();
     for (;;)
         platform_poll();

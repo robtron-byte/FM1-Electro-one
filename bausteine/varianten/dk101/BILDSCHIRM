@@ -1,4 +1,0 @@
-# Display-Bild für den Web-Installer (web/installer/bildschirme/make_bildschirme.sh, ADR 0054):
-# DRUM-808 + MONO-101: der Startbildschirm ist das Drum-Pattern (BEAT); PLAY, Bild nach 2,4 s.
-KEYS='1000-1050:PLAY'
-MS=2400

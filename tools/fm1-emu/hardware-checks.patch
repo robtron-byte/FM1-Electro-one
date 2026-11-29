@@ -171,10 +171,29 @@ index 13da134..6b6d68b 100644
 +    if n < 5 { println!("TRAP: {what} divide by zero at pc {pc:#010x} with EMU_CON bit 2 set (a CPU exception on an FM-1)"); }
 +}
 diff --git a/crates/fm1-emu/src/main.rs b/crates/fm1-emu/src/main.rs
-index 2bbba86..6dbbe6a 100644
+index 2bbba86..2a7cc72 100644
 --- a/crates/fm1-emu/src/main.rs
 +++ b/crates/fm1-emu/src/main.rs
-@@ -433,6 +433,24 @@ fn main() -> ExitCode {
+@@ -409,6 +409,18 @@ fn main() -> ExitCode {
+     if let Some(st) = &stock {
+         cpu.regs[0] = fm1_soc::stock_boot(&mut soc, &st.flash, params, st.board);
+     }
++    // FM1_FLASH_STATE=file: the data area (0x97000..) carried from run to run, like installing another
++    // package over a unit: read here if the file exists, written back at the end (FM1-Electro-one, ADR 0056)
++    let flash_state = std::env::var("FM1_FLASH_STATE").ok();
++    if let Some(path) = &flash_state {
++        if let Ok(old) = std::fs::read(path) {
++            let lo = 0x97000usize.min(old.len());
++            let hi = old.len().min(soc.flash.mem.len());
++            soc.flash.mem[lo..hi].copy_from_slice(&old[lo..hi]);
++            soc.flash.changed = Some((lo, hi));
++            eprintln!("FM1_FLASH_STATE: data area {lo:#x}..{hi:#x} from {path}");
++        }
++    }
+     if let Some(ms) = args.ms {
+         args.steps = soc.periph.cycle_of_ms(ms);
+     }
+@@ -433,6 +445,24 @@ fn main() -> ExitCode {
      // interrupts taken per source and core (the summary's busiest)
      let mut irq_by: std::collections::BTreeMap<(u32, u8), u64> = Default::default();
      // cpu0 instructions outside any ISR, in one ISR level, in a nested level
@@ -199,7 +218,7 @@ index 2bbba86..6dbbe6a 100644
      let mut busy = [0u64; 3];
      let irq_trace = std::env::var("FM1_IRQ_TRACE").is_ok();
      // cpu1 (core id 1) is held until cpu0 releases it with `0x10008 |= 8`
-@@ -517,7 +535,7 @@ fn main() -> ExitCode {
+@@ -517,7 +547,7 @@ fn main() -> ExitCode {
              }
              if (Some(cpu.pc) == args.break_pc || extra_breaks.contains(&cpu.pc)) && break_hits < break_max {
                  break_hits += 1;
@@ -208,7 +227,7 @@ index 2bbba86..6dbbe6a 100644
                  if break_hits == break_max {
                      println!("    (the last hit shown: FM1_BREAK_MAX={break_max})");
                  }
-@@ -603,11 +621,72 @@ fn main() -> ExitCode {
+@@ -603,11 +633,72 @@ fn main() -> ExitCode {
              if ci == 0 {
                  if cpu.irq_levels.is_empty() { busy[0] += 1 } else { busy[cpu.irq_levels.len().min(2)] += 1 }
              }
@@ -281,7 +300,7 @@ index 2bbba86..6dbbe6a 100644
              match stepped {
                  Ok(()) => {
                      if let (Some(a), Some(old)) = (args.watch, watch_val) {
-@@ -684,6 +763,46 @@ fn main() -> ExitCode {
+@@ -684,6 +775,46 @@ fn main() -> ExitCode {
              print!("{}{pc:#x}", if i == 0 { "" } else { " -> " });
          }
          println!();
@@ -328,6 +347,17 @@ index 2bbba86..6dbbe6a 100644
          println!("pc histogram top-8:");
          for (pc, n) in pcs.iter().take(8) {
              println!("  {pc:#010x}  {n}");
+@@ -802,6 +933,10 @@ fn main() -> ExitCode {
+         }
+         let _ = stopped;
+     }
++    if let Some(path) = &flash_state {
++        let _ = std::fs::write(path, &soc.flash.mem);
++        eprintln!("FM1_FLASH_STATE: flash -> {path}");
++    }
+     if let Some((addr, n)) = args.dump {
+         println!("dump {addr:#010x} ({n} words):");
+         for row in (0..n).step_by(8) {
 diff --git a/crates/fm1-soc/src/lib.rs b/crates/fm1-soc/src/lib.rs
 index b342349..1a4a88a 100644
 --- a/crates/fm1-soc/src/lib.rs

@@ -18,7 +18,7 @@ aus derselben Portierung der iOS-App; mit einem Part klingen sie **Sample für S
 
 | | |
 |---|---|
-| Firmware | `firmware/JX8P-0.2.8-alpha.fwsc` (Kennung FM-1_97, `STORE_MAGIC` „JX8P“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
+| Firmware | `firmware/JX8P-0.2.9-alpha.fwsc` (Kennung FM-1_97, `STORE_MAGIC` „JX8P“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
 | Last (Emulator) | 0.2.6 (Pool 4, Delay ≤ 0,6 s), 6 gehaltene Noten auf Part A: Kern 0 höchstens 17 %, Kern 1 höchstens 17 %; keine verspäteten Blöcke. 0.2.5 mit Pool 6: höchstens 23 % je Kern |
 | Am Gerät | 0.2.5 nicht geprüft; die fm1-synths-Fassung 0.2.0 am Gerät: 55 % Spitze (dort ADR 0002) |
 

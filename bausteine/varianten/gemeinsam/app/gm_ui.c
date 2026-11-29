@@ -886,12 +886,14 @@ static void panic_all(void)
  * eigene Kennung GM_JR_MAGIC und Version GM_SET_VER; ein Eintrag mit anderer Länge (älterer Stand) wird übernommen,
  * soweit er reicht.
  * ====================================================================================================== */
-#define JR_AT SLOTS_AT
-#define JR_SECT 16u
+#define JR_AT STORE_JR_AT                        /* (ADR 0056: im eigenen Bereich, sonst die alten Slots) */
+#define JR_SECT STORE_JR_SECT
 #define JR_REC 512u
 #define JR_PER (4096u / JR_REC)
 #define JR_N (JR_SECT * JR_PER)
+#if !STORE_DIR
 _Static_assert(JR_AT + JR_SECT * 0x1000u <= SLOTS_AT + NSLOT * SLOT_SECT * 0x1000u, "das Journal passt in die Slots");
+#endif
 typedef struct { uint32_t magic, seq; uint16_t len, crc; uint32_t sum; } jr_head_t;
 /* Ein Eintrag beschreibt sich selbst: Längen vorn, dann die Einstellungen, dann die Werte je Part. So lädt eine
  * spätere Fassung (längeres `set`, mehr Parameter) einen älteren Eintrag (jr_load). */
@@ -1216,7 +1218,15 @@ static void app_main(void)
             p = p < 0 ? 0 : p >= (int)NPAGE ? (int)NPAGE - 1 : p;
             goto_page((unsigned)p, e > 0 ? 1 : -1);
         }
-        if ((e = fm1_enc_take(ENC_PRESETS)) != 0 && !saving) { step_sound(sel, e); touch_set(); }
+        if ((e = fm1_enc_take(ENC_PRESETS)) != 0 && !saving) {
+            if ((fm1_in.buttons >> BTN_EDIT) & 1u) {   /* EDIT + PRESETS: INIT, der neutrale Startpunkt */
+                gm_eng = GM_ENG_OF(up[sel].v);
+                load_sound(sel, 0, FAC_N - 1u);
+                layer_used = 1;
+                msg_set(fac_name(FAC_N - 1u), 0);
+            } else step_sound(sel, e);
+            touch_set();
+        }
         for (uint32_t k = 0; k < 4u; k++) {
             if ((e = fm1_enc_take(ENC_KNOB1 + k)) == 0) continue;
             touched = (uint8_t)k; t_touch = now;

@@ -1344,13 +1344,16 @@ static void panic_all(void)
  * has 1.45 ms); a sector is erased (~50 ms, the sound would stop) only when everything has been silent
  * for a second. At power-on the newest whole record comes back.
  * ====================================================================================================== */
-#define JR_AT SLOTS_AT                          /* the platform's slots (store.h): 16 of their 32 sectors */
-#define JR_SECT 16u
+#define JR_AT STORE_JR_AT                       /* ADR 0056: in this firmware's own area (store_dir.h) */
+#define JR_SECT STORE_JR_SECT
 #define JR_REC 320u
 #define JR_PER (4096u / JR_REC)                 /* 12 records a sector */
 #define JR_N (JR_SECT * JR_PER)
 #define JR_MAGIC 0x54534B4Du                    /* "MKST" */
+_Static_assert(JR_MAGIC == STORE_JR_MAGIC, "the journal the platform takes over (ADR 0056)");
+#if !STORE_DIR
 _Static_assert(JR_AT + JR_SECT * 0x1000u <= SLOTS_AT + NSLOT * SLOT_SECT * 0x1000u, "the journal fits the slots");
+#endif
 typedef struct { uint32_t magic, seq; uint16_t len, crc; uint32_t sum; } jr_head_t;
 typedef struct {
     __typeof__(set) set;

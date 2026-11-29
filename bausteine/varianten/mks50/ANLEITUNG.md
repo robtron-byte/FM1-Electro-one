@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `MKS-50`.
 
-Firmware für das M-VAVE FM-1 mit dem Klang des Alpha-Rackmoduls „50“ von 1986 (Fassung 0.2.8-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Firmware für das M-VAVE FM-1 mit dem Klang des Alpha-Rackmoduls „50“ von 1986 (Fassung 0.2.9-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 
@@ -153,6 +153,8 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 
 ## Speichern
 
+- **Speicher je Firmware:** Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen alles wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.
+- **MEMORY FULL** beim Einschalten: Alle Speicherbereiche sind belegt. **OCT −/+** wählt eine andere Firmware, deren Daten frei werden dürfen, **SAVE** zweimal gibt sie frei (sie startet danach leer). **HOME** startet ohne Speichern.
 - **SAVE kurz**: speichert den Sound des gewählten Parts auf seinen Platz. Ein Werks-Sound (auch ein iOS-Preset) bleibt unverändert; er wird als Kopie auf den nächsten freien eigenen Platz gelegt („SAVED: USER 03“). Ein geänderter INIT TONE öffnet den Dialog.
 - **SAVE 1 s halten**: Speichern unter. KNOB 1 CURSOR, KNOB 2 LETTER, KNOB 3 GROUP, KNOB 4 PLACE; SAVE = OK, HOME = abbrechen.
 - 48 Plätze für eigene Sounds, Namen bis 10 Zeichen. „MEMORY FULL“: kein Platz frei.

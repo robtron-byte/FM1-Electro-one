@@ -102,10 +102,17 @@ static const uint8_t sh_id[GM_NP] = {
     [P_MOD_WHEEL] = SH101_CONTROL_BENDER_MODULATION, [P_FM_AMT] = SH101_FM_INTENSITY, [P_FM_SRC] = SH101_FM_PULSE,
 };
 /* INIT: die Vorgaben des Bausteins (Säge und Sub voll, Filter offen, Gate+Trig) */
-static const uint8_t gm_init_v[GM_NP] = {
+static const uint8_t rec_base[GM_NP] = {
     [P_RANGE] = 1, [P_SAW] = 200, [P_SUB] = 200, [P_CUTOFF] = 200, [P_KYBD] = 200, [P_DECAY] = 100, [P_TRIGGER] = 2,
     [P_LFO_RATE] = 100, [P_GLIDE_MODE] = 1, [P_TRANSPOSE] = 1, [P_FINE] = 100, [P_VOLUME] = 100,
     [P_DIST_MODE] = 0, [P_DIST_DRIVE] = 60, [P_DIST_TONE] = 70, [P_DIST_LEVEL] = 64,   /* TUBE (Wunsch 28.11.) */
+};   /* Grundlage der Werkssounds (unverändert) */
+/* INIT, der neutrale Startpunkt (Wunsch des Nutzers): nur Säge, Filter offen ohne Resonanz, VCA über die Hüllkurve
+ * A 0 / D mittel / S voll / R kurz, keine Modulation, Distortion-Send 0 */
+static const uint8_t gm_init_v[GM_NP] = {
+    [P_RANGE] = 1, [P_SAW] = 200, [P_CUTOFF] = 200, [P_KYBD] = 200, [P_VCA] = 1, [P_DECAY] = 100, [P_SUSTAIN] = 200,
+    [P_RELEASE] = 20, [P_TRIGGER] = 2, [P_LFO_RATE] = 100, [P_GLIDE_MODE] = 1, [P_TRANSPOSE] = 1, [P_FINE] = 100, [P_VOLUME] = 100,
+    [P_DIST_MODE] = 0, [P_DIST_DRIVE] = 60, [P_DIST_TONE] = 70, [P_DIST_LEVEL] = 64,
 };
 
 /* ---- Werkssounds: Abweichungen vom INIT (eigene Einstellungen, keine Daten eines Originals; nach Gehör anzupassen) */
@@ -200,7 +207,7 @@ static void kern_boot(void)
 {
     for (unsigned s = 0; s < GM_NFAC; s++) {
         gm_factory[s].name = recipes[s].name; gm_factory[s].cat = recipes[s].cat;
-        for (unsigned i = 0; i < GM_NP; i++) gm_factory[s].v[i] = gm_init_v[i];
+        for (unsigned i = 0; i < GM_NP; i++) gm_factory[s].v[i] = rec_base[i];
         for (unsigned k = 0; k < recipes[s].n; k++) gm_factory[s].v[recipes[s].kv[k][0]] = recipes[s].kv[k][1];
     }
     gm_dist_init();

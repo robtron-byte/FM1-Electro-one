@@ -66,3 +66,5 @@ Plattform in FM1-Electros `platform/` ist eine abweichende Fassung (Bau-Chat) un
 - 2026-11-28 (sh101-Chat): Halten einer Taste ohne Ebene (Tabelle ohne Eintrag) öffnet keine Ebene mehr (vorher NULL-Titel
   in der Fußzeile; JXSH: GLO auf dem SH-Part). REC ohne Schritt lässt die Folge stehen, EDIT + REC löscht (wie JX-8P/MKS-50
   0.2.8). Info-Abfrage cmd 0x12: Paketname als `APP_PKG` (build.py), weil `APP_NAME` der Anzeigename der App ist.
+- 2026-11-29 (sh101-Chat): Speicher je Firmware (ADR 0056): `STORE_DIR`, `store_dir.h`, Journal unter `STORE_JR_AT`;
+  INIT nach den eigenen Presets (`GM_INIT_AFTER`), Name je Erzeuger (`GM_INIT_NAME`), EDIT + PRESETS = INIT.

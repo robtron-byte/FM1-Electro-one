@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `SH-101`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen SH-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.1.6-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen MONO-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.1.7-alpha.
 
 ## Überblick der Bedienung
 
@@ -19,7 +19,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen SH-101: einen monofonen Synthesiz
 
 ## Seiten
 
-Regler 0.0 bis 10.0 wie die Schieber des SH-101.
+Regler 0.0 bis 10.0 wie die Schieber des MONO-101.
 
 | Taste | Seite | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
@@ -64,11 +64,11 @@ Gehaltene Tasten:
 | SEQ | SEQ | RATE | GATE | SHIFT |
 | GLO | GLIDE | DRIVE | TRANSP | VOLUME |
 
-Gehaltene Tasten und gebundene Schritte spielen legato; mit GLIDE-Modus AUTO gleitet es dann wie beim SH-101.
+Gehaltene Tasten und gebundene Schritte spielen legato; mit GLIDE-Modus AUTO gleitet es dann wie beim MONO-101.
 
 ## Sounds und Presets
 
-- Eigene Werkseinstellungen in vier Gruppen: **BASS** (SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH), **LEAD** (LEAD, PWM LEAD, WHISTLE), **SEQUENCE** (PLUCK, BLIP, AUTO TRIG), **FX** (NOISE HAT, SIREN, RANDOM). Dazu **INIT** (Säge und Sub voll, Filter offen).
+- Eigene Werkseinstellungen in vier Gruppen: **BASS** (SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH), **LEAD** (LEAD, PWM LEAD, WHISTLE), **SEQUENCE** (PLUCK, BLIP, AUTO TRIG), **FX** (NOISE HAT, SIREN, RANDOM). Dazu **INIT**: der neutrale Startpunkt für eigene Sounds (nur Säge, Filter offen ohne Resonanz, Hüllkurve Attack 0 / Decay mittel / Sustain voll / Release kurz, keine Modulation, Distortion-Send 0). **EDIT** halten und **PRESETS** drehen lädt INIT sofort (Anzeige `INIT`).
 - 40 Plätze für eigene Sounds.
 - **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: INIT, BASS, LEAD, SEQUENCE, FX, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
 - **SEL** zeigt die Liste der aktuellen Gruppe.
@@ -117,6 +117,8 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 
 ## Speichern
 
+- **Speicher je Firmware:** Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen Sounds, Sequenzen, Schleifen und den letzten Stand wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.
+- **MEMORY FULL** beim Einschalten: Alle Speicherbereiche sind belegt. **OCT −/+** wählt eine andere Firmware, deren Daten frei werden dürfen, **SAVE** zweimal gibt sie frei (sie startet danach leer). **HOME** startet ohne Speichern.
 - **SAVE** kurz: Ein eigener Sound wird auf seinem Platz überschrieben (`SAVED`). Bei einem Werkssound öffnet sich „Speichern unter“.
 - **SAVE** lang (1 s): Speichern unter. KNOB 1 = CURSOR, KNOB 2 = LETTER (Leerzeichen, A–Z, 0–9, `-`, `+`, `.`), KNOB 3 = GROUP, KNOB 4 = PLACE (01–40). Das Display warnt, wenn der Platz belegt ist. **SAVE** = OK, **HOME** = Abbruch. Name höchstens 10 Zeichen, nicht leer.
 - Im Sound gespeichert: alle Klangwerte einschließlich Distortion (DIST, DIST 2) und DRIVE.

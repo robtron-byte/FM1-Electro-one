@@ -15,28 +15,18 @@
 #endif
 #define SR 44100.0f
 
-#if defined(DB_RAM) && DB_RAM                  /* (Kombis: der Pool ist voll, die Drum-Machine liegt im RAM) */
-db_machine_t db;
-#else
 db_machine_t db POOL;
-#endif
 dk808_bs_t db_engA POOL;   /* Kern 0 */
 dk808_bs_t db_engB POOL;   /* Kern 1 */
 enum { DB_METAL_MAX = 64 };
 static dk_real db_metal[DB_METAL_MAX];               /* die Metallbank des Blocks (Kern 0 schreibt vor dem Start von Kern 1) */
 
-const char *const db_kit_names[DB_KITS] = {"TR-808", "ELECTRO", "MIAMI", "KRAFT", "INIT KIT"};
-#if defined(DB_COMBO) && DB_COMBO
-const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LT", "HT"};
-const uint8_t db_part_dk[DB_PARTS] DSPD = {DK_BD, DK_SD, DK_RS, DK_CP, DK_CB, DK_CY, DK_OH, DK_CH, DK_LT, DK_HT};
-static const uint8_t part_notes[DB_PARTS] = {36, 38, 37, 39, 56, 49, 46, 42, 41, 43};
-#else
 const char *const db_part_names[DB_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "LG", "CL",
                                               "LT", "HT", "LC", "HC", "MA"};
 const uint8_t db_part_dk[DB_PARTS] DSPD = {DK_BD, DK_SD, DK_RS, DK_CP, DK_CB, DK_CY, DK_OH, DK_CH, DK_LG, DK_CL,
                                            DK_LT, DK_HT, DK_LC, DK_HC, DK_MA};
+const char *const db_kit_names[DB_KITS] = {"TR-808", "ELECTRO", "MIAMI", "KRAFT"};
 static const uint8_t part_notes[DB_PARTS] = {36, 38, 37, 39, 56, 49, 46, 42, 58, 75, 41, 43, 64, 62, 70};
-#endif
 
 enum { NORMAL_Q7 = 84, ROLL_Q7 = 96 };
 #define NORMAL (NORMAL_Q7 / 127.0f)
@@ -46,7 +36,7 @@ enum { NORMAL_Q7 = 84, ROLL_Q7 = 96 };
  * 1..3 die Regler des DrumKern), Wert */
 typedef struct { uint8_t part, knob, value; } kit_entry_t;
 enum { KIT_ENTRIES = 10 };
-static const kit_entry_t kits[DB_KITS - 1][KIT_ENTRIES] = {
+static const kit_entry_t kits[DB_KITS][KIT_ENTRIES] = {
     {{255, 0, 0}},
     /* ELECTRO: längere Bassdrum, knackige Snare, kurze Hats */
     {{P_BD, 2, 45}, {P_BD, 3, 60}, {P_SD, 3, 75}, {P_SD, 1, 40}, {P_CH, 2, 35}, {P_OH, 2, 40}, {P_CB, 2, 40}, {255, 0, 0}},
@@ -63,10 +53,6 @@ static void kit_factory(db_sound_t *s, unsigned index)
         for (unsigned k = 0; k < 3u; ++k) s->v[p][1u + k] = dk808_bs_init_kit[DK_BS_KNOB + db_part_dk[p] * 3u + k];
     }
     s->hat_choke = 1;
-    if (index == DB_KITS - 1u) {                /* INIT KIT: jedes Instrument gleich laut, alle Regler in der Mitte */
-        for (unsigned p = 0; p < DB_PARTS; ++p) for (unsigned k = 1; k < DB_KNOBS; ++k) s->v[p][k] = 50;
-        return;
-    }
     if (index >= DB_KITS) return;
     for (unsigned i = 0; i < KIT_ENTRIES && kits[index][i].part != 255; ++i)
         s->v[kits[index][i].part][kits[index][i].knob] = kits[index][i].value;
@@ -198,7 +184,7 @@ static void apply_kit(unsigned index, int factory)
 {
     if (index >= DB_KITS) return;
     if (factory) db.s.kit_mem_used &= (uint8_t)~(1u << index);
-    if (index < DB_KIT_MEM && ((db.s.kit_mem_used >> index) & 1u)) db.s.sound = db.s.kit_mem[index];
+    if ((db.s.kit_mem_used >> index) & 1u) db.s.sound = db.s.kit_mem[index];
     else kit_factory(&db.s.sound, index);
     db.s.kit_index = (uint8_t)index;
     for (unsigned i = 0; i < DB_PATTERNS; ++i) db.s.pattern[i].kit = (uint8_t)index;
@@ -396,7 +382,8 @@ static void apply(const db_cmd_t *c)
         if (part < DB_PARTS && st < DB_KNOBS) {
             db.s.sound.v[part][st] = (uint8_t)clampi(c->value, 0, 100);
             v_param(part, st, db.s.sound.v[part][st]);
-            if (db.s.kit_index < DB_KIT_MEM) { db.s.kit_mem[db.s.kit_index] = db.s.sound; db.s.kit_mem_used |= (uint8_t)(1u << db.s.kit_index); }
+            db.s.kit_mem[db.s.kit_index & 3u] = db.s.sound;
+            db.s.kit_mem_used |= (uint8_t)(1u << (db.s.kit_index & 3u));
         }
         break;
     case DB_CHOKE:
@@ -404,7 +391,8 @@ static void apply(const db_cmd_t *c)
         else if (part == 1) db.s.sound.conga_choke = st ? 1 : 0;
         else db.s.sound.tom_choke = st ? 1 : 0;
         v_chokes(&db.s.sound);
-        if (db.s.kit_index < DB_KIT_MEM) { db.s.kit_mem[db.s.kit_index] = db.s.sound; db.s.kit_mem_used |= (uint8_t)(1u << db.s.kit_index); }
+        db.s.kit_mem[db.s.kit_index & 3u] = db.s.sound;
+        db.s.kit_mem_used |= (uint8_t)(1u << (db.s.kit_index & 3u));
         break;
     case DB_KIT: apply_kit(part, st == 1); break;
     case DB_LEVEL: db.s.level_value = (uint8_t)clampi(c->value, 0, 127); db.level = db.s.level_value / 127.0f; break;
@@ -452,12 +440,6 @@ static void apply(const db_cmd_t *c)
         if (db.chain_len && !db.playing && db.next != db.current) enter(db.next);
         break;
     case DB_AREA_MUTE: db.muted = st ? 1 : 0; break;
-    case DB_BLANK:   /* leerer Start (FM1-Electro S11): alle Plätze leer, ohne Kette, im INIT KIT */
-        for (unsigned i = 0; i < DB_PATTERNS; ++i) { db_empty_pattern(&db.s.pattern[i], "EMPTY"); db.s.fill[i].used = 0; }
-        memset(db.s.cond, 0, sizeof db.s.cond); memset(db.s.prob, 0, sizeof db.s.prob); memset(db.s.vol, 0, sizeof db.s.vol);
-        db.chain_len = 0; db.next = db.current = 0; db.mute = db.solo = 0;
-        apply_kit(DB_KITS - 1u, 1);
-        break;
     case DB_REPEAT: db.repeat_on = st ? 1 : 0; db.repeat_step = (uint8_t)(c->c & 15u); return;
     default: return;
     }
@@ -718,7 +700,6 @@ void db_generate(db_pattern_t *out, unsigned style, unsigned variation, uint32_t
     p.style = (uint8_t)style;
     for (unsigned row = 0; row < STYLE_ROWS - 1u; ++row) {
         uint32_t roll = 0, h = pick_row(s->row[row], &roll, &rng);
-        if (style_part[row] >= DB_PARTS) continue;   /* (Kombis: ZAP/PULSE-Zeilen ohne Instrument) */
         p.hit[style_part[row]] = h;
         p.roll[style_part[row]] = roll;
     }

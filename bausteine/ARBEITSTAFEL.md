@@ -60,6 +60,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0053 | Live-Aufnahme nach RK-008 in jeder Firmware | vergeben (jx8p-Chat) |
 | ADR | 0054 | Web-Installer (Browser, Web MIDI, GitHub Pages) | vergeben (Web-Installer-Chat) |
 | ADR | 0055 | Grafik-Kopf je Seite (LFO, Hüllkurve, Filter, Effekte live), sh101-Chat | vergeben (sh101-Chat) |
+| ADR | 0056 | Speicher je Firmware (Verzeichnis, Bereiche, Übernahme), sh101-Chat | vergeben (sh101-Chat) |
 | FEATURES | P14 | Solo-Firmware-Gerüst | vergeben (sh101-Chat) |
 | FEATURES | P15 | Kombi-Firmwares 808 + 101, 808 + 101 + JX | vergeben (jx8p-Chat) |
 | FEATURES | Y12 | SH101 solo | vergeben (sh101-Chat) |
@@ -71,6 +72,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | P16 | Kombi JX-8P + SH-101 | vergeben (sh101-Chat) |
 | FEATURES | S20 | Live-Aufnahme nach RK-008 | vergeben (jx8p-Chat) |
 | FEATURES | P17 | Web-Installer | vergeben (Web-Installer-Chat) |
+| FEATURES | P18 | Speicher je Firmware | vergeben (sh101-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -125,12 +127,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### dk808: TR-808 (DrumKern)
 
-- **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: Kombi 808 + 101 + JX (`varianten/dkjxsh`,
-  ADR 0049, P15)
-- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.0-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“).
-  - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
-  - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %
-  - check.sh ok, Display-Bild und Icon neu (Installer-Reihe 21)
+- **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: als Nächstes die Kombis 808 + 101 und
+  808 + 101 + JX (ADR 0049, P15)
 - **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.2-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
   - eigene App `varianten/dk808/app` (dk_ui.c, dk_beat.c, dk_punch.c)
   - 15 Instrumente (ohne MT/MC), CH auf Kern 0
@@ -158,7 +156,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `SH101_WITH_POLY`, `SH101_WITH_ARPSEQ`, dazu die Gerätefassung `SH101_FLOAT` + `SH101_FASTMATH` (RMS ≤ 6e-5 neben der
   Vorlage, eigener Testlauf).
 - **0.1.2 (28.11.):** Distortion-Send TUBE/OD/DIST/RAT (FM1-Electros dist.c, Kern 1), Drive bleibt, mono, Delay ≤ 0,6 s; Kern 0 57,5 %, Kern 1 13,9 %.
-- **Stand Solo-Firmware** (`varianten/sh101/`, Y12, ADR 0042): `firmware/SH101-0.1.6-alpha.fwsc` (Delay/Hall-Fehler aus 0.1.3 behoben), Kennung FM-1_94, eine
+- **Stand Solo-Firmware** (`varianten/sh101/`, Y12, ADR 0042): `firmware/SH101-0.1.7-alpha.fwsc` (Delay/Hall-Fehler aus 0.1.3 behoben), Kennung FM-1_94, eine
   Stimme, 46 Parameter, 14 Werkssounds, Arp, SH-101-Sequencer, Delay/Hall auf Kern 1. `check.sh` ok. Last im Emulator:
   eine Note 44 %, mit Drive 58,5 % Spitze (Kern 0), Effekte 6,6 % (Kern 1). Am Gerät nicht gemessen.
 - **Stand Gerüst** (`varianten/gemeinsam/`, P14, ADR 0044): Plattform, shared und App-Rahmen aus fm1-synths (2a7b4fa),
@@ -169,7 +167,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### mksultra: Alpha Juno / MKS-50 „Ultra“ (Rust-Nachbau)
 
 - **In Arbeit:** frei (Solo-Firmware 0.1.0-alpha gebaut, sh101-Chat, 28.11.2026)
-- **Solo-Firmware** (`varianten/mksultra/`, ADR 0045, Y13): A = 1 Stimme mit vollem Filter (`firmware/MKSULTRA-0.1.3-alpha.fwsc`),
+- **Solo-Firmware** (`varianten/mksultra/`, ADR 0045, Y13): A = 1 Stimme mit vollem Filter (`firmware/MKSULTRA-0.1.4-alpha.fwsc`),
   B = 2 Stimmen mit VCF 2× (`MKU_B=1`, nur `build/`). Stimmen auf Kern 1, Master auf Kern 0 im Fließband. 6 Stimmen passen
   in keiner Fassung (A ~300 %, B ~220 % bei 140 %). Offen: Frage A/B an den Nutzer; Delay 0,5 s (Micro Ticks braucht
   1,17 s); 307 Presets fehlen (Gerüst zählt Werkssounds in einem Byte); Knacks beim Preset-Wechsel.
@@ -211,17 +209,17 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **jp6 Stand:** `bausteine/jp6/` bindet `engine/jp6.c`, `dist.c` und Co. ein (`engine/` unverändert), Adapter `jp6_bs.c`
   wie jx8p. Alle 79 Presets (5 eigene aus der Sicherung vorn, dann 74 Werks-Sounds) bitgleich mit dem Kern, Prüfsummen in
   `ref/`. Last auf dem PC ≈ 13 ns je Stimme und Sample (12 VCO 01 ≈ 23 ns). ADR 0048, Y16.
-- **JP-6 solo** (`varianten/jp6/`, Y16, ADR 0048): `firmware/JP6-0.1.4-alpha.fwsc`, Gerüst, FM-1_92 („JP01“), 4 Stimmen,
+- **JP-6 solo** (`varianten/jp6/`, Y16, ADR 0048): `firmware/JP6-0.1.5-alpha.fwsc`, Gerüst, FM-1_92 („JP01“), 4 Stimmen,
   ohne Distortion (`JP6_BS_DIST=0`), Delay ≤ 0,6 s, 5 eigene Presets vorn. Emulator ≤ 41 % (Kern 0). **Am Gerät ungeprüft.**
-- **In Arbeit:** sh101-Chat (Worktree heuristic-easley-bfab0d), seit 28.11.2026. **Stand:** `firmware/JXSH-0.1.4-alpha.fwsc`
+- **In Arbeit:** sh101-Chat (Worktree heuristic-easley-bfab0d), seit 28.11.2026. **Stand:** `firmware/JXSH-0.1.5-alpha.fwsc`
   (FM-1_99): Gerüst mit `GM_ENGINES` (abwärtskompatibel, SH-101/MKS Ultra/JP-6 bauen), Seiten PARTS/MIX/MIDI, ein SH-101,
   JX-Pool 4 auf Kern 1, Distortion global + Send je Part, eigene Presets vorn, Sequencer und LOOP des Gerüsts. Emulator:
   Kern 0 60 %, Kern 1 36 % (mit Distortion RAT), RAM 13,1 kB frei; JX und SH gleich laut (Gain-Staging), Sequencer der iOS-Apps (`GM_SEQ_IOS`), `check.sh` ok. Gerüst: Kern-1-Wettlauf um `fx_in` behoben (`fx_src`).
   ADR 0052, P16. Am Gerät ungeprüft.
-- **Pause (28.11.2026, Wunsch des Nutzers):** sh101-Chat hält an. Stand main 6cdc4b4: SH-101 0.1.6, JXSH 0.1.4, JP-6 0.1.4,
-  MKS Ultra 0.1.3 (Pakete = Build, check.sh mit dieser ELF): Grafik-Kopf (ADR 0055), iOS-Sequencer und Pegel-Trim (JXSH),
-  GLO-Ebene SH-Part, REC ohne Schritt behält die Folge, Info cmd 0x12 mit `APP_PKG`. **Nächster Schritt:** Abnahme durch
-  den Koordinator, dann Gerätetest des Nutzers; offen bleibt die 4-Stimmen-Frage bei MKS Ultra (ADR 0045).
+- **Stand 29.11.2026 (sh101-Chat):** Speicher je Firmware (ADR 0056, P18) in allen Gerüst-Firmwares, JX-8P, MKS-50 und
+  DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
+  (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
+  JX8P 0.2.9, MKS50 0.2.9, DK808 0.2.2 (= Build, check.sh). Am Gerät ungeprüft.
 - **Vorbild Bedienung:** die vorhandene Firmware MKS-50 + JX-8P aus fm1-synths (`combo/`, `MKSJX-*.fwsc`, Kennung FM-1_98):
   Parts, Seite PARTS, Raster nach fm1-synths ADR 0008. Hier: Parts spielen JX-8P oder SH-101 (Bausteine `jx8p`, `sh101`).
 - **Sequencer:** wie in den iOS-Apps des Nutzers (Dropbox `Programmieren/Musik/MKS50 App/JX8P/ios/Shared/UI/SequencerViews.swift`,

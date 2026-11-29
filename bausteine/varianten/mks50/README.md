@@ -22,7 +22,7 @@ Die fm1-synths-Fassung 0.2.4 hat ihn aus. Damit sich für die Nutzer nichts änd
 
 | | |
 |---|---|
-| Firmware | `firmware/MKS50-0.2.8-alpha.fwsc` (Kennung FM-1_95, `STORE_MAGIC` „MK50“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
+| Firmware | `firmware/MKS50-0.2.9-alpha.fwsc` (Kennung FM-1_95, `STORE_MAGIC` „MK50“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
 | Last (Emulator) | 0.2.6 (Pool 4, Delay ≤ 0,6 s), 6 gehaltene Noten auf Part A: Kern 0 höchstens 29 %, Kern 1 höchstens 8 %; keine verspäteten Blöcke. 0.2.5 mit Pool 6: höchstens 35 % |
 | Am Gerät | 0.2.5 nicht geprüft |
 

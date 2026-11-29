@@ -17,6 +17,13 @@ static void app_idle(void);
 static void jx_boot(void);
 #define APP_BOOT jx_boot
 #define CV_MAX (240u * 30u)                     /* the screen is drawn in bands of 30 lines (app/jx_ui.c): the pool keeps the rest for the effects */
+/* storage per firmware (FM1-Electro-one ADR 0056, store_dir.h): its own area with the journal (4 sectors) and blobs
+ * 0 (own sounds), 1 (performances), 3 (sequences), 4 (live loops); the platform opens it at boot and takes over the
+ * old data (blobs with this STORE_MAGIC, the newest journal record) */
+#define STORE_DIR 1
+#define STORE_BLOBS (1u | 1u << 1 | 1u << 3 | 1u << 4)
+#define STORE_JR_MAGIC 0x5453584Au                 /* JR_MAGIC (JXST) */
+#define STORE_JR_REC 512u
 #include "platform.c"
 #include "jx.h"
 #include "syn_fx.h"

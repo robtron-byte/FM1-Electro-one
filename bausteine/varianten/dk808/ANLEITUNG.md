@@ -28,7 +28,7 @@ Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-
 | REC | Live-Aufnahme an/aus (EDIT + REC: Pattern löschen; REC 1 s halten: löschen und neu aufnehmen) |
 | SELECT | Pattern-Platz A–D (wechselt am Ende des Patterns); GLO + SELECT: Instrument wählen, ohne es zu spielen |
 | ALGORITHM | Tempo (1 BPM pro Raste); GLO + ALGORITHM: Länge 1 oder 2 Takte; EDIT + ALGORITHM: Swing (50–75) |
-| PRESETS | Kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT); EDIT + PRESETS: Werksklang des Kits |
+| PRESETS | Kit (TR-808, ELECTRO, MIAMI, KRAFT); EDIT + PRESETS: Werksklang des Kits |
 | KNOB 1–4 | LEVEL und die drei Regler des gewählten Instruments |
 | FX | nächste Regler-Seite: Instrument, SENDS, DIST, DELAY, REVERB |
 | HOME | Übersicht: Plätze, Pegel und Sends |
@@ -113,7 +113,6 @@ Ein Regler startet am aktuellen Wert. Schnell gedreht macht er größere Schritt
 - **ELECTRO:** längere Bassdrum, knackige Snare, kurze Hats.
 - **MIAMI:** lange, tiefe Bassdrum, dunklere Snare.
 - **KRAFT:** kurze, klickige Bassdrum, hohe Snare.
-- **INIT KIT:** der Startpunkt für einen eigenen Klang: alle Instrumente gleich laut, alle Regler in der Mitte. Gedrehte Regler gelten, solange es gewählt ist, und SAVE speichert sie mit. Wer ein anderes Kit wählt und zurückkommt, findet es wieder neutral.
 
 Jedes Kit merkt sich, wie es zuletzt eingestellt war. **EDIT + PRESETS** holt den Werksklang des Kits zurück.
 
@@ -144,7 +143,6 @@ Ein unbenutzter Fill entsteht aus dem Groove (ein Lauf auf Snare oder Clap zum E
 | KNOB 3 | Kick behalten / neu |
 | weiße Taste 1 | Variation des Patterns |
 | weiße Taste 2 | neues Pattern im Stil |
-| weiße Taste 16 | leeres Pattern auf diesem Platz; in HOME: leerer Start (alle Plätze leer, INIT KIT) |
 
 Zur Bestätigung dieselbe Taste innerhalb von 3 s noch einmal drücken. Die Stile sind die von FM1-Electro; ihre Tom-Zeilen (tief, hoch) spielen hier mit.
 
@@ -196,6 +194,8 @@ Weitere Noten folgen der Drum-Map des DrumKern. Eine ankommende MIDI-Clock besti
 
 ## Speichern
 
+- **Speicher je Firmware:** Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen alles wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.
+- **MEMORY FULL** beim Einschalten: Alle Speicherbereiche sind belegt. **OCT −/+** wählt eine andere Firmware, deren Daten frei werden dürfen, **SAVE** zweimal gibt sie frei (sie startet danach leer). **HOME** startet ohne Speichern.
 - **SAVE:** alles speichern, nämlich die Plätze A–D mit allen Step-Werten, die Fills, das Kit mit seinen Einstellungen, Tempo, Effekte und Generator.
 - Von selbst wird 2 s nach einer Änderung gespeichert, aber nur, wenn gestoppt ist (das Schreiben setzt den Klang kurz aus). Vor dem Ausschalten also anhalten und kurz warten.
 - Stände der Fassung 0.1.0 werden nicht übernommen; 0.2.0 beginnt mit dem Grundgroove (ROTHER auf Platz A).

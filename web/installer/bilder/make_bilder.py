@@ -121,20 +121,6 @@ B["DK808"] = svg('<rect x="4" y="6" width="112" height="68" rx="6" fill="#262626
                  + k808
                  + '<text x="112" y="70" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#e9e5da">808</text>')
 
-# DRUM-808 + MONO-101 (DK101): links die 808 (Step-Tasten in den Farbgruppen), rechts der graue Mono-Synth mit Schiebern
-k101 = ""
-for i in range(8):
-    k101 += f'<rect x="{9 + i * 6.4:.1f}" y="50" width="5.2" height="10" rx="1" fill="{cols808[i // 2]}"/>'
-B["DK101"] = svg('<rect x="4" y="6" width="56" height="68" rx="6" fill="#262626"/>'
-                 + '<rect x="4" y="36" width="56" height="2" fill="#d9442b"/><rect x="4" y="38" width="56" height="1.5" fill="#ef8a2e"/>'
-                 + '<rect x="4" y="39.5" width="56" height="1.5" fill="#f2c230"/>'
-                 + ''.join(f'<circle cx="{12 + i * 8.6:.1f}" cy="{y}" r="3" fill="#e9e5da"/>' for y in (16, 27) for i in range(6))
-                 + k101
-                 + '<rect x="60" y="6" width="56" height="68" rx="6" fill="#9a9c9e"/>'
-                 + '<rect x="60" y="6" width="56" height="34" rx="6" fill="#55585c"/>'
-                 + sliders(68, 12, 6, 8, 22, cap="#f2f2f2")
-                 + keys(63, 44, 50, 25, 7))
-
 # allgemein: Klaviatur mit Fragezeichen-freiem Chip
 B["allgemein"] = svg('<rect x="4" y="6" width="112" height="68" rx="6" fill="#3a3d42"/>'
                      + '<rect x="40" y="13" width="40" height="22" rx="3" fill="#20252b" stroke="#8aa" stroke-width="1"/>'

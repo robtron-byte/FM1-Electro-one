@@ -141,6 +141,7 @@ static uint8_t gm_init_v[GM_NP];                /* INIT = Preset „default“ d
 /* ---- Werkssounds: Ron (vorn, Preset 1–6), Bank A, Bank B, MKS, emptyvessel (zusammen 213; das Gerüst zählt
  * Werkssounds in einem Byte, mehr passen nicht; die übrigen Bänke: offen, ADR 0045) */
 enum { CAT_RON, CAT_A, CAT_B, CAT_MKS, CAT_EV, GM_NCAT };
+#define GM_INIT_AFTER 1u                        /* INIT nach den eigenen Presets */
 static const char *const gm_cat_name[GM_NCAT] = {"RON", "BANK A", "BANK B", "MKS", "VESSEL"};
 static const char *const cat_dir[GM_NCAT] = {"Ron/", "Factory Bank A/", "Factory Bank B/", "Factory MKS/", "Factory emptyvessel/"};
 static uint16_t fac_idx[254];
@@ -258,6 +259,7 @@ static void kern_boot(void)
         if (!d[k] && !p[k]) default_idx = i;
     }
     bytes_of(default_idx >= 0 ? (unsigned)default_idx : 0u, gm_init_v);
+    gm_init_v[M_EnvDecayTime] = 100; gm_init_v[M_EnvReleaseTime] = 30;   /* INIT: D mittel, R kurz (Wunsch des Nutzers) */
     if (mksultra_baustein.state_size > sizeof mku) return;   /* (Seite SYSTEM meldet es) */
 #if MKSULTRA_DELAY_EXTERN
     if (mksultra_delay_bytes() > MKU_DELAY_BYTES) return;
@@ -368,8 +370,8 @@ static int kern_stage(unsigned stage, unsigned p)
     if (stage != ST_ENV_PIC) return 0;
     {   /* die Hüllkurve mit vier Zeiten und drei Pegeln */
         const uint8_t *v = up[p].v;
-        int32_t x0 = 10, x1 = x0 + 6 + v[M_EnvAttackTime] * 40 / 200, x2 = x1 + 6 + v[M_EnvBreakTime] * 40 / 200,
-                x3 = x2 + 6 + v[M_EnvDecayTime] * 40 / 200, x4 = x3 + 30, x5 = x4 + 6 + v[M_EnvReleaseTime] * 40 / 200;
+        int32_t x0 = 10, x1 = x0 + v[M_EnvAttackTime] * 46 / 200, x2 = x1 + v[M_EnvBreakTime] * 46 / 200,   /* Zeit 0: senkrecht */
+                x3 = x2 + v[M_EnvDecayTime] * 46 / 200, x4 = x3 + 30, x5 = x4 + v[M_EnvReleaseTime] * 46 / 200;
         int32_t yb = 140, h = 96, y1 = yb - h * v[M_EnvAttackLevel] / 200, y2 = yb - h * v[M_EnvBreakLevel] / 200,
                 y3 = yb - h * v[M_EnvSustainLevel] / 200;
         LN(x0, yb, x1, y1, T_SEL); LN(x1, y1, x2, y2, T_SEL); LN(x2, y2, x3, y3, T_SEL); LN(x3, y3, x4, y3, T_SEL);

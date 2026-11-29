@@ -410,12 +410,6 @@ static inline sh101_real env_tick(sh101_env_t *e, int gate, sh101_real a, sh101_
 }
 
 /* ---------------- Filter (Ladder, 4× überabgetastet) ---------------- */
-/* SH101_LADDER_2X=1: nur 2× (die erste Halbband-Stufe, zwei Ladder-Schritte), für die 808-Kombis (Last, ADR 0049);
- * Standard 0 = 4× wie die Vorlage, bitgleich. Abweichung gegen 4×: make -C bausteine/sh101 test (test_2x). */
-#ifndef SH101_LADDER_2X
-#define SH101_LADDER_2X 0
-#endif
-#define LADDER_OS (SH101_LADDER_2X ? 2 : 4)
 
 static void ladder_make(sh101_ladder_t *l)
 {
@@ -428,7 +422,7 @@ static void ladder_make(sh101_ladder_t *l)
 static void ladder_rate(sh101_ladder_t *l, float rate)
 {
     l->sr = rate;
-    l->limit = (rate * 1.5f + 1000) / LADDER_OS;
+    l->limit = (rate * 1.5f + 1000) / 4;
     l->s0 = l->s1 = l->s2 = l->s3 = l->u_prev = 0;
     sm_rate(&l->note_s, rate);
     hb_reset(&l->up1); hb_reset(&l->up2); hb_reset(&l->down1); hb_reset(&l->down2);
@@ -469,7 +463,7 @@ static inline float ladder_process(sh101_ladder_t *l, float x, float cutoff_mod,
 {
     l->fm_smoothed = fm == 0 ? 0 : (l->fm_smoothed + fm * 3) * 0.25f;
     float note = sm_tick(&l->note_s, pitch - 12);
-    float fc = A_EXP2(12.425205f * (cutoff_mod + 0.15f)) / LADDER_OS;
+    float fc = A_EXP2(12.425205f * (cutoff_mod + 0.15f)) / 4;
     fc *= A_EXP2(4 * l->fm_smoothed + s->keyboard_s * (note - 36) / 12);
     float ratio = fc / l->limit;
     float comp = 0.21f;
@@ -485,16 +479,6 @@ static inline float ladder_process(sh101_ladder_t *l, float x, float cutoff_mod,
     float gain = res * 0.05525f + 0.03575f;
     if (s->volume_correction) gain *= sh_absf(res - 0.5f) * -1.5f + 1.75f;
 
-#if SH101_LADDER_2X
-    {
-        float e, o;
-        hb_up4(&l->up1, x, &e, &o);
-        float first = (e * 0.25f + e * 0.25f * ((om4 - om4 * res) * 0.37f - 0.37f) * comp) * gain;
-        float y0 = ladder_step(l, first, g, k, s->filter12);
-        float y1 = ladder_step(l, o * 0.25f * gain, g, k, s->filter12);
-        return hb_down4(&l->down2, y0, y1);
-    }
-#endif
     float e, o, a, b, c, d;
     hb_up4(&l->up1, x, &e, &o);
     hb_up8(&l->up2, e, &a, &b);

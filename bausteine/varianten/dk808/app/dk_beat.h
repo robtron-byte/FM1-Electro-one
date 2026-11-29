@@ -16,18 +16,12 @@
 /* Teile in der Reihenfolge der schwarzen Tasten von BEAT (ZAP und PULSE von FM1-Electro: Laser Gun und Claves), dann
  * die übrigen fünf (GLO + SELECT) */
 /* (Mid Tom und Mid Conga gestrichen, Wunsch des Nutzers 28.11.: es bleiben je zwei, Low und High) */
-#if defined(DB_COMBO) && DB_COMBO               /* Kombis (ADR 0049): BD SD RS CP CB CY OH CH, LT/HT = die zehn schwarzen Tasten */
-enum { P_BD, P_SD, P_RS, P_CP, P_CB, P_CY, P_OH, P_CH, P_LT, P_HT, DB_PARTS };
-enum { P_LG = 255, P_CL = 255, P_MA = 255, P_LC = 255, P_HC = 255 };   /* (nicht dabei) */
-#else
 enum { P_BD, P_SD, P_RS, P_CP, P_CB, P_CY, P_OH, P_CH, P_LG, P_CL, P_LT, P_HT, P_LC, P_HC, P_MA, DB_PARTS };
-#endif
 enum {
     DB_KEYPARTS = 10,       /* schwarze Tasten 1–10; die 11. ist die Akzent-Zeile */
     DB_STEPS = 32,
     DB_PATTERNS = 4,        /* Plätze A–D */
-    DB_KITS = 5,            /* TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT (neutral, Wunsch des Nutzers 29.11.) */
-    DB_KIT_MEM = 4,         /* (gemerkt werden die vier ersten: INIT bleibt neutral; Speicherformat wie 0.2.0) */
+    DB_KITS = 4,
     DB_STYLES = 16,
     DB_NAME = 10,
     DB_KNOBS = 4,           /* je Teil: LEVEL und die drei Regler des DrumKern */
@@ -70,8 +64,7 @@ enum db_command {
     DB_FILL_TOGGLE, DB_FILL_ACCENT, DB_FILL_ROLL,   /* a = Teil, b = Step 0..15 */
     DB_CHAIN_SET,   /* b = Glieder 0..4, value = Plätze je 2 Bit */
     DB_AREA_MUTE,   /* b = an */
-    DB_REPEAT,      /* Punch-in REPEAT: b = an, c = Step des Takts 0..15 */
-    DB_BLANK        /* leerer Start: alle Plätze leer, keine Kette, INIT KIT */
+    DB_REPEAT       /* Punch-in REPEAT: b = an, c = Step des Takts 0..15 */
 };
 
 typedef struct { uint8_t type, a, b, c; int16_t value; } db_cmd_t;
@@ -80,7 +73,7 @@ enum { DB_QUEUE = 64 };
 typedef struct {
     db_pattern_t pattern[DB_PATTERNS];
     db_sound_t sound;                       /* ein Kit für alle Plätze (wie BEAT seit 12.11.) */
-    db_sound_t kit_mem[DB_KIT_MEM];         /* jedes Kit, wie zuletzt eingestellt (N1) */
+    db_sound_t kit_mem[DB_KITS];            /* jedes Kit, wie zuletzt eingestellt (N1) */
     uint8_t kit_mem_used, kit_index, level_value, fill_auto;
     uint32_t cond[DB_PATTERNS][3][DB_PARTS];
     uint32_t prob[DB_PATTERNS][4][DB_PARTS];
