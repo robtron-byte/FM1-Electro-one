@@ -1322,7 +1322,7 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
             int bit = 1 << (ui->area - 1u), step = !(e->option[EL_OPT_REC_STEP] & bit);
             el_post(e, EL_CMD_OPTION, EL_OPT_REC_STEP, (int16_t)(step ? e->option[EL_OPT_REC_STEP] | bit : e->option[EL_OPT_REC_STEP] & ~bit));
             el_post3(e, EL_CMD_RECORD_AREA, ui->area, 0, 0, 0);   /* a running take ends */
-            notice(ui, step ? "REC MODE: SH-101 STEP" : "REC MODE: LIVE");
+            notice(ui, step ? "REC MODE: MONO STEP" : "REC MODE: LIVE");
             keep_later(ui);
         } else notice(ui, "BEAT RECORDS LIVE");
         pressed &= ~BIT(BTN_REC);

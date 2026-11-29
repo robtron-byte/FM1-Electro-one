@@ -18,7 +18,7 @@ enum { P_LEVEL, P_TUNE, P_DECAY, P_TONE, P_SNAPPY, P_SOUND, P_PAN, P_REV, P_DLY 
 /* ---- parameters ------------------------------------------------------------ */
 
 static const char *const rim_names[] = {"RIM", "CLAVE"};
-static const char *const sd_names[] = {"LATE", "EARLY"}, *const engine_names[] = {"TR-808", "PO-12"};
+static const char *const sd_names[] = {"LATE", "EARLY"}, *const engine_names[] = {"808", "POCKET"};
 static const char *const key_names[] = {"OFF", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
 static const char *const follow_names[] = {"OFF", "BASS"};
 static const char *const clap_names[] = {"CLAP", "MARAC"}, *const choke_names[] = {"OFF", "CH>OH", "BOTH"};

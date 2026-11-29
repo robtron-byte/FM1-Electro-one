@@ -157,7 +157,7 @@ int main(int argc, char **argv)
         memcpy(v, syn_sound_values((unsigned)chord_sound), sizeof v);
         v[JX_KEY_MODE] = 1; v[JX_CHORD] = 6;   /* CHORD, MAJ */
         syn_load(&sp, SYN_MKS, v);
-        slot = syn_chord_memory(&sp) == 7u && !strcmp(syn_engine_names[SYN_MKS], "JX-8P");
+        slot = syn_chord_memory(&sp) == 7u && !strcmp(syn_engine_names[SYN_MKS], "POLY-8P");
     }
     printf("jx8p slot: engine 0 is the JX-8P, chord memory %s\n", slot ? "ok" : "FAIL");
 

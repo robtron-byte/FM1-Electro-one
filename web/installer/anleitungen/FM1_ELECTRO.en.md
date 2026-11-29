@@ -1,6 +1,6 @@
 # FM1-Electro
 
-FM1-Electro turns the M-VAVE FM-1 into an electro groovebox with four areas that run together at one tempo: **BEAT** (808 drums with ten instruments and five kits: TR-808, ELECTRO, MIAMI, KRAFT, PO-12), **RHYTHM** (3 voices), **STRINGS** (3 voices, chords) and **BASS** (1 voice, mono). The synth areas play sounds of the JX-8P or JP-6 engine. Each area has four pattern slots A–D. Version: 0.5.6-alpha.
+FM1-Electro turns the M-VAVE FM-1 into an electro groovebox with four areas that run together at one tempo: **BEAT** (808 drums with ten instruments and five kits: 808, ELECTRO, MIAMI, KRAFT, POCKET), **RHYTHM** (3 voices), **STRINGS** (3 voices, chords) and **BASS** (1 voice, mono). The synth areas play sounds of the POLY-8P engine (sound after a polyphonic synthesizer from 1985) or the JUPI-6 engine (sound after a polyphonic synthesizer from 1983). Each area has four pattern slots A–D plus a live loop. Version: 0.5.7-alpha.
 
 ## Controls at a glance
 
@@ -45,7 +45,7 @@ Basic rules:
 | `FX` | `CHORUS` | `DELAY` | `REVERB` | `VOLUME` |
 | `ARP` | `MODE` | `RATE` | `OCTAVES` | `GATE` |
 
-The pages `FILTER` to `ARP` apply to RHYTHM, STRINGS and BASS; the area button steps through them. A JP-6 sound shows its own controls on the same pages (names in the display).
+The pages `FILTER` to `ARP` apply to RHYTHM, STRINGS and BASS; the area button steps through them. A JUPI-6 sound shows its own controls on the same pages (names in the display).
 
 **Synth editor:** tap EDIT (or EDIT + area button). SELECT picks the section (`DC1 DC2 MIX VCF VCA EN1 EN2 LFO KEY FX`), ALGORITHM the page, KNOB 1–4 the controls, PRESETS the sound; the keys keep playing. Tap EDIT or press the area button: back.
 
@@ -53,8 +53,8 @@ The pages `FILTER` to `ARP` apply to RHYTHM, STRINGS and BASS; the area button s
 
 ## Sounds and presets
 
-- PRESETS steps through the area's sounds: your own ones on the far left (`U01 …`), then the factory sounds (JX-8P, JP-6, `INIT RHY` / `INIT STR` / `INIT BASS`).
-- GLO + PRESETS: your own sounds only. EDIT + PRESETS: jump to the other engine (JX-8P / JP-6).
+- PRESETS steps through the area's sounds: your own ones on the far left (`U01 …`), then the factory sounds (POLY-8P, JUPI-6, `INIT RHY` / `INIT STR` / `INIT BASS`).
+- GLO + PRESETS: your own sounds only. EDIT + PRESETS: jump to the other engine (POLY-8P / JUPI-6). JUPI-6 sounds no longer have their own distortion; distortion comes from the distortion send.
 - RHYTHM, STRINGS and BASS keep a sound per slot A–D. BEAT has one kit for all slots; EDIT + PRESETS in BEAT restores the kit's factory sound.
 
 Saving your own sound (32 slots):
@@ -78,17 +78,21 @@ Saving your own sound (32 slots):
 
 **STEP mode (SEQ):** white keys switch steps, EDIT + white = accent, GLO + white = tie, OCT −/+ = steps 1–16 / 17–32, GLO + SELECT picks the step. KNOB 1 note, KNOB 2 octave, KNOB 3 chord (STRINGS) or accent, KNOB 4 inversion (STRINGS) or tie.
 
-**Live recording** (default): press REC; the groove must be running (PLAY). Played notes land on the nearest step and recording goes on (overdub). REC again: done.
+**Live recording** (default, area in `LIVE` mode): every synth area has a loop that runs in time with the drums.
 
-- Empty STRINGS or BASS pattern: the take starts with the first key (its bar becomes bar 1). STRINGS snaps to 8ths, BASS to 16ths; each note lasts as long as it is held. At the end the pattern is cut to whole bars (1, 2, 4, 8). If the take runs longer, the grid gets coarser: STRINGS up to 8 bars, BASS up to 4.
-- In STRINGS, keys played together are stored as a chord (while `SINGLE NOTES` is selected).
-- Hold REC for one second: clear the pattern and record anew. EDIT + REC: clear only.
+- REC: recording starts at once (a stopped groove starts). REC twice quickly: a one-bar count-in.
+- Empty loop: the first take sets the length. REC ends it, rounded to whole bars (up to 16); bar 1 is the bar in which REC came.
+- Then the loop runs, and every further take is added (overdub). REC keeps it, PLAY drops the running pass (the groove runs on).
+- Always quantized to 16ths; each note lasts as long as it was held.
+- Length: GLO + ALGORITHM while the area has a loop (`LOOP LENGTH`). Longer repeats the content, shorter keeps the start; with EDIT held too, the new part stays empty or the end is kept.
+- Hold REC for one second: clear the loop and record anew. EDIT + REC: clear the loop (without a loop: the pattern).
+- While recording the display shows `COUNT-IN`, `LOOP REC` with the bar, or `LOOP OVERDUB` with bar/length, big.
 
-**SH-101 step recording:** GLO + REC switches the area between `LIVE` and `SH-101 STEP`. Then REC; each key writes the next step (up to 32). A key pressed while the previous one is still held = legato; the last (highest) key = rest; GLO + key = previous note one step longer. REC: done.
+**Step recording as on a mono synth from 1982:** GLO + REC switches the area between `LIVE` and `MONO STEP`. Then REC; each key writes the next step (up to 32). A key pressed while the previous one is still held = legato; the last (highest) key = rest; GLO + key = previous note one step longer. REC: done.
 
 **TRANSPOSE:** GLO + SEQ, then a key shifts the area (C4 = 0), EDIT + key shifts RHYTHM, STRINGS and BASS together (never the drums). The value is shown top right (e.g. `T+3`) and is saved. GLO + SEQ again: the keys play again.
 
-**Pattern length:** GLO + ALGORITHM, in whole bars (BEAT 1–2 bars; STRINGS and BASS 1, 2, 4, 8). Single steps only in STEP mode. EDIT + ALGORITHM: step length in STRINGS, note length in RHYTHM and BASS.
+**Pattern length:** GLO + ALGORITHM, in whole bars (BEAT 1–2 bars; STRINGS and BASS 1, 2, 4, 8). If the area has a live loop, it changes the loop's length. Single steps only in STEP mode. EDIT + ALGORITHM: step length in STRINGS, note length in RHYTHM and BASS.
 
 **Slots and chains:** SELECT changes slot A–D (BEAT at the end of its pattern, the synths at the next bar). In HOME: white keys 1–4 BEAT A–D, 5–8 RHYTHM, 9–12 STRINGS, 13–16 BASS. Hold a slot and press others of the same bank to build a chain (up to 4, e.g. `A>B>B`); an empty slot gets a copy. A single press on a slot ends the chain.
 
@@ -98,7 +102,7 @@ Saving your own sound (32 slots):
 
 ## Saving
 
-- SAVE stores everything: all slots, sounds, kit, chains, settings (`SAVED`).
+- SAVE stores everything: all slots, live loops, sounds, kit, chains, settings (`SAVED`).
 - Grooves made by the generator are kept automatically shortly afterwards, once the groove has stopped.
 - Changed OPTIONS are saved when you close the menu; while the groove plays, at STOP.
 - When the web installer asks for an update, FM1-Electro saves everything first (`SAVING BEFORE UPDATE`).
@@ -106,7 +110,7 @@ Saving your own sound (32 slots):
 ## Effects
 
 - **Reverb and delay:** in HOME, PRESETS sets the reverb return, GLO + PRESETS the delay return; GLO + KNOB 1–4 shapes them. Each synth sound has its own sends (page `FX`), each drum instrument Rev and Dly.
-- **Distortion:** HOME, hold EDIT: KNOB 1–4 send per area, PRESETS type (OFF OD DIST RAT TUBE), ALGORITHM drive, SELECT tone. With OFF the sends are locked.
+- **Distortion:** HOME, hold EDIT: KNOB 1–4 send per area, PRESETS type (OFF, TUBE, OD, DIST, RAT; a new set starts with TUBE), ALGORITHM drive, SELECT tone. With OFF the sends are locked.
 - **Live effects (punch-ins)** in HOME, while held: black keys 5–11 = STUTTER, REVERB THROW, TAPE STOP, REPEAT, DELAY, BITCRUSH, PHASER (can be combined). Meanwhile white keys 1–6 set note value or strength; for REPEAT a white key 1–16 picks the step.
 - **Master:** compressor and master FX in OPTIONS; COMP RATIO fully right = `CLUB`.
 
@@ -114,3 +118,4 @@ Saving your own sound (32 slots):
 
 - **Rescue:** holding OCT − while switching on starts only the update mode (no sound); the web installer still works then.
 - Updates through the web installer keep grooves and own sounds; the M-Flasher very likely erases them.
+- From 0.5.7 the web installer shows the installed version after connecting. FM1-Electro writes only to its own memory area; the other firmwares' data stay untouched.

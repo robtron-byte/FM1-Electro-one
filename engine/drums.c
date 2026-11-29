@@ -14,7 +14,7 @@
 #endif
 
 const char *const dr_part_names[DR_PARTS] = {"BD", "SD", "RS", "CP", "CB", "CY", "OH", "CH", "ZP", "PU"};
-const char *const dr_kit_names[DR_KITS] = {"TR-808", "ELECTRO", "MIAMI", "KRAFT", "PO-12"};
+const char *const dr_kit_names[DR_KITS] = {"808", "ELECTRO", "MIAMI", "KRAFT", "POCKET"};   /* neutral names (29.11.) */
 
 enum { DR_NORMAL_VELOCITY_Q7 = 84, DR_ROLL_SCALE_Q7 = 96 };
 #define DR_NORMAL (DR_NORMAL_VELOCITY_Q7 / 127.0f)

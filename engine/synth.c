@@ -26,7 +26,7 @@
 #define A_PARAM_VALUE_NAME jx8p_param_value_name
 #define A_KEY_MODE JX_KEY_MODE
 #define A_CHORD JX_CHORD
-const char *const syn_engine_names[SYN_ENGINES] = {"JX-8P", "JP-6"};
+const char *const syn_engine_names[SYN_ENGINES] = {"POLY-8P", "JUPI-6"};   /* neutral names on the display (the user's wish 29.11.) */
 #else
 #define A_PRESETS mks_presets
 #define A_PRESET_COUNT mks_preset_count
@@ -42,7 +42,7 @@ const char *const syn_engine_names[SYN_ENGINES] = {"JX-8P", "JP-6"};
 #define A_PARAM_VALUE_NAME mks_param_value_name
 #define A_KEY_MODE MP_KEY_MODE
 #define A_CHORD MP_CHORD
-const char *const syn_engine_names[SYN_ENGINES] = {"MKS-50", "JP-6"};
+const char *const syn_engine_names[SYN_ENGINES] = {"ALPHA-50", "JUPI-6"};
 #endif
 
 unsigned syn_sound_count(void) { return A_PRESET_COUNT + jp6_preset_count + syn_extra_count; }

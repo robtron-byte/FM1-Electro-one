@@ -185,13 +185,13 @@ kbd.bass { background: var(--bass); border-color: var(--bass); color: #fff; }
   <p class="intro">Jeder Bereich hat eine Taste, eigene Klänge und einen eigenen Sequencer. Alle laufen zusammen im selben Tempo.</p>
   <div class="areas">
     <div class="area" style="border-color: var(--beat)"><div class="name">BEAT</div><div class="key"><kbd class="beat">FX</kbd></div>
-      <p>808-Drums mit 12 Instrumenten und 5 Kits, Akzent, Rolls und Swing.</p></div>
+      <p>808-Drums mit 10 Instrumenten und 5 Kits, Akzent, Rolls und Swing.</p></div>
     <div class="area" style="border-color: var(--rhythm)"><div class="name">RHYTHM</div><div class="key"><kbd class="rhythm">SEL</kbd></div>
-      <p>Stabs, Zaps, Bleeps und Sequenzen. MKS-50 oder JP-6, drei Stimmen.</p></div>
+      <p>Stabs, Zaps, Bleeps und Sequenzen. POLY-8P oder JUPI-6, drei Stimmen, Live-Schleife.</p></div>
     <div class="area" style="border-color: var(--strings)"><div class="name">STRINGS</div><div class="key"><kbd class="strings">ENV</kbd></div>
-      <p>Flächen und Akkorde, Schritte bis acht Takte lang. Live-Aufnahme in Achteln. Vier Stimmen.</p></div>
+      <p>Flächen und Akkorde, Schritte bis acht Takte lang. Live-Schleife bis 16 Takte. Drei Stimmen.</p></div>
     <div class="area" style="border-color: var(--bass)"><div class="name">BASS</div><div class="key"><kbd class="bass">LFO</kbd></div>
-      <p>Robo, Acid, Sub. Mono mit Glide.</p></div>
+      <p>Robo, Acid, Sub. Mono mit Glide, Live-Schleife.</p></div>
   </div>
 
   <div class="eyebrow">Die Logik der Regler</div>
@@ -218,14 +218,14 @@ kbd.bass { background: var(--bass); border-color: var(--bass); color: #fff; }
       <tr><td class="what">Bereich stumm</td><td class="how"><kbd>Glo</kbd><span class="plus">+</span>Bereichstaste</td></tr>
       <tr><td class="what">Synth-Editor</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span>Bereichstaste</td></tr>
       <tr><td class="what">Arpeggiator an / aus</td><td class="how"><kbd>Arp</kbd> antippen</td></tr>
-      <tr><td class="what">Pattern löschen</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span><kbd>Rec</kbd></td></tr>
+      <tr><td class="what">Schleife (sonst Pattern) löschen</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span><kbd>Rec</kbd></td></tr>
       <tr><td class="what">Löschen + neu aufnehmen</td><td class="how"><kbd>Rec</kbd> 1 s halten</td></tr>
       <tr><td class="what">Alles speichern</td><td class="how"><kbd>Save</kbd></td></tr>
     </table>
     <table class="moves">
-      <tr><td class="what">Pattern-Länge</td><td class="how"><kbd>Glo</kbd><span class="plus">+</span><kbd>Algorithm</kbd></td></tr>
+      <tr><td class="what">Länge (Schleife / Pattern)</td><td class="how"><kbd>Glo</kbd><span class="plus">+</span><kbd>Algorithm</kbd></td></tr>
       <tr><td class="what">Swing · Notenlänge</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span><kbd>Algorithm</kbd></td></tr>
-      <tr><td class="what">Andere Engine (MKS / JP)</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span><kbd>Presets</kbd></td></tr>
+      <tr><td class="what">Andere Engine (POLY / JUPI)</td><td class="how"><kbd>Edit</kbd><span class="plus">+</span><kbd>Presets</kbd></td></tr>
       <tr><td class="what">Verzerrung</td><td class="how"><kbd>Home</kbd>, dann <kbd>Edit</kbd> halten</td></tr>
       <tr><td class="what">Optionen</td><td class="how"><kbd>Home</kbd> halten<span class="plus">+</span><kbd>Save</kbd></td></tr>
     </table>
@@ -325,17 +325,19 @@ kbd.bass { background: var(--bass); border-color: var(--bass); color: #fff; }
         <div class="row"><span><kbd>Knob 1–4</kbd></span><span>Note, Oktave, Akkord</span></div>
         <div class="row"><span><kbd>Glo</kbd> + <kbd>Select</kbd></span><span>Step wählen</span></div></div>
     </div>
-    <div class="card" style="margin-top: 4mm"><h3>Aufnehmen · <kbd>Glo</kbd> + <kbd>Rec</kbd> wählt LIVE oder SH-101</h3>
+    <div class="card" style="margin-top: 4mm"><h3>Aufnehmen · <kbd>Glo</kbd> + <kbd>Rec</kbd> wählt LIVE oder MONO STEP</h3>
       <div class="cols2" style="gap: 6mm">
-        <div><div class="row"><span>LIVE: <kbd>Play</kbd>, <kbd>Rec</kbd>, spielen</span><span>Overdub</span></div>
-          <div class="row"><span>SH-101: <kbd>Rec</kbd></span><span>neue Sequenz</span></div>
+        <div><div class="row"><span>LIVE: <kbd>Rec</kbd> · 2× <kbd>Rec</kbd></span><span>sofort · 1 Takt Einzählen</span></div>
+          <div class="row"><span>LIVE: <kbd>Rec</kbd> · <kbd>Play</kbd></span><span>übernehmen · Durchgang verwerfen</span></div>
+          <div class="row"><span>erste Aufnahme</span><span>Länge in ganzen Takten</span></div>
+          <div class="row"><span>MONO STEP: <kbd>Rec</kbd></span><span>neue Sequenz</span></div>
           <div class="row"><span>Taste</span><span>nächster Schritt</span></div>
           <div class="row"><span>vorige Taste noch gehalten</span><span>Legato</span></div></div>
         <div><div class="row"><span>letzte Taste</span><span>Pause</span></div>
           <div class="row"><span><kbd>Glo</kbd> + Taste</span><span>Note länger</span></div>
           <div class="row"><span><kbd>Rec</kbd></span><span>fertig</span></div></div>
       </div></div>
-    <p class="muted" style="font-size: 7.8pt; margin-top: 3mm">Akkorde: m7 · SUS2 · MIN · 5+8 · SUS4 · 7TH · MAJ · m7b5 · Transpose: die Tasten verschieben die laufende Sequenz, C4 = 0; Edit + Taste verschiebt Rhythm, Strings und Bass zusammen (nie die Drums). Der Wert bleibt und wird gespeichert (oben rechts T+n). INIT RHY+ / STR+ / BASS+: passende Startsounds gleich nach den eigenen Sounds.</p>
+    <p class="muted" style="font-size: 7.8pt; margin-top: 3mm">Akkorde: m7 · SUS2 · MIN · 5+8 · SUS4 · 7TH · MAJ · m7b5 · Transpose: die Tasten verschieben die laufende Sequenz, C4 = 0; Edit + Taste verschiebt Rhythm, Strings und Bass zusammen (nie die Drums). Der Wert bleibt und wird gespeichert (oben rechts T+n). Live-Schleife: taktgleich mit den Drums, Overdub auf Sechzehntel, Noten so lang wie gehalten, bis 16 Takte. Verzerrung: Typ mit <kbd>Presets</kbd>, TUBE zuerst; JUPI-6-Sounds haben keine eigene Verzerrung mehr. Stand 0.5.7-alpha.</p>
   </section>
 
   <div class="cols2">
