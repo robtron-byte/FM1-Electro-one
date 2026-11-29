@@ -135,7 +135,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### dk808: TR-808 (DrumKern)
 
 - **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: Kombi 808 + 101 + JX (`varianten/dkjxsh`,
-  ADR 0049, P15)
+  ADR 0049, P15). Gemessen: passt nicht unter 70 % (JX 2 Stimmen: Kern 0 81 %, Kern 1 82 %); wartet auf Entscheidung.
 - **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.1-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“).
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %
@@ -230,7 +230,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **Stand 29.11.2026 (sh101-Chat):** Speicher je Firmware (ADR 0056, P18) in allen Gerüst-Firmwares, JX-8P, MKS-50 und
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
-  JX8P 0.2.9, MKS50 0.2.9, DK808 0.2.2 (= Build, check.sh). DK101 noch ohne eigenen Speicherbereich (jx8p-Chat). Am Gerät ungeprüft.
+  JX8P 0.2.9, MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
 - **Vorbild Bedienung:** die vorhandene Firmware MKS-50 + JX-8P aus fm1-synths (`combo/`, `MKSJX-*.fwsc`, Kennung FM-1_98):
   Parts, Seite PARTS, Raster nach fm1-synths ADR 0008. Hier: Parts spielen JX-8P oder SH-101 (Bausteine `jx8p`, `sh101`).
 - **Sequencer:** wie in den iOS-Apps des Nutzers (Dropbox `Programmieren/Musik/MKS50 App/JX8P/ios/Shared/UI/SequencerViews.swift`,

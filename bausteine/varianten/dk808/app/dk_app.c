@@ -13,7 +13,15 @@
 #ifndef DK_WITH_SH
 #define DK_WITH_SH 0                            /* 1: Kombi 808 + 101 (varianten/dk101, ADR 0049): Part 1 = SH-101 */
 #endif
-#define GM_PARTS (DK_WITH_SH ? 2u : 1u)
+#ifndef DK_WITH_JX
+#define DK_WITH_JX 0                            /* 1: Kombi 808 + 101 + JX (varianten/dkjxsh, ADR 0049): JX-8P-Pool auf Kern 1 */
+#endif
+#if DK_WITH_JX                                  /* (808 + 101 + JX: der Pool ist voll, die Puffer der Live-Schleife liegen im RAM) */
+#define LV_STORE_ATTR __attribute__((aligned(4)))
+#define LV_RT_ATTR __attribute__((aligned(4)))
+#define SD_ATTR __attribute__((aligned(4)))      /* (auch die Verzeichnistabelle, ADR 0056) */
+#endif
+#define GM_PARTS (DK_WITH_JX ? 3u : DK_WITH_SH ? 2u : 1u)
 #define GM_NAMEMAX 10u
 #define GM_SOUND_VER 1u
 #define GM_JR_MAGIC 0x54534B44u                 /* "DKST" (das Journal des Gerüsts bleibt hier ungenutzt) */
@@ -78,11 +86,24 @@ static DSPF void sh_set(unsigned i, uint8_t v)  /* (wie jxsh_app.c) */
     sh101_set(&sh, sh_id[i], (float)v / (float)prm_sh[i].max);
 }
 #endif
+#if DK_WITH_JX
+#include "jx.h"
+#ifndef JX_POOL
+#define JX_POOL 3
+#endif
+#define DK_TRIM_JX 4.2f                         /* wie JXSH */
+static jx_t synth __attribute__((aligned(16)));   /* (im RAM: der Pool ist voll) */
+static float jx_l[GM_BLOCK], jx_r[GM_BLOCK];
+#endif
 static void kern_boot(void)
 {
     gm_dist_init();
 #if DK_WITH_SH
     sh101_init(&sh, 44100.0);
+#endif
+#if DK_WITH_JX
+    jx_init(&synth, JX_POOL, 20261129u);
+    synth.cores = 1;                            /* (der ganze Pool auf Kern 1) */
 #endif
 }   /* (der Klang: db_init/db_restore in app_main, vor dem Audio) */
 #if DK_WITH_SH
@@ -137,15 +158,29 @@ static DSPF void dk_last_pattern(void)
 #endif
     uint32_t ph = dk_blk / DK_PH, k = dk_blk % DK_PH, hit = 0;
     if (dk_blk == 100u) {
-        syn_fx_set(FX_DLY_LEVEL, 100); syn_fx_set(FX_REV_LEVEL, 100); fx_on = 1;
-        part_send[0][0] = part_send[0][1] = 0.5f;
-        db_engA.dist = db_engB.dist = 0.3f;
+#ifndef DK_LAST_FX
+#define DK_LAST_FX 1                            /* Messung: Delay und Hall an */
+#endif
+#ifndef DK_LAST_DIST
+#define DK_LAST_DIST 1                          /* Messung: Distortion-Send an */
+#endif
+        if (DK_LAST_FX) { syn_fx_set(FX_DLY_LEVEL, 100); syn_fx_set(FX_REV_LEVEL, 100); fx_on = 1; part_send[0][0] = part_send[0][1] = 0.5f; }
+        if (DK_LAST_DIST) db_engA.dist = db_engB.dist = 0.3f;
 #if DK_WITH_SH
         {   /* SH-101 im schwersten Fall (wie JXSH_LAST: SQUELCH mit Drive, hohe Resonanz), Note gehalten */
             sh101_set(&sh, SH101_FILTER_CUTOFF, 0.15f); sh101_set(&sh, SH101_FILTER_RESONANCE, 0.95f);
             sh101_set(&sh, SH101_FILTER_ENVELOPE_VALUE, 0.85f); sh101_set(&sh, SH101_DISTORTION_AMOUNT, 0.4f);
             sh101_set(&sh, SH101_SUB_OSC_VOLUME, 0.3f); sh101_set(&sh, SH101_VCA_MODE, 0.0f);
             sh101_note_on(&sh, 36, 0.8f);
+        }
+#endif
+#if DK_WITH_JX
+        {   /* JX im schwersten Fall (wie JXSH_LAST): ein PAD-Ton, Chorus voll, Sends offen, so viele Noten wie Stimmen */
+            unsigned i = 0;
+            while (i + 1u < jx_preset_count && jx_presets[i].cat != 9u) i++;
+            jx_part_load(&synth, 0, jx_presets[i].v);
+            jx_part_set(&synth, 0, JP_CHORUS, jx_param_max(JP_CHORUS));
+            for (int k = 0; k < JX_POOL; k++) jx_note_on(&synth, 0, 60 + 4 * k, 0.8f, 0);
         }
 #endif
 #ifndef DK_LAST_PUNCH
@@ -236,6 +271,17 @@ static DSPF void dk_k1(float *wl, float *wr)
             dist_k1[i] *= lv;
         }
     }
+#if DK_WITH_JX
+    for (unsigned i = 0; i < GM_BLOCK; i++) jx_l[i] = jx_r[i] = 0;
+    jx_render(&synth, jx_l, jx_r, bpm_now);
+    {
+        float lv = part_level[2] * DK_TRIM_JX;
+        for (unsigned i = 0; i < GM_BLOCK; i++) {
+            wl[i] += jx_l[i] * lv; wr[i] += jx_r[i] * lv;
+            k1_snd[0][i] += synth.send_sum[0][i] * lv; k1_snd[1][i] += synth.send_sum[1][i] * lv;
+        }
+    }
+#endif
 #if defined(DK_LAST) && DK_LAST
     {
         uint32_t t = FM1_C1_T4 - dk_t1, ph = dk_blk / DK_PH;
