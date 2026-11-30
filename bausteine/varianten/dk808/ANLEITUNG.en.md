@@ -18,7 +18,7 @@ It adds:
 - the **punch-in effects** of FM1-Electro
 - distortion as a send (TUBE, OD, DIST, RAT), delay and reverb
 
-Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.3-alpha.
+Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.4-alpha.
 
 ## Controls at a glance
 

@@ -7,7 +7,7 @@ This firmware turns the M-VAVE FM-1 into a small groovebox with two areas at the
 - **BEAT** (button FX): the drum computer of DRUM-808 with **10 instruments**: bass drum, snare, rim shot, hand clap, cowbell, cymbal, open and closed hat, low and high tom.
 - **BASS** (button LFO): the mono synth MONO-101 with a step sequencer as on the original, and an arpeggiator.
 
-Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare, rim shot and clap, core 1 the other drums and the effects. Version 0.1.1-alpha.
+Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare, rim shot and clap, core 1 the other drums and the effects. Version 0.1.2-alpha.
 
 The punch-in effects of DRUM-808 are not available here: together with the mono synth there is not enough processing time for them.
 

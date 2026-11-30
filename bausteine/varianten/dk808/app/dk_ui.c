@@ -116,6 +116,16 @@ static void push_settings(void)
 #define DK_BLOB_MAGIC 0x31424B44u               /* "DKB1" */
 typedef struct { uint32_t magic; uint16_t ver, size1, size2, pad; } dk_head_t;
 enum { DK_BLOB_VER = 1 };
+/* die Längen der Blobs: die Plattform lädt nur genau die gespeicherte Länge (area_load); 0.2.0–0.2.3 luden mit 4000
+ * und fanden darum nie etwas (behoben in 0.2.4). Alte Stände derselben Form laden damit wieder. */
+#if DK_WITH_SH
+#define DK_N1_SQ sizeof sq
+#else
+#define DK_N1_SQ 0u
+#endif
+#define DK_N1 (sizeof(dk_head_t) + sizeof us + sizeof db.s.pattern + sizeof db.s.sound + sizeof db.s.kit_mem + 4u + \
+               sizeof db.s.fill + DK_N1_SQ)
+#define DK_N2 (sizeof(dk_head_t) + sizeof db.s.cond + sizeof db.s.prob + sizeof db.s.vol)
 static int dk_save(void)
 {
     uint8_t *b = (uint8_t *)cv_px;              /* (die Zeichenfläche als Puffer: nicht während render) */
@@ -138,13 +148,13 @@ static int dk_save(void)
     _Static_assert(sizeof(dk_head_t) + sizeof us + sizeof db.s.pattern + sizeof db.s.sound + sizeof db.s.kit_mem + 4u +
                    sizeof db.s.fill + sizeof sq <= 4000u, "Blob 1 fasst auch die Folge des SH-101");
 #endif
-    if (blob_save(1, b, n)) return -1;
+    if (n != DK_N1 || blob_save(1, b, n)) return -1;
     n = 0;
     memcpy(b + n, &h, sizeof h); n += sizeof h;
     memcpy(b + n, db.s.cond, sizeof db.s.cond); n += sizeof db.s.cond;
     memcpy(b + n, db.s.prob, sizeof db.s.prob); n += sizeof db.s.prob;
     memcpy(b + n, db.s.vol, sizeof db.s.vol); n += sizeof db.s.vol;
-    if (blob_save(2, b, n)) return -1;
+    if (n != DK_N2 || blob_save(2, b, n)) return -1;
     ui.saved_rev = db.revision;
     return 0;
 }
@@ -153,7 +163,7 @@ static int dk_load(void)
     uint8_t *b = (uint8_t *)cv_px;
     dk_head_t h;
     uint32_t n = 0;
-    if (!flash_ok || blob_load(1, b, 4000u)) return -1;
+    if (!flash_ok || blob_load(1, b, DK_N1)) return -1;
     memcpy(&h, b, sizeof h);
     if (h.magic != DK_BLOB_MAGIC || h.ver != DK_BLOB_VER || h.size1 != sizeof us || h.size2 != sizeof db.s) return -1;
     n = sizeof h;
@@ -168,7 +178,7 @@ static int dk_load(void)
     if (sq.ver != SQ_VER) memset(&sq, 0, sizeof sq);
     for (unsigned p = 0; p < GM_PARTS; p++) { if (sq.len[p] > SEQ_STEPS) sq.len[p] = 0; sq.cfg[p][SQ_ON] = 0; }
 #endif
-    if (!blob_load(2, b, 4000u)) {
+    if (!blob_load(2, b, DK_N2)) {
         memcpy(&h, b, sizeof h);
         if (h.magic == DK_BLOB_MAGIC && h.ver == DK_BLOB_VER) {
             n = sizeof h;

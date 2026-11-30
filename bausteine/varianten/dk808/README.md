@@ -5,7 +5,7 @@ Ein Drum-Computer wie der Bereich BEAT von FM1-Electro. Klang: Baustein [`../../
 Feature B20. Paket `firmware/DK808-<Version>.fwsc`, Kennung FM-1_91 (geteilt mit 808 + 101), `STORE_MAGIC` „DK01“.
 Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 
-## Stand (29.11.2026, 0.2.3-alpha)
+## Stand (30.11.2026, 0.2.4-alpha)
 
 | | |
 |---|---|
@@ -13,7 +13,8 @@ Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 | Klang | dk808 float, 15 Instrumente (ohne Mid Tom, Mid Conga), Kits TR-808/ELECTRO/MIAMI/KRAFT und INIT KIT (neutral), `DK_GAIN` 1,6 |
 | Kerne | Kern 0: alle Instrumente außer OH/CY, Sequencer, Punch-ins; Kern 1: OH, CY, Delay, Hall, Distortion |
 | Last (Emulator, alle Effekte an) | volles Pattern: Kern 0 51,9 %, Kern 1 52,6 %; alle 15 zugleich 63,7 % / 52,9 % (gemeinsame Metallbank, bitgleich) |
-| Speicher | RAM 86,8 KB von 96 (Reserve 11,5 KB), Pool 333,8 KB von 336 |
+| Speicher | RAM 84,8 KB von 96 (Reserve 11,2 KB), Pool 326,6 KB von 336 |
+| 0.2.4 | neu gepackt aus dem Gerüst von FM1-Electro 0.5.7; **Fehler behoben:** gespeicherte Stände wurden beim Start nie geladen (Blob mit Länge 4000 statt der gespeicherten gelesen). Stände aus 0.2.0–0.2.3 laden jetzt (Emulator mit `FM1_FLASH_STATE`: 0.2.3 speichert, 0.2.4 lädt Tempo, Kit, Steps) |
 | Am Gerät | nicht geprüft |
 
 ## Aufbau

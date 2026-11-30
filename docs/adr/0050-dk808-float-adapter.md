@@ -130,3 +130,5 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
 - 2026-11-29: 808 solo 0.2.1: eine Metallbank für beide Zustände (bitgleich)
 - 2026-11-29: 808 solo 0.2.2: INIT KIT (alle gleich laut, Regler in der Mitte; Wunsch des Nutzers), leeres Pattern
   (ARP + weiße 16 zweimal; in HOME leerer Start wie S11 in FM1-Electro); Speicherformat unverändert
+- 2026-11-30: 808 solo 0.2.4: neu gepackt (Gerüst von FM1-Electro 0.5.7); gespeicherte Stände wurden nie geladen
+  (Blob-Länge 4000 statt der gespeicherten), behoben; alte Stände derselben Form laden
