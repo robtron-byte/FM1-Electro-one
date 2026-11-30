@@ -53,7 +53,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0046 | jx8p als Baustein + solo | vergeben (jx8p-Chat) |
 | ADR | 0047 | mks50 als Baustein + solo | vergeben (jx8p-Chat) |
 | ADR | 0048 | jp6 als Baustein + solo | vergeben (jx8p-Chat) |
-| ADR | 0049 | Kombi-Firmwares 808 + 101, 808 + 101 + JX | vergeben (jx8p-Chat) |
+| ADR | 0049 | Kombi-Firmwares 808 + 101 (808 + 101 + JX verworfen) | vergeben (jx8p-Chat) |
 | ADR | 0050 | dk808 float, Adapter, solo | vergeben (jx8p-Chat) |
 | ADR | 0051 | Eigene Presets des Nutzers aus den iPhone-Apps in allen Bausteinen | vergeben (jx8p-Chat) |
 | ADR | 0052 | Kombi JX-8P + SH-101 (Bedienung wie fm1-synths MKS+JX, Sequencer der iOS-Apps) | vergeben (sh101-Chat) |
@@ -62,7 +62,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0055 | Grafik-Kopf je Seite (LFO, Hüllkurve, Filter, Effekte live), sh101-Chat | vergeben (sh101-Chat) |
 | ADR | 0056 | Speicher je Firmware (Verzeichnis, Bereiche, Übernahme), sh101-Chat | vergeben (sh101-Chat) |
 | FEATURES | P14 | Solo-Firmware-Gerüst | vergeben (sh101-Chat) |
-| FEATURES | P15 | Kombi-Firmwares 808 + 101, 808 + 101 + JX | vergeben (jx8p-Chat) |
+| FEATURES | P15 | Kombi-Firmwares 808 + 101 (808 + 101 + JX verworfen) | vergeben (jx8p-Chat) |
 | FEATURES | Y12 | SH101 solo | vergeben (sh101-Chat) |
 | FEATURES | Y13 | mksultra solo | vergeben (sh101-Chat) |
 | FEATURES | Y14 | jx8p solo | vergeben (jx8p-Chat) |
@@ -104,8 +104,9 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **808-Instrumente sparen (Wunsch des Nutzers 29.11.):** Die Cowbell bleibt immer. Wird es knapp, zuerst Toms, dann Congas
   weglassen; Punch-ins sind wichtiger als Toms/Congas.
 - **Feste Werte für alle Firmwares (Wunsch des Nutzers 28.11.):** Delay höchstens **0,6 s** in jeder Firmware.
-  Polyphone Synths (MKS Ultra, JX-8P, MKS-50, JP-6, auch in Kombis) spielen mit **4 Stimmen** (Pool), SH-101 mono.
-  Damit entfällt das Einmessen der Stimmenzahl; gemessen wird nur noch, dass 4 Stimmen sicher < 70 % je Kern bleiben.
+  Polyphone Synths (JX-8P, MKS-50, JP-6, auch in Kombis) spielen mit **4 Stimmen** (Pool), SH-101 mono.
+  Ausnahme MKS Ultra: 4 Stimmen passen nicht (ADR 0045, Messtabelle); Stand 1 Stimme mit vollem Filter, Frage an den Nutzer
+  offen. Gemessen wird nur noch, dass die Stimmen sicher < 70 % je Kern bleiben, mit hörbaren Effekten (`GM_LAST`).
 - **Keine Distortion in den Synth-Engines (Wunsch des Nutzers 28.11.):** Keine Synth-Engine rechnet eine eigene
   Distortion (JP-6 `dist_process` je Part in `engine/jp6.c`, SH-101 Drive/8×-Clipper). Distortion gibt es, wenn überhaupt,
   nur als **Send-Effekt der Firmware für alle Parts** (wie heute in FM1-Electro `engine/fx.c`, Send DIST). Regeln:
@@ -193,11 +194,11 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   Anfang der Tabelle (Index 0–5). Jedes hat einen eigenen Render gegen den Rust-Kern (`ref/ron.txt`), alle bitgleich.
   Sparfassung mit 6 Stimmen: alle 6 Ron-Presets bitgleich. Mit 4 Stimmen weichen R2 Random, Bass Hit 01 und Stringer
   ab (sie spielen 6-stimmig).
-- **Nächster Schritt:** Solo-Firmware „Alpha Juno solo“ (ADR 0045, Y13), sobald `varianten/gemeinsam/` abgenommen ist:
-  Stimmenzahl und Puffergröße (`MKSULTRA_MAX_SR`, Delay 2 × 4 s ≈ 1,5 MB bei 48 kHz) im Emulator einmessen.
+- **Stand Firmware:** ALPHA ULTRA (MKS Ultra solo) `firmware/MKSULTRA-0.1.5-alpha.fwsc` (ADR 0045, Y13), Delay 0,6 s.
   **Pflicht für die Firmware:**
   - Die Ron-Presets stehen an vorderster Stelle (Preset 1–6).
-  - Mindestens 6 Stimmen, damit die Ron-Presets klingen wie im Baustein. Weniger nur nach Rücksprache mit dem Nutzer.
+  - ~~Mindestens 6 Stimmen~~ überholt (30.11.): 6 Stimmen passen auf dem FM-1 nicht (ADR 0045). Firmware 0.1.5 hat
+    1 Stimme mit vollem Filter; Akkord-Presets (R2 Random, Bass Hit 01, Stringer) verlieren Töne. Entscheidung beim Nutzer.
   - Die Ron-Prüfung (`make -C bausteine mksultra`) muss auch mit den Schaltern der Firmware grün bleiben.
 
 ### jx8p, mks50, jp6, tr808alt: vorhandene Engines herauslösen (später, je einzeln)
@@ -268,7 +269,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   1. REC einmal drücken: Aufnahme startet sofort, ohne Einzähler. REC doppelt drücken: mit 1 Takt Einzähler
      (Entscheidung des Nutzers, umgekehrt zum RK-008).
   2. Ist das Pattern leer, legt die erste Aufnahme die Länge fest, **gerundet auf ganze Takte** (Entscheidung des Nutzers).
-  3. Danach läuft die Schleife; weitere Durchgänge nehmen dazu auf (Overdub). REC übernimmt, STOP verwirft den letzten Durchgang.
+  3. Danach läuft die Schleife; weitere Durchgänge nehmen dazu auf (Overdub). REC übernimmt, PLAY tippen verwirft den laufenden Durchgang (das FM-1 hat keine STOP-Taste).
   4. **Quantisierung immer fest auf 1/16** beim Aufnehmen (Entscheidung des Nutzers), Notenlänge wie gehalten.
   5. Länge nachträglich: verlängern (Inhalt wiederholen oder leer), kürzen (Anfang oder Ende behalten), in ganzen Takten.
   6. Höchstlänge nach Speicher des FM-1 festlegen (Ziel 8–16 Takte), Display zeigt Takt und Länge groß.
