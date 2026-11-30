@@ -1,6 +1,6 @@
 # 0043: mksultra – Alpha-Juno-Klang des Rust-Nachbaus „MKS Ultra“ als bitgenauer C-Baustein, Sparen zuerst an den Stimmen
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext

@@ -1,6 +1,6 @@
 # 0046: jx8p als Baustein (Einbinden statt Kopieren) und JX-8P solo (fm1-synths fortgeführt)
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-30
 
 ## Kontext

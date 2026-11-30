@@ -1,6 +1,6 @@
 # 0054: Web-Installer im Browser (Web MIDI, GitHub Pages)
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext

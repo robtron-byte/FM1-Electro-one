@@ -1,6 +1,6 @@
 # 0048: jp6 als Baustein (Einbinden statt Kopieren) und JP-6 solo
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext

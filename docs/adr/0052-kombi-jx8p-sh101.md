@@ -1,6 +1,6 @@
 # 0052: Kombi JX-8P + SH-101 auf dem Gerüst mit zwei Klangerzeugern
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28 (0.1.2-alpha gebaut, `check.sh` ok, Emulator-Last gemessen; am Gerät ungeprüft)
 
 ## Kontext

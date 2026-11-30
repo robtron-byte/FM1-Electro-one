@@ -1,6 +1,6 @@
 # 0059: FM1-Electro schreibt nur in seinen eigenen Bereich, kein Eintrag im Verzeichnis
 
-- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Wunsch des Nutzers: nie in den Pool der anderen Firmwares schreiben)
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-30
 
 ## Kontext

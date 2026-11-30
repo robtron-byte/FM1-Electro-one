@@ -1,6 +1,6 @@
 # 0042: SH-101 (Baustein sh101) im FM-1: Gerätefassung, eine Stimme, Sequencer aus dem Gerüst
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28 (Solo-Firmware 0.1.1-alpha gebaut, im Emulator geprüft; auf dem Gerät nicht gemessen)
 
 ## Kontext

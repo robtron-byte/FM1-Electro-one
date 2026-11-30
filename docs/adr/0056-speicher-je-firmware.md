@@ -1,6 +1,6 @@
 # 0056: Speicher je Firmware
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-30 (umgesetzt in den Gerüst-Firmwares, JX-8P, MKS-50 und DK808; Host-Test, Emulator A→B→A und Update-Nachweis je Firmware; am Gerät ungeprüft)
 
 ## Kontext

@@ -1,6 +1,6 @@
 # 0051: Eigene Presets des Nutzers aus den iPhone-Apps in allen Bausteinen
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext

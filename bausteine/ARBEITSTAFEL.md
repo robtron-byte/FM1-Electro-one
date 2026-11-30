@@ -105,8 +105,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   weglassen; Punch-ins sind wichtiger als Toms/Congas.
 - **Feste Werte für alle Firmwares (Wunsch des Nutzers 28.11.):** Delay höchstens **0,6 s** in jeder Firmware.
   Polyphone Synths (JX-8P, MKS-50, JP-6, auch in Kombis) spielen mit **4 Stimmen** (Pool), SH-101 mono.
-  Ausnahme MKS Ultra: 4 Stimmen passen nicht (ADR 0045, Messtabelle); Stand 1 Stimme mit vollem Filter, Frage an den Nutzer
-  offen. Gemessen wird nur noch, dass die Stimmen sicher < 70 % je Kern bleiben, mit hörbaren Effekten (`GM_LAST`).
+  Ausnahme MKS Ultra: 4 Stimmen passen nicht (ADR 0045, Messtabelle); **Entscheidung des Nutzers 30.11.: 3 Stimmen mit
+  etwas gröberem Filter (VCF 2×)**, in Arbeit (mksultra-Chat). Gemessen wird nur noch, dass die Stimmen sicher < 70 % je Kern bleiben, mit hörbaren Effekten (`GM_LAST`).
 - **Keine Distortion in den Synth-Engines (Wunsch des Nutzers 28.11.):** Keine Synth-Engine rechnet eine eigene
   Distortion (JP-6 `dist_process` je Part in `engine/jp6.c`, SH-101 Drive/8×-Clipper). Distortion gibt es, wenn überhaupt,
   nur als **Send-Effekt der Firmware für alle Parts** (wie heute in FM1-Electro `engine/fx.c`, Send DIST). Regeln:
@@ -129,6 +129,14 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   die Preset-Tabelle neu erzeugt (Ergebnis wird eingecheckt, damit der Build ohne Dropbox geht), und ein gemeinsames Skript
   `tools/iphone_presets_pull.sh` holt sie per `xcrun devicectl` vom iPhone in diesen Ordner. Presets, die nur eine
   unveränderte Kopie von INIT sind, auslassen. Dokumentiert in ADR 0051.
+- **Entscheidungen des Nutzers 30.11.2026 (Antworten auf den Abschlussbericht):**
+  1. ALPHA ULTRA: 3 Stimmen, VCF 2× (mksultra-Chat, ADR 0045 nachführen).
+  2. DRUM-808 + MONO-101: Ladder 2× bleibt; Punch-ins kommen hinein, aber nur STUTTER, BITCRUSH, FLANGER, DELAY
+     (jx8p-Chat, ADR 0049 nachführen; < 70 % je Kern).
+  3. ALPHA ULTRA: Kategorie im Display heißt „USER“; „041 Lead 6 short“ bleibt (Arp-Hold blockiert Autosave).
+  4. Alter Git-Verlauf: der alte Vorlagenname und die Geräte-Kennung werden aus der ganzen History entfernt (Force-Push,
+     Koordinator, erst wenn alle Chats fertig und gemergt sind; danach alle Worktrees neu aufsetzen).
+  5. ADRs 0042–0060 bestätigt (angenommen), außer 0045 und 0049, die nach Punkt 1/2 angepasst werden.
 - Werkzeuge auf dem Mac des Nutzers (einmal einrichten, alle nutzen dieselben): JieLi-Toolchain `~/.jieli/toolchain`
   (`platform/tools/get_toolchain.sh`), SDK `~/fw-AC79_AIoT_SDK` (siehe `platform/README.md`), Emulator `~/fm1-emu`
   (siehe `tools/fm1-emu/check.sh`), Docker Desktop.

@@ -1,6 +1,6 @@
 # 0058: FM1-Electro: Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich
 
-- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Wunsch des Nutzers: Live-Aufnahme nach RK-008, ersetzt N6)
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-30
 
 ## Kontext

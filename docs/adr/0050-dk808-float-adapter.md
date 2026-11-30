@@ -1,6 +1,6 @@
 # 0050: dk808 im Gerät: float-Fassung, Gerüst-Adapter, Last, 808 solo
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext

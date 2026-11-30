@@ -1,6 +1,6 @@
 # 0057: FM1-Electro: JP-6 ohne eigene Distortion, Distortion-Send mit TUBE zuerst
 
-- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Entscheidung des Nutzers 28.11.2026)
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-30
 
 ## Kontext

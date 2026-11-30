@@ -1,6 +1,6 @@
 # 0055: Grafik-Kopf je Seite in den Gerüst-Firmwares
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28 (SH-101 0.1.5, JXSH 0.1.3, JP-6 0.1.3, MKS Ultra 0.1.2 gebaut, Emulator-Bilder geprüft; am Gerät offen)
 
 ## Kontext

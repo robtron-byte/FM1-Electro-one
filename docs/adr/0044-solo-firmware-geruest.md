@@ -1,6 +1,6 @@
 # 0044: Gemeinsames Gerüst der Solo- und Kombi-Firmwares (`bausteine/varianten/gemeinsam`), erste Variante SH-101 solo
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28 (SH-101 solo 0.1.1-alpha baut und besteht `tools/fm1-emu/check.sh`; am Gerät nicht geprüft)
 
 ## Kontext

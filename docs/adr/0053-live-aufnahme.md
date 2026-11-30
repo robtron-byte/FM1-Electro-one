@@ -1,6 +1,6 @@
 # 0053: Live-Aufnahme nach RK-008 in jeder Firmware
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
 - **Stand:** 2026-11-28
 
 ## Kontext
