@@ -80,6 +80,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | N31 | FM1-Electro: Live-Aufnahme nach RK-008 | vergeben (Bau-Chat-Vertretung) |
 | FEATURES | N32 | FM1-Electro: JP-6 ohne eigene Distortion, TUBE zuerst | vergeben (Bau-Chat-Vertretung) |
 | FEATURES | P19 | FM1-Electro: Versionsabfrage für den Web-Installer | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0061 | ALPHA ULTRA (MKS Ultra solo) mit 3 Stimmen, VCF 2× | vergeben (Bau-Chat-Vertretung) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -187,7 +188,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### mksultra: Alpha Juno / MKS-50 „Ultra“ (Rust-Nachbau)
 
-- **In Arbeit:** frei (Solo-Firmware 0.1.0-alpha gebaut, sh101-Chat, 28.11.2026)
+- **In Arbeit:** Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 30.11.2026: ALPHA ULTRA 3 Stimmen (VCF 2×), RON → USER, ADR 0061
 - **Solo-Firmware** (`varianten/mksultra/`, ADR 0045, Y13): A = 1 Stimme mit vollem Filter (`firmware/MKSULTRA-0.1.4-alpha.fwsc`),
   B = 2 Stimmen mit VCF 2× (`MKU_B=1`, nur `build/`). Stimmen auf Kern 1, Master auf Kern 0 im Fließband. 6 Stimmen passen
   in keiner Fassung (A ~300 %, B ~220 % bei 140 %). Offen: Frage A/B an den Nutzer; Delay 0,5 s (Micro Ticks braucht

@@ -302,6 +302,22 @@ static int kern_stage(unsigned stage, unsigned p);
 static int mku_viz(unsigned stage, unsigned p, float *v);
 #define GM_VIZ(stage, p, v) mku_viz(stage, p, v)   /* Grafik-Kopf (ADR 0055) */
 
+volatile uint32_t mku_meas[8];                  /* Takte: Stimmen (Kern 1), Master (Kern 0), Spitzen, Summen, Blöcke (für den Emulator) */
+#ifdef MKU_LAST   /* nur Messung im Emulator (-DMKU_LAST=<Preset>, nie ins Paket): Preset mit hörbarem Delay und Hall, drei Tasten
+                   * gehalten, dazu die Folge des Gerüsts (GM_LAST) */
+#define GM_LAST 1
+static void mku_last(void)
+{
+    static uint8_t v[GM_NP];
+    bytes_of(MKU_LAST, v);
+    if (v[M_delayDryWet] < 80u) v[M_delayDryWet] = 80u;
+    if (v[M_reverbDryWet] < 80u) v[M_reverbDryWet] = 80u;
+    kern_load(0, v);
+    kern_on(0, 48, 100, 0); kern_on(0, 55, 100, 0); kern_on(0, 64, 100, 0);
+    for (unsigned i = 2; i < 8u; i++) mku_meas[i] = 0;   /* Messung ab hier */
+}
+#define GM_LAST_NOTES() mku_last()
+#endif
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): die Werte des Sounds (Effekte des Bausteins, nicht des Gerüsts) */
@@ -335,13 +351,13 @@ void *memmove(void *d, const void *s, unsigned n)
 /* ---- Fließband: Kern 1 Stimmen (Block N), Kern 0 Master (Block N−1) */
 static float vbuf[2][2][GM_BLOCK], mbuf[2][GM_BLOCK];
 static volatile uint32_t vcur;
-volatile uint32_t mku_meas[4];                  /* Takte: Stimmen (Kern 1), Master (Kern 0), Spitzen (für den Emulator) */
 static DSPF void c1_voices(uint32_t a)
 {
     uint32_t t0 = FM1_C1_T4;
     mksultra_voices(mku, vbuf[a][0], vbuf[a][1], GM_BLOCK);
     t0 = FM1_C1_T4 - t0;
     mku_meas[0] = t0; if (t0 > mku_meas[2]) mku_meas[2] = t0;
+    mku_meas[4] += t0;
     FM1_C1_SYNC();
 }
 static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
@@ -356,6 +372,7 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
     mksultra_master(mku, mbuf[0], mbuf[1], GM_BLOCK);
     t0 = fm1_ticks() - t0;
     mku_meas[1] = t0; if (t0 > mku_meas[3]) mku_meas[3] = t0;
+    mku_meas[5] += t0; mku_meas[6]++;
     if (started) {
         if (fm1_cpu1_wait() != 0) { cpu1_ok = 0; fm1_cpu1_hold(); fm1_cpu1_bar(); mksultra_voices(mku, vbuf[cur][0], vbuf[cur][1], GM_BLOCK); }
     } else mksultra_voices(mku, vbuf[cur][0], vbuf[cur][1], GM_BLOCK);
