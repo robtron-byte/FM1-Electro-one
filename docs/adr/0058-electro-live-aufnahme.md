@@ -58,6 +58,50 @@ Das soll in allen Synth-Bereichen gelten und darf den bestehenden Gesten (N28 RE
 - Alte Takes (N6/N16) bleiben Patterns und spielen weiter. Neue Live-Aufnahmen landen in der Schleife.
 - Ein Pattern und eine Schleife können im selben Bereich gleichzeitig spielen.
 
+## Nachweis: Update 0.5.6 → 0.5.7 (30.11.2026)
+
+Im Emulator mit `FM1_FLASH_STATE` (der Datenbereich ab 0x97000 bleibt von Lauf zu Lauf, wie in ADR 0056). Auf 0.5.6
+(`firmware/FM1_ELECTRO-0.5.6-alpha.fwsc` aus 1f19fee) wurde ab leerem Flash gespeichert:
+- Steps in BEAT, RHYTHM, STRINGS und BASS.
+- Tempo 126.
+- Transpose BASS −22.
+- Eigene Sounds: U01 JUPI BASS (Editor, SAVE, SAVE) und U02 SEQ EBM (GLO + SAVE, SAVE).
+- RHYTHM spielt U02. SEQ EBM ist ein JUPI-6-Preset mit eigener Verzerrung (Modus DIST, Drive 30).
+- HOME + EDIT: DRV 60, TONE 70, alle vier Sends 127.
+
+Der Distortion-Typ gilt für den ganzen Stand, nicht je Sound. Deshalb gibt es fünf Stände, je einen mit OFF, OD, DIST,
+RAT und TUBE (0.5.6: PRESETS auf der Seite HOME + EDIT, dann SAVE). Auf jeden wurde 0.5.7
+(`FM1_ELECTRO-0.5.7-alpha.fwsc`) gestartet, mit diesem Ablauf:
+- HOME, HOME + EDIT, RHYTHM.
+- PLAY, Stop.
+- SAVE.
+- GLO + PRESETS zweimal (eigene Sounds).
+
+Geprüft wurde auf zwei Ebenen. Auf Datenebene: Die Nutzdaten des neuen Satzes 31 sind gleich denen des alten Satzes
+29, und die Sound-Bank (0x97000–0x98FFF) ist unverändert. Am Display: Übersicht, DIST-Seite, Sound-Namen, `SAVED`.
+
+| DIST-Modus 0.5.6 | Satz | Typ nach 0.5.7 (Daten / Anzeige) | Nutzdaten gleich | Grooves, Tempo 126, Transpose −22 | U01, U02 in der Bank | JUPI-6 mit eigener Verzerrung (U02) |
+| --- | --- | --- | --- | --- | --- | --- |
+| OFF | 29 → 31 | OFF / `PRESETS OFF`, Sends grau `OFF` (Werte 127 bleiben) | ✓ (6332 Byte) | ✓ | ✓ | lädt, spielt |
+| OD | 29 → 31 | OD / `PRESETS OD` | ✓ | ✓ | ✓ | lädt, spielt |
+| DIST | 29 → 31 | DIST / `PRESETS DIST` | ✓ | ✓ | ✓ | lädt, spielt hörbar (RMS ≈ 3160 mit gehaltener Taste) |
+| RAT | 29 → 31 | RAT / `PRESETS RAT` | ✓ | ✓ | ✓ | lädt, spielt |
+| TUBE | 29 → 31 | TUBE / `PRESETS TUBE` | ✓ | ✓ | ✓ | lädt, spielt |
+
+Jeder Modus bleibt derselbe; nur die Reihenfolge am Regler ist neu (ADR 0057). Die fünf DIST-Werte von SEQ EBM stehen
+unverändert im Sound und in der Bank. 0.5.7 rechnet sie nicht mehr (`EL_JP6_DIST` = 0), der Sound spielt ohne sie.
+Es fehlte nichts, deshalb gibt es kein 0.5.8.
+
+Ein Vorlauf, aus dem ein Probestand gespeichert wurde, zeigte 277 abweichende Bytes. Alle liegen im Kit-Speicher
+(`kit_mem`). Dessen Belegt-Maske `kit_mem_used` ist vorher und nachher 0; beim Laden werden diese Bytes nie gelesen. In
+den fünf Ständen oben war die Abweichung 0 Byte.
+
+Werkzeuge im Scratchpad der Sitzung, nicht im Repo:
+- Ein Leser für die Sätze im Flash-Abbild (Feldlagen über `offsetof` aus `fm1/el_store.c`; das Layout von `payload_t`
+  ist in 0.5.6 und 0.5.7 gleich).
+- Tastenfolgen, für Einzelschritte mit `PRESETS:+1` je 70 ms (größere Sprünge beschleunigt der Drehgeber).
+
 ## Verlauf
 
 - 2026-11-29: angelegt und umgesetzt (Bau-Chat-Vertretung), FEATURES N31, für 0.5.7-alpha.
+- 2026-11-30: Update 0.5.6 → 0.5.7 im Emulator nachgewiesen (Tabelle oben): alles da, jeder DIST-Modus bleibt.

@@ -44,3 +44,5 @@ und als Startwert, in jeder Firmware mit Distortion-Send.
 ## Verlauf
 
 - 2026-11-29: angelegt und umgesetzt (Bau-Chat-Vertretung), FEATURES N32, für FM1-Electro 0.5.7-alpha.
+- 2026-11-30: Update 0.5.6 → 0.5.7 im Emulator geprüft (ADR 0058, Nachweis). Jeder gespeicherte Typ (OFF/OD/DIST/
+  RAT/TUBE) bleibt derselbe. Ein JUPI-6-Sound mit eigener Verzerrung lädt und spielt ohne sie.
