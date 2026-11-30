@@ -61,8 +61,10 @@ Zustand: 12 256 Bytes voll, 3 096 Bytes schlank (beide aus), 2 960 Bytes Geräte
 
 ```sh
 make -C bausteine sh101
-make -C bausteine/sh101 test WAV="$HOME/ediundsepp Dropbox/Ron Zöllner/Privat/PP/Programmieren/Musik/REA/SH101/app/docs/test-vectors"
+make -C bausteine/sh101 test WAV="$FM1_VORLAGEN/REA/SH101/app/docs/test-vectors"
 ```
+
+`FM1_VORLAGEN` ist der Ordner `Programmieren/Musik` der Dropbox des Nutzers.
 
 Die WAVs (float32 mono) landen in `bausteine/build/sh101/` (voll) und `…/schlank/`.
 

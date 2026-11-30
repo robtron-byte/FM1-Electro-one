@@ -14,16 +14,19 @@ außer dem Anteil, eigene Akkordformen), fällt weg. Presets, die nur eine unver
 und INIT TONE der App), werden
 ausgelassen. Reihenfolge: nach der Nummer im Dateinamen (preset1, preset2, ...).
 
-Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: der Dropbox-Ordner unten)
+Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: $FM1_VORLAGEN/MKS50 App/Eigene Presets iPhone/jx8p)
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parent.parent
-DEFAULT_SRC = Path.home() / "ediundsepp Dropbox/Ron Zöllner/Privat/PP/Programmieren/Musik/MKS50 App/Eigene Presets iPhone/jx8p"
+# Ordner "Programmieren/Musik" der Dropbox des Nutzers; Belegung steht in der privaten LIES-MICH.md dort
+VORLAGEN = os.environ.get("FM1_VORLAGEN")
+DEFAULT_SRC = Path(VORLAGEN) / "MKS50 App/Eigene Presets iPhone/jx8p" if VORLAGEN else None
 
 TONE = list(range(11, 23)) + list(range(26, 57)) + [58]          # JX_DCO1_RANGE .. JX_VCA_ENV_MODE
 # JX_BENDER .. JX_CHORD in der Reihenfolge von engine/jx8p.h, je Param.rawValue der App
@@ -74,6 +77,8 @@ def c_name(s):
 
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
+    if src is None:
+        sys.exit("Quellordner angeben oder FM1_VORLAGEN setzen (Ordner Programmieren/Musik der Dropbox, siehe LIES-MICH.md dort)")
     files = sorted(src.glob("*.json"), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f.name)])
     if not files:
         sys.exit(f"keine JSON in {src}")

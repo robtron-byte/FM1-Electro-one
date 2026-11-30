@@ -15,15 +15,18 @@ CHORD: die Akkordform aus "chords" wird unter den acht Akkorden des Kerns gesuch
 die Datei nennt es. Was der Kern nicht kennt (Aftertouch, LFO 2, Arp, Sequencer, Delay-/Hall-Einstellungen außer dem
 Anteil), fällt weg. Presets, die nur eine unveränderte Kopie von INIT TONE der App sind, werden ausgelassen.
 
-Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: der Dropbox-Ordner unten)
+Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: $FM1_VORLAGEN/MKS50 App/Eigene Presets iPhone/jp6)
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-DEFAULT_SRC = Path.home() / "ediundsepp Dropbox/Ron Zöllner/Privat/PP/Programmieren/Musik/MKS50 App/Eigene Presets iPhone/jp6"
+# Ordner "Programmieren/Musik" der Dropbox des Nutzers; Belegung steht in der privaten LIES-MICH.md dort
+VORLAGEN = os.environ.get("FM1_VORLAGEN")
+DEFAULT_SRC = Path(VORLAGEN) / "MKS50 App/Eigene Presets iPhone/jp6" if VORLAGEN else None
 
 # engine/jp6.h-Reihenfolge: (Name in der App, Param.rawValue, Param.defaultValue)
 ORDER = [
@@ -85,6 +88,8 @@ def c_name(s):
 
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
+    if src is None:
+        sys.exit("Quellordner angeben oder FM1_VORLAGEN setzen (Ordner Programmieren/Musik der Dropbox, siehe LIES-MICH.md dort)")
     files = sorted(src.glob("*.json"), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f.name)])
     if not files:
         sys.exit(f"keine JSON in {src}")

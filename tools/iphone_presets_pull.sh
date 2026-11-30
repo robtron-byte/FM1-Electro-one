@@ -6,16 +6,20 @@
 #
 #   tools/iphone_presets_pull.sh                 alle drei Apps
 #   tools/iphone_presets_pull.sh jx8p            nur eine
-#   IPHONE=<UDID oder Name> tools/...            anderes Gerät (Standard: das iPhone "iPhone")
+#   IPHONE=<UDID oder Name> tools/...            bestimmtes Gerät (Standard: das erste verbundene iPhone)
 #   ZIEL=<Ordner> tools/...                      anderer Zielordner
+#                                                (Standard: $FM1_VORLAGEN/MKS50 App/Eigene Presets iPhone;
+#                                                FM1_VORLAGEN = Ordner Programmieren/Musik der Dropbox, siehe LIES-MICH.md dort)
 #   NUR_HOLEN=1 tools/...                        Tabellen nicht neu erzeugen
 #
 # Voraussetzung: Xcode (xcrun devicectl), iPhone per Kabel oder WLAN gekoppelt und entsperrt. Vorhandene Dateien im
 # Zielordner werden überschrieben, nichts wird gelöscht (auf dem iPhone gelöschte Presets bleiben im Ordner).
 set -euo pipefail
 
-IPHONE="${IPHONE:-UDID}"
-ZIEL="${ZIEL:-$HOME/ediundsepp Dropbox/Ron Zöllner/Privat/PP/Programmieren/Musik/MKS50 App/Eigene Presets iPhone}"
+if [ -z "${ZIEL:-}" ]; then
+    [ -n "${FM1_VORLAGEN:-}" ] || { echo "ZIEL oder FM1_VORLAGEN setzen (Ordner Programmieren/Musik der Dropbox, siehe LIES-MICH.md dort)" >&2; exit 1; }
+    ZIEL="$FM1_VORLAGEN/MKS50 App/Eigene Presets iPhone"
+fi
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 APPS=("$@")
 [ ${#APPS[@]} -gt 0 ] || APPS=(mks50 jx8p jp6)
@@ -30,6 +34,19 @@ bundle() {
 }
 
 command -v xcrun >/dev/null || { echo "xcrun fehlt (Xcode installieren)" >&2; exit 1; }
+if [ -z "${IPHONE:-}" ]; then
+    # erstes verbundenes iPhone aus der Geräteliste von devicectl
+    liste="$(mktemp)"
+    xcrun devicectl list devices --json-output "$liste" >/dev/null 2>&1 || true
+    IPHONE="$(python3 -c 'import json,sys
+d=json.load(open(sys.argv[1])).get("result",{}).get("devices",[])
+p=[x for x in d if x.get("hardwareProperties",{}).get("deviceType")=="iPhone" and x["hardwareProperties"].get("udid")]
+st=lambda x: x.get("connectionProperties",{}).get("tunnelState")
+p=[x for x in p if st(x)=="connected"]
+if p: print(p[0]["hardwareProperties"]["udid"])' "$liste" 2>/dev/null || true)"
+    rm -f "$liste"
+    [ -n "$IPHONE" ] || { echo "kein verbundenes iPhone gefunden (per Kabel anschließen und entsperren, oder IPHONE=<UDID oder Name> setzen; Liste: xcrun devicectl list devices)" >&2; exit 1; }
+fi
 [ -d "$ZIEL" ] || { echo "Zielordner fehlt: $ZIEL" >&2; exit 1; }
 
 fehler=0

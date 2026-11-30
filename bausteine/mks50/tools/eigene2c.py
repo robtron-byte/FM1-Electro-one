@@ -15,15 +15,18 @@ Treffer bleibt die Nummer und die Datei nennt es. Was der Kern nicht kennt (Arp,
 Einstellungen außer dem Anteil, MOD SENS, HPF FREQ, ENV SNAP), fällt weg. Presets, die nur eine unveränderte Kopie von
 INIT TONE der App sind, werden ausgelassen. Reihenfolge: nach der Nummer im Dateinamen.
 
-Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: der Dropbox-Ordner unten)
+Aufruf: eigene2c.py [Quellordner]   (ohne Angabe: $FM1_VORLAGEN/MKS50 App/Eigene Presets iPhone/mks50)
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-DEFAULT_SRC = Path.home() / "ediundsepp Dropbox/Ron Zöllner/Privat/PP/Programmieren/Musik/MKS50 App/Eigene Presets iPhone/mks50"
+# Ordner "Programmieren/Musik" der Dropbox des Nutzers; Belegung steht in der privaten LIES-MICH.md dort
+VORLAGEN = os.environ.get("FM1_VORLAGEN")
+DEFAULT_SRC = Path(VORLAGEN) / "MKS50 App/Eigene Presets iPhone/mks50" if VORLAGEN else None
 
 # MP_KEY_MODE .. MP_CHORD in der Reihenfolge von engine/mks.h, je Param.rawValue der App
 PATCH = [64, 65, 66, 68, 71, 72, 73, 74, 75, 76, 88, 89, 90, 91, 93, 77, 84, 69]
@@ -75,6 +78,8 @@ def c_name(s):
 
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
+    if src is None:
+        sys.exit("Quellordner angeben oder FM1_VORLAGEN setzen (Ordner Programmieren/Musik der Dropbox, siehe LIES-MICH.md dort)")
     files = sorted(src.glob("*.json"), key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f.name)])
     if not files:
         sys.exit(f"keine JSON in {src}")
