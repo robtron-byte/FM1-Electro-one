@@ -761,7 +761,7 @@ static void adsr(unsigned e, int32_t x0, int32_t yb, int32_t h, int down, uint16
 {
     const uint8_t *v = up[sel].v;
     unsigned b = e == 1u ? JP_E1_ATTACK : JP_E2_ATTACK;
-    int32_t wa = 4 + v[b] * 50 / 127, wd = 4 + v[b + 1] * 50 / 127, ws = 40, wr = 4 + v[b + 3] * 60 / 127;
+    int32_t wa = v[b] * 54 / 127, wd = v[b + 1] * 54 / 127, ws = 40, wr = v[b + 3] * 64 / 127;   /* Zeit 0: senkrecht (0.3.0) */
     int32_t s = v[b + 2] * h / 127, x1 = x0 + wa, x2 = x1 + wd, x3 = x2 + ws, x4 = x3 + wr;
     int32_t top = down ? yb + h : yb - h, ys = down ? yb + s : yb - s;
     LN(x0, yb, x1, top, c); LN(x1, top, x2, ys, c); LN(x2, ys, x3, ys, c); LN(x3, ys, x4, yb, c);
@@ -1747,7 +1747,11 @@ static void app_main(void)
             goto_page((unsigned)p, e > 0 ? 1 : -1);
         }
         if ((e = fm1_enc_take(ENC_PRESETS)) != 0 && !saving) {
-            step_sound(sel, e);
+            if ((fm1_in.buttons >> BTN_EDIT) & 1u) {   /* EDIT + PRESETS: INIT, der neutrale Startpunkt (0.3.0) */
+                load_sound(sel, 0, jx_preset_count);
+                layer_used = 1;
+                msg_set("INIT", 0);
+            } else step_sound(sel, e);
             set_pack(); touch_set();
         }
         for (uint32_t k = 0; k < 4u; k++) {

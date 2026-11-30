@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX-8P`.
 
-Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.2.9-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.0-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 
@@ -10,7 +10,7 @@ Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassun
 |---|---|
 | KNOB 1–4 | die vier Felder unten im Display |
 | SELECT | Seite zurück / weiter (alle Seiten liegen in einer Reihe) |
-| PRESETS | Sound zurück / weiter; am Ende einer Gruppe weiter in die nächste |
+| PRESETS | Sound zurück / weiter; am Ende einer Gruppe weiter in die nächste. **EDIT + PRESETS:** INIT, der neutrale Startpunkt |
 | ALGORITHM | Part A–D wählen |
 | OCT − / OCT + | Oktave der Tasten (−3 … +3) |
 | OCT − und OCT + zusammen | alle Töne aus |
@@ -47,7 +47,7 @@ Das Display zeigt oben immer alle vier Parts (Sound, klingende Stimmen, roter Pu
 
 ## Seiten
 
-In der Reihenfolge, in der SELECT sie durchblättert (die Klangseiten wie auf dem JX-8P-Panel):
+In der Reihenfolge, in der SELECT sie durchblättert (die Klangseiten wie auf dem Bedienfeld des Vorbilds):
 
 | Taste | Seite | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
@@ -98,9 +98,9 @@ Hinweise:
 
 Die Sounds liegen in Gruppen. Mit KNOB 1 (GROUP) auf der Seite SOUNDS springt man an den Anfang einer Gruppe, mit PRESETS geht man Sound für Sound weiter. Reihenfolge der Gruppen:
 
-1. **INIT**: INIT TONE (DCO-1 Sägezahn, Filter offen), dann PG8X INIT.
-2. **EIGENE**: zuerst die 7 Presets aus der JX-8P-iOS-App (STRINGS 01, HI STRI 01, SYNTH B 01, PG8X IN 01–03, SPRUNG ODE), dann die am Gerät gespeicherten eigenen Sounds.
-3. Die 64 Werks-Töne in BASS, LEAD, SEQUENCE, ZAPS, STAB, KEYS, BELLS, STR+BRASS, PAD, FX+PERC, RISERS (leere Gruppen werden übersprungen). Eigene Sounds und die iOS-Presets erscheinen zusätzlich in ihrer Gruppe.
+1. **EIGENE**: zuerst die 7 Presets aus der App (STRINGS 01, HI STRI 01, SYNTH B 01, PG8X IN 01–03, SPRUNG ODE), dann die am Gerät gespeicherten eigenen Sounds.
+2. **INIT**: INIT TONE, der neutrale Startpunkt (ein Sägezahn, Filter offen, Attack 0, keine Modulation, keine Drift, Sends zu), dann PG8X INIT. **EDIT halten und PRESETS drehen** lädt INIT TONE direkt; unten steht kurz „INIT“.
+3. Die 64 Werks-Töne in BASS, LEAD, SEQUENCE, ZAPS, STAB, KEYS, BELLS, STR+BRASS, PAD, FX+PERC, RISERS (leere Gruppen werden übersprungen). Eigene Sounds und die App-Presets erscheinen zusätzlich in ihrer Gruppe.
 
 Ein geänderter Sound ist mit einem roten Punkt markiert, bis er gespeichert ist. Wechselt man den Sound mit ungespeicherten Änderungen, holt HOME (1 s halten) sie zurück.
 
@@ -159,7 +159,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 
 - **Speicher je Firmware:** Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen alles wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.
 - **MEMORY FULL** beim Einschalten: Alle Speicherbereiche sind belegt. **OCT −/+** wählt eine andere Firmware, deren Daten frei werden dürfen, **SAVE** zweimal gibt sie frei (sie startet danach leer). **HOME** startet ohne Speichern.
-- **SAVE kurz**: speichert den Sound des gewählten Parts auf seinen Platz. Ein Werks-Sound (auch ein iOS-Preset) bleibt unverändert; er wird als Kopie auf den nächsten freien eigenen Platz gelegt („SAVED: USER 03“). Ein geänderter INIT TONE öffnet den Dialog.
+- **SAVE kurz**: speichert den Sound des gewählten Parts auf seinen Platz. Ein Werks-Sound (auch ein App-Preset) bleibt unverändert; er wird als Kopie auf den nächsten freien eigenen Platz gelegt („SAVED: USER 03“). Ein geänderter INIT TONE öffnet den Dialog.
 - **SAVE 1 s halten**: Speichern unter. KNOB 1 CURSOR, KNOB 2 LETTER, KNOB 3 GROUP, KNOB 4 PLACE; SAVE = OK, HOME = abbrechen.
 - 40 Plätze für eigene Sounds, Namen bis 10 Zeichen. „MEMORY FULL“: kein Platz frei.
 - Beim Speichern setzt der Klang kurz (etwa 50 ms) aus.

@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX-8P`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.2.9-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.0-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 
@@ -10,7 +10,7 @@ Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (versio
 |---|---|
 | KNOB 1–4 | the four cells at the bottom of the display |
 | SELECT | page back / forward (all pages sit in one row) |
-| PRESETS | sound back / forward; past the end of a group into the next one |
+| PRESETS | sound back / forward; past the end of a group into the next one. **EDIT + PRESETS:** INIT, the neutral starting point |
 | ALGORITHM | select part A–D |
 | OCT − / OCT + | octave of the keys (−3 … +3) |
 | OCT − and OCT + together | all notes off |
@@ -47,7 +47,7 @@ The top of the display always shows all four parts (sound, sounding voices, a re
 
 ## Pages
 
-In the order SELECT steps through them (the sound pages follow the JX-8P panel):
+In the order SELECT steps through them (the sound pages follow the original's panel):
 
 | Button | Page | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
@@ -98,9 +98,9 @@ Notes:
 
 Sounds are sorted into groups. KNOB 1 (GROUP) on the page SOUNDS jumps to the start of a group; PRESETS steps sound by sound. Order of the groups:
 
-1. **INIT**: INIT TONE (DCO-1 saw, filter open), then PG8X INIT.
-2. **EIGENE** (own): first the 7 presets from the JX-8P iOS app (STRINGS 01, HI STRI 01, SYNTH B 01, PG8X IN 01–03, SPRUNG ODE), then the sounds saved on the device.
-3. The 64 factory tones in BASS, LEAD, SEQUENCE, ZAPS, STAB, KEYS, BELLS, STR+BRASS, PAD, FX+PERC, RISERS (empty groups are skipped). Own sounds and the iOS presets also appear in their group.
+1. **EIGENE** (own): first the 7 presets from the app (STRINGS 01, HI STRI 01, SYNTH B 01, PG8X IN 01–03, SPRUNG ODE), then the sounds saved on the device.
+2. **INIT**: INIT TONE, the neutral starting point (one saw, filter open, attack 0, no modulation, no drift, sends closed), then PG8X INIT. **Hold EDIT and turn PRESETS** to load INIT TONE directly; "INIT" shows briefly at the bottom.
+3. The 64 factory tones in BASS, LEAD, SEQUENCE, ZAPS, STAB, KEYS, BELLS, STR+BRASS, PAD, FX+PERC, RISERS (empty groups are skipped). Own sounds and the app presets also appear in their group.
 
 A changed sound carries a red dot until it is saved. If you change the sound with unsaved edits, HOME (hold 1 s) brings them back.
 
@@ -159,7 +159,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 
 - **Storage per firmware:** this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.
 - **MEMORY FULL** at power-on: all storage areas are taken. **OCT −/+** picks another firmware whose data may go, **SAVE** twice releases it (it then starts empty). **HOME** starts without saving.
-- **SAVE short**: saves the selected part's sound to its place. A factory sound (an iOS preset too) stays unchanged; it is copied to the next free own place ("SAVED: USER 03"). A changed INIT TONE opens the dialog.
+- **SAVE short**: saves the selected part's sound to its place. A factory sound (an app preset too) stays unchanged; it is copied to the next free own place ("SAVED: USER 03"). A changed INIT TONE opens the dialog.
 - **Hold SAVE 1 s**: save as. KNOB 1 CURSOR, KNOB 2 LETTER, KNOB 3 GROUP, KNOB 4 PLACE; SAVE = OK, HOME = cancel.
 - 40 places for own sounds, names up to 10 characters. "MEMORY FULL": no place free.
 - While saving, the sound drops out briefly (about 50 ms).

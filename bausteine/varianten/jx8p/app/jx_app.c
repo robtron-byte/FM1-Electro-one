@@ -728,7 +728,8 @@ static const uint8_t init_v[JP_COUNT] = {
     [JP_MIX_DCO1] = 127, [JP_CUTOFF] = 127, [JP_VCA_LEVEL] = 100, [JP_VCA_ENV_MODE] = 1, [JP_LFO_WAVE] = 2,
     [JP_LFO_RATE] = 64, [JP_E1_DECAY] = 40, [JP_E1_SUSTAIN] = 127, [JP_E1_RELEASE] = 20, [JP_E2_DECAY] = 40,
     [JP_E2_SUSTAIN] = 127, [JP_E2_RELEASE] = 20, [JP_CHORUS_RATE] = 60, [JP_BENDER] = 2, [JP_BEND_LFO] = 64,
-    [JP_PORTA_TIME] = 30, [JP_MOD_SENS] = 64, [JP_VOLUME] = 100, [JP_KEY_SHIFT] = 12, [JP_DRIFT] = 8,
+    [JP_PORTA_TIME] = 30, [JP_MOD_SENS] = 64, [JP_VOLUME] = 100, [JP_KEY_SHIFT] = 12, [JP_DRIFT] = 0,   /* neutral: keine Drift (0.3.0) */
+   
     [JP_UNISON_DETUNE] = 40, [JP_LFO_DIV] = 8};
 /* the factory list: the sounds of engine/jx_presets.c, then INIT TONE (so the others keep their numbers; first in
  * its category), then the user's own presets from the iOS app (FM1-Electro-one: bausteine/varianten/jx8p,
@@ -794,9 +795,10 @@ static int cat_pos(unsigned c, unsigned kind, unsigned idx)
     }
     return -1;
 }
-/* browsing order: INIT, EIGENE (the user's presets and own sounds, ADR 0051: first), then the factory's groups */
-static unsigned cat_rank(unsigned c) { return c == CAT_INIT ? 0u : c == CAT_OWN ? 1u : c < NFC ? c + 1u : 0u; }
-static unsigned cat_at(unsigned r) { return r == 0u ? CAT_INIT : r == 1u ? CAT_OWN : r - 1u < NFC ? r - 1u : 0u; }
+/* browsing order: EIGENE (the user's presets and own sounds, ADR 0051: first), INIT (0.2.10: right after EIGENE), then
+ * the factory's groups */
+static unsigned cat_rank(unsigned c) { return c == CAT_OWN ? 0u : c == CAT_INIT ? 1u : c < NFC ? c + 1u : 0u; }
+static unsigned cat_at(unsigned r) { return r == 0u ? CAT_OWN : r == 1u ? CAT_INIT : r - 1u < NFC ? r - 1u : 0u; }
 static unsigned next_cat(unsigned c, int dir)
 {
     unsigned r = cat_rank(c);

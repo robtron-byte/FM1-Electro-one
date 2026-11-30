@@ -207,7 +207,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `jx8p_bs.c` auf `baustein.h`. Alle 74 Presets (7 eigene des Nutzers vorn, dann 64 Werks-Töne und 3 INIT) über den
   Baustein Sample für Sample gleich mit dem Kern, Prüfsummen in `ref/`. Last auf dem PC ≈ 18 ns je Stimme und Sample.
   Eigene Presets: `tools/eigene2c.py` (ADR 0051), gemeinsames Skript `tools/iphone_presets_pull.sh`. ADR 0046, Y14.
-- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.2.7-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s) = fm1-synths-Fassung fortgeführt
+- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.3.0-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s; 0.3.0: INIT, EDIT + PRESETS, RAM-Reserve 16,4 KB) = fm1-synths-Fassung fortgeführt
   (Wahl A: FM-1_97, `STORE_MAGIC` „JX8P“, 4 Parts, Pool 6 Stimmen auf 2 Kernen, SETS; Speicher bleibt), 7 eigene Presets
   angehängt, EIGENE zuerst. Pool-Kern bitgleich mit dem Baustein (`make -C bausteine jx8p`). Emulator ≤ 23 % je Kern.
   **Am Gerät ungeprüft.** (0.1.0 auf dem Gerüst: zurückgezogen.)
@@ -231,7 +231,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **Stand 29.11.2026 (sh101-Chat):** Speicher je Firmware (ADR 0056, P18) in allen Gerüst-Firmwares, JX-8P, MKS-50 und
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
-  JX8P 0.2.9, MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
+  JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
 - **Vorbild Bedienung:** die vorhandene Firmware MKS-50 + JX-8P aus fm1-synths (`combo/`, `MKSJX-*.fwsc`, Kennung FM-1_98):
   Parts, Seite PARTS, Raster nach fm1-synths ADR 0008. Hier: Parts spielen JX-8P oder SH-101 (Bausteine `jx8p`, `sh101`).
 - **Sequencer:** wie in den iOS-Apps des Nutzers (Dropbox `Programmieren/Musik/MKS50 App/JX8P/ios/Shared/UI/SequencerViews.swift`,

@@ -12,7 +12,7 @@ dem Gerüst [`gemeinsam/`](gemeinsam/) auf (ADR 0044); eine Variante ist ein Ord
 | Alpha Juno solo | mksultra (mehr Stimmen) | voller Synth-Klang | geplant |
 | 808 solo | dk808 (15 Instrumente) | Drum-Computer wie BEAT | gebaut: [`dk808/`](dk808/), `firmware/DK808-0.2.3-alpha.fwsc` (FM-1_91, Bedienung wie BEAT, Punch-ins, zwei Kerne, Emulator ok, Gerät ungeprüft) |
 | 101 solo | sh101 | voller Bass/Lead | gebaut: [`sh101/`](sh101/), `firmware/SH101-0.1.1-alpha.fwsc` (Emulator ok, Gerät ungeprüft) |
-| JX-8P solo | jx8p (alle Stimmen) | voller JX-8P | gebaut: [`jx8p/`](jx8p/), `firmware/JX8P-0.2.9-alpha.fwsc` (fm1-synths fortgeführt, FM-1_97, Pool 4, Emulator ok, Gerät ungeprüft) |
+| JX-8P solo | jx8p (alle Stimmen) | voller JX-8P | gebaut: [`jx8p/`](jx8p/), `firmware/JX8P-0.3.0-alpha.fwsc` (fm1-synths fortgeführt, INIT neutral mit EDIT + PRESETS, RAM-Reserve 16,4 KB, FM-1_97, Pool 4, Emulator ok, Gerät ungeprüft) |
 | MKS-50 solo | mks50 (alle Stimmen) | voller MKS-50 | gebaut: [`mks50/`](mks50/), `firmware/MKS50-0.2.9-alpha.fwsc` (fm1-synths fortgeführt, FM-1_95, Pool 4, Emulator ok, Gerät ungeprüft) |
 | JP-6 solo | jp6 (alle Stimmen) | voller JP-6 | gebaut: [`jp6/`](jp6/), `firmware/JP6-0.1.5-alpha.fwsc` (Gerüst, FM-1_92, 4 Stimmen, ohne Distortion, Emulator ok, Gerät ungeprüft) |
 

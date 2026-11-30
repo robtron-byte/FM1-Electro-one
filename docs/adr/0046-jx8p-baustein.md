@@ -1,7 +1,7 @@
 # 0046: jx8p als Baustein (Einbinden statt Kopieren) und JX-8P solo (fm1-synths fortgeführt)
 
 - **Status:** vorgeschlagen
-- **Stand:** 2026-11-28
+- **Stand:** 2026-11-30
 
 ## Kontext
 
@@ -62,3 +62,5 @@ dabei nicht ändern, `make test` im Hauptordner muss grün bleiben, und `engine/
   Presets angehängt; Bitgleichheit Pool-Kern ↔ Baustein als Prüfung in `make -C bausteine jx8p`.
 - 2026-11-28: JX-8P solo 0.2.6-alpha nach der Regel des Nutzers: Pool 4 Stimmen, Delay höchstens 0,6 s (Schalter
   `SYN_FX_DLY_MAX_S` in `gemeinsam/shared/fx/syn_fx.c`); Speicherformat unverändert.
+- 2026-11-30: JX-8P solo 0.3.0-alpha: INIT neutral (Drift 0) direkt nach EIGENE, EDIT + PRESETS lädt INIT, Hüllkurvenbild
+  mit Zeit 0 senkrecht, RAM-Reserve 16,4 KB (Hall-Vorlauf im Pool, `SYN_FX_PRE_ATTR`).
