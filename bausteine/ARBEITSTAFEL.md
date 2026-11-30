@@ -95,7 +95,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   Ausnahme: das Herauslösen von jx8p/mks50/jp6 (bitgleich, `make test`).
 - **Kennungen (Update-Lader) für die neuen Firmwares, vom Koordinator vergeben (28.11.):** FM-1_94 SH-101 solo,
   FM-1_95 MKS-50 solo (löst die fm1-synths-Fassung ab), FM-1_97 JX-8P solo (löst die fm1-synths-Fassung ab),
-  FM-1_93 MKS Ultra solo, FM-1_92 JP-6 solo, FM-1_91 808 + 101, FM-1_90 808 + 101 + JX, FM-1_99 JX-8P + SH-101 (99 war nur die Dinghy-Vorlage, keine Firmware des Nutzers). Für 808 solo ist keine 9x
+  FM-1_93 MKS Ultra solo, FM-1_92 JP-6 solo, FM-1_91 808 + 101, FM-1_90 frei (808 + 101 + JX verworfen, 30.11.), FM-1_99 JX-8P + SH-101 (99 war nur die Dinghy-Vorlage, keine Firmware des Nutzers). Für 808 solo ist keine 9x
   mehr frei: der dk808-Chat prüft im Lader/Hub, ob FM-1_8x geht, sonst teilt sich 808 solo eine Kennung mit 808 + 101.
 - **Neutrale Namen in allem Öffentlichen (Wunsch des Nutzers 29.11.):** Installer-Seite und `ANLEITUNG*.md` nennen keine
   Hersteller- und Produktnamen und nicht den Namen des Nutzers. Namen dort: FM1-ELECTRO, MONO-101 (SH101), POLY-8P (JX8P),
@@ -116,7 +116,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
     umgerechnet). In FM1-Electro über den Bau-Chat.
   - Übrige Synth-Firmwares (MKS Ultra, JX-8P, MKS-50, JP-6 solo): keine Distortion, auch kein Send; Speicher und Last gehen
     in Stimmen.
-  - Firmwares mit 808 (FM1-Electro, 808 solo, 808 + 101, 808 + 101 + JX): Distortion als Send für alle Parts.
+  - Firmwares mit 808 (FM1-Electro, 808 solo, 808 + 101): Distortion als Send für alle Parts.
   - FM1-Electro: die interne JP-6-Distortion als Schalter nach ADR 0006 ausbauen (Bau-Chat); der Send DIST bleibt.
   - Bausteine behalten sie für die Prüfung gegen die Vorlage (Schalter `*_WITH_DIST`/`SH101_WITH_DRIVE`, Firmwares bauen mit 0).
     Presets mit Distortion klingen in den Firmwares ohne.
@@ -136,9 +136,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### dk808: TR-808 (DrumKern)
 
-- **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 29.11.2026: Kombi 808 + 101 + JX (`varianten/dkjxsh`,
-  ADR 0049, P15). Stufen gemessen (Tabelle im ADR); **entfällt** (Entscheidung des Nutzers, 29.11.). Pause bis 30.11.,
-  13:01. Weiter: dkjxsh-Code und seine Schalter entfernen, ADR 0049 und README nachführen (FM-1_90 wieder frei), dann JX-8P.
+- **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
 - **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.1-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“).
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %

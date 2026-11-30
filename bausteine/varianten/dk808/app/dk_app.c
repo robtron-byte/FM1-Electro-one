@@ -13,15 +13,7 @@
 #ifndef DK_WITH_SH
 #define DK_WITH_SH 0                            /* 1: Kombi 808 + 101 (varianten/dk101, ADR 0049): Part 1 = SH-101 */
 #endif
-#ifndef DK_WITH_JX
-#define DK_WITH_JX 0                            /* 1: Kombi 808 + 101 + JX (varianten/dkjxsh, ADR 0049): JX-8P-Pool auf Kern 1 */
-#endif
-#if DK_WITH_JX                                  /* (808 + 101 + JX: der Pool ist voll, die Puffer der Live-Schleife liegen im RAM) */
-#define LV_STORE_ATTR __attribute__((aligned(4)))
-#define LV_RT_ATTR __attribute__((aligned(4)))
-#define SD_ATTR __attribute__((aligned(4)))      /* (auch die Verzeichnistabelle, ADR 0056) */
-#endif
-#define GM_PARTS (DK_WITH_JX ? 3u : DK_WITH_SH ? 2u : 1u)
+#define GM_PARTS (DK_WITH_SH ? 2u : 1u)
 #define GM_NAMEMAX 10u
 #define GM_SOUND_VER 1u
 #define GM_JR_MAGIC 0x54534B44u                 /* "DKST" (das Journal des Gerüsts bleibt hier ungenutzt) */
@@ -86,24 +78,11 @@ static DSPF void sh_set(unsigned i, uint8_t v)  /* (wie jxsh_app.c) */
     sh101_set(&sh, sh_id[i], (float)v / (float)prm_sh[i].max);
 }
 #endif
-#if DK_WITH_JX
-#include "jx.h"
-#ifndef JX_POOL
-#define JX_POOL 3
-#endif
-#define DK_TRIM_JX 4.2f                         /* wie JXSH */
-static jx_t synth __attribute__((section(".pool"), aligned(16)));
-static float jx_l[GM_BLOCK], jx_r[GM_BLOCK];
-#endif
 static void kern_boot(void)
 {
     gm_dist_init();
 #if DK_WITH_SH
     sh101_init(&sh, 44100.0);
-#endif
-#if DK_WITH_JX
-    jx_init(&synth, JX_POOL, 20261129u);
-    synth.cores = 1;                            /* (der ganze Pool auf Kern 1) */
 #endif
 }   /* (der Klang: db_init/db_restore in app_main, vor dem Audio) */
 #if DK_WITH_SH
@@ -174,15 +153,6 @@ static DSPF void dk_last_pattern(void)
             sh101_note_on(&sh, 36, 0.8f);
         }
 #endif
-#if DK_WITH_JX
-        {   /* JX im schwersten Fall (wie JXSH_LAST): ein PAD-Ton, Chorus voll, Sends offen, so viele Noten wie Stimmen */
-            unsigned i = 0;
-            while (i + 1u < jx_preset_count && jx_presets[i].cat != 9u) i++;
-            jx_part_load(&synth, 0, jx_presets[i].v);
-            jx_part_set(&synth, 0, JP_CHORUS, jx_param_max(JP_CHORUS));
-            for (int k = 0; k < JX_POOL; k++) jx_note_on(&synth, 0, 60 + 4 * k, 0.8f, 0);
-        }
-#endif
 #ifndef DK_LAST_PUNCH
 #define DK_LAST_PUNCH 1
 #endif
@@ -231,9 +201,6 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
 #else
     (void)p;
 #endif
-#if DK_WITH_JX
-    if (p == 2u) return;                        /* der JX rechnet auf Kern 1 (dk_k1) */
-#endif
     for (unsigned i = 0; i < n; i++) dist_buf[q][i] = 0;
     db_render_k0(l, r, dist_buf[q], (int)n);
     for (unsigned i = 0; i < n; i++) { l[i] *= DK_GAIN; r[i] *= DK_GAIN; dist_buf[q][i] *= DK_GAIN * part_level[0]; }
@@ -274,17 +241,6 @@ static DSPF void dk_k1(float *wl, float *wr)
             dist_k1[i] *= lv;
         }
     }
-#if DK_WITH_JX
-    for (unsigned i = 0; i < GM_BLOCK; i++) jx_l[i] = jx_r[i] = 0;
-    jx_render(&synth, jx_l, jx_r, bpm_now);
-    {
-        float lv = part_level[2] * DK_TRIM_JX;
-        for (unsigned i = 0; i < GM_BLOCK; i++) {
-            wl[i] += jx_l[i] * lv; wr[i] += jx_r[i] * lv;
-            k1_snd[0][i] += synth.send_sum[0][i] * lv; k1_snd[1][i] += synth.send_sum[1][i] * lv;
-        }
-    }
-#endif
 #if defined(DK_LAST) && DK_LAST
     {
         uint32_t t = FM1_C1_T4 - dk_t1, ph = dk_blk / DK_PH;

@@ -7,7 +7,7 @@ dem Gerüst [`gemeinsam/`](gemeinsam/) auf (ADR 0044); eine Variante ist ein Ord
 |---|---|---|---|
 | FM1-Electro (heute) | bisherige 808, JX-8P, JP-6 | wie bisher | läuft (`firmware/`) |
 | 808 + 101 | dk808 (10 Instrumente), sh101 (Ladder 2×) | Drums und Bass | gebaut: [`dk101/`](dk101/), `firmware/DK101-0.1.1-alpha.fwsc` (FM-1_91, BEAT + BASS, ohne Punch-ins, Emulator ok, Gerät ungeprüft) |
-| 808 + 101 + JX | dk808, sh101, JX-8P | Drums, Bass, Flächen | geplant |
+| 808 + 101 + JX | dk808, sh101, JX-8P | Drums, Bass, Flächen | verworfen (Nutzer 29.11.: passte erst ohne Toms, Distortion und mit billigerem Hall; ADR 0049) |
 | JX + 101 | jx8p, sh101 | Flächen und Bass, Bedienung wie fm1-synths MKS+JX, Sequencer der iOS-Apps | geplant |
 | Alpha Juno solo | mksultra (mehr Stimmen) | voller Synth-Klang | geplant |
 | 808 solo | dk808 (15 Instrumente) | Drum-Computer wie BEAT | gebaut: [`dk808/`](dk808/), `firmware/DK808-0.2.3-alpha.fwsc` (FM-1_91, Bedienung wie BEAT, Punch-ins, zwei Kerne, Emulator ok, Gerät ungeprüft) |
