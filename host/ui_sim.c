@@ -104,6 +104,16 @@ static void shot(const char *dir, const char *name)
 static int in_editor_sim(void) { return ui.editor && !ui.overview && ui.area != EL_AREA_BEAT; }
 static void hold(unsigned b, int on) { if (on) panel.buttons |= 1u << b; else panel.buttons &= ~(1u << b); run(20); }
 
+/* A time of 0 is a straight vertical edge (attack, decay, release 0): the BASS editor on JP-6 ENVELOPE 1. Out of main:
+ * its frame is close to the stack's limit. */
+static __attribute__((noinline)) void env_times_zero(const char *dir)
+{
+    static const unsigned zero[3] = {JP_ENV1_A, JP_ENV1_D, JP_ENV1_R};
+    for (unsigned z = 0; z < 3; ++z) el_post3(&engine, EL_CMD_TRACK_PARAM, 2, (uint8_t)zero[z], 0, 0);
+    run(200);
+    shot(dir, "17a_editor_jp6_env1_times0");
+}
+
 int main(int argc, char **argv)
 {
     const char *dir = argc > 1 ? argv[1] : ".";
@@ -1036,6 +1046,7 @@ int main(int argc, char **argv)
     turn(0, 5);                           /* JP-6: ENVELOPE 1 */
     run(100);
     shot(dir, "17_editor_jp6_env1");
+    env_times_zero(dir);
     turn(0, 2);                           /* LFO */
     run(100);
     shot(dir, "18_editor_jp6_lfo");
