@@ -138,11 +138,12 @@ static const gm_param_t gm_params[GM_NP] = {
 };
 static uint8_t gm_init_v[GM_NP];                /* INIT = Preset „default“ der Vorlage (beim Start berechnet) */
 
-/* ---- Werkssounds: Ron (vorn, Preset 1–6), Bank A, Bank B, MKS, emptyvessel (zusammen 213; das Gerüst zählt
- * Werkssounds in einem Byte, mehr passen nicht; die übrigen Bänke: offen, ADR 0045) */
-enum { CAT_RON, CAT_A, CAT_B, CAT_MKS, CAT_EV, GM_NCAT };
+/* ---- Werkssounds: USER (die eigenen Presets des Nutzers, vorn, Preset 1–6), Bank A, Bank B, MKS, emptyvessel (zusammen
+ * 213; das Gerüst zählt Werkssounds in einem Byte, mehr passen nicht; die übrigen Bänke: offen, ADR 0045). Sichtbar heißt
+ * die erste Gruppe USER (ADR 0061); der Ordner in der Vorlage behält seinen Namen. */
+enum { CAT_USER, CAT_A, CAT_B, CAT_MKS, CAT_EV, GM_NCAT };
 #define GM_INIT_AFTER 1u                        /* INIT nach den eigenen Presets */
-static const char *const gm_cat_name[GM_NCAT] = {"RON", "BANK A", "BANK B", "MKS", "VESSEL"};
+static const char *const gm_cat_name[GM_NCAT] = {"USER", "BANK A", "BANK B", "MKS", "VESSEL"};
 static const char *const cat_dir[GM_NCAT] = {"Ron/", "Factory Bank A/", "Factory Bank B/", "Factory MKS/", "Factory emptyvessel/"};
 static uint16_t fac_idx[254];
 static uint8_t fac_c[254];
@@ -183,7 +184,21 @@ static void bytes_of(unsigned pi, uint8_t *v)
     for (unsigned k = 0; k < MKSULTRA_PARAMS; k++) v[k] = byte_of(k, preset_val(p, k));
     v[M_BASE_HI] = (uint8_t)(pi >> 8); v[M_BASE_LO] = (uint8_t)pi;
 }
-static const char *gm_fac_name(unsigned i) { return mksultra_presets[fac_idx[i]].name; }
+/* Anzeigename: bei USER ohne die Namensendung " ron" der Vorlage (ADR 0061) */
+static char user_nm[8][24];
+static const char *gm_fac_name(unsigned i)
+{
+    const char *n = mksultra_presets[fac_idx[i]].name;
+    if (fac_c[i] == CAT_USER && i < 8u) {
+        unsigned k = 0;
+        while (n[k] && k < sizeof user_nm[0] - 1u) { user_nm[i][k] = n[k]; k++; }
+        user_nm[i][k] = 0;
+        if (k > 4u && user_nm[i][k - 4u] == ' ' && (user_nm[i][k - 3u] | 32) == 'r' && (user_nm[i][k - 2u] | 32) == 'o' && (user_nm[i][k - 1u] | 32) == 'n')
+            user_nm[i][k - 4u] = 0;
+        return user_nm[i];
+    }
+    return n;
+}
 static unsigned gm_fac_cat(unsigned i) { return fac_c[i]; }
 static const uint8_t *gm_fac_v(unsigned i) { bytes_of(fac_idx[i], fac_buf); return fac_buf; }
 
@@ -366,7 +381,9 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
     (void)p;
     if (!mku_ok || n != GM_BLOCK) return;
     if (bpm_now != mku_bpm) { mku_bpm = bpm_now; mksultra_set_tempo(mku, bpm_now); }
+#ifndef MKU_PROF   /* (Messbau -DMKU_PROF: Stimmen auf Kern 0, damit FM1_COST_DUMP sie zählt; nie ins Paket) */
     if (cpu1_ok && fm1_c1_on) started = (uint32_t)fm1_cpu1_run(c1_voices, cur);
+#endif
     t0 = fm1_ticks();
     for (unsigned i = 0; i < GM_BLOCK; i++) { mbuf[0][i] = vbuf[cur ^ 1u][0][i]; mbuf[1][i] = vbuf[cur ^ 1u][1][i]; }
     mksultra_master(mku, mbuf[0], mbuf[1], GM_BLOCK);

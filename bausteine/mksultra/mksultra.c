@@ -418,6 +418,36 @@ static int voice_process(voice_t *v, const prm_t *p, float lfo_value, const vtd_
     default: break;
     }
 
+#if MKSULTRA_DCO1X
+    /* Oszillatoren bei 1×, die Summe mit dem Halbband-Hochtaster der Stimme (bei VCF 2× sonst frei) auf 2× */
+    float s0 = 0.0f;
+    dco_process(&v->dco, &s0, pitch, env_m, lfo, p, tab);
+    int32_t n_uni = p->unison_extra;
+    int stereo = n_uni >= 2;
+    float l1, l2, r1, r2;
+    if (stereo) {
+        float sp = p->unison_spread, dt = p->unison_detune;
+        float k = 1.0f - sp * sp;
+        float lo = k * s0, ro = k * s0;
+        float sgn = 1.0f, off = 100.0f;
+        int nu = n_uni < 7 ? (int)n_uni : 7;
+        for (int i = 0; i < nu; i++) {
+            off = (sgn > 0.0f ? ((float)i + 1.0f) * dt : off) * sgn;
+            float u = 0.0f;
+            dco_process(&v->unison[i], &u, pitch + off, env_m, lfo, p, tab);
+            float gl, gr;
+            if (sgn < 0.0f) { gl = 1.0f + 0.5f * sp; gr = 1.0f - sp; }
+            else { gl = 1.0f - sp; gr = 1.0f + 0.5f * sp; }
+            lo += u * gl; ro += u * gr;
+            sgn = -sgn;
+        }
+        chain_up4(&v->up_l, lo * 0.5f, &l1, &l2);
+        chain_up4(&v->up_r, ro * 0.5f, &r1, &r2);
+    } else {
+        chain_up4(&v->up_l, s0, &l1, &l2);
+        r1 = l1; r2 = l2;
+    }
+#else
     /* Oszillatoren bei 2× */
     float s1 = 0.0f, s2 = 0.0f;
     dco_process(&v->dco, &s1, pitch, env_m, lfo, p, tab);
@@ -445,6 +475,8 @@ static int voice_process(voice_t *v, const prm_t *p, float lfo_value, const vtd_
         }
         l1 *= 0.5f; l2 *= 0.5f; r1 *= 0.5f; r2 *= 0.5f;
     }
+
+#endif
 
     /* Cutoff */
     float ct = (p->vcf_cutoff * 1.08f + (-0.0756f)) + p->mod_wheel * p->mw_vcf_range;
@@ -518,7 +550,11 @@ static int voice_process(voice_t *v, const prm_t *p, float lfo_value, const vtd_
         float a, b;
         chain_down4_paths(&v->down4_l, h0, h1, &a, &b);
 #endif
+#if MKSULTRA_FASTDIV
+        xl = ((a + b) * 0.5f) * (drive == 0.5f ? 20.0f : drive == 1.0f ? 10.0f : drive == 4.0f ? 2.5f : 1.0f / post);
+#else
         xl = ((a + b) * 0.5f) / post;
+#endif
         xl = tpt_hp(&v->dcblock, 0, xl);
         xr = xl;
     } else {
@@ -646,6 +682,9 @@ typedef struct {
     float bpm;
     int32_t quiet; /* Samples seit dem letzten hörbaren Ausgang (nur für active, nicht Teil der Vorlage) */
     float chorus_mem[2][CHORUS_CAP];
+#if MKSULTRA_SATTAB
+    float sat_mem[2 * (SAT_N + 1)];
+#endif
 #if !MKSULTRA_DELAY_EXTERN
     fxs_t delay_mem[2][DELAY_CAP];
 #endif
@@ -741,6 +780,9 @@ static void synth_new(synth_t *s, float sample_rate)
     prm_default(&s->prm);
     s->sr = 44100.0f;
     build_blep_table(s->blep);
+#if MKSULTRA_SATTAB
+    sat_tab_build(s->sat_mem);
+#endif
     for (int k = 0; k < 6; k++) vtd_default(&s->vtunings[k]);
     s->num_voices = 6 < NV ? 6 : NV;
     lfo_new(&s->lfo, lfo_seed);

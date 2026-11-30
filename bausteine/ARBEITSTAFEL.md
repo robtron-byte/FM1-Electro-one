@@ -107,7 +107,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **Feste Werte für alle Firmwares (Wunsch des Nutzers 28.11.):** Delay höchstens **0,6 s** in jeder Firmware.
   Polyphone Synths (JX-8P, MKS-50, JP-6, auch in Kombis) spielen mit **4 Stimmen** (Pool), SH-101 mono.
   Ausnahme MKS Ultra: 4 Stimmen passen nicht (ADR 0045, Messtabelle); **Entscheidung des Nutzers 30.11.: 3 Stimmen mit
-  etwas gröberem Filter (VCF 2×)**, in Arbeit (mksultra-Chat). Gemessen wird nur noch, dass die Stimmen sicher < 70 % je Kern bleiben, mit hörbaren Effekten (`GM_LAST`).
+  etwas gröberem Filter (VCF 2×)**, umgesetzt in 0.2.0 mit DCO 1× (ADR 0061, Kern 1 66,5 %, Kern 0 68,1 %). Gemessen wird nur noch, dass die Stimmen sicher < 70 % je Kern bleiben, mit hörbaren Effekten (`GM_LAST`).
 - **Keine Distortion in den Synth-Engines (Wunsch des Nutzers 28.11.):** Keine Synth-Engine rechnet eine eigene
   Distortion (JP-6 `dist_process` je Part in `engine/jp6.c`, SH-101 Drive/8×-Clipper). Distortion gibt es, wenn überhaupt,
   nur als **Send-Effekt der Firmware für alle Parts** (wie heute in FM1-Electro `engine/fx.c`, Send DIST). Regeln:
@@ -188,7 +188,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### mksultra: Alpha Juno / MKS-50 „Ultra“ (Rust-Nachbau)
 
-- **In Arbeit:** Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 30.11.2026: ALPHA ULTRA 3 Stimmen (VCF 2×), RON → USER, ADR 0061
+- **In Arbeit:** frei (ALPHA ULTRA 0.2.0-alpha mit 3 Stimmen fertig, Bau-Chat-Vertretung, 01.12.2026, ADR 0061)
 - **Solo-Firmware** (`varianten/mksultra/`, ADR 0045, Y13): A = 1 Stimme mit vollem Filter (`firmware/MKSULTRA-0.1.4-alpha.fwsc`),
   B = 2 Stimmen mit VCF 2× (`MKU_B=1`, nur `build/`). Stimmen auf Kern 1, Master auf Kern 0 im Fließband. 6 Stimmen passen
   in keiner Fassung (A ~300 %, B ~220 % bei 140 %). Offen: Frage A/B an den Nutzer; Delay 0,5 s (Micro Ticks braucht
@@ -203,12 +203,14 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   Anfang der Tabelle (Index 0–5). Jedes hat einen eigenen Render gegen den Rust-Kern (`ref/ron.txt`), alle bitgleich.
   Sparfassung mit 6 Stimmen: alle 6 Ron-Presets bitgleich. Mit 4 Stimmen weichen R2 Random, Bass Hit 01 und Stringer
   ab (sie spielen 6-stimmig).
-- **Stand Firmware:** ALPHA ULTRA (MKS Ultra solo) `firmware/MKSULTRA-0.1.5-alpha.fwsc` (ADR 0045, Y13), Delay 0,6 s.
+- **Stand Firmware:** ALPHA ULTRA (MKS Ultra solo) `firmware/MKSULTRA-0.2.0-alpha.fwsc` (ADR 0045, 0061, Y13): 3 Stimmen, VCF 2×,
+  DCO 1×, Delay 0,6 s, Gruppe USER; Emulator Kern 1 66,5 %, Kern 0 68,1 % (Stringer, 3 Tasten, Delay und Hall).
   **Pflicht für die Firmware:**
   - Die Ron-Presets stehen an vorderster Stelle (Preset 1–6).
-  - ~~Mindestens 6 Stimmen~~ überholt (30.11.): 6 Stimmen passen auf dem FM-1 nicht (ADR 0045). Firmware 0.1.5 hat
-    1 Stimme mit vollem Filter; Akkord-Presets (R2 Random, Bass Hit 01, Stringer) verlieren Töne. Entscheidung beim Nutzer.
-  - Die Ron-Prüfung (`make -C bausteine mksultra`) muss auch mit den Schaltern der Firmware grün bleiben.
+  - ~~Mindestens 6 Stimmen~~ überholt: Entscheidung des Nutzers 30.11.: 3 Stimmen (ADR 0061); Presets mit 4–6 Stimmen
+    spielen die drei jüngsten Töne.
+  - Die Ron-Prüfung (`make -C bausteine mksultra`, `test_fm1`) bleibt grün; `test_alpha3` (Rechenwege des Pakets) meldet
+    die Klangänderung durch DCO 1× (Micro Ticks −0,8 dB) nur.
 
 ### jx8p, mks50, jp6, tr808alt: vorhandene Engines herauslösen (später, je einzeln)
 

@@ -44,6 +44,24 @@
 #ifndef MKSULTRA_VCF2X
 #define MKSULTRA_VCF2X 0
 #endif
+/* MKSULTRA_FASTDIV 1 (gleich klingend, Standard aus): weniger Divisionen im Filter, nicht bitgleich (Rundung):
+ * Sättigung mit 2 statt 3 Divisionen (das /s kürzt sich), /post als Kehrwert. */
+#ifndef MKSULTRA_FASTDIV
+#define MKSULTRA_FASTDIV 0
+#endif
+/* MKSULTRA_SATTAB 1 (gleich klingend, Standard aus): die Sättigung im Filter aus einer Tabelle (2 × 2049 Werte im
+ * Zustand, linear dazwischen) statt zweier rationaler Funktionen je Filterschritt. */
+#ifndef MKSULTRA_SATTAB
+#define MKSULTRA_SATTAB 0
+#endif
+/* MKSULTRA_DCO1X 1 (A/B nach ADR 0006, Standard aus): DCO bei 1× statt 2× Fs (BLEP auf 1×), für das Filter mit dem
+ * Halbband-Hochtaster der Stimme auf 2× gebracht (nur mit MKSULTRA_VCF2X); spart je Stimme einen DCO-Durchgang. Klangänderung (mehr Aliasing oben), zum Anhören. */
+#ifndef MKSULTRA_DCO1X
+#define MKSULTRA_DCO1X 0
+#endif
+#if MKSULTRA_DCO1X && !MKSULTRA_VCF2X
+#error "MKSULTRA_DCO1X braucht MKSULTRA_VCF2X (der Hochtaster ist der des 4×-Filters)"
+#endif
 /* MKSULTRA_DELAY_EXTERN 1: die zwei Delay-Puffer liegen nicht im Zustand; der Aufrufer gibt sie vor mksultra_init mit
  * mksultra_delay_memory (je mksultra_delay_bytes() Bytes). */
 #ifndef MKSULTRA_DELAY_EXTERN

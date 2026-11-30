@@ -16,7 +16,7 @@ SRC := mksultra.c mksultra_presets.c
 DEP := $(SRC) mksultra.h mksultra_dsp.h mksultra_fx.h test/test.c ../baustein.h
 
 .PHONY: test bench presets sweep
-test: $(BUILD)/test $(BUILD)/test_spar$(SPAR) $(BUILD)/test_fm1 $(BUILD)/test_block $(BUILD)/test_vcf2x
+test: $(BUILD)/test $(BUILD)/test_spar$(SPAR) $(BUILD)/test_fm1 $(BUILD)/test_block $(BUILD)/test_vcf2x $(BUILD)/test_fastdiv $(BUILD)/test_alpha3
 	@mkdir -p $(BUILD)/block
 	$(BUILD)/test ref $(BUILD) $(WAV)
 	@mkdir -p $(BUILD)/spar $(BUILD)/fm1
@@ -27,6 +27,11 @@ test: $(BUILD)/test $(BUILD)/test_spar$(SPAR) $(BUILD)/test_fm1 $(BUILD)/test_bl
 	@mkdir -p $(BUILD)/vcf2x
 	-$(BUILD)/test_vcf2x --fm1 ref $(BUILD)/vcf2x
 	$(BUILD)/test_vcf2x --vs ref $(BUILD)/vcf2x $(BUILD)
+	@mkdir -p $(BUILD)/fastdiv $(BUILD)/alpha3
+	-$(BUILD)/test_fastdiv --fm1 ref $(BUILD)/fastdiv
+	$(BUILD)/test_fastdiv --vs ref $(BUILD)/fastdiv $(BUILD)/fm1
+	-$(BUILD)/test_alpha3 --fm1 ref $(BUILD)/alpha3
+	$(BUILD)/test_alpha3 --vs ref $(BUILD)/alpha3 $(BUILD)/fm1
 
 bench: $(BUILD)/test $(BUILD)/test_spar$(SPAR)
 	$(BUILD)/test --bench
@@ -63,3 +68,13 @@ $(BUILD)/test_block: $(DEP)
 $(BUILD)/test_vcf2x: $(DEP)
 	@mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) $(FM1) -DMKSULTRA_VCF2X=1 -o $@ $(SRC) test/test.c -lm
+
+# gleich klingend (ADR 0061): weniger Divisionen im Filter, Sättigung aus der Tabelle; Abweichung gegen test_fm1 wird gemeldet
+$(BUILD)/test_fastdiv: $(DEP)
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) $(FM1) -DMKSULTRA_FASTDIV=1 -DMKSULTRA_SATTAB=1 -o $@ $(SRC) test/test.c -lm
+
+# die Rechenwege von ALPHA ULTRA 0.2 (ADR 0061): VCF 2×, DCO 1×, FASTDIV (6 Stimmen wie test_fm1); Abweichung gemeldet
+$(BUILD)/test_alpha3: $(DEP)
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) $(FM1) -DMKSULTRA_VCF2X=1 -DMKSULTRA_DCO1X=1 -DMKSULTRA_FASTDIV=1 -DMKSULTRA_SATTAB=1 -o $@ $(SRC) test/test.c -lm

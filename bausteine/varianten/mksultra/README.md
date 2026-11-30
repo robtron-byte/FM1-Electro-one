@@ -1,15 +1,17 @@
 # MKS Ultra solo
 
 Der Baustein [`../../mksultra`](../../mksultra/) (Alpha Juno / MKS-50 „Ultra“) als Firmware für das M-VAVE FM-1, auf dem
-Gerüst [`../gemeinsam`](../gemeinsam/). Entscheidung und Messungen: [ADR 0045](../../../docs/adr/0045-mksultra-solo.md).
+Gerüst [`../gemeinsam`](../gemeinsam/). Entscheidung und Messungen: [ADR 0045](../../../docs/adr/0045-mksultra-solo.md),
+3 Stimmen: [ADR 0061](../../../docs/adr/0061-alpha-ultra-3-stimmen.md).
 
 | | |
 |---|---|
-| Firmware | `firmware/MKSULTRA-0.1.5-alpha.fwsc` (Fassung A, Kennung FM-1_93), `check.sh` ok |
-| A | 1 Stimme, VCF 4× wie der Baustein; Last im Emulator Kern 1 ~45 % (Unisono bis 98 %), Kern 0 19–59 % |
-| B | `MKU_B=1 python3 tools/build.py` → `build/MKSULTRA-ab-0.1.4-alpha.fwsc`: 2 Stimmen, VCF 2×; Kern 1 62 % (Unisono 79 %) |
-| Presets | Ron 1–6 vorn, dann Bank A, Bank B, MKS, emptyvessel (213); INIT = `default` der Vorlage |
-| Regel 4 Stimmen | gebaut (`tools/build.py`, Delay 0,6 s), aber zu schwer: Kern 1 153 % (VCF 4×) bzw. 114 % (VCF 2×), Aussetzer; nicht ausgeliefert (ADR 0045) |
+| Firmware | `firmware/MKSULTRA-0.2.0-alpha.fwsc` (ALPHA ULTRA, Kennung FM-1_93), `check.sh` ok |
+| Klang | 3 Stimmen, VCF 2×, DCO 1×, dazu gleich klingend FASTDIV und SATTAB (ADR 0061) |
+| Last | Emulator, dichtester Fall Stringer mit 3 Tasten, Delay und Hall: Kern 1 66,5 %, Kern 0 68,1 % |
+| A/B | `MKU_DCO1X=0 MKU_AB=1 python3 tools/build.py` → `build/MKSULTRA-ab-…`: DCO 2× zum Anhören (Kern 1 ~80 %) |
+| Messbau | `GM_EXTRA_CFLAGS="-DMKU_LAST=<Preset 0–5>"` (Last), `-DMKU_PROF` (Stimmen auf Kern 0 für `FM1_COST_DUMP`); nie ins Paket |
+| Presets | USER (eigene Presets 1–6) vorn, dann Bank A, Bank B, MKS, emptyvessel (213); INIT = `default` der Vorlage |
 | Am Gerät | nicht geprüft |
 
 Kern 1 rechnet die Stimmen (Block N), Kern 0 die Master-Kette (Block N−1): bitgleich mit dem Baustein, 1,45 ms später.

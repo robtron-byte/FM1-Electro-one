@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `MKS ULTRA`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.5-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **drei Stimmen**. Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.2.0-alpha.
 
 ## Überblick der Bedienung
 
@@ -52,7 +52,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 | GLO | SYSTEM (Version, Last) | LEVEL | | | |
 | SEL | SOUNDS (Liste) | | | | |
 
-Die Firmware ist mit einer Stimme gebaut: VOICES über 1 hat in dieser Fassung keine Wirkung.
+Die Firmware ist mit drei Stimmen gebaut: VOICES über 3 spielt wie 3. Presets mit mehr Stimmen (z. B. Akkorde mit vier oder sechs Tönen) spielen die drei zuletzt angeschlagenen Töne. Damit drei Stimmen auf den FM-1 passen, rechnen Filter und Oszillator etwas gröber als im Original (Filter mit doppelter statt vierfacher, Oszillator mit einfacher statt doppelter Abtastrate); ganz hohe Töne klingen dadurch etwas rauer.
 
 Gehaltene Tasten:
 
@@ -68,10 +68,10 @@ Gehaltene Tasten:
 
 ## Sounds und Presets
 
-- 213 Presets: vorn 6 eigene Presets, dann vier Gruppen: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT**: der neutrale Startpunkt (nur Säge, Filter offen ohne Resonanz, Hüllkurve Attack 0 / Decay mittel / Sustain voll / Release kurz, keine Modulation, Effekte 0). **EDIT** halten und **PRESETS** drehen lädt INIT sofort (Anzeige `INIT`).
-- Nach dem ersten Einschalten klingt das erste der eigenen Presets.
+- 213 Presets: vorn 6 eigene Presets (Gruppe **USER**), dann vier Gruppen: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Dazu **INIT**: der neutrale Startpunkt (nur Säge, Filter offen ohne Resonanz, Hüllkurve Attack 0 / Decay mittel / Sustain voll / Release kurz, keine Modulation, Effekte 0). **EDIT** halten und **PRESETS** drehen lädt INIT sofort (Anzeige `INIT`).
+- Nach dem ersten Einschalten klingt das erste der eigenen Presets, „041 Lead 6 short“. Es spielt mit eingeschaltetem Arpeggiator: Solange dessen Ton nach dem Loslassen weiterklingt, ist keine Spielpause, und Folgen, Schleifen und der letzte Stand werden nicht automatisch gesichert (SAVE für Sounds geht). Vor dem Ausschalten also einen anderen Sound wählen oder den Arpeggiator ausschalten.
 - 36 Plätze für eigene Sounds.
-- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: die eigenen Presets, INIT, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
+- **PRESETS** drehen: rechts der nächste Sound, links der vorige; am Ende einer Gruppe geht es in die nächste. Reihenfolge: USER (die eigenen Presets), INIT, BANK A, BANK B, MKS, VESSEL, dann OWN (alle eigenen). Eigene Sounds stehen auch in der Gruppe, unter der sie gespeichert wurden.
 - **SEL** zeigt die Liste der aktuellen Gruppe.
 - Wer einen geänderten Sound verlässt, ohne zu speichern, holt die Änderungen mit **HOME** (1 s halten) zurück.
 

@@ -1,7 +1,7 @@
 # 0045: MKS Ultra solo: volles Filter, Stimmen auf Kern 1, Master auf Kern 0 im Fließband
 
-- **Status:** vorgeschlagen
-- **Stand:** 2026-11-28 (0.1.0-alpha gebaut, `check.sh` ok; am Gerät nicht gemessen; A/B-Frage an den Nutzer offen)
+- **Status:** Stimmenzahl und Filter abgelöst durch 0061 (3 Stimmen, VCF 2×, DCO 1×); Aufbau (Fließband, Effekte, Presets) gilt weiter
+- **Stand:** 2026-12-01
 
 ## Kontext
 
@@ -123,3 +123,4 @@ DCO 1×, ohne Original-Chorus und mit den Gerüst-Effekten statt Original-Delay/
 - 2026-11-28: Regel 4 Stimmen + Delay 0,6 s gemessen: passt nicht (VCF 4× 153 %, VCF 2× 114 % auf Kern 1).
 - 2026-11-28: 0.1.1-alpha: Seite LOOP (Live-Aufnahme des Gerüsts, ADR 0053), aktueller Gerüststand; Klang unverändert
   (eigene Effekte, nicht vom `fx_in`-Fehler betroffen).
+- 2026-12-01: Entscheidung des Nutzers: 3 Stimmen, VCF 2×; umgesetzt mit DCO 1× in ADR 0061 (0.2.0-alpha).

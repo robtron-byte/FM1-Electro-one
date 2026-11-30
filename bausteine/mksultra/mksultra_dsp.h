@@ -501,7 +501,7 @@ typedef struct {
     smoother_t jitter;
 } dsvf_t;
 
-static inline float sat_factor(float s, int vintage)
+static inline float sat_factor_exact(float s, int vintage)
 {
     if (s == 0.0f || s != s) return 1.0f;
     float k = vintage ? 8.0f : 3.0f, c = vintage ? 0.8f : 0.75f;
@@ -509,6 +509,13 @@ static inline float sat_factor(float s, int vintage)
     float u2 = ks * ks;
     float na = ((u2 + 378.0f) * u2 + 17325.0f) * u2 + 135135.0f;
     float da = (((28.0f * u2) + 3150.0f) * u2 + 62370.0f) * u2 + 135135.0f;
+#if MKSULTRA_FASTDIV
+    float ys = 31.400002f * s;
+    float y2 = ys * ys;
+    float nb = ((479249.0f * y2 + (-52785432.0f)) * y2 + 1640635904.0f) * y2 + (-11511340032.0f);
+    float db = ((18361.0f * y2 + 3177720.0f) * y2 + 277920704.0f) * y2 + 11511340032.0f;
+    return (-0.01256f * nb) / db + (c * na) / da;   /* (t1 + t2) / s mit gekürztem s */
+#else
     float t1 = ((c * s) * na) / da;
     float ys = 31.400002f * s;
     float y2 = ys * ys;
@@ -516,7 +523,35 @@ static inline float sat_factor(float s, int vintage)
     float db = ((18361.0f * y2 + 3177720.0f) * y2 + 277920704.0f) * y2 + 11511340032.0f;
     float t2 = ((-0.01256f * s) * nb) / db;
     return (t2 + t1) / s;
+#endif
 }
+#if MKSULTRA_SATTAB
+/* Tabelle der Sättigung (gerade Funktion) über |s| < 8, Schritt 1/256, linear dazwischen; außerhalb die Formel.
+ * Eintrag 0 ist der Grenzwert für s → 0 (s == 0 selbst gibt wie die Formel 1). Gebaut in synth_new. */
+#define SAT_N 2048
+#define SAT_STEP 256.0f
+static const float *sat_tab;
+static void sat_tab_build(float *t)
+{
+    for (int v = 0; v < 2; v++)
+        for (int i = 0; i <= SAT_N; i++) t[v * (SAT_N + 1) + i] = sat_factor_exact(i ? (float)i / SAT_STEP : 1e-7f, v);
+    sat_tab = t;
+}
+static inline float sat_factor(float s, int vintage)
+{
+    if (s == 0.0f || s != s) return 1.0f;
+    float a = (s < 0.0f ? -s : s) * SAT_STEP;
+    if (a < (float)SAT_N) {
+        int32_t i = (int32_t)a;
+        float fr = a - (float)i;
+        const float *t = sat_tab + (vintage ? SAT_N + 1 : 0) + i;
+        return (t[1] - t[0]) * fr + t[0];
+    }
+    return sat_factor_exact(s, vintage);
+}
+#else
+#define sat_factor sat_factor_exact
+#endif
 static void dsvf_set_sr(dsvf_t *f, float sr)
 {
     f->sr = sr;

@@ -2,7 +2,7 @@
 
 On the display the firmware is called `MKS ULTRA`.
 
-This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.5-alpha.
+This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **three voices**. On top come a step sequencer and live recording (LOOP). Version 0.2.0-alpha.
 
 ## Controls at a glance
 
@@ -52,7 +52,7 @@ This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 19
 | GLO | SYSTEM (version, load) | LEVEL | | | |
 | SEL | SOUNDS (list) | | | | |
 
-The firmware is built with one voice: VOICES above 1 has no effect in this version.
+The firmware is built with three voices: VOICES above 3 plays like 3. Presets with more voices (e.g. chords with four or six notes) play the three most recent notes. To fit three voices on the FM-1, filter and oscillator run a little coarser than the original (filter at twice instead of four times, oscillator at once instead of twice the sample rate); very high notes therefore sound slightly rougher.
 
 Held buttons:
 
@@ -68,10 +68,10 @@ Held buttons:
 
 ## Sounds and presets
 
-- 213 presets: 6 own presets first, then four groups: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT**: the neutral starting point for your own sounds (saw only, filter open without resonance, envelope attack 0 / decay medium / sustain full / release short, no modulation, sends 0). Hold **EDIT** and turn **PRESETS** to load INIT at once (display `INIT`).
-- After the very first start, the first of the own presets plays.
+- 213 presets: 6 own presets first (group **USER**), then four groups: **BANK A** (64), **BANK B** (70), **MKS** (53), **VESSEL** (20). Plus **INIT**: the neutral starting point for your own sounds (saw only, filter open without resonance, envelope attack 0 / decay medium / sustain full / release short, no modulation, sends 0). Hold **EDIT** and turn **PRESETS** to load INIT at once (display `INIT`).
+- After the very first start, the first of the own presets plays, “041 Lead 6 short”. It plays with its arpeggiator on: as long as its note keeps sounding after you let go, there is no pause in playing, and sequences, loops and the last state are not saved automatically (SAVE for sounds works). So before switching off, choose another sound or switch the arpeggiator off.
 - 36 places for your own sounds.
-- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: the own presets, INIT, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
+- Turn **PRESETS**: right = next sound, left = previous; at the end of a group it moves on to the next group. Order: USER (the own presets), INIT, BANK A, BANK B, MKS, VESSEL, then OWN (all your own). Your own sounds also appear in the group they were saved under.
 - **SEL** shows the list of the current group.
 - If you leave an edited sound without saving, hold **HOME** for 1 s to bring the edits back.
 

@@ -53,10 +53,10 @@
   },
   "MKSULTRA": {
     "titel": "ALPHA ULTRA",
-    "de": "Eine Stimme in voller Qualität: DCO mit Sub und Rauschen, Filter mit Hochpass, 213 Klänge, deine eigenen Presets zuerst.",
-    "en": "One voice at full quality: DCO with sub and noise, filter with high-pass, 213 sounds, your own presets first.",
-    "stimmen_de": "1 Stimme",
-    "stimmen_en": "1 voice",
+    "de": "Drei Stimmen: DCO mit Sub und Rauschen, Filter mit Hochpass, 213 Klänge, deine eigenen Presets zuerst.",
+    "en": "Three voices: DCO with sub and noise, filter with high-pass, 213 sounds, your own presets first.",
+    "stimmen_de": "3 Stimmen",
+    "stimmen_en": "3 voices",
     "reihe": 90,
     "vorbild_de": "Der Alpha-Synth von 1985 und sein Rackmodul „50“",
     "vorbild_en": "The 1985 Alpha synth and its rack module “50”"

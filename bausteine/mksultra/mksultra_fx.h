@@ -91,8 +91,13 @@ static void dco_realign(dco_t *d, float mod_sum)
 static void dco_set_sr(dco_t *d, float sr, float mod_sum)
 {
     d->lfo_sr = sr;
+#if MKSULTRA_DCO1X
+    d->inv_2sr = 1.0f / sr;                     /* (der DCO läuft bei 1×: Schritte doppelt so groß) */
+    d->half = 1.0f;
+#else
     d->inv_2sr = 1.0f / (sr * 2.0f);
     d->half = 1.0f / 2.0f;
+#endif
     d->pitch_cache = -1.0f;
     d->inc2_cache = -1.0f;
     dco_realign(d, mod_sum);
@@ -431,7 +436,9 @@ static void lfo_tick(lfo_t *l)
     /* Phase in Festkomma (Q12.52): dieselbe Rechnung wie unten, Interpolation in float; Abweichung ~1e-7 */
     const uint64_t P255 = (uint64_t)255 << 52;
     uint64_t pf0 = l->phf, pf = pf0;
-    while (pf > P255) pf -= P255;
+    if (pf > P255) pf -= P255;                  /* (ein Schritt genügt: incf < P255; die Schleife machte der Compiler
+                                                 * zu einer 64-Bit-Division in Software, je Sample) */
+    if (pf > P255) pf -= P255;
     int32_t idx = (int32_t)(pf >> 52);
     float frac = (float)(uint32_t)((pf >> 29) & 0x7FFFFFu) * (1.0f / 8388608.0f);
     l->phf = pf + l->incf;
@@ -946,6 +953,9 @@ typedef struct {
     float rate, bpm;
     double phase, inc;
     float sr;
+#if MKSULTRA_FM1
+    uint64_t ph_q, inc_q;                       /* Phase und Schritt in Festkomma 2^-40 (statt double je Sample) */
+#endif
     int host_sync, host_trigger, ppq_trigger;
     noteinfo_t held[128];
     int nheld;
@@ -963,6 +973,9 @@ static void arp_set_rate_free(arp_t *a, float r)
 {
     float hz = r * r * r * (25.0f - 0.5f) + 0.5f;
     a->inc = (double)(hz / a->sr);
+#if MKSULTRA_FM1
+    a->inc_q = (uint64_t)(a->inc * 1099511627776.0);
+#endif
 }
 static void arp_set_tempo(arp_t *a, float r)
 {
@@ -970,6 +983,9 @@ static void arp_set_tempo(arp_t *a, float r)
     int32_t k = f2i(floorf(r * 17.0f + 0.5f));
     double m = (k >= 0 && k < 18) ? ARP_SYNC_M[k] : 1.0;
     a->inc = (m * 4.0 * (double)a->bpm) / ((double)a->sr * 60.0);
+#if MKSULTRA_FM1
+    a->inc_q = (uint64_t)(a->inc * 1099511627776.0);
+#endif
 }
 static void arp_new(arp_t *a, int32_t seed)
 {
@@ -1071,6 +1087,9 @@ static void arp_key_on(arp_t *a, int32_t note, float vel)
 {
     if (a->out_len <= 0) { a->phase = 1.0; a->trigger = 1; }
     if (a->sync_mode == 1 && a->out_len <= 0) a->phase = 1.0;
+#if MKSULTRA_FM1
+    if (a->out_len <= 0) a->ph_q = (uint64_t)1 << 40;
+#endif
     int found = 0;
     for (int i = 0; i < a->nheld; i++) if (a->held[i].note == note) found = 1;
     if (!found && a->nheld < 128) {
@@ -1111,10 +1130,16 @@ static int arp_tick(arp_t *a, noteinfo_t *e)
         if (a->host_trigger) { a->host_trigger = 0; fire = 1; }
         else fire = a->trigger;
     } else {
+#if MKSULTRA_FM1   /* (gleich klingend: Festkomma statt double, das FM-1 rechnet double in Software) */
+        uint64_t p = a->ph_q + a->inc_q;
+        if (p >= (uint64_t)1 << 40) { a->ph_q = p - ((uint64_t)1 << 40); fire = 1; }
+        else { a->ph_q = p; fire = a->trigger; }
+#else
         double p = a->phase + a->inc;
         a->phase = p;
         if (p >= 1.0) { a->phase = p + (-1.0); fire = 1; }
         else fire = a->trigger;
+#endif
     }
     if (!fire) return 0;
     a->trigger = 0;
