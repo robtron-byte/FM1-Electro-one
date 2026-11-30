@@ -1,7 +1,7 @@
 # 0059: FM1-Electro schreibt nur in seinen eigenen Bereich, kein Eintrag im Verzeichnis
 
-- **Status:** angenommen (Wunsch des Nutzers: nie in den Pool der anderen Firmwares schreiben)
-- **Stand:** 2026-11-29
+- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Wunsch des Nutzers: nie in den Pool der anderen Firmwares schreiben)
+- **Stand:** 2026-11-30
 
 ## Kontext
 
@@ -51,3 +51,4 @@ Pool in Ruhe lassen. Außerdem stand die Frage im Raum, ob FM1-Electro einen eig
 
 - 2026-11-29: angelegt (Bau-Chat-Vertretung), geprüft im Emulator, abgesichert für 0.5.7-alpha.
 - 2026-11-29: Folgen berichtigt: bis zum Verzeichnis sind 8 Sektoren frei, nicht 16, und sie gehören zum alten Journal.
+- 2026-11-30: Status auf „vorgeschlagen“ zurückgesetzt (Wunsch des Nutzers: neue Entscheidungen bleiben vorgeschlagen, bis er sie am Ende bestätigt).

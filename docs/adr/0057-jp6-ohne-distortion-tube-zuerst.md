@@ -1,7 +1,7 @@
 # 0057: FM1-Electro: JP-6 ohne eigene Distortion, Distortion-Send mit TUBE zuerst
 
-- **Status:** angenommen (Entscheidung des Nutzers 28.11.2026)
-- **Stand:** 2026-11-29
+- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Entscheidung des Nutzers 28.11.2026)
+- **Stand:** 2026-11-30
 
 ## Kontext
 
@@ -46,3 +46,4 @@ und als Startwert, in jeder Firmware mit Distortion-Send.
 - 2026-11-29: angelegt und umgesetzt (Bau-Chat-Vertretung), FEATURES N32, für FM1-Electro 0.5.7-alpha.
 - 2026-11-30: Update 0.5.6 → 0.5.7 im Emulator geprüft (ADR 0058, Nachweis). Jeder gespeicherte Typ (OFF/OD/DIST/
   RAT/TUBE) bleibt derselbe. Ein JUPI-6-Sound mit eigener Verzerrung lädt und spielt ohne sie.
+- 2026-11-30: Status auf „vorgeschlagen“ zurückgesetzt (Wunsch des Nutzers: neue Entscheidungen bleiben vorgeschlagen, bis er sie am Ende bestätigt).

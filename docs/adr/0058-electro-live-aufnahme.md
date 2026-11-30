@@ -1,7 +1,7 @@
 # 0058: FM1-Electro: Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich
 
-- **Status:** angenommen (Wunsch des Nutzers: Live-Aufnahme nach RK-008, ersetzt N6)
-- **Stand:** 2026-11-29
+- **Status:** vorgeschlagen (bis zur Bestätigung des Nutzers; Wunsch des Nutzers: Live-Aufnahme nach RK-008, ersetzt N6)
+- **Stand:** 2026-11-30
 
 ## Kontext
 
@@ -105,3 +105,4 @@ Werkzeuge im Scratchpad der Sitzung, nicht im Repo:
 
 - 2026-11-29: angelegt und umgesetzt (Bau-Chat-Vertretung), FEATURES N31, für 0.5.7-alpha.
 - 2026-11-30: Update 0.5.6 → 0.5.7 im Emulator nachgewiesen (Tabelle oben): alles da, jeder DIST-Modus bleibt.
+- 2026-11-30: Status auf „vorgeschlagen“ zurückgesetzt (Wunsch des Nutzers: neue Entscheidungen bleiben vorgeschlagen, bis er sie am Ende bestätigt).
