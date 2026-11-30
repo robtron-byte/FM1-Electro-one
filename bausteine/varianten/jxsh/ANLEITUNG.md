@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX+SH`.
 
-Firmware für das M-VAVE FM-1 (Fassung 0.1.5-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf höchstens einem Part laufen. Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
+Firmware für das M-VAVE FM-1 (Fassung 0.1.6-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf höchstens einem Part laufen. Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
 
 ## Überblick der Bedienung
 

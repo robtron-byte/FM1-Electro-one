@@ -232,6 +232,10 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
   JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
+- **Stand 30.11.2026 (sh101-Chat):** ADR 0056 bleibt (Präzisierung: Muss nur bei Updates derselben Firmware). Update-
+  Nachweis im Emulator für SH-101, JX + SH, JP-6, MKS Ultra, JX-8P, MKS-50: Sound, Set, Pattern, Loop, letzter Stand
+  bleiben (Tabelle in ADR 0056). Pakete aus main neu: SH101 0.1.8, JXSH 0.1.6, JP6 0.1.6, MKSULTRA 0.1.5 (check.sh ok).
+  Offen für den Nutzer: MKS-Ultra-Startsound hält nach dem Loslassen eine Stimme (Arp im Preset), dann kein Autospeichern.
 - **Vorbild Bedienung:** die vorhandene Firmware MKS-50 + JX-8P aus fm1-synths (`combo/`, `MKSJX-*.fwsc`, Kennung FM-1_98):
   Parts, Seite PARTS, Raster nach fm1-synths ADR 0008. Hier: Parts spielen JX-8P oder SH-101 (Bausteine `jx8p`, `sh101`).
 - **Sequencer:** wie in den iOS-Apps des Nutzers (Dropbox `Programmieren/Musik/MKS50 App/JX8P/ios/Shared/UI/SequencerViews.swift`,

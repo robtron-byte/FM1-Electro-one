@@ -2,7 +2,7 @@
 
 On the display the firmware is called `SH-101`.
 
-This firmware turns the M-VAVE FM-1 into an MONO-101: a monophonic synthesizer (one voice) with VCO, sub oscillator, noise, filter, envelope, LFO, glide, arpeggiator, step sequencer, live recording (LOOP), distortion, delay and reverb. Version 0.1.7-alpha.
+This firmware turns the M-VAVE FM-1 into an MONO-101: a monophonic synthesizer (one voice) with VCO, sub oscillator, noise, filter, envelope, LFO, glide, arpeggiator, step sequencer, live recording (LOOP), distortion, delay and reverb. Version 0.1.8-alpha.
 
 ## Controls at a glance
 

@@ -2,7 +2,7 @@
 
 On the display the firmware is called `MKS ULTRA`.
 
-This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.4-alpha.
+This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 1985 Alpha synth and its rack module “50”, with DCO, sub oscillator, noise, filter with high-pass, an envelope with four times and three levels, LFO, unison, chorus, EQ, delay, reverb and the sound engine's own arpeggiator. This version plays **one voice** (monophonic). On top come a step sequencer and live recording (LOOP). Version 0.1.5-alpha.
 
 ## Controls at a glance
 

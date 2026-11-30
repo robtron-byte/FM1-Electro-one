@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JP-6`.
 
-This firmware turns the M-VAVE FM-1 into a JUPI-6 modelled on the big 1983 analogue poly: two VCOs with cross-mod and sync, a filter (low-pass, band-pass, high-pass) plus an extra high-pass (HPF), two envelopes, LFO, chorus, chord and unison modes. **4 voices**. On top come an arpeggiator, step sequencer, live recording (LOOP), delay and reverb. No distortion. Version 0.1.5-alpha.
+This firmware turns the M-VAVE FM-1 into a JUPI-6 modelled on the big 1983 analogue poly: two VCOs with cross-mod and sync, a filter (low-pass, band-pass, high-pass) plus an extra high-pass (HPF), two envelopes, LFO, chorus, chord and unison modes. **4 voices**. On top come an arpeggiator, step sequencer, live recording (LOOP), delay and reverb. No distortion. Version 0.1.6-alpha.
 
 ## Controls at a glance
 

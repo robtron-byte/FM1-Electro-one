@@ -1,7 +1,7 @@
 # 0056: Speicher je Firmware
 
 - **Status:** vorgeschlagen
-- **Stand:** 2026-11-29 (umgesetzt in den Gerüst-Firmwares, JX-8P, MKS-50 und DK808; Host-Test und Emulator; am Gerät ungeprüft)
+- **Stand:** 2026-11-30 (umgesetzt in den Gerüst-Firmwares, JX-8P, MKS-50 und DK808; Host-Test, Emulator A→B→A und Update-Nachweis je Firmware; am Gerät ungeprüft)
 
 ## Kontext
 
@@ -11,6 +11,13 @@ Firmware startete leer (fremder STORE_MAGIC) und überschrieb den Bereich beim e
 
 **Fund:** FM1-Electros Speicher liegt ebenfalls ab `SLOTS_AT` (8 Sektoren, `fm1/el_app.c`). Das Journal jeder
 Gerüst-, JX- und MKS-Firmware überschrieb ihn also bisher, und umgekehrt.
+
+## Präzisierung des Nutzers (30.11.2026)
+
+Erhalten bleiben **muss** etwas nur bei Updates derselben Firmware, dann aber alles: eigene Sounds, Sets, Patterns,
+Schleifen und Einstellungen (letzter Stand). Beim Wechsel zwischen verschiedenen Firmwares muss nichts erhalten bleiben.
+Diese Lösung leistet beides (sie behält auch beim Wechsel alles) und bleibt deshalb unverändert; das Behalten beim Wechsel
+ist eine Zugabe, kein Muss. Wird der Platz einmal knapp, darf sie in diese Richtung vereinfacht werden.
 
 ## Entscheidung
 
@@ -36,6 +43,34 @@ Gerüst-, JX- und MKS-Firmware überschrieb ihn also bisher, und umgekehrt.
 - **Belegung heute:** SH-101 7, MKS Ultra 7, JP-6 7, JXSH 8, JX-8P 8, MKS-50 8, DK808 2 Sektoren = 47 von 56. Die
   808-Kombis kommen dazu; dann wird es voll, MEMORY FULL greift.
 
+## Nachweis: Update derselben Firmware (30.11.2026)
+
+Im Emulator mit `FM1_FLASH_STATE` (der Datenbereich bleibt von Lauf zu Lauf): die vorige veröffentlichte Fassung
+aufspielen, eigenen Sound speichern (SAVE lang, SAVE), Pattern im Step-Sequencer aufnehmen, eine Schleife (LOOP)
+aufnehmen, Oktave ändern (letzter Stand), bei JX-8P/MKS-50 dazu ein Set speichern; dann die aktuelle Fassung darüber.
+Geprüft wurde zweimal: auf Datenebene (Nutzdaten der alten Orte gleich denen im eigenen Bereich, Journal-Satz gleich)
+und am Display (Sound mit `USER`, `STEPS 2`, `OCT+1`, Schleife mit 1 Takt läuft, Set 01).
+
+| Firmware | vorher → nachher | eigener Sound | Set | Pattern | Loop | letzter Stand |
+| --- | --- | --- | --- | --- | --- | --- |
+| SH-101 | 0.1.6 → 0.1.8 | ✓ | – (keine Sets) | ✓ | ✓ | ✓ |
+| JX + SH | 0.1.4 → 0.1.6 | ✓ | – (keine Sets) | ✓ | ✓ | ✓ |
+| JP-6 | 0.1.4 → 0.1.6 | ✓ | – (keine Sets) | ✓ | ✓ | ✓ |
+| MKS Ultra | 0.1.3 → 0.1.5 | ✓ | – (keine Sets) | ✓ | ✓ | ✓ (siehe unten) |
+| JX-8P | 0.2.8 → 0.3.0 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| MKS-50 | 0.2.8 → 0.2.9 | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+✓ = nachher gleich wie vorher (Datenebene) und am Display sichtbar. Die Bank des JX + SH war vorher leer und ist es
+nachher auch. Fehlendes wurde nicht gefunden; nichts neu gebaut außer den vier Gerüst-Paketen aus dem aktuellen main.
+
+**Nebenbefund MKS Ultra (kein Speicherfehler):** Der Startsound „041 Lead 6 short …“ ist mono mit eingeschaltetem
+Arpeggiator des Presets. Nach dem Loslassen bleibt dessen Stimme offen (der Kern setzt beim Ende des Arps im Mono-Betrieb
+Stimme 0 nicht zurück, `vm_reset_all`; der C-Kern ist bitgleich zur Vorlage). Solange sie klingt, ist keine Spielpause,
+und Folgen, Schleifen und der letzte Stand werden nicht gesichert (SAVE für Sounds geht). Mit einem anderen Sound
+(hier MICRO TICK) geht alles. Ob das gewollt ist oder behoben wird, entscheidet der Nutzer (Klang, ADR 0006).
+
+Werkzeug: Tasten mit `--keys`; im Emulator ist `enc0` SELECT, `enc2`–`enc5` KNOB 1–4, `enc6` PRESETS.
+
 ## Alternativen
 
 - Feste Bereiche je Firmware: zu wenig Platz für alle (56 Sektoren), Größe je Firmware verschieden.
@@ -56,3 +91,4 @@ Gerüst-, JX- und MKS-Firmware überschrieb ihn also bisher, und umgekehrt.
 
 - 2026-11-29: angelegt (sh101-Chat), Auftrag des Koordinators nach Wunsch des Nutzers
 - 2026-11-29: Gegenseite FM1-Electro geprüft und abgesichert (ADR 0059): schreibt nur 0x97000–0x9EFFF und das Update-Fenster, kein Eintrag im Verzeichnis.
+- 2026-11-30: Präzisierung des Nutzers (Muss nur bei Updates derselben Firmware, dann alles; Wechsel kein Muss), Lösung bleibt. Update-Nachweis je Firmware im Emulator (Tabelle); Pakete SH101 0.1.8, JXSH 0.1.6, JP6 0.1.6, MKSULTRA 0.1.5 aus main neu gepackt (sh101-Chat).

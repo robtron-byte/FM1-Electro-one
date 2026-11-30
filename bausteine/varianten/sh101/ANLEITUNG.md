@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `SH-101`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen MONO-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.1.7-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen MONO-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.1.8-alpha.
 
 ## Überblick der Bedienung
 

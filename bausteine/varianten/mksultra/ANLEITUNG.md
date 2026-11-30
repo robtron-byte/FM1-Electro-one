@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `MKS ULTRA`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.4-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **eine Stimme** (monofon). Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.1.5-alpha.
 
 ## Überblick der Bedienung
 
