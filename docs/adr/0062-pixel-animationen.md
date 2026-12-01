@@ -1,6 +1,6 @@
 # 0062: Pixel-Animationen (eigene Figuren) im Gerüst
 
-- **Status:** vorgeschlagen
+- **Status:** angenommen (Boxer vom Nutzer freigegeben, 01.12.2026)
 - **Stand:** 2026-12-01
 
 ## Kontext
@@ -46,3 +46,4 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   das Blau der Jacke verloren); Ecke bei x 184, y 24. Im Emulator mit MONO-101 und `GM_ANIM=1`: check.sh ok, Schlag im
   Takt. Ein vom Nutzer geschicktes Grafikpaket (über 5000 Bilder) enthielt Sprites aus kommerziellen Kampfspielen und
   wurde nicht übernommen (nur eigene Figuren, siehe Kontext)
+- 2026-12-01: Der Nutzer gibt den Boxer frei, er soll in alle Firmwares; Übergabe an einen anderen Chat über die Arbeitstafel (Abschnitt Animationen, nächste Schritte)

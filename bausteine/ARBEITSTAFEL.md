@@ -309,13 +309,31 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
 
-- **In Arbeit:** Haupt-Chat (Geräteseite: Sprite-Zeichnen im Gerüst `varianten/gemeinsam/`, Schalter, Platzhalter) und
-  Animationen-Chat (Sprites mit SpriteCook), seit 01.12.2026.
+- **In Arbeit:** frei (Haupt-Chat fertig mit der Geräteseite, 01.12.2026). Der Animationen-Chat
+  (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
 - **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht
-  aus ROMs; erlaubt ist nur ein ähnlicher Stil (Handheld-/Arcade-Kampfspiele der späten 90er).
-- **Muster zuerst:** ein Boxer am Sandsack; der Nutzer sieht ihn, bevor alle Firmwares Figuren bekommen.
+  aus ROMs oder Grafikpaketen mit solchen Sprites; erlaubt ist nur ein ähnlicher Stil (Neo-Geo-Kampfspiele der 90er).
+- **Freigabe des Nutzers 01.12.:** der SpriteCook-Boxer (`gemeinsam/app/sprites/src/boxer_loop.png`, 8 Bilder) ist
+  freigegeben und soll **in alle Firmwares**.
+- **Stand Geräteseite (ADR 0062, U17):** `gemeinsam/tools/spr2c.py` (PNG-Sheet → C, 15 Farben + transparent, 4 Bit,
+  Option `BREITExHÖHE` zum Verkleinern mit der Palette des Originals), `gemeinsam/app/gm_sprite.h` (`SPR`, zeichnet in
+  die Streifen), in `gm_ui.c` `anim_corner()`: Figur oben rechts (x 184, y 24, 52 × 53) auf Seiten mit Bild/Namen, Schlag
+  je Viertel bei `xport == 1`, macht beim Drehen Platz. Schalter `GM_ANIM` (Standard 0). Erzeugt:
+  `python3 gemeinsam/tools/spr2c.py gemeinsam/app/sprites/src/boxer_loop.png 8 spr_boxer gemeinsam/app/sprites/spr_boxer.h 52x53`.
+  Geprüft: MONO-101 mit `GM_EXTRA_CFLAGS=-DGM_ANIM=1` im Emulator (check.sh ok, Schlag im Takt); ohne Schalter bitgleich.
+- **Nächste Schritte (für den nächsten Chat, je Firmware eine neue Version Z+1, check.sh, Paket in `firmware/`):**
+  1. Gerüst-Firmwares (`sh101`, `jxsh`, `jp6`, `mksultra`, alle mit `gm_ui.c`): in `<variante>/tools/build.py` zu `defs`
+     `"-DGM_ANIM=1"` hinzufügen, bauen, im Emulator ansehen (Seite LFO/ENV, PLAY lang = Start), Last prüfen (< 70 %).
+  2. Eigene Oberflächen: `dk808`/`dk101` (`app/dk_ui.c`, `GM_UI_FILE`), `jx8p`/`mks50` (fm1-synths-Abkömmlinge) und
+     FM1-Electro (`ui/el_ui.c`, Bau-Chat) zeichnen nicht über `gm_ui.c`: `gm_sprite.h` (oder eine Kopie von `SPR`) einbinden,
+     eine freie Ecke suchen (Bedienung darf nicht leiden), im Takt der eigenen Transportzählung schlagen lassen.
+  3. Startanimation mit der großen Fassung (104 × 106) beim Start, jede Taste/jeder Regler überspringt sie; Platz für den
+     Firmware-Namen darunter.
+  4. Schalter „ANIMATIONEN AN/AUS“ in den Einstellungen (Speicher je Firmware, ADR 0056 abwärtskompatibel).
+  5. Weitere Figuren vom Animationen-Chat (Trommler für DRUM-808, kleine Punch-in-Figuren ≤ 32 × 32), dann wie oben.
+  6. Kleiner Mangel des Musters: der Sack springt zwischen einzelnen Bildern seitlich (Animationen-Chat bessert nach).
 - **Nummern:** ADR 0062, FEATURES U17.
 
 ## Weitere offene Punkte
