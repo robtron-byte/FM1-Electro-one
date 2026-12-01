@@ -81,6 +81,8 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | N32 | FM1-Electro: JP-6 ohne eigene Distortion, TUBE zuerst | vergeben (Bau-Chat-Vertretung) |
 | FEATURES | P19 | FM1-Electro: Versionsabfrage für den Web-Installer | vergeben (Bau-Chat-Vertretung) |
 | ADR | 0061 | ALPHA ULTRA (MKS Ultra solo) mit 3 Stimmen, VCF 2× | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0062 | Pixel-Animationen (Sprites, eigene Figuren) im Gerüst und in FM1-Electro | vergeben (Haupt-Chat) |
+| FEATURES | U17 | Pixel-Animationen: Start, Punch-ins, Einstellungsseiten | vergeben (Haupt-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -304,6 +306,17 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `workflow`); nötig nur noch für Änderungen an der Seite selbst (sonst `gh-pages` von Hand, ADR 0054). **Neue Pakete
   erscheinen von selbst**, sobald sie als `NAME-X.Y.Z-alpha.fwsc` auf `main` liegen; neuer Name: Zeile in
   `web/installer/beschreibungen.json`.
+
+### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
+
+- **In Arbeit:** Haupt-Chat (Geräteseite: Sprite-Zeichnen im Gerüst `varianten/gemeinsam/`, Schalter, Platzhalter) und
+  Animationen-Chat (Sprites mit SpriteCook), seit 01.12.2026.
+- **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
+  Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
+- **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht
+  aus ROMs; erlaubt ist nur ein ähnlicher Stil (Handheld-/Arcade-Kampfspiele der späten 90er).
+- **Muster zuerst:** ein Boxer am Sandsack; der Nutzer sieht ihn, bevor alle Firmwares Figuren bekommen.
+- **Nummern:** ADR 0062, FEATURES U17.
 
 ## Weitere offene Punkte
 
