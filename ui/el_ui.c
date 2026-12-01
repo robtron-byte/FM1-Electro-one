@@ -67,6 +67,14 @@
 #include "dsp_math.h"
 #include <stdio.h>
 #include <string.h>
+/* Pixel-Animationen (docs/adr/0062): Boxer in der Ecke der Notenrolle, Startbild. Schalter nach ADR 0006: Standard 0
+ * (Host-Tests unverändert), das Gerätepaket baut mit 1 (tools/build_platform.py). */
+#ifndef EL_ANIM
+#define EL_ANIM 0
+#endif
+#if EL_ANIM
+#include "el_sprite.h"
+#endif
 
 #define BIT(n) (1u << (n))
 enum { BACK = 0x0000, PANEL = 0x18e3, GRID = 0x2945, TEXT = 0xef5d, DIM = 0x738e, FAINT = 0x4208,
@@ -157,7 +165,8 @@ void el_ui_init(el_ui_t *ui, el_engine_t *engine)
     ui->gen_style[EL_AREA_BASS] = 1;
     memset(ui->key_note, 0xff, sizeof ui->key_note);
     ui->dirty = (uint32_t)((1ull << GFX_BANDS) - 1u);
-    for (unsigned i = 0; i < 3; ++i) ui->sig[i] = 0xffffffffu;
+    for (unsigned i = 0; i < 4; ++i) ui->sig[i] = 0xffffffffu;
+    ui->intro = EL_ANIM && !engine->option[EL_OPT_ANIM_OFF];   /* (the store has loaded the options before) */
 }
 
 static st_track_t *track_of(el_ui_t *ui) { return &ui->engine->track[ui->area - 1u]; }
@@ -1102,15 +1111,27 @@ static void toggle_arp(el_ui_t *ui, int hold)
 /* ---- OPTIONS (HOME + SAVE): settings made once ----------------------------- */
 
 enum { OPT_MIDI_BEAT, OPT_MIDI_BASS = OPT_MIDI_BEAT + 3, OPT_CLOCK, OPT_MASTER, OPT_THRESHOLD, OPT_RATIO, OPT_ATTACK,
-       OPT_RELEASE, OPT_MAKEUP, OPT_MIX, OPT_DIST_BD, OPT_LEVEL, OPT_START, OPT_HINTS, OPT_ITEMS };
+       OPT_RELEASE, OPT_MAKEUP, OPT_MIX, OPT_DIST_BD, OPT_LEVEL, OPT_START, OPT_HINTS,
+#if EL_ANIM
+       OPT_ANIM,
+#endif
+       OPT_ITEMS };
 static const char *const opt_names[OPT_ITEMS] = {"MIDI CH BEAT", "MIDI CH RHYTHM", "MIDI CH STRINGS", "MIDI CH BASS",
                                                  "MIDI CLOCK", "MASTER FX", "  COMP THRESHOLD", "  COMP RATIO", "  COMP ATTACK",
                                                  "  COMP RELEASE", "  COMP MAKEUP", "  COMP MIX", "DIST BASS DRUM", "OUTPUT LEVEL",
-                                                 "POWER-ON", "HELP LINE"};
+                                                 "POWER-ON", "HELP LINE",
+#if EL_ANIM
+                                                 "ANIMATION",
+#endif
+};
 /* Engine option behind each menu line (the MIDI lines use midi_channel). */
 static const uint8_t opt_option[OPT_ITEMS] = {0, 0, 0, 0, EL_OPT_MIDI_CLOCK, EL_OPT_MASTER, EL_OPT_COMP_THRESHOLD, EL_OPT_COMP_RATIO,
                                               EL_OPT_COMP_ATTACK, EL_OPT_COMP_RELEASE, EL_OPT_COMP_MAKEUP, EL_OPT_COMP_DRY, EL_OPT_DIST_KICK_FULL,
-                                              EL_OPT_OUT_LEVEL, EL_OPT_START, EL_OPT_HINTS};
+                                              EL_OPT_OUT_LEVEL, EL_OPT_START, EL_OPT_HINTS,
+#if EL_ANIM
+                                              EL_OPT_ANIM_OFF,
+#endif
+};
 
 static int opt_value(const el_ui_t *ui, unsigned item, int *max)
 {
@@ -1119,6 +1140,9 @@ static int opt_value(const el_ui_t *ui, unsigned item, int *max)
     *max = el_option_max(opt_option[item]);
     /* COMP MIX shows the compressed share: 100 % = all compressed (the option counts the dry steps) */
     if (item == OPT_MIX) return *max - e->option[EL_OPT_COMP_DRY];
+#if EL_ANIM
+    if (item == OPT_ANIM) return *max - e->option[EL_OPT_ANIM_OFF];   /* the menu shows ON (right) / OFF (left) */
+#endif
     return e->option[opt_option[item]];
 }
 
@@ -1171,7 +1195,11 @@ static void options_input(el_ui_t *ui, const struct fm1_controls *c, uint32_t pr
     v = el_clampi(v + (max > 32 ? turn * 2 : turn), 0, max);
     if (item <= OPT_MIDI_BASS) el_post(e, EL_CMD_MIDI_CHANNEL, (uint8_t)(item - OPT_MIDI_BEAT), (int16_t)v);
     else {
-        el_post(e, EL_CMD_OPTION, opt_option[item], (int16_t)(item == OPT_MIX ? max - v : v));
+        int inverted = item == OPT_MIX;
+#if EL_ANIM
+        inverted |= item == OPT_ANIM;
+#endif
+        el_post(e, EL_CMD_OPTION, opt_option[item], (int16_t)(inverted ? max - v : v));
         /* CLUB comes with its 30 % of the dry signal (docs/adr/0029, 0031): 70 % MIX */
         if (item == OPT_RATIO && v % EL_COMP_RATIOS == EL_COMP_CLUB && e->option[EL_OPT_COMP_RATIO] % EL_COMP_RATIOS != EL_COMP_CLUB &&
             !e->option[EL_OPT_COMP_DRY])
@@ -1652,6 +1680,27 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
 
 /* ---- what is on screen: signatures per region ------------------------------ */
 
+/* ---- Pixel-Animationen (docs/adr/0062) ------------------------------------------ */
+/* The corner figure: top right in the piano roll of the synth pages, behind the notes (drawn before them) so no note
+ * is hidden; the playing column's highlight lies under it. The BEAT grid, the overview and the editor have no free
+ * corner and stay as they were. */
+enum { ANIM_X = GRID_X + 16 * CELL - 2 - 52 - 2, ANIM_Y = ROLL_Y + 2, ANIM_H = 53 };
+static int anim_corner_on(const el_ui_t *ui)
+{
+    return EL_ANIM && !ui->intro && !ui->engine->option[EL_OPT_ANIM_OFF] && synth_area(ui) && !in_editor(ui) && !ui->options;
+}
+/* One punch a quarter in time with the transport (8 pictures a quarter, like the frame-wise PLAY light of the
+ * framework); stopped: picture 0, the guard. */
+static unsigned anim_frame(const el_ui_t *ui)
+{
+    const el_transport_t *t = &ui->engine->transport;
+    if (!t->running) return 0;
+    uint32_t step = t->step ? t->step - 1u : 0u;   /* (step: the next one to fire) */
+    float len = t->last_length, ph = len > 1.0f ? t->since_step / len : 0.0f;
+    if (ph < 0.0f) ph = 0.0f;
+    if (ph > 0.999f) ph = 0.999f;
+    return (unsigned)(((float)(step % 4u) + ph) * 2.0f) % 8u;
+}
 static void mix(uint32_t *h, uint32_t v) { *h = (*h ^ v) * 16777619u; }
 
 static unsigned shown_step_page(el_ui_t *ui, unsigned length, unsigned pos, int playing)
@@ -1668,12 +1717,15 @@ static unsigned punch_shown(const el_ui_t *ui);
 static int chord_board(const el_ui_t *ui);
 static unsigned knob_phase(const el_ui_t *ui, unsigned i);
 static int bars_overlay(const el_ui_t *ui);
-static void signatures(el_ui_t *ui, uint32_t sig[3])
+static void signatures(el_ui_t *ui, uint32_t sig[4])
 {
     el_engine_t *e = ui->engine;
     const dr_machine_t *m = &e->drums;
     int playing = e->transport.running && m->playing;
-    for (unsigned i = 0; i < 3; ++i) sig[i] = 2166136261u;
+    for (unsigned i = 0; i < 4; ++i) sig[i] = 2166136261u;
+    /* the corner figure's picture: repaints only its rows (mark_dirty) */
+    mix(&sig[3], anim_corner_on(ui) ? 0x100u | anim_frame(ui) : 0u);
+    if (ui->intro) mix(&sig[0], 0x1270u | (ui->now - ui->intro_t0) / 90u << 12);
     mix(&sig[0], ui->area | ui->overview << 3 | (uint32_t)playing << 4);
     mix(&sig[0], m->current | (uint32_t)m->next << 8 | (uint32_t)m->kit_index << 16);
     for (unsigned a = 1; a < EL_AREAS; ++a) mix(&sig[0], area_slot(ui, a, 0) | area_slot(ui, a, 1) << 4 | a << 8);
@@ -1778,12 +1830,14 @@ static void signatures(el_ui_t *ui, uint32_t sig[3])
 
 static void mark_dirty(el_ui_t *ui)
 {
-    uint32_t sig[3];
-    /* Rows 0-31 header, 16-191 main, 192-239 footer, in GFX_BAND rows. */
-    static const uint32_t bands[3] = {
+    uint32_t sig[4];
+    /* Rows 0-31 header, 16-191 main, 192-239 footer, in GFX_BAND rows; the corner figure's rows. The start
+     * animation (intro) mixes into the header's signature and repaints everything. */
+    static const uint32_t bands[4] = {
         (uint32_t)(((1ull << (32 / GFX_BAND)) - 1u)),
         (uint32_t)(((1ull << (192 / GFX_BAND)) - 1u) & ~((1ull << (16 / GFX_BAND)) - 1u)),
-        (uint32_t)(((1ull << GFX_BANDS) - 1u) & ~((1ull << (192 / GFX_BAND)) - 1u))};
+        (uint32_t)(((1ull << GFX_BANDS) - 1u) & ~((1ull << (192 / GFX_BAND)) - 1u)),
+        (uint32_t)(((1ull << ((ANIM_Y + ANIM_H + GFX_BAND - 1) / GFX_BAND)) - 1u) & ~((1ull << (ANIM_Y / GFX_BAND)) - 1u))};
     /* The sequencer's steps for the screen: taken only when the main area
      * has been painted completely. Painted band by band over several passes,
      * a step that moved meanwhile would show the lower bands one step on. */
@@ -1792,8 +1846,8 @@ static void mark_dirty(el_ui_t *ui)
         for (unsigned t = 0; t < EL_TRACKS; ++t) ui->show_pos[1 + t] = (uint8_t)ui->engine->track[t].pos;
     }
     signatures(ui, sig);
-    for (unsigned i = 0; i < 3; ++i)
-        if (sig[i] != ui->sig[i]) { ui->dirty |= bands[i]; ui->sig[i] = sig[i]; }
+    for (unsigned i = 0; i < 4; ++i)
+        if (sig[i] != ui->sig[i]) { ui->dirty |= i == 0 && ui->intro ? (uint32_t)((1ull << GFX_BANDS) - 1u) : bands[i]; ui->sig[i] = sig[i]; }
 }
 
 /* ---- LEDs ---------------------------------------------------------------------- */
@@ -2040,6 +2094,17 @@ static void draw_beat(el_ui_t *ui, gfx_band_t *b)
     }
 }
 
+static void draw_intro(el_ui_t *ui, gfx_band_t *b)
+{
+#if EL_ANIM
+    el_spr_draw(b, &spr_boxer_big, (ui->now - ui->intro_t0) / 90u, (GFX_W - 104) / 2, 36);
+    if (gfx_touches(b, 158, 16)) gfx_text(b, (GFX_W - gfx_text_width("FM1-ELECTRO", 2)) / 2, 158, "FM1-ELECTRO", AMBER, 2);
+    if (gfx_touches(b, 184, 8)) gfx_text(b, (GFX_W - gfx_text_width("V" EL_VERSION, 1)) / 2, 184, "V" EL_VERSION, DIM, 1);
+#else
+    (void)ui; (void)b;
+#endif
+}
+
 static void draw_synth(el_ui_t *ui, gfx_band_t *b)
 {
     el_engine_t *e = ui->engine;
@@ -2089,11 +2154,22 @@ static void draw_synth(el_ui_t *ui, gfx_band_t *b)
             }
         /* Few long steps (chord sequences) get wide columns with the chord name. */
         int col = shown && shown < 16 ? (16 * CELL) / (int)shown : CELL;
+#if EL_ANIM   /* the highlights, then the figure, then the notes (on top of both) */
         for (unsigned i = 0; i < shown; ++i) {
             unsigned s = base + i;
             int x = GRID_X + (int)i * col;
             if (s == pos) gfx_fill(b, x, ROLL_Y, col - 2, ROLL_H, 0x2945);
             if (ui->step_mode[ui->area] && s == ui->cursor[ui->area]) gfx_frame(b, x - 1, ROLL_Y, col, ROLL_H, AMBER);
+        }
+        if (anim_corner_on(ui)) el_spr_draw(b, &spr_boxer, anim_frame(ui), ANIM_X, ANIM_Y);
+#endif
+        for (unsigned i = 0; i < shown; ++i) {
+            unsigned s = base + i;
+            int x = GRID_X + (int)i * col;
+#if !EL_ANIM
+            if (s == pos) gfx_fill(b, x, ROLL_Y, col - 2, ROLL_H, 0x2945);
+            if (ui->step_mode[ui->area] && s == ui->cursor[ui->area]) gfx_frame(b, x - 1, ROLL_Y, col, ROLL_H, AMBER);
+#endif
             const st_step_t *st = &p->step[s];
             if (!(st->flags & ST_ON)) continue;
             int16_t notes[MKS_CHORD_NOTES];
@@ -2166,12 +2242,13 @@ static void draw_options(el_ui_t *ui, gfx_band_t *b)
         }
     }
     for (unsigned i = 0; i < OPT_ITEMS; ++i) {
-        int y = 44 + (int)i * 9;   /* (16 lines in 9 pixels each end above the footer) */
-        if (!gfx_touches(b, y - 1, 9)) continue;
+        enum { PITCH = OPT_ITEMS > 16 ? 8 : 9 };   /* (16 lines in 9 pixels each end above the footer, 17 in 8) */
+        int y = 44 + (int)i * PITCH;
+        if (!gfx_touches(b, y - 1, PITCH)) continue;
         int on = i == ui->opt_item;
         char value[16];
         opt_text(ui, i, value, sizeof value);
-        if (on) gfx_fill(b, 0, y - 1, GFX_W, 9, PANEL);
+        if (on) gfx_fill(b, 0, y - 1, GFX_W, PITCH, PANEL);
         uint16_t c = i <= OPT_MIDI_BASS ? area_color[i] : TEXT;
         gfx_text(b, 6, y, opt_names[i], on ? c : DIM, 1);
         gfx_text(b, 150, y, value, on ? ACCENT : TEXT, 1);
@@ -2739,6 +2816,7 @@ void el_ui_draw_band(el_ui_t *ui, unsigned band)
 {
     gfx_band_t *b = &ui->band;
     gfx_begin(b, band, BACK);
+    if (ui->intro) { draw_intro(ui, b); return; }
     if (gfx_touches(b, 0, HEADER_H)) draw_header(ui, b);
     if (gfx_touches(b, HEADER_H, FOOT_Y - 4 - HEADER_H)) {
         if (ui->options) draw_options(ui, b);
@@ -2780,6 +2858,23 @@ static void paint(el_ui_t *ui)
 void el_ui_control(el_ui_t *ui, const struct fm1_controls *controls, uint32_t now)
 {
     ui->now = now;
+    if (ui->intro) {   /* the start animation: at most ~2 s, any key, button, encoder or the volume knob ends it */
+        int any = controls->buttons || controls->keys;
+        for (unsigned i = 0; i < 7; ++i) any |= controls->encoders[i] != 0;
+        if (!ui->intro_t0) { ui->intro_t0 = now ? now : 1u; ui->intro_knob = controls->knob; }
+        int knob = (int)controls->knob - (int)ui->intro_knob;
+        if (any || knob > 24 || knob < -24 || now - ui->intro_t0 >= 2000u) {
+            ui->intro = 0;
+            ui->prev_buttons = controls->buttons;   /* the skipping press does nothing else */
+            ui->prev_keys = controls->keys;
+            ui->dirty = (uint32_t)((1ull << GFX_BANDS) - 1u);
+            for (unsigned i = 0; i < 4; ++i) ui->sig[i] = 0xffffffffu;
+        }
+        mark_dirty(ui);
+        update_leds(ui);
+        paint(ui);
+        return;
+    }
     handle_input(ui, controls);
     run_jobs(ui);
     mark_dirty(ui);

@@ -91,6 +91,9 @@ enum {
     /* The master compressor's parallel share (docs/adr/0031): 0..20 steps of 5 % of the
      * uncompressed signal; 0 = all compressed (the menu shows MIX 100 %). Stored apart (version 25). */
     EL_OPT_COMP_DRY,
+    /* 1: no pixel animations (start, corner figure; docs/adr/0062). 0 (default) = on: records saved before
+     * version 0.5.8 hold 0 here and load with the animations on. */
+    EL_OPT_ANIM_OFF,
     EL_OPTIONS = 16,        /* in memory */
     EL_OPTIONS_STORED = 12  /* the first ones: where records of versions up to 24 end */
 };

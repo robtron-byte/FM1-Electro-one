@@ -313,8 +313,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   **jx8p-Chat: Schritte 2–4 für die eigenen Oberflächen fertig (01.12.2026):** DRUM-808 0.2.5, DRUM-808 + MONO-101 0.1.4,
   POLY-8P 0.3.1 (Ecke, Startbild, Schalter ANIMATION, gespeichert; Last unverändert; ADR 0062 Verlauf). Neu für alle:
   `gemeinsam/app/sprites/spr_boxer_start.h` (16 Bilder, 104 × 106).
-  **Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 01.12.2026: Schritte 2–4 für FM1-Electro (`ui/el_ui.c`),
-  Version 0.5.8; fasst `gm_ui.c`, dk808, dk101 und jx8p nicht an.**
+  **FM1-Electro: Schritte 2–4 fertig in 0.5.8 (Bau-Chat-Vertretung, 01.12.2026): Boxer in der Notenrolle, Startbild,
+  OPTIONS → ANIMATION (ADR 0062, Verlauf).**
   Haupt-Chat fertig mit der Geräteseite. Der Animationen-Chat
   (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die

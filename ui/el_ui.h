@@ -102,7 +102,11 @@ typedef struct {
     uint32_t notice_until, notice_id, hold;
     uint64_t leds, leds_dim;   /* lit, and of those dimmed (docs/adr/0020) */
     uint8_t leds_valid;
-    uint32_t sig[3];                    /* header, main, footer as last painted */
+    uint32_t sig[4];                    /* header, main, footer, corner figure as last painted */
+    /* Start animation (docs/adr/0062): 1 while it shows; when it started, the volume knob then */
+    uint8_t intro;
+    uint32_t intro_t0;
+    uint16_t intro_knob;
     uint32_t dirty;                     /* bands waiting to be painted (bit per band) */
     uint8_t paint_next;
     uint32_t now;

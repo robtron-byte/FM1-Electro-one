@@ -57,3 +57,23 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   - Schalter: DRUM-808 EDIT + OCT+ (gespeichert im Feld `pad` des Blob-Kopfs), POLY-8P SYSTEM KNOB 4 (Bit 7 von
     `set.clk_send`); alte Stände laden mit AN.
   - Last unverändert (Bedien-Kern, außerhalb des Audios); Update-Nachweis im Emulator mit `FM1_FLASH_STATE`.
+- 2026-12-01: FM1-Electro 0.5.8 (Bau-Chat-Vertretung), Schritte 2–4 für die eigene Oberfläche `ui/el_ui.c`:
+  - **Schalter** `EL_ANIM` (Standard 0, Host-Tests unverändert; `tools/build_platform.py` baut mit 1).
+  - **Zeichnen:** `ui/el_sprite.h` zeichnet das Format von `gm_sprite.h` in die Streifen von `ui/gfx.h`. Die Figuren
+    kommen aus `gemeinsam/app/sprites/spr_boxer.h` (52 × 53) und `ui/spr_boxer_big.h` (104 × 106, `spr2c.py` ohne
+    Größenangabe).
+  - **Ecke:** Das BEAT-Raster, die Übersicht und der Editor haben keine freie Ecke. Der Boxer steht deshalb oben rechts
+    in der Notenrolle der Synth-Seiten (x 164, y 54), über dem Laufbalken, aber unter den Noten (keine Note wird
+    verdeckt). Ein Schlag je Viertel aus der Transportzählung (Schritt und Anteil des Schritts, 8 Bilder je Viertel),
+    gestoppt Bild 0 (Deckung). Eine eigene Signatur zeichnet nur die Streifen der Figur neu.
+  - **Start:** großer Boxer über „FM1-ELECTRO“ und der Version, höchstens 2 s; jede Taste, jeder Drehgeber und der
+    Lautstärkeregler (> 24 Schritte) beenden ihn, der beendende Druck tut sonst nichts.
+  - **Einstellung:** OPTIONS → ANIMATION ON/OFF (rechts = ON). Gespeichert als Option 14 (`EL_OPT_ANIM_OFF`, 0 = an),
+    die seit Satz 25 ohnehin im Satz steht: Stände von 0.5.7 und älter haben dort 0 und laden mit ON. Kein neues
+    Satzformat. OFF schaltet Ecke und Start ab.
+  - **Last** (Emulator, gespeicherter Groove in allen vier Bereichen, Distortion DIST, PLAY, Seite RHYTHM, Messbau
+    `EL_DEBUG_PANEL`): ohne und mit Animation gleich, Spitze 25 %, Maximum 34 %, Kern 1 15 %, keine späten Blöcke.
+    Die Figur zeichnet die Bedienschleife, nicht der Audio-Takt.
+  - **Update 0.5.7 → 0.5.8** (`FM1_FLASH_STATE`): Nutzdaten des neuen Satzes 31 gleich denen von 0.5.7 (6332 Byte),
+    Sound-Bank unverändert, ANIMATION ON; OFF gespeichert und nach dem Neustart ohne Start und Ecke.
+  - **Bilder:** `docs/bilder/0062-electro-ecke.png`, `docs/bilder/0062-electro-start.png`.
