@@ -14,6 +14,10 @@ static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
 {
     R(x, y, w, 1, c); R(x, y + h - 1, w, 1, c); R(x, y, 1, h, c); R(x + w - 1, y, 1, h, c);
 }
+#include "gm_sprite.h"   /* Pixel-Animationen (ADR 0062) */
+#if GM_ANIM
+#include "sprites/spr_boxer.h"
+#endif
 static int32_t P_W(const char *t, int32_t s) { int32_t n = (int32_t)str_len(t); return n ? n * 6 * s - s : 0; }
 static void P(int32_t x, int32_t y, int32_t s, const char *t, uint16_t c)
 {
@@ -654,6 +658,20 @@ static void stage_save(void)
     Q(4, 124, 2, "SAVE = OK       HOME = CANCEL", T_DIM);
 }
 #include "gm_viz.c"
+#if GM_ANIM
+/* Figur oben rechts über dem Bild der Seite (ADR 0062, U17): schlägt im Takt der laufenden Folge (ein Schlag je
+ * Viertel, 24 Ticks), steht gestoppt in Deckung. Wird gedreht, zeigt der Kopf Regler und Wert groß: dann macht sie
+ * Platz. Gezeichnet vor dem Bild, damit Kurven darüber sichtbar bleiben. */
+enum { AN_X = 188, AN_Y = 28 };
+static void anim_corner(void)
+{
+    if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;
+    unsigned f = xport == 1 ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u;   /* (wie das Licht von PLAY) */
+    SPR(&spr_boxer, f, AN_X, AN_Y);
+}
+#else
+#define anim_corner() ((void)0)
+#endif
 static void draw_page(unsigned pi, int live)
 {
     const page_t *pg = &pages[pi];
@@ -666,6 +684,7 @@ static void draw_page(unsigned pi, int live)
     case ST_LIVE: stage_live(); break;
     case ST_TEMPO: stage_tempo(); break;
     default:
+        if (live) anim_corner();                /* Pixel-Figur (ADR 0062), nur ohne Gleiten */
         if (viz_stage(pg)) break;               /* Grafik-Kopf (ADR 0055) */
         if (pg->stage >= ST_USER && kern_stage(pg->stage, sel)) break;
         if (live && viz_value(pg)) break;       /* sonst: gerade gedreht, Regler und Wert groß */
