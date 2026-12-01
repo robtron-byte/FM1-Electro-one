@@ -72,8 +72,20 @@ enum { PN_STUTTER = 1, PN_THROW = 2, PN_TAPE = 4, PN_REPEAT = 8, PN_DELAY = 16, 
 #ifndef DK_PUNCH
 #define DK_PUNCH (!DK_WITH_SH)                  /* Kombis: ohne Punch-ins (Last, ADR 0049) */
 #endif
+#ifndef DK_PUNCH_SET
+#define DK_PUNCH_SET 0x7Fu                      /* welche Punch-ins es gibt (PN_*); 808 + 101: alle außer REVERB THROW und TAPE STOP (ADR 0049) */
+#endif
+#ifndef DK_PUNCH_ONE
+#define DK_PUNCH_ONE 0                          /* 1: nur ein Klang-Punch-in zur Zeit, ein neuer ersetzt ihn; REPEAT dazu (808 + 101, ADR 0049) */
+#endif
+#if DK_PUNCH_SET == 0x7Fu
+#define PN_HAS(n) 1                             /* (alle: der Code bleibt wie in 808 solo 0.2.4) */
+#else
+#define PN_HAS(n) ((DK_PUNCH_SET >> (n)) & 1u)
+#endif
 #if DK_PUNCH
-enum { PN_TAPE_REGION = 6144, PN_DELAY_REGION = 8192 };   /* (wie FM1-Electro: DELAY 8192, TAPE eine Viertelsekunde Verzug) */
+enum { PN_TAPE_REGION = (DK_PUNCH_SET & PN_TAPE) ? 6144 : 2,      /* (wie FM1-Electro: DELAY 8192, TAPE eine Viertelsekunde Verzug; */
+       PN_DELAY_REGION = (DK_PUNCH_SET & PN_DELAY) ? 8192 : 2 };   /*  ohne den Punch-in kein Speicher) */
 #else
 enum { PN_TAPE_REGION = 2, PN_DELAY_REGION = 2 };        /* (ohne Punch-ins: kein Speicher) */
 #endif

@@ -147,7 +147,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### dk808: TR-808 (DrumKern)
 
 - **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
-- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.2-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“).
+- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.3-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %
   - check.sh ok, Display-Bild und Icon neu (Installer-Reihe 21)

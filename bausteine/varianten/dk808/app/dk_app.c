@@ -156,7 +156,10 @@ static DSPF void dk_last_pattern(void)
 #ifndef DK_LAST_PUNCH
 #define DK_LAST_PUNCH 1
 #endif
-        if (DK_LAST_PUNCH && DK_PUNCH) pn.punch = 0x7Fu & ~(8u | 2u);          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
+#ifndef DK_LAST_PUNCH_MASK
+#define DK_LAST_PUNCH_MASK (0x7Fu & ~(8u | 2u))   /* Messung: welche Punch-ins gehalten sind */
+#endif
+        if (DK_LAST_PUNCH && DK_PUNCH) { pn.punch = (uint8_t)(DK_LAST_PUNCH_MASK & DK_PUNCH_SET); if (pn.punch & PN_REPEAT) db_post(DB_REPEAT, 0, 1, 0, 0); }          /* alle Punch-ins an; nicht REPEAT (spielt das Muster um) und THROW (blendet aus: Delay/Hall ruhen) */
     }
     if (k == 0) db_post(DB_PANIC, 0, 0, 0, 0);
     if (ph && ph < DK_NPH && k % DK_STEP == 0)

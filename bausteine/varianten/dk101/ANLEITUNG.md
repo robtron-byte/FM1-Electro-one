@@ -7,9 +7,9 @@ Diese Firmware macht aus dem M-VAVE FM-1 eine kleine Groovebox mit zwei Bereiche
 - **BEAT** (Taste FX): der Drum-Computer von DRUM-808 mit **10 Instrumenten**: Bass Drum, Snare, Rim Shot, Hand Clap, Cowbell, Cymbal, Open und Closed Hat, tiefes und hohes Tom.
 - **BASS** (Taste LFO): der Mono-Synth MONO-101 mit Step-Sequencer wie beim Original und Arpeggiator.
 
-Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare, Rim Shot und Clap, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.2-alpha.
+Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.3-alpha.
 
-Die Punch-in-Effekte von DRUM-808 gibt es hier nicht: Mit dem Mono-Synth reicht die Rechenzeit dafür nicht.
+Dazu fünf Punch-in-Effekte wie in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH und PHASER. Es klingt **immer nur ein Punch-in zur Zeit**, REPEAT kann zusätzlich laufen.
 
 ## Überblick der Bedienung
 
@@ -26,7 +26,7 @@ Die Punch-in-Effekte von DRUM-808 gibt es hier nicht: Mit dem Mono-Synth reicht 
 | SEQ | Fill (halten: jeden Takt) | Sequencer an/aus |
 | ARP | gehalten: Generator | Arpeggiator an/aus |
 | OCT − / OCT + | Step-Seite / Vorschau | Oktave |
-| HOME | Plätze A–D, Pegel und Sends der Drums | |
+| HOME | Plätze A–D, Pegel und Sends der Drums; schwarze Tasten 5, 8–11: Punch-ins | |
 | SAVE | alles speichern | |
 
 Links drehen ist weniger, rechts mehr; ein Regler startet am aktuellen Wert. Was passiert, steht kurz unten im Display.
@@ -48,6 +48,22 @@ Kurz:
 - **SEQ:** Fill im nächsten Takt. GLO + SEQ automatisch alle 8/16/32 Takte, EDIT + SEQ Fill bearbeiten.
 - **ARP halten:** Generator. KNOB 1 Stil, KNOB 2 Stärke, KNOB 3 Kick behalten. Weiße Taste 1 zweimal: Variation, 2 zweimal: neu, 16 zweimal: leeres Pattern (in HOME: leerer Start mit INIT KIT).
 - **REC:** Live-Aufnahme, gespielte Instrumente landen auf dem nächsten Sechzehntel. EDIT + REC: Pattern löschen.
+
+## Punch-in-Effekte
+
+Wie in DRUM-808: In **HOME** die schwarze Taste halten. Solange sie gehalten wird, klingt der Effekt; loslassen beendet ihn. Solange einer gehalten wird, stellen die **weißen Tasten 1–6** seinen Wert ein.
+
+**Ein Punch-in zur Zeit:** Wer einen zweiten drückt, ersetzt den ersten (damit beide Rechenkerne Luft behalten). REPEAT läuft im Sequencer und kann zu einem anderen dazukommen.
+
+| Taste | Effekt | weiße Tasten |
+|---|---|---|
+| 5 | STUTTER: die Summe im Notenwert zerhackt | 1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32 |
+| 8 | REPEAT: ein Step des Takts wiederholt sich jedes Sechzehntel | 1–16: der Step (erst damit beginnt es) |
+| 9 | DELAY: Dub-Echo, losgelassen klingt es aus | 1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32 |
+| 10 | BITCRUSH: weniger Bits und Rate | 1–6: 12 10 8 6 5 4 Bit |
+| 11 | PHASER: Sweep je Länge | 1–6: 1/4 1/2 1 2 4 8 Takte |
+
+Die Tasten 6 und 7 (REVERB THROW, TAPE STOP in DRUM-808) sind hier frei.
 
 ## BASS
 

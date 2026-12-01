@@ -456,8 +456,13 @@ static int home_punch_key(unsigned key)
         if (any) { if (!(held >> shown & 1u) || !pn_value_name(shown, (unsigned)w)) for (shown = 0; shown < PN_PUNCHES && !((held >> shown & 1u) && pn_value_name(shown, (unsigned)w)); shown++) {} punch_notice(shown, (unsigned)w); }
         return 1;
     }
-    if (b >= 4 && b < 4 + PN_PUNCHES) {
+    if (b >= 4 && b < 4 + PN_PUNCHES && PN_HAS(b - 4)) {   /* (fehlende Punch-ins: die Taste bleibt frei) */
         unsigned n = (unsigned)b - 4u;
+#if DK_PUNCH_ONE
+        if ((1u << n) != PN_REPEAT)             /* ein Klang-Punch-in zur Zeit: der neue ersetzt den gehaltenen */
+            for (unsigned o = 0; o < PN_PUNCHES; o++)
+                if (o != n && (1u << o) != PN_REPEAT) { punch_key[o] = 0; pn.punch &= (uint8_t)~(1u << o); }
+#endif
         punch_key[n] = (uint8_t)(key + 1u);
         punch_last = (uint8_t)n;
         if ((1u << n) == PN_REPEAT) notice("REPEAT: WHITE KEY = STEP");
@@ -532,6 +537,7 @@ static void lights(void)
         }
         fm1_led_key(KEY_LED(black_keys[0]), !db.muted);
         for (unsigned n = 0; n < PN_PUNCHES && DK_PUNCH; n++) {
+            if (!PN_HAS(n)) continue;
             fm1_led_key(KEY_LED(black_keys[4 + n]), (pn.punch >> n & 1u) != 0);
             if (!(pn.punch >> n & 1u)) fm1_led_key_glow(KEY_LED(black_keys[4 + n]), 1);
         }
@@ -672,7 +678,7 @@ static void draw_home(void)
         if (!n) {
             QC(120, 136, 1, "WHITE 1-4: PATTERN  HELD + MORE: CHAIN", DIM);
             QC(120, 148, 1, DK_PUNCH ? "BLACK 1: MUTE   BLACK 5-11: PUNCH-IN" : "BLACK 1: BEAT MUTE", DIM);
-            if (DK_PUNCH) QC(120, 160, 1, "STUT THROW TAPE REPT DLY CRSH PHSR", FAINT);
+            if (DK_PUNCH) QC(120, 160, 1, DK_PUNCH_SET == 0x7Fu ? "STUT THROW TAPE REPT DLY CRSH PHSR" : "STUT   -    -   REPT DLY CRSH PHSR", FAINT);
             return;
         }
         int gap = 4, w = (232 - (int)(n - 1u) * gap) / (int)n, x = 4;

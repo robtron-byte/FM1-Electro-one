@@ -7,9 +7,9 @@ This firmware turns the M-VAVE FM-1 into a small groovebox with two areas at the
 - **BEAT** (button FX): the drum computer of DRUM-808 with **10 instruments**: bass drum, snare, rim shot, hand clap, cowbell, cymbal, open and closed hat, low and high tom.
 - **BASS** (button LFO): the mono synth MONO-101 with a step sequencer as on the original, and an arpeggiator.
 
-Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare, rim shot and clap, core 1 the other drums and the effects. Version 0.1.2-alpha.
+Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.3-alpha.
 
-The punch-in effects of DRUM-808 are not available here: together with the mono synth there is not enough processing time for them.
+Plus five punch-in effects as in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH and PHASER. **Only one punch-in sounds at a time**; REPEAT can run on top.
 
 ## Controls at a glance
 
@@ -26,7 +26,7 @@ The punch-in effects of DRUM-808 are not available here: together with the mono 
 | SEQ | fill (held: every bar) | sequencer on/off |
 | ARP | held: generator | arpeggiator on/off |
 | OCT − / OCT + | step page / preview | octave |
-| HOME | slots A–D, level and sends of the drums | |
+| HOME | slots A–D, level and sends of the drums; black keys 5, 8–11: punch-ins | |
 | SAVE | save everything | |
 
 Turning left is less, right is more; a knob starts from the current value. What happens is shown briefly at the bottom of the display.
@@ -48,6 +48,22 @@ In short:
 - **SEQ:** fill in the next bar. GLO + SEQ automatic every 8/16/32 bars, EDIT + SEQ edit the fill.
 - **Hold ARP:** generator. KNOB 1 style, KNOB 2 amount, KNOB 3 keep kick. White key 1 twice: variation, 2 twice: new, 16 twice: empty pattern (in HOME: empty start with INIT KIT).
 - **REC:** live recording, played instruments land on the next sixteenth. EDIT + REC: clear the pattern.
+
+## Punch-in effects
+
+As in DRUM-808: in **HOME**, hold the black key. While it is held its effect sounds; letting go ends it. While one is held, **white keys 1–6** set its value.
+
+**One punch-in at a time:** pressing a second one replaces the first (so both processor cores keep some headroom). REPEAT runs in the sequencer and can come on top of another one.
+
+| Key | Effect | white keys |
+|---|---|---|
+| 5 | STUTTER: the mix chopped in the note value | 1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32 |
+| 8 | REPEAT: one step of the bar repeats every sixteenth | 1–16: the step (it starts with that) |
+| 9 | DELAY: dub echo, rings out when let go | 1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32 |
+| 10 | BITCRUSH: fewer bits and rate | 1–6: 12 10 8 6 5 4 bit |
+| 11 | PHASER: one sweep per length | 1–6: 1/4 1/2 1 2 4 8 bars |
+
+Keys 6 and 7 (REVERB THROW, TAPE STOP in DRUM-808) are free here.
 
 ## BASS
 
