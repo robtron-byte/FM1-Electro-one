@@ -1,0 +1,16 @@
+# Sprite-Quellen (Animationen, ADR 0062, FEATURES U17)
+
+Alle Figuren sind **eigene Figuren**, mit SpriteCook erzeugt (keine Figuren, Sprites oder Grafiken aus fremden Spielen).
+Sheets: Bilder waagerecht nebeneinander, gleich groß, Hintergrund transparent (Alpha nur 0 oder 255).
+
+| Datei | Bildgröße | Bilder | Farben | Inhalt | SpriteCook asset_id |
+|---|---|---|---|---|---|
+| `boxer_still.png` | 96 × 80 | 1 | 15 + transparent | Boxer am Sandsack, Standbild (Grundfigur) | `3ffc2053-6075-49e1-bdbc-887996db93b5` |
+| `boxer_loop.png` | 104 × 106 | 8 | 15 + transparent | Schlagschleife: Ausholen, Gerade, Sack pendelt, zurück; ein Schlag je Viertel | `2c651a76-a6a9-4119-b855-cf4539ad8536` (aus dem Standbild animiert) |
+| `placeholder_boxer.png` | – | – | – | Platzhalter des Haupt-Chats | – |
+
+Hinweise:
+- `boxer_still.png` ist die auf 15 Farben reduzierte Fassung (Median-Cut, ohne Dithering); das Original von SpriteCook hat 28 Farben.
+- `boxer_loop.png`: von SpriteCook mit 15 Farben geliefert (108 × 108 je Bild), auf den gemeinsamen Umriss aller Bilder
+  zugeschnitten (104 × 106). Größer als die 96 × 80 der Vorgabe; der Sack hebt sich beim Pendeln etwas an.
+- Muster, noch nicht vom Nutzer freigegeben.
