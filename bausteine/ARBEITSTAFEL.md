@@ -136,7 +136,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
      (jx8p-Chat, ADR 0049 nachführen; < 70 % je Kern).
   3. ALPHA ULTRA: Kategorie im Display heißt „USER“; „041 Lead 6 short“ bleibt (Arp-Hold blockiert Autosave).
   4. Alter Git-Verlauf: der alte Vorlagenname und die Geräte-Kennung werden aus der ganzen History entfernt (Force-Push,
-     Koordinator, erst wenn alle Chats fertig und gemergt sind; danach alle Worktrees neu aufsetzen).
+     Koordinator). **Erledigt 01.12.2026**: alle Zweige und Tags neu geschrieben, Worktrees auf den neuen main gesetzt.
+     Alte lokale Zweige (vor 01.12.) nie mehr pushen.
   5. ADRs 0042–0060 bestätigt (angenommen), außer 0045 und 0049, die nach Punkt 1/2 angepasst werden.
 - Werkzeuge auf dem Mac des Nutzers (einmal einrichten, alle nutzen dieselben): JieLi-Toolchain `~/.jieli/toolchain`
   (`platform/tools/get_toolchain.sh`), SDK `~/fw-AC79_AIoT_SDK` (siehe `platform/README.md`), Emulator `~/fm1-emu`
