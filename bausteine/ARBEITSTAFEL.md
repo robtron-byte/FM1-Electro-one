@@ -309,8 +309,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
 
-- **In Arbeit:** frei (Haupt-Chat fertig mit der Geräteseite, 01.12.2026). Der Animationen-Chat
-  (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
+- **In Arbeit:** Animationen-Chat (session_01WM34DFK6ceMHZgT4PnGhxQ), seit 01.12.2026: Nächste Schritte ab 1
+  (Einbau in die Gerüst-Firmwares), daneben Figuren mit SpriteCook. Haupt-Chat fertig mit der Geräteseite.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
 - **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht
@@ -333,7 +333,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
      Firmware-Namen darunter.
   4. Schalter „ANIMATIONEN AN/AUS“ in den Einstellungen (Speicher je Firmware, ADR 0056 abwärtskompatibel).
   5. Weitere Figuren vom Animationen-Chat (Trommler für DRUM-808, kleine Punch-in-Figuren ≤ 32 × 32), dann wie oben.
-  6. Kleiner Mangel des Musters: der Sack springt zwischen einzelnen Bildern seitlich (Animationen-Chat bessert nach).
+  6. ~~Sack springt zwischen den Bildern~~ erledigt 01.12. (3a44a32): feste Aufhängung, ruhiges Pendeln; Größe und Farben gleich.
 - **Nummern:** ADR 0062, FEATURES U17.
 
 ## Weitere offene Punkte
