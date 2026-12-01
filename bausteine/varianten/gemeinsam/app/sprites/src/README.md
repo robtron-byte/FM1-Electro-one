@@ -13,7 +13,7 @@ Sheets: Bilder waagerecht nebeneinander, gleich groß, Hintergrund transparent (
 Hinweise:
 - `boxer_still.png` ist die auf 15 Farben reduzierte Fassung (Median-Cut, ohne Dithering); das Original von SpriteCook hat 28 Farben.
 - `boxer_loop.png`: von SpriteCook mit 15 Farben geliefert (108 × 108 je Bild), auf den gemeinsamen Umriss aller Bilder
-  zugeschnitten (104 × 106). Der Sack wurde nachbearbeitet (02.12.: ruhiges Pendeln): SpriteCooks Sack springt von Bild zu
+  zugeschnitten (104 × 106). Der Sack wurde nachbearbeitet (01.12.2026: ruhiges Pendeln): SpriteCooks Sack springt von Bild zu
   Bild; ersetzt durch den Sack aus Bild 8 mit fester Aufhängung, unten um 0/1/3/2/0/2/3/1 px ausgelenkt (geschert).
   Die Boxerfigur blieb unverändert.
 - `boxer_start.png`: aus Bild 8 der Schleife (Boxer und Sack getrennt bei x < 64 / x ≥ 74) zusammengesetzt; der Sack hängt
