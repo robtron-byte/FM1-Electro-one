@@ -1,4 +1,5 @@
 [
   {"asset_id": "3ffc2053-6075-49e1-bdbc-887996db93b5", "sha12": "715129f0de7b", "file": "boxer_still.png", "label": "Boxer am Sandsack, Standbild 96x80, 15 Farben"},
-  {"asset_id": "2c651a76-a6a9-4119-b855-cf4539ad8536", "sha12": "1f06b3528976", "file": "boxer_loop.png", "label": "Boxer Schlagschleife, 8 Bilder 104x106, 15 Farben"}
+  {"asset_id": "2c651a76-a6a9-4119-b855-cf4539ad8536", "sha12": "1f06b3528976", "file": "boxer_loop.png", "label": "Boxer Schlagschleife, 8 Bilder 104x106, 15 Farben"},
+  {"asset_id": "2c651a76-a6a9-4119-b855-cf4539ad8536", "sha12": "1a67cdddca91", "file": "boxer_start.png", "label": "Boxer Startanimation, 16 Bilder 104x106, aus der Schlagschleife zusammengesetzt"}
 ]
