@@ -7,7 +7,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 eine kleine Groovebox mit zwei Bereiche
 - **BEAT** (Taste FX): der Drum-Computer von DRUM-808 mit **10 Instrumenten**: Bass Drum, Snare, Rim Shot, Hand Clap, Cowbell, Cymbal, Open und Closed Hat, tiefes und hohes Tom.
 - **BASS** (Taste LFO): der Mono-Synth MONO-101 mit Step-Sequencer wie beim Original und Arpeggiator.
 
-Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.3-alpha.
+Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.4-alpha.
 
 Dazu fünf Punch-in-Effekte wie in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH und PHASER. Es klingt **immer nur ein Punch-in zur Zeit**, REPEAT kann zusätzlich laufen.
 
@@ -103,6 +103,7 @@ Kanal 1 spielt die Drums (Noten 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT,
 
 ## Tipps
 
+- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); unter dem Raster, in BASS und in HOME boxt er im Takt. **EDIT + OCT+** (in BEAT oder HOME) schaltet die Animation an/aus (wird gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit DRUM-808. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Der Synth rechnet sein Filter hier 2× statt 4× überabgetastet, damit beide Bereiche Platz haben. Der Klang weicht dabei leicht von MONO-101 solo ab, am meisten bei hoher Resonanz.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.

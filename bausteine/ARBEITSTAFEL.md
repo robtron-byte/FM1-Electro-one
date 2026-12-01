@@ -150,11 +150,11 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### dk808: TR-808 (DrumKern)
 
 - **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
-- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.3-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
+- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.4-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %
   - check.sh ok, Display-Bild und Icon neu (Installer-Reihe 21)
-- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.4-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
+- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.5-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
   - eigene App `varianten/dk808/app` (dk_ui.c, dk_beat.c, dk_punch.c)
   - 15 Instrumente (ohne MT/MC), CH auf Kern 0
   - Emulator mit allen Effekten, volles Pattern: Kern 0 51 %, Kern 1 57 %
@@ -222,7 +222,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `jx8p_bs.c` auf `baustein.h`. Alle 74 Presets (7 eigene des Nutzers vorn, dann 64 Werks-Töne und 3 INIT) über den
   Baustein Sample für Sample gleich mit dem Kern, Prüfsummen in `ref/`. Last auf dem PC ≈ 18 ns je Stimme und Sample.
   Eigene Presets: `tools/eigene2c.py` (ADR 0051), gemeinsames Skript `tools/iphone_presets_pull.sh`. ADR 0046, Y14.
-- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.3.0-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s; 0.3.0: INIT, EDIT + PRESETS, RAM-Reserve 16,4 KB) = fm1-synths-Fassung fortgeführt
+- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.3.1-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s; 0.3.0: INIT, EDIT + PRESETS, RAM-Reserve 16,4 KB) = fm1-synths-Fassung fortgeführt
   (Wahl A: FM-1_97, `STORE_MAGIC` „JX8P“, 4 Parts, Pool 6 Stimmen auf 2 Kernen, SETS; Speicher bleibt), 7 eigene Presets
   angehängt, EIGENE zuerst. Pool-Kern bitgleich mit dem Baustein (`make -C bausteine jx8p`). Emulator ≤ 23 % je Kern.
   **Am Gerät ungeprüft.** (0.1.0 auf dem Gerüst: zurückgezogen.)
@@ -310,8 +310,9 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 ### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
 
 - **In Arbeit:** Koordinator-Chat „Synth Produktions Werkstatt“ (lokal), seit 01.12.2026: Einbau, Nächste Schritte ab 1.
-  **jx8p-Chat (Worktree nervous-shamir-666aca), seit 01.12.2026: Schritte 2–4 für die eigenen Oberflächen DRUM-808
-  (dk808), DRUM-808 + MONO-101 (dk101), dann POLY-8P (jx8p); `gm_ui.c` fasst er nicht an.**
+  **jx8p-Chat: Schritte 2–4 für die eigenen Oberflächen fertig (01.12.2026):** DRUM-808 0.2.5, DRUM-808 + MONO-101 0.1.4,
+  POLY-8P 0.3.1 (Ecke, Startbild, Schalter ANIMATION, gespeichert; Last unverändert; ADR 0062 Verlauf). Neu für alle:
+  `gemeinsam/app/sprites/spr_boxer_start.h` (16 Bilder, 104 × 106).
   **Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 01.12.2026: Schritte 2–4 für FM1-Electro (`ui/el_ui.c`),
   Version 0.5.8; fasst `gm_ui.c`, dk808, dk101 und jx8p nicht an.**
   Haupt-Chat fertig mit der Geräteseite. Der Animationen-Chat

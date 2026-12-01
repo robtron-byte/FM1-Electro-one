@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX-8P`.
 
-Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.0-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.1-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 
@@ -81,7 +81,7 @@ In der Reihenfolge, in der SELECT sie durchblättert (die Klangseiten wie auf de
 | GLO | MIDI | Kanal A | Kanal B | Kanal C | Kanal D |
 | GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
 | GLO | VOICE | UNI DET | DRIFT | | |
-| GLO | SYSTEM | TEST | SOUND | CORES | |
+| GLO | SYSTEM | TEST | SOUND | CORES | ANIMATION |
 | SEL | SOUNDS | GROUP | | | |
 | SEL | SETS | SET | LOAD | | |
 
@@ -92,7 +92,7 @@ Hinweise:
 - CHORD: OFF oder ein Akkord (m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5); eine Taste spielt dann den ganzen Akkord. MODE: POLY, CHORD, MONO, UNISON.
 - ARP MODE: UP, DOWN, UP/DN, RAND, ORDER; OCTAVES 1–4.
 - MIDI-Kanäle: OMNI oder 1–16, ab Werk A = 1, B = 2, C = 3, D = 4.
-- SYSTEM zeigt Version und Last. TEST ist ein Lasttest: er spielt 1–8 Stimmen und lädt dafür den mit SOUND gewählten Werks-Sound auf die Parts A–C. CORES: ein oder zwei Rechenkerne. Zum Spielen TEST auf OFF lassen.
+- SYSTEM zeigt Version und Last. TEST ist ein Lasttest: er spielt 1–8 Stimmen und lädt dafür den mit SOUND gewählten Werks-Sound auf die Parts A–C. CORES: ein oder zwei Rechenkerne. Zum Spielen TEST auf OFF lassen. ANIMATION: der kleine Boxer an/aus (wird gespeichert).
 
 ## Sounds und Presets
 
@@ -174,6 +174,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 
 ## Tipps
 
+- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); auf den Seiten mit Bild boxt er oben rechts im Takt und macht nach dem Drehen eines Reglers kurz Platz. Aus: SYSTEM, KNOB 4.
 - Vor dem Ausschalten den Transport stoppen (PLAY halten) und zwei Sekunden warten, damit der letzte Stand gesichert ist.
 - Klingt etwas fest: OCT − und OCT + zusammen drücken.
 - Pitch Bend und Modulationsrad werden nicht ausgewertet.

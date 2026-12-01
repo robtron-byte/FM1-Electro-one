@@ -18,7 +18,7 @@ Dazu kommen:
 - die **Punch-in-Effekte** von FM1-Electro
 - eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall
 
-Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.4-alpha.
+Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.5-alpha.
 
 ## Überblick der Bedienung
 
@@ -218,5 +218,6 @@ Weitere Noten folgen der Drum-Map des DrumKern. Eine ankommende MIDI-Clock besti
 
 ## Tipps
 
+- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); in HOME boxt er rechts neben den Plätzen im Takt. **EDIT + OCT+** schaltet die Animation an/aus (wird gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit der Kombi 808 + 101. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.

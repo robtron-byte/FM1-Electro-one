@@ -113,6 +113,12 @@ static void push_settings(void)
 }
 
 /* ---- Speichern: Blob 1 = Kennung, Einstellungen, Pattern, Kit, Fills; Blob 2 = Bedingungen, Wahrscheinlichkeit, Velocity */
+#if GM_ANIM
+static uint8_t anim_off;                        /* Pixel-Figur aus (EDIT + OCT+); gespeichert im Kopf von Blob 1 (pad), alter Stand: 0 = AN */
+#define ANIM_OFF anim_off
+#else
+#define ANIM_OFF 0u
+#endif
 #define DK_BLOB_MAGIC 0x31424B44u               /* "DKB1" */
 typedef struct { uint32_t magic; uint16_t ver, size1, size2, pad; } dk_head_t;
 enum { DK_BLOB_VER = 1 };
@@ -130,7 +136,7 @@ static int dk_save(void)
 {
     uint8_t *b = (uint8_t *)cv_px;              /* (die Zeichenfläche als Puffer: nicht während render) */
     uint32_t n = 0;
-    dk_head_t h = {DK_BLOB_MAGIC, DK_BLOB_VER, (uint16_t)sizeof us, (uint16_t)sizeof db.s, 0};
+    dk_head_t h = {DK_BLOB_MAGIC, DK_BLOB_VER, (uint16_t)sizeof us, (uint16_t)sizeof db.s, (uint16_t)ANIM_OFF};   /* pad: Animation aus */
     _Static_assert(sizeof(dk_head_t) + sizeof us + sizeof db.s.pattern + sizeof db.s.sound + sizeof db.s.kit_mem + 4u +
                    sizeof db.s.fill <= 4000u, "Blob 1 fasst Einstellungen, Pattern, Kits und Fills");
     _Static_assert(sizeof db.s.cond + sizeof db.s.prob + sizeof db.s.vol + sizeof(dk_head_t) <= 4000u, "Blob 2 fasst die Step-Werte");
@@ -166,6 +172,9 @@ static int dk_load(void)
     if (!flash_ok || blob_load(1, b, DK_N1)) return -1;
     memcpy(&h, b, sizeof h);
     if (h.magic != DK_BLOB_MAGIC || h.ver != DK_BLOB_VER || h.size1 != sizeof us || h.size2 != sizeof db.s) return -1;
+#if GM_ANIM
+    anim_off = (uint8_t)(h.pad & 1u);
+#endif
     n = sizeof h;
     memcpy(&us, b + n, sizeof us); n += sizeof us;
     memcpy(db.s.pattern, b + n, sizeof db.s.pattern); n += sizeof db.s.pattern;
@@ -664,11 +673,20 @@ static void draw_home(void)
     static const char *const sl[4] = {"A", "B", "C", "D"};
     QC(120, 40, 2, "PATTERN", DIM);
     for (unsigned s = 0; s < DB_PATTERNS; s++) {
+#if GM_ANIM
+        int x = 4 + (int)s * 45, inchain = 0;   /* (rechts daneben der Boxer) */
+#else
         int x = 12 + (int)s * 56, inchain = 0;
+#endif
         for (unsigned i = 0; i < db.chain_len; i++) inchain |= db.chain[i] == s;
         uint16_t c = s == db.current ? BEATC : s == db.next ? AMBER : inchain ? DIM : FAINT;
+#if GM_ANIM
+        R(x, 60, 41, 48, c);
+        PC(x + 20, 72, 3, sl[s], s == db.current ? BACK : TEXT);
+#else
         R(x, 60, 48, 48, c);
         PC(x + 24, 72, 3, sl[s], s == db.current ? BACK : TEXT);
+#endif
         Q(x + 2, 112, 1, slot_empty(s) ? "EMPTY" : db.s.pattern[s].name, DIM);
     }
     {
@@ -737,6 +755,63 @@ static void draw_footer(void)
         if (k.max) R(x + 4, FOOT_Y + 36, 52 * k.value / k.max, 3, c);
     }
 }
+enum { DK_BANDS = 240u / GM_BAND_H };
+static uint32_t band_sum[DK_BANDS];
+/* ---- Pixel-Figur (ADR 0062, U17): der Boxer in einer freien Ecke, ein Schlag je Viertel; gestoppt in Deckung */
+#ifndef DK_ANIM_NAME
+#define DK_ANIM_NAME GM_TITLE
+#endif
+#if GM_ANIM
+static int32_t g_ox;                            /* (gm_sprite.h zeichnet mit dem Versatz des Gerüsts; hier immer 0) */
+#include "gm_sprite.h"
+#include "sprites/spr_boxer.h"
+#include "sprites/spr_boxer_start.h"
+static void anim_corner(void)
+{
+    int32_t y;
+    if (anim_off) return;
+#if DK_WITH_SH
+    if (ui.area == 1u && !ui.overview) y = 29;  /* BASS: oben rechts, über der Folge */
+    else if (!ui.overview) y = 126;             /* BEAT: unter dem Raster (10 Instrumente und Akzent) */
+    else y = 56;                                /* HOME: rechts neben den Plätzen */
+#else
+    if (!ui.overview) return;                   /* (das Raster mit 15 Instrumenten füllt den Bildschirm) */
+    y = 56;
+#endif
+    SPR(&spr_boxer, xport == 1 && db.playing ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u, 184, y);
+}
+/* Start: der Boxer kommt herein und schlägt (16 Bilder zu 94 ms, das letzte 0,4 s), darunter der Name; jede Taste und
+ * jeder Regler überspringt ihn (das Loslassen wird abgewartet, damit nichts davon ins Spiel geht) */
+static void anim_start(void)
+{
+    uint32_t t0 = fm1_ms, rel;
+    if (anim_off) return;
+    for (;;) {
+        uint32_t t = fm1_ms - t0, f = t / 94u, any = 0;
+        platform_poll();
+        if (fm1_input_edges(&rel) || fm1_in.buttons || fm1_in.notes) any = 1;
+        for (unsigned e = 0; e < 8u; e++) if (fm1_enc_take(e)) any = 1;
+        if (any || t >= 16u * 94u + 400u) break;
+        if (f > 15u) f = 15u;
+        for (uint32_t b = 0; b < 240u / GM_BAND_H; b++) {
+            cv_begin(240, GM_BAND_H, BACK);
+            cv_oy = -(int32_t)(b * GM_BAND_H);
+            SPR(&spr_boxer_start, f, 68, 36);
+            QC(120, 158, 2, DK_ANIM_NAME, TEXT);
+            cv_oy = 0;
+            cv_blit(0, b * GM_BAND_H);
+        }
+        lcd_sync();
+    }
+    for (uint32_t t1 = fm1_ms; (fm1_in.buttons || fm1_in.notes) && fm1_ms - t1 < 1500u;) { platform_poll(); (void)fm1_input_edges(&rel); }
+    for (unsigned e = 0; e < 8u; e++) (void)fm1_enc_take(e);
+    lcd_fill(0, 0, 240, 240, BACK);
+    for (uint32_t b = 0; b < 240u / GM_BAND_H; b++) band_sum[b] = 0;
+}
+#else
+#define anim_corner() ((void)0)
+#define anim_start() ((void)0)
+#endif
 static void draw_all(void)
 {
     draw_header();
@@ -750,13 +825,12 @@ static void draw_all(void)
         if (ui.overview) draw_home(); else draw_grid();
         draw_footer();
     }
+    anim_corner();
     if ((int32_t)(ui.now - ui.notice_until) < 0 && ui.notice) {
         R(0, 222, 240, 18, TEXT);
         QC(120, 228, 1, ui.notice, BACK);
     }
 }
-enum { DK_BANDS = 240u / GM_BAND_H };
-static uint32_t band_sum[DK_BANDS];
 static void render(void)
 {
     idle_keys = 1;
@@ -844,6 +918,11 @@ static void buttons(uint32_t pressed, uint32_t released, uint32_t cur)
     }
     if ((cur >> BTN_SEQ & 1u) && ui.seq_at && !ui.seq_held_fill && ui.now - ui.seq_at >= 300u && db_post(DB_FILL, 0, 2, 0, 0) == 0) ui.seq_held_fill = 1;
     if (!(cur >> BTN_SEQ & 1u) && ui.seq_at) { if (ui.seq_held_fill) db_post(DB_FILL, 0, 0, 0, 0); ui.seq_at = 0; ui.seq_held_fill = 0; }
+#if GM_ANIM
+    if ((pressed & (1u << BTN_OCT_UP)) && (hold & HOLD_EDIT)) {   /* EDIT + OCT+: die Pixel-Figur an/aus (ADR 0062) */
+        anim_off = (uint8_t)!anim_off; notice(anim_off ? "ANIMATION OFF" : "ANIMATION ON");
+    } else
+#endif
     if (pressed & (1u << BTN_OCT_UP)) { us.preview_off = (uint8_t)!us.preview_off; notice(us.preview_off ? "DRUM PREVIEW OFF" : "DRUM PREVIEW ON"); }
     if ((pressed & (1u << BTN_OCT_DOWN)) && db.s.pattern[db.current].length > 16 && !ui.fill_edit) ui.step_page = (uint8_t)!ui.step_page;
     if ((cur & (1u << BTN_OCT_DOWN)) && (cur & (1u << BTN_OCT_UP)) && (pressed & ((1u << BTN_OCT_DOWN) | (1u << BTN_OCT_UP)))) {
@@ -939,6 +1018,7 @@ static void app_main(void)
 #endif
     ui.saved_rev = ui.seen_rev = db.revision;
     ui.part = P_BD;
+    anim_start();                               /* (überspringbar; danach das Bild wie bisher) */
     lcd_fill(0, 0, 240, 240, BACK);
     for (uint32_t p = 0; p < FM1_NCOL; p++)   /* (die Hintergrundbeleuchtung der Tasten wie im Gerüst) */
         for (uint32_t r = 1; r < 5u; r++)

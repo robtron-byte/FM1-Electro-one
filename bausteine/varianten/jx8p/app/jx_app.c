@@ -879,6 +879,10 @@ static int quiet(void)
 }
 static uint8_t fxv[FX_COUNT], arpc[JX_PARTS][ARP_N], tempo = 80;   /* the panel's copies: effects, arps, BPM - 40 */
 static uint8_t clkv[2];                         /* the panel's copies: clock source, send */
+#ifndef GM_ANIM
+#define GM_ANIM 0                               /* the pixel figure (FM1-Electro-one ADR 0062); the package builds with 1 */
+#endif
+static uint8_t anim_off;                        /* SYSTEM: ANIMATION OFF; saved in bit 7 of set.clk_send */
 static void set_pack(void)
 {
     set.ver = SET_VER;
@@ -888,7 +892,7 @@ static void set_pack(void)
         memcpy(set.p[p].arp, arpc[p], ARP_N);
     }
     memcpy(set.fx, fxv, FX_COUNT);
-    set.clk_src = clkv[0]; set.clk_send = clkv[1];
+    set.clk_src = clkv[0]; set.clk_send = (uint8_t)(clkv[1] | anim_off << 7);   /* bit 7: the pixel figure off (ADR 0062) */
 }
 
 static uint8_t test_v[3] = {0, 0, 1};         /* the SYSTEM page's load test: voices (0 off), sound, cores (0: 1, 1: 2) */

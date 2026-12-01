@@ -5,7 +5,7 @@ zehn Instrumenten, BASS (Taste LFO) der SH-101 mit Step-Aufnahme und Arpeggiator
 [ADR 0049](../../../docs/adr/0049-kombis-808.md), Feature P15. Paket `firmware/DK101-<Version>.fwsc`, Kennung FM-1_91
 (geteilt mit 808 solo), `STORE_MAGIC` „D101“. Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 
-## Stand (01.12.2026, 0.1.3-alpha)
+## Stand (01.12.2026, 0.1.4-alpha)
 
 | | |
 |---|---|
@@ -15,6 +15,7 @@ zehn Instrumenten, BASS (Taste LFO) der SH-101 mit Step-Aufnahme und Arpeggiator
 | Punch-ins (0.1.3) | STUTTER, REPEAT, DELAY, BITCRUSH, PHASER (`DK_PUNCH_SET`); ein Klang-Punch-in zur Zeit, REPEAT dazu (`DK_PUNCH_ONE`) |
 | Last (Emulator, schwerster Fall) | alle 10 Instrumente zugleich mit PHASER: Kern 0 70,1 %, Kern 1 70,9 %; volles Pattern höchstens 69,5 % / 66,6 % (ADR 0049) |
 | Speicher | RAM 64,5 KB von 96, Pool 333,1 KB von 336 (Drum-Machine und Punch-in-Puffer im RAM) |
+| 0.1.4 | Pixel-Figur (ADR 0062, U17): Startbild „DRUM-808 + MONO-101“, Boxer unter dem Raster, in BASS oben rechts und in HOME; EDIT + OCT+ (BEAT/HOME) an/aus, gespeichert; Last unverändert |
 | 0.1.3 | Punch-ins (Entscheidung des Nutzers 30.11.), Update von 0.1.2 im Emulator: Tempo, Kit, Steps, Bass-Sound bleiben |
 | 0.1.2 | neu gepackt aus dem Gerüst von FM1-Electro 0.5.7; gespeicherte Stände laden jetzt (Fehler wie DRUM-808 0.2.4); 0.1.1 speichert, 0.1.2 lädt Tempo, Kit, Steps, Bass-Sound (Emulator) |
 | Am Gerät | nicht geprüft |

@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX-8P`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.0-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.1-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 
@@ -81,7 +81,7 @@ In the order SELECT steps through them (the sound pages follow the original's pa
 | GLO | MIDI | channel A | channel B | channel C | channel D |
 | GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
 | GLO | VOICE | UNI DET | DRIFT | | |
-| GLO | SYSTEM | TEST | SOUND | CORES | |
+| GLO | SYSTEM | TEST | SOUND | CORES | ANIMATION |
 | SEL | SOUNDS | GROUP | | | |
 | SEL | SETS | SET | LOAD | | |
 
@@ -92,7 +92,7 @@ Notes:
 - CHORD: OFF or a chord (m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5); one key then plays the whole chord. MODE: POLY, CHORD, MONO, UNISON.
 - ARP MODE: UP, DOWN, UP/DN, RAND, ORDER; OCTAVES 1–4.
 - MIDI channels: OMNI or 1–16, factory setting A = 1, B = 2, C = 3, D = 4.
-- SYSTEM shows the version and the load. TEST is a load test: it plays 1–8 voices and for that loads the factory sound chosen with SOUND onto parts A–C. CORES: one or two processor cores. Leave TEST at OFF for playing.
+- SYSTEM shows the version and the load. TEST is a load test: it plays 1–8 voices and for that loads the factory sound chosen with SOUND onto parts A–C. CORES: one or two processor cores. Leave TEST at OFF for playing. ANIMATION: the little boxer on/off (saved).
 
 ## Sounds and presets
 
@@ -174,6 +174,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 
 ## Tips
 
+- **Animation:** at power-on a little boxer walks in (any key skips it); on the pages with a picture he punches in time in the top right corner and steps aside for a moment after a knob turns. Off: SYSTEM, KNOB 4.
 - Before switching off, stop the transport (hold PLAY) and wait two seconds so the last state is stored.
 - Something hangs: press OCT − and OCT + together.
 - Pitch bend and the modulation wheel are not used.

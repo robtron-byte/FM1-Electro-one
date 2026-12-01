@@ -64,7 +64,7 @@ static void QR(int32_t xr, int32_t y, int32_t s, const char *t, uint16_t c) { Q(
 enum { G_HOME, G_EDIT, G_ENV, G_LFO, G_FX, G_ARP, G_GLO, G_SEL, G_SEQ, NGROUP };
 enum { ST_HOME, ST_PARTS, ST_DCO1, ST_DCO2, ST_FILTER, ST_ENV1, ST_ENV2, ST_LFO, ST_NAME, ST_SYS, ST_BROWSE, ST_AMP,
        ST_CHORUS, ST_DELAY, ST_REVERB, ST_ARP, ST_CHORD, ST_VOICE, ST_TEMPO, ST_MIX, ST_DCOMOD, ST_ENVS, ST_SETS, ST_SEQ, ST_LIVE };
-enum { K_NONE, K_PARAM, K_LEVEL, K_CHAN, K_CAT, K_FX, K_ARP, K_TEMPO, K_CHORD, K_CLK, K_SEQ, K_SET, K_TEST, K_LIVE };
+enum { K_NONE, K_PARAM, K_LEVEL, K_CHAN, K_CAT, K_FX, K_ARP, K_TEMPO, K_CHORD, K_CLK, K_SEQ, K_SET, K_TEST, K_LIVE, K_ANIM };
 typedef struct { const char *label; uint8_t kind, param; } kn_t;
 typedef struct { uint8_t group, stage; const char *title; kn_t k[4]; } page_t;
 #define PRM(l, p) {l, K_PARAM, p}
@@ -106,7 +106,12 @@ static const page_t pages[] = {
     {G_GLO, ST_PARTS, "MIDI", {{"A", K_CHAN, 0}, {"B", K_CHAN, 1}, {"C", K_CHAN, 2}, {"D", K_CHAN, 3}}},
     {G_GLO, ST_VOICE, "VOICE", {PRM("MODE", JP_KEY_MODE), PRM("GLIDE", JP_PORTA), PRM("TIME", JP_PORTA_TIME), PRM("SHIFT", JP_KEY_SHIFT)}},
     {G_GLO, ST_VOICE, "VOICE", {PRM("UNI DET", JP_UNISON_DETUNE), PRM("DRIFT", JP_DRIFT), NO, NO}},
-    {G_GLO, ST_SYS, "SYSTEM", {{"TEST", K_TEST, 0}, {"SOUND", K_TEST, 1}, {"CORES", K_TEST, 2}, NO}},
+    {G_GLO, ST_SYS, "SYSTEM", {{"TEST", K_TEST, 0}, {"SOUND", K_TEST, 1}, {"CORES", K_TEST, 2},
+#if GM_ANIM
+                               {"ANIMATION", K_ANIM, 0}}},
+#else
+                               NO}},
+#endif
     {G_SEL, ST_BROWSE, "SOUNDS", {{"GROUP", K_CAT, 0}, NO, NO, NO}},
     {G_SEL, ST_SETS, "SETS", {{"SET", K_SET, 0}, {"LOAD", K_SET, 1}, NO, NO}},
 };
@@ -238,6 +243,7 @@ static int k_max(const kn_t *k)
     case K_SET: return k->param ? 1 : NSET - 1;
     case K_CHORD: return 8;
     case K_TEST: return k->param == 0 ? 8 : k->param == 1 ? (int)jx_preset_count - 1 : 1;
+    case K_ANIM: return 1;
     default: return 0;
     }
 }
@@ -258,6 +264,7 @@ static int k_get(const kn_t *k)
              : k->param == LV_SET_GROW ? lv_store.p[sel].grow : lv_store.p[sel].cut;
     case K_SET: return k->param ? 0 : perf_cur;
     case K_TEST: return test_v[k->param];
+    case K_ANIM: return !anim_off;
     case K_CHORD: return up[sel].v[JP_KEY_MODE] == 1 ? (up[sel].v[JP_CHORD] & 7) + 1 : 0;
     default: return 0;
     }
@@ -274,6 +281,7 @@ static void k_text(const kn_t *k, int v, char *b)
         else fmt_int(b, v);
         break;
     case K_CHAN: if (v) fmt_int(b, v); else str_cpy(b, "OMNI", 10); break;
+    case K_ANIM: str_cpy(b, v ? "ON" : "OFF", 10); break;
     case K_CAT: str_cpy(b, cat_name[cat_at((unsigned)v)], 10); break;
     case K_FX:
         if (k->param == FX_DLY_TIME && fxv[FX_DLY_SYNC]) str_cpy(b, syn_fx_value_name(FX_DLY_DIV, v), 10);
@@ -340,7 +348,7 @@ static void perf_apply(const perf_t *r)         /* as at power-on (app_main), bu
     set.sel = sel; set.oct = oct;
     tempo = set.tempo <= 200u ? set.tempo : 80;
     ev_put(EV_TEMPO, 0, tempo, 0);
-    clkv[0] = set.clk_src <= 2u ? set.clk_src : 0; clkv[1] = set.clk_send <= 1u ? set.clk_send : 0;
+    clkv[0] = set.clk_src <= 2u ? set.clk_src : 0; clkv[1] = (uint8_t)(set.clk_send & 1u);   /* (bit 7: the animation, ADR 0062) */
     ev_put(EV_CLK, 0, 0, clkv[0]); ev_put(EV_CLK, 0, 1, clkv[1]);
     for (unsigned i = 0; i < FX_COUNT; i++) { fxv[i] = set.fx[i] <= (unsigned)syn_fx_max(i) ? set.fx[i] : (uint8_t)(i == FX_DLY_TIME ? syn_fx_max(i) : syn_fx_default(i)); ev_put(EV_FX, 0, i, fxv[i]); }
     fx_on = fxv[FX_DLY_LEVEL] || fxv[FX_REV_LEVEL];
@@ -403,6 +411,7 @@ static void k_turn(const kn_t *k, int32_t d)
         if (v) { set_param(sel, JP_KEY_MODE, 1); set_param(sel, JP_CHORD, v - 1); }
         else if (up[sel].v[JP_KEY_MODE] == 1) set_param(sel, JP_KEY_MODE, 0);
         break;
+    case K_ANIM: anim_off = (uint8_t)!v; set_pack(); touch_set(); break;   /* the pixel figure on/off (ADR 0062) */
     case K_TEST:                                /* the load test (docs/adr/0002) */
         {   /* TEST: n voices over parts A-C, which get the SOUND when it starts; CORES: one or both */
             unsigned was = test_v[0];
@@ -1173,6 +1182,49 @@ static void draw_save_cells(void)
     cell(3, "PLACE", b, 0, 0, T_SEL);
 }
 
+/* ---- the pixel figure (FM1-Electro-one ADR 0062, U17): the boxer in the top right corner of the pages with a picture,
+ * a punch a quarter note while the transport runs, on guard when stopped; it steps aside for 1.5 s after a knob turns */
+#if GM_ANIM
+#include "gm_sprite.h"
+#include "sprites/spr_boxer.h"
+#include "sprites/spr_boxer_start.h"
+static void anim_corner(unsigned stage)
+{
+    if (anim_off || stage == ST_HOME || stage == ST_PARTS || stage == ST_BROWSE || stage == ST_SYS || stage == ST_TEMPO ||
+        stage == ST_SETS || stage == ST_VOICE || fm1_ms - t_touch < 1500u) return;
+    SPR(&spr_boxer, xport == 1 ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u, 184, 24);
+}
+/* at power-on: the boxer comes in and punches (16 pictures of 94 ms, the last 0.4 s), the name below; any key or knob
+ * skips it (and is let go first, so nothing of it plays) */
+static void anim_start(void)
+{
+    uint32_t t0 = fm1_ms, rel;
+    if (anim_off) return;
+    for (;;) {
+        uint32_t t = fm1_ms - t0, f = t / 94u, any = 0;
+        platform_poll();
+        if (fm1_input_edges(&rel) || fm1_in.buttons || fm1_in.notes) any = 1;
+        for (unsigned e = 0; e < 8u; e++) if (fm1_enc_take(e)) any = 1;
+        if (any || t >= 16u * 94u + 400u) break;
+        if (f > 15u) f = 15u;
+        for (uint32_t b = 0; b < 8u; b++) {
+            cv_begin(240, 30, T_BG);
+            cv_oy = -(int32_t)b * 30;
+            g_ox = 0;
+            SPR(&spr_boxer_start, f, 68, 36);
+            QC(120, 158, 2, "POLY-8P", T_INK);
+            cv_oy = 0;
+            cv_blit(0, b * 30u);
+        }
+        lcd_sync();
+    }
+    for (uint32_t t1 = fm1_ms; (fm1_in.buttons || fm1_in.notes) && fm1_ms - t1 < 1500u;) { platform_poll(); (void)fm1_input_edges(&rel); }
+    for (unsigned e = 0; e < 8u; e++) (void)fm1_enc_take(e);
+}
+#else
+#define anim_corner(stage) ((void)0)
+#define anim_start() ((void)0)
+#endif
 static void draw_page(unsigned pi, int live)
 {
     const page_t *pg = &pages[pi];
@@ -1203,6 +1255,7 @@ static void draw_page(unsigned pi, int live)
     case ST_SETS: stage_sets(); break;
     default: stage_name(pg); break;
     }
+    if (live) anim_corner(pg->stage);
     if (live && layer_shown()) {                /* a held button's four values, framed so it reads as a layer */
         R(0, 153, 240, 2, T_ACC); R(0, 212, 240, 2, T_ACC);
         draw_cells(layers[layer].k, 1);
@@ -1611,7 +1664,7 @@ static void app_main(void)
     }
     tempo = set.tempo <= 200u ? set.tempo : 80;
     ev_put(EV_TEMPO, 0, tempo, 0);
-    clkv[0] = set.clk_src <= 2u ? set.clk_src : 0; clkv[1] = set.clk_send <= 1u ? set.clk_send : 0;
+    clkv[0] = set.clk_src <= 2u ? set.clk_src : 0; clkv[1] = (uint8_t)(set.clk_send & 1u); anim_off = (uint8_t)(set.clk_send >> 7 & 1u);   /* bit 7: the animation off (ADR 0062; an old state: on) */
     ev_put(EV_CLK, 0, 0, clkv[0]); ev_put(EV_CLK, 0, 1, clkv[1]);
     for (unsigned i = 0; i < FX_COUNT; i++) { fxv[i] = set.fx[i] <= (unsigned)syn_fx_max(i) ? set.fx[i] : (uint8_t)(i == FX_DLY_TIME ? syn_fx_max(i) : syn_fx_default(i)); ev_put(EV_FX, 0, i, fxv[i]); }
     fx_on = fxv[FX_DLY_LEVEL] || fxv[FX_REV_LEVEL];
@@ -1633,6 +1686,7 @@ static void app_main(void)
     jr_take(&jr_now);
     jr_saved = jr_now;                          /* what was restored needs no new record */
     if (flash_ok) for (int k = 0; k < 2; k++) jr_tidy(1);   /* (silent at power-on: erase ahead now) */
+    anim_start();                               /* (skippable; ADR 0062) */
     lcd_fill(0, 0, 240, 240, T_BG);
     lights_init();
     msg_set(APP_NAME " V" APP_VER, 0);           /* which firmware this is, for a moment */

@@ -26,7 +26,8 @@ g.build(dict(name="DK101", root=R, app=R / "app" / "dk101_app.c",
              flash=[G / "fx" / "gm_dist_tab.c"],
              double=[B / "sh101" / "sh101.c"],
              inc=[R / "app", D, B / "dk808", B, G / "fx", B.parent / "sdk_include"],
-             defs=SH101 + ["-DDK808_FLOAT=1", MASK, "-DDB_RAM=1", "-DDB_COMBO=1", "-DDK_PUNCH=1", "-DDK_PUNCH_SET=(1u|8u|16u|32u|64u)", "-DDK_PUNCH_ONE=1",   # Punch-ins STUTTER, REPEAT, DELAY, BITCRUSH, PHASER (Nutzer 30.11., ADR 0049)
+             defs=SH101 + ["-DGM_ANIM=1", "-DDK_ANIM_NAME=\"DRUM-808 + MONO-101\"",   # Pixel-Figur (ADR 0062, U17)
+                            "-DDK808_FLOAT=1", MASK, "-DDB_RAM=1", "-DDB_COMBO=1", "-DDK_PUNCH=1", "-DDK_PUNCH_SET=(1u|8u|16u|32u|64u)", "-DDK_PUNCH_ONE=1",   # Punch-ins STUTTER, REPEAT, DELAY, BITCRUSH, PHASER (Nutzer 30.11., ADR 0049)
                              "-DDK_K1_MASK=(DK808_MASK_ALL&~((1u<<DK_BD)|(1u<<DK_SD)|(1u<<DK_CP)))",   # Kern 0: SH-101, BD SD CP (RS auf Kern 1, 0.1.3); Kern 1: der Rest (ADR 0049)
                             f"-DDK_LAST={LAST}", "-DSYN_FX_DLY_MAX_S=0.6f", "-DGM_DIST_ROM=1",
                                    # Speicher wie JXSH: Hall-Diffusoren ins RAMTEXT, Bildpuffer ins NOINIT

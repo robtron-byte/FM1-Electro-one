@@ -47,3 +47,13 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   Takt. Ein vom Nutzer geschicktes Grafikpaket (über 5000 Bilder) enthielt Sprites aus kommerziellen Kampfspielen und
   wurde nicht übernommen (nur eigene Figuren, siehe Kontext)
 - 2026-12-01: Der Nutzer gibt den Boxer frei, er soll in alle Firmwares; Übergabe an einen anderen Chat über die Arbeitstafel (Abschnitt Animationen, nächste Schritte)
+- 2026-12-01: eigene Oberflächen (jx8p-Chat): DRUM-808 0.2.5, DRUM-808 + MONO-101 0.1.4, POLY-8P 0.3.1 mit `GM_ANIM=1`.
+  - Ecke: DRUM-808 nur in HOME (das Raster mit 15 Instrumenten füllt den Bildschirm, die Plätze rücken zusammen);
+    808 + 101 unter dem Raster, in BASS oben rechts, in HOME.
+  - POLY-8P: oben rechts wie im Gerüst, nicht auf HOME, MIDI, Browser, SYSTEM, TEMPO, SETS und VOICE; 1,5 s nach dem
+    Drehen ausgeblendet.
+  - Startbild aus `sprites/spr_boxer_start.h` (neu, 16 Bilder 104 × 106 aus `boxer_start.png`, 88 kB Flash), 94 ms je
+    Bild, das letzte 0,4 s, Name darunter; jede Taste und jeder Regler überspringt es (das Loslassen wird abgewartet).
+  - Schalter: DRUM-808 EDIT + OCT+ (gespeichert im Feld `pad` des Blob-Kopfs), POLY-8P SYSTEM KNOB 4 (Bit 7 von
+    `set.clk_send`); alte Stände laden mit AN.
+  - Last unverändert (Bedien-Kern, außerhalb des Audios); Update-Nachweis im Emulator mit `FM1_FLASH_STATE`.
