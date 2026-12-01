@@ -232,7 +232,7 @@ static const page_t gm_pages[] = {
     {G_SEQ, ST_LIVE, "LOOP", {LVK("LOOP", LV_SET_ON), LVK("BARS", LV_SET_BARS), LVK("LONGER", LV_SET_GROW), LVK("SHORTER", LV_SET_CUT)}},
     {G_GLO, ST_TEMPO, "TEMPO", {{"TEMPO", K_TEMPO, 0}, {"CLOCK", K_CLK, 0}, {"SEND", K_CLK, 1}, {"MIDI CH", K_CHAN, 0}}},
     {G_GLO, ST_NAME, "VOICES", {PRM("VOICES", M_NumberOfVoices), PRM("FINE", M_MasterFineTune), PRM("BEND", M_BenderRange), {"LEVEL", K_LEVEL, 0}}},
-    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 0}, NO, NO, NO}},
+    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 0}, {"ANIM", K_ANIM, 0}, NO, NO}},
     {G_SEL, ST_BROWSE, "SOUNDS", {NO, NO, NO, NO}},
 };
 static const layer_t gm_layers[NGROUP] = {

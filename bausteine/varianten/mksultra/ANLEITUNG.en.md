@@ -49,7 +49,7 @@ This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 19
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
 | GLO | VOICES | VOICES | FINE | BEND | LEVEL |
-| GLO | SYSTEM (version, load) | LEVEL | | | |
+| GLO | SYSTEM (version, load) | LEVEL | ANIM | | |
 | SEL | SOUNDS (list) | | | | |
 
 The firmware is built with three voices: VOICES above 3 plays like 3. Presets with more voices (e.g. chords with four or six notes) play the three most recent notes. To fit three voices on the FM-1, filter and oscillator run a little coarser than the original (filter at twice instead of four times, oscillator at once instead of twice the sample rate); very high notes therefore sound slightly rougher.
@@ -127,3 +127,4 @@ All effects are part of the sound and come from the sound engine:
 - To change page when SEQ switches on/off on its page: turn **SELECT**.
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel (CC 1) go to the sound (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
+- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).

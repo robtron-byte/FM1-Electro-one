@@ -49,7 +49,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen JUPI-6 nach dem großen Analog-Po
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
-| GLO | SYSTEM (Version, Last) | LEVEL | | | |
+| GLO | SYSTEM (Version, Last) | LEVEL | ANIM | | |
 | SEL | SOUNDS (Liste) | | | | |
 
 CHORD (Seite VOICE 2) wählt den Akkord für den Modus CHORD: m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5.
@@ -137,3 +137,4 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Seite wechseln, wenn SEQ auf seiner Seite an/aus schaltet: **SELECT** drehen.
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad haben keine Wirkung. CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
+- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).

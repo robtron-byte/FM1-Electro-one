@@ -17,6 +17,7 @@ static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
 #include "gm_sprite.h"   /* Pixel-Animationen (ADR 0062) */
 #if GM_ANIM
 #include "sprites/spr_boxer.h"
+#include "sprites/spr_boxer_start.h"
 #endif
 static int32_t P_W(const char *t, int32_t s) { int32_t n = (int32_t)str_len(t); return n ? n * 6 * s - s : 0; }
 static void P(int32_t x, int32_t y, int32_t s, const char *t, uint16_t c)
@@ -261,6 +262,9 @@ static int k_max(const kn_t *k)
     case K_ARP: return arp_max[k->param % ARP_N];
     case K_TEMPO: return 200;
     case K_CLK: return k->param ? 1 : 2;
+#if GM_ANIM
+    case K_ANIM: return 1;
+#endif
     case K_SEQ: return sq_max[k->param % SQ_N];
 #if GM_SEQ_IOS
     case K_SQX: return sx_max(k->param);
@@ -284,6 +288,9 @@ static int k_get(const kn_t *k)
     case K_ARP: return arpc[sel][k->param % ARP_N];
     case K_TEMPO: return tempo;
     case K_CLK: return clkv[k->param & 1u];
+#if GM_ANIM
+    case K_ANIM: return !anim_off;
+#endif
     case K_SEQ: return sq.cfg[sel][k->param % SQ_N];
 #if GM_SEQ_IOS
     case K_SQX: return sx_get(k->param);
@@ -316,6 +323,9 @@ static void k_text(const kn_t *k, int v, char *b)
         else fmt_int(b, 5 + v * 95 / 127);
         return;
     case K_TEMPO: fmt_int(b, v + 40); return;
+#if GM_ANIM
+    case K_ANIM: str_cpy(b, v ? "ON" : "OFF", 8); return;
+#endif
     case K_CLK:
         if (k->param) str_cpy(b, v ? "ON" : "OFF", 8);
         else str_cpy(b, v == 0 ? "AUTO" : v == 1 ? "INT" : "MIDI", 8);
@@ -380,6 +390,9 @@ static void k_turn(const kn_t *k, int32_t d)
     case K_ARP: arpc[sel][k->param % ARP_N] = (uint8_t)v; ev_put(EV_ARP, sel, k->param, (uint32_t)v); break;
     case K_TEMPO: tempo = (uint8_t)v; ev_put(EV_TEMPO, 0, (uint32_t)v, 0); break;
     case K_CLK: clkv[k->param & 1u] = (uint8_t)v; ev_put(EV_CLK, 0, k->param & 1u, (uint32_t)v); break;
+#if GM_ANIM
+    case K_ANIM: anim_off = !v; break;
+#endif
     case K_SEQ: ev_put(EV_SEQ, sel, k->param, (uint32_t)v); break;   /* (die Audioseite schreibt sq.cfg) */
 #if GM_SEQ_IOS
     case K_SQX: sx_turn(k->param, v); break;
@@ -662,15 +675,38 @@ static void stage_save(void)
 /* Figur oben rechts über dem Bild der Seite (ADR 0062, U17): schlägt im Takt der laufenden Folge (ein Schlag je
  * Viertel, 24 Ticks), steht gestoppt in Deckung. Wird gedreht, zeigt der Kopf Regler und Wert groß: dann macht sie
  * Platz. Gezeichnet vor dem Bild, damit Kurven darüber sichtbar bleiben. */
-enum { AN_X = 184, AN_Y = 24 };   /* (52 x 53, bis y 77: über den Kurven) */
+enum { AN_X = 124, AN_Y = 24 };   /* (52 x 53, bis y 77: über den Kurven; links von EDITED ab x 180) */
 static void anim_corner(void)
 {
+    if (anim_off) return;
     if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;
     unsigned f = xport == 1 ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u;   /* (wie das Licht von PLAY) */
     SPR(&spr_boxer, f, AN_X, AN_Y);
 }
+/* Startanimation (ADR 0062, Schritt 3): die große Figur (104 x 106, 16 Bilder je 94 ms, das letzte bleibt stehen), darunter
+ * der Name der Firmware; nach 2 s vorbei. Jede Taste, Note und jeder Regler beendet sie und wirkt zugleich wie sonst. */
+enum { ST_ANIM_MS = 2000u, ST_ANIM_FRAME = 94u };
+static uint8_t start_on;
+static uint32_t start_t0;
+static void stage_start(uint32_t now)
+{
+    uint32_t f = (now - start_t0) / ST_ANIM_FRAME;
+    SPR(&spr_boxer_start, f < spr_boxer_start.n ? f : spr_boxer_start.n - 1u, (240 - spr_boxer_start.w) / 2, 40);
+    PC(120, 162, 3, APP_NAME, T_INK);
+    QC(120, 196, 2, "V" APP_VER, T_DIM);
+}
+static void start_check(uint32_t now)
+{
+    if (!start_on) return;
+    int any = fm1_in.buttons || fm1_in.notes || now - start_t0 >= ST_ANIM_MS;
+    for (uint32_t e = 0; e < FM1_NENC && !any; e++) any = fm1_in.enc_steps[e] != 0;
+    if (any) start_on = 0;
+}
 #else
 #define anim_corner() ((void)0)
+#define start_on 0
+#define start_check(now) ((void)0)
+#define stage_start(now) ((void)0)
 #endif
 static void draw_page(unsigned pi, int live)
 {
@@ -725,6 +761,7 @@ static void draw_all(uint32_t now)
     uint32_t a = now - tr_t0;
     g_ox = 0;
     viz_now = now;
+    if (start_on) { stage_start(now); return; }   /* (ADR 0062) */
     draw_header();
     if (saving) { stage_save(); R(0, 154, 240, 1, T_LINE); draw_save_cells(); }
     else if (a < TR_MS && tr_dir) {
@@ -1089,6 +1126,9 @@ static void app_main(void)
     ev_put(EV_TEMPO, 0, tempo, 0);
     clkv[0] = set.clk_src <= 2u ? set.clk_src : 0; clkv[1] = set.clk_send <= 1u ? set.clk_send : 0;
     ev_put(EV_CLK, 0, 0, clkv[0]); ev_put(EV_CLK, 0, 1, clkv[1]);
+#if GM_ANIM
+    anim_off = have == 0 && set.anim_off ? 1 : 0;
+#endif
     for (unsigned i = 0; i < FX_COUNT; i++) { fxv[i] = set.fx[i] <= (unsigned)syn_fx_max(i) ? set.fx[i] : (uint8_t)(i == FX_DLY_TIME ? syn_fx_max(i) : syn_fx_default(i)); ev_put(EV_FX, 0, i, fxv[i]); }
     fx_on = fxv[FX_DLY_LEVEL] || fxv[FX_REV_LEVEL];
 #if GM_SET_EXTRA
@@ -1123,12 +1163,16 @@ static void app_main(void)
     lcd_fill(0, 0, 240, 240, T_BG);
     lights_init();
     msg_set(APP_NAME " V" APP_VER, 0);
+#if GM_ANIM
+    if (!anim_off) { start_on = 1; start_t0 = fm1_ms; }
+#endif
 
     for (;;) {
         uint32_t now, b, rel, cur;
         int32_t e;
         platform_poll();
         now = fm1_ms;
+        start_check(now);
         keys_poll();
         if (tempo_taken) {
             uint32_t tt = tempo_taken;

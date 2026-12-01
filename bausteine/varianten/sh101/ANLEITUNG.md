@@ -40,7 +40,7 @@ Regler 0.0 bis 10.0 wie die Schieber des MONO-101.
 | LFO | GLIDE | GLIDE | MODE (AUTO OFF ON) | LINEAR | TRANSP |
 | FX | EFFECTS | DLY SEND | REV SEND | DELAY | REVERB |
 | FX | DIST | DST SEND | MODE (TUBE OD DIST RAT) | DRIVE | TONE |
-| FX | DIST 2 | LEVEL | | | |
+| FX | DIST 2 | LEVEL | ANIM | | |
 | FX | DELAY | TIME | FEEDBACK | TONE | PING |
 | FX | DELAY 2 | SYNC | NOTE | MOD | |
 | FX | REVERB | SIZE | DECAY | DAMP | TYPE (SPACE ROOM PLATE) |
@@ -49,7 +49,7 @@ Regler 0.0 bis 10.0 wie die Schieber des MONO-101.
 | SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
-| GLO | SYSTEM (Version, Last) | LEVEL | | | |
+| GLO | SYSTEM (Version, Last) | LEVEL | ANIM | | |
 | SEL | SOUNDS (Liste) | | | | |
 
 Gehaltene Tasten:
@@ -137,3 +137,4 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Seite wechseln, wenn SEQ auf seiner Seite an/aus schaltet: **SELECT** drehen.
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) wirken über BEND VCO, BEND VCF, MOD WHL. CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
+- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).

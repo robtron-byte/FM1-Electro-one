@@ -49,7 +49,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
 | GLO | VOICES | VOICES | FINE | BEND | LEVEL |
-| GLO | SYSTEM (Version, Last) | LEVEL | | | |
+| GLO | SYSTEM (Version, Last) | LEVEL | ANIM | | |
 | SEL | SOUNDS (Liste) | | | | |
 
 Die Firmware ist mit drei Stimmen gebaut: VOICES über 3 spielt wie 3. Presets mit mehr Stimmen (z. B. Akkorde mit vier oder sechs Tönen) spielen die drei zuletzt angeschlagenen Töne. Damit drei Stimmen auf den FM-1 passen, rechnen Filter und Oszillator etwas gröber als im Original (Filter mit doppelter statt vierfacher, Oszillator mit einfacher statt doppelter Abtastrate); ganz hohe Töne klingen dadurch etwas rauer.
@@ -140,3 +140,4 @@ Alle Effekte gehören zum Sound und sind die des Klangerzeugers:
 - Seite wechseln, wenn SEQ auf seiner Seite an/aus schaltet: **SELECT** drehen.
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) gehen an den Klang (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
+- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).

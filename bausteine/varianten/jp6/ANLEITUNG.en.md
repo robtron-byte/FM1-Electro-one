@@ -49,7 +49,7 @@ This firmware turns the M-VAVE FM-1 into a JUPI-6 modelled on the big 1983 analo
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
-| GLO | SYSTEM (version, load) | LEVEL | | | |
+| GLO | SYSTEM (version, load) | LEVEL | ANIM | | |
 | SEL | SOUNDS (list) | | | | |
 
 CHORD (page VOICE 2) chooses the chord for the CHORD mode: m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5.
@@ -124,3 +124,4 @@ Held buttons:
 - To change page when SEQ switches on/off on its page: turn **SELECT**.
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel have no effect. CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
+- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).

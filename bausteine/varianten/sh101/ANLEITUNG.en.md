@@ -40,7 +40,7 @@ Knobs 0.0 to 10.0 like the MONO-101 sliders.
 | LFO | GLIDE | GLIDE | MODE (AUTO OFF ON) | LINEAR | TRANSP |
 | FX | EFFECTS | DLY SEND | REV SEND | DELAY | REVERB |
 | FX | DIST | DST SEND | MODE (TUBE OD DIST RAT) | DRIVE | TONE |
-| FX | DIST 2 | LEVEL | | | |
+| FX | DIST 2 | LEVEL | ANIM | | |
 | FX | DELAY | TIME | FEEDBACK | TONE | PING |
 | FX | DELAY 2 | SYNC | NOTE | MOD | |
 | FX | REVERB | SIZE | DECAY | DAMP | TYPE (SPACE ROOM PLATE) |
@@ -49,7 +49,7 @@ Knobs 0.0 to 10.0 like the MONO-101 sliders.
 | SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
-| GLO | SYSTEM (version, load) | LEVEL | | | |
+| GLO | SYSTEM (version, load) | LEVEL | ANIM | | |
 | SEL | SOUNDS (list) | | | | |
 
 Held buttons:
@@ -124,3 +124,4 @@ Held keys and tied steps play legato; with GLIDE mode AUTO they glide like on th
 - To change page when SEQ switches on/off on its page: turn **SELECT**.
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel (CC 1) act through BEND VCO, BEND VCF, MOD WHL. CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
+- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).

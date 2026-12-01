@@ -42,7 +42,7 @@ Firmware für das M-VAVE FM-1 (Fassung 0.1.6-alpha, im Display `JX+SH`). Vier Pa
 | FX | REVERB 2 | TYPE | MOD | — | — |
 | GLO | TEMPO | TEMPO | CLOCK | SEND | — |
 | GLO | MIDI | A | B | C | D |
-| GLO | SYSTEM | LEVEL | — | — | — |
+| GLO | SYSTEM | LEVEL | ANIM | — | — |
 | SEL | SOUNDS | — | — | — | — |
 
 PARTS: Klangerzeuger je Part. MIX: Pegel je Part (0–127). MIDI: Kanal je Part (OMNI, 1–16). SYSTEM: LEVEL ist der Pegel des gewählten Parts; dazu Fassung und Auslastung beider Kerne.
@@ -194,3 +194,4 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Kein Delay, kein Hall: auf DELAY bzw. REVERB den LEVEL aufdrehen.
 - Seite SYSTEM zeigt die Fassung und die Auslastung; `1K!` heißt, der zweite Kern läuft nicht und Kern 0 rechnet alles.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus über USB (kein Klang). So lässt sich jederzeit eine andere Firmware aufspielen.
+- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).

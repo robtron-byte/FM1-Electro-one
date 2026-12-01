@@ -309,7 +309,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
 
-- **In Arbeit:** Koordinator-Chat „Synth Produktions Werkstatt“ (lokal), seit 01.12.2026: Einbau, Nächste Schritte ab 1.
+- **In Arbeit:** frei. **Schritte 1–4 erledigt 01.12.2026: der Boxer ist in allen Firmwares** (Gerüst: Koordinator-Chat;
+  eigene Oberflächen: jx8p-Chat; FM1-Electro: mksultra-Chat). Offen ist nur Schritt 5 (weitere Figuren).
   **jx8p-Chat: Schritte 2–4 für die eigenen Oberflächen fertig (01.12.2026):** DRUM-808 0.2.5, DRUM-808 + MONO-101 0.1.4,
   POLY-8P 0.3.1 (Ecke, Startbild, Schalter ANIMATION, gespeichert; Last unverändert; ADR 0062 Verlauf). Neu für alle:
   `gemeinsam/app/sprites/spr_boxer_start.h` (16 Bilder, 104 × 106).
@@ -330,14 +331,14 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `python3 gemeinsam/tools/spr2c.py gemeinsam/app/sprites/src/boxer_loop.png 8 spr_boxer gemeinsam/app/sprites/spr_boxer.h 52x53`.
   Geprüft: MONO-101 mit `GM_EXTRA_CFLAGS=-DGM_ANIM=1` im Emulator (check.sh ok, Schlag im Takt); ohne Schalter bitgleich.
 - **Nächste Schritte (für den nächsten Chat, je Firmware eine neue Version Z+1, check.sh, Paket in `firmware/`):**
-  1. Gerüst-Firmwares (`sh101`, `jxsh`, `jp6`, `mksultra`, alle mit `gm_ui.c`): in `<variante>/tools/build.py` zu `defs`
+  1. ~~Gerüst-Firmwares~~ erledigt 01.12. (MONO-101 0.1.9, JXSH 0.1.7, JP6 0.1.7, MKSULTRA 0.2.1; Ecke jetzt x 124): (`sh101`, `jxsh`, `jp6`, `mksultra`, alle mit `gm_ui.c`): in `<variante>/tools/build.py` zu `defs`
      `"-DGM_ANIM=1"` hinzufügen, bauen, im Emulator ansehen (Seite LFO/ENV, PLAY lang = Start), Last prüfen (< 70 %).
-  2. Eigene Oberflächen: `dk808`/`dk101` (`app/dk_ui.c`, `GM_UI_FILE`), `jx8p`/`mks50` (fm1-synths-Abkömmlinge) und
+  2. Erledigt 01.12.: DRUM-808 0.2.5, DRUM-808 + MONO-101 0.1.4, POLY-8P 0.3.1, FM1-Electro 0.5.8 (MKS50 versteckt, entfällt). Eigene Oberflächen: `dk808`/`dk101` (`app/dk_ui.c`, `GM_UI_FILE`), `jx8p`/`mks50` (fm1-synths-Abkömmlinge) und
      FM1-Electro (`ui/el_ui.c`, Bau-Chat) zeichnen nicht über `gm_ui.c`: `gm_sprite.h` (oder eine Kopie von `SPR`) einbinden,
      eine freie Ecke suchen (Bedienung darf nicht leiden), im Takt der eigenen Transportzählung schlagen lassen.
-  3. Startanimation mit der großen Fassung (104 × 106) beim Start, jede Taste/jeder Regler überspringt sie; Platz für den
+  3. Gerüst erledigt 01.12. (`spr_boxer_start.h`, 2 s, Name + Version). Startanimation mit der großen Fassung (104 × 106) beim Start, jede Taste/jeder Regler überspringt sie; Platz für den
      Firmware-Namen darunter.
-  4. Schalter „ANIMATIONEN AN/AUS“ in den Einstellungen (Speicher je Firmware, ADR 0056 abwärtskompatibel).
+  4. Gerüst erledigt 01.12. (GLO, SYSTEM, ANIM; `set.anim_off`). Schalter „ANIMATIONEN AN/AUS“ in den Einstellungen (Speicher je Firmware, ADR 0056 abwärtskompatibel).
   5. Weitere Figuren vom Animationen-Chat (Trommler für DRUM-808, kleine Punch-in-Figuren ≤ 32 × 32), dann wie oben.
   6. ~~Sack springt zwischen den Bildern~~ erledigt 01.12. (3a44a32): feste Aufhängung, ruhiges Pendeln; Größe und Farben gleich.
 - **Nummern:** ADR 0062, FEATURES U17.

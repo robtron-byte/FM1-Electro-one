@@ -20,7 +20,7 @@ g.build(dict(name="JXSH", root=R, app=R / "app" / "jxsh_app.c",
              flash=[JX / "jx_presets.c", JX / "jx_eigene.c", G / "fx" / "gm_dist_tab.c"],
              double=[B / "sh101" / "sh101.c"],
              inc=[R / "app", JX, G / "shared" / "dsp", G / "fx", B.parent / "sdk_include"],
-             defs=SH101 + ["-DJX_POOL=4", "-DSYN_FX_DELAY_MAX_S=0.6f", "-DSYN_FX_DLY_MAX_S=0.6f", "-DGM_DIST_ROM=1",
+             defs=["-DGM_ANIM=1"] + SH101 + ["-DJX_POOL=4", "-DSYN_FX_DELAY_MAX_S=0.6f", "-DSYN_FX_DLY_MAX_S=0.6f", "-DGM_DIST_ROM=1",
                                    # Speicher: Hall-Diffusoren ins RAMTEXT, Bildpuffer ins NOINIT (Pool und RAM sonst voll)
                                    "-DSYN_FX_DIFF_ATTR=__attribute__((section(\".ram_bss.rvdiff\")))", "-DCV_SECTION=\".noinit.cv\""],
              product="FM-1_990", prefix="FM-1_99", screen="JX+SH", colour=0xEDA5, family="JXSH",

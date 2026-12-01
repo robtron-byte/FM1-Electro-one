@@ -271,7 +271,7 @@ static const page_t pages_sh[] = {
     {G_FX, ST_VREV, "REVERB 2", {FXK("TYPE", FX_REV_TYPE), FXK("MOD", FX_REV_MOD), NO, NO}},
     {G_GLO, ST_TEMPO, "TEMPO", {{"TEMPO", K_TEMPO, 0}, {"CLOCK", K_CLK, 0}, {"SEND", K_CLK, 1}, NO}},
     {G_GLO, ST_PARTS_PG, "MIDI", {{"A", K_CHANP, 0}, {"B", K_CHANP, 1}, {"C", K_CHANP, 2}, {"D", K_CHANP, 3}}},
-    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 4}, NO, NO, NO}},
+    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 4}, {"ANIM", K_ANIM, 0}, NO, NO}},
     {G_SEL, ST_BROWSE, "SOUNDS", {NO, NO, NO, NO}},
     {G_FX, ST_NAME, "SENDS", {{"DLY SEND", K_SEND, 0}, {"REV SEND", K_SEND, 1}, NO, NO}},
 };
@@ -323,7 +323,7 @@ static const page_t pages_jx[] = {
     {G_FX, ST_VREV, "REVERB 2", {FXK("TYPE", FX_REV_TYPE), FXK("MOD", FX_REV_MOD), NO, NO}},
     {G_GLO, ST_TEMPO, "TEMPO", {{"TEMPO", K_TEMPO, 0}, {"CLOCK", K_CLK, 0}, {"SEND", K_CLK, 1}, NO}},
     {G_GLO, ST_PARTS_PG, "MIDI", {{"A", K_CHANP, 0}, {"B", K_CHANP, 1}, {"C", K_CHANP, 2}, {"D", K_CHANP, 3}}},
-    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 4}, NO, NO, NO}},
+    {G_GLO, ST_SYS, "SYSTEM", {{"LEVEL", K_LEVEL, 4}, {"ANIM", K_ANIM, 0}, NO, NO}},
     {G_SEL, ST_BROWSE, "SOUNDS", {NO, NO, NO, NO}},
 };
 static const layer_t layers_jx[NGROUP] = {

@@ -26,7 +26,7 @@ g.build(dict(name="JP6", root=R, app=R / "app" / "jp_app.c",
                   REPO / "engine" / "chords.c", G / "shared" / "fx" / "syn_fx.c"],
              flash=[REPO / "engine" / "jp6_presets.c", B / "jp6" / "jp6_eigene.c"],
              inc=[R / "app", B / "jp6", REPO / "engine", REPO / "sdk_include"],
-             defs=["-DEL_SYNTH_JX=1", f"-DJP6_BS_VOICES={VOICES}",
+             defs=["-DGM_ANIM=1"] + ["-DEL_SYNTH_JX=1", f"-DJP6_BS_VOICES={VOICES}",
                    # ohne Distortion (Wunsch des Nutzers 28.11.2026): bausteine/jp6/dist_aus.c statt engine/dist.c
                    "-DJP6_BS_DIST=0",
                    "-DSYN_FX_DLY_MAX_S=0.6f"],   # Delay höchstens 0,6 s (Regel des Nutzers 28.11.2026)

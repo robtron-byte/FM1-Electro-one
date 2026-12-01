@@ -27,6 +27,6 @@ DEVICE = ["-DMKSULTRA_VOICES=" + os.environ.get("MKU_VOICES", "3"), "-DMKSULTRA_
 g.build(dict(name="MKSULTRA" + ("-ab" if AB else ""), root=R, app=R / "app" / "mku_app.c",
              dsp=[M / "mksultra.c"], flash=[M / "mksultra_presets.c"],
              double=[M / "mksultra.c", M / "mksultra_presets.c"],   # (Rust-Typen: f64 wo die Vorlage f64 rechnet)
-             inc=[R / "app"], defs=DEVICE,
+             inc=[R / "app"], defs=["-DGM_ANIM=1"] + DEVICE,
              product="FM-1_930", prefix="FM-1_93", screen="MKS ULTRA", colour=0x33DF, family="MKSU",
              store_magic=0x55534B4D))

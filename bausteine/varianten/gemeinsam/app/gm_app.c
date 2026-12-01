@@ -956,12 +956,18 @@ static struct {
 #if GM_SET_EXTRA                                /* (angehängt: ältere Einträge des Journals bleiben lesbar) */
     uint8_t extra[GM_SET_EXTRA];
 #endif
+#if GM_ANIM && !defined(GM_UI_FILE)
+    uint8_t anim_off;                           /* (angehängt, ADR 0062: 0 = Animationen an; ein älterer Eintrag lädt mit an) */
+#endif
 } set;
 enum { SET_VER = 1 };
 static uint32_t t_set;
 static uint8_t fxv[FX_COUNT], arpc[GM_PARTS][ARP_N], sendv[GM_PARTS][2], tempo = 80, clkv[2];
 #if GM_SET_EXTRA
 static uint8_t extrav[GM_SET_EXTRA];
+#endif
+#if GM_ANIM && !defined(GM_UI_FILE)
+static uint8_t anim_off;
 #endif
 static int quiet(void)
 {
@@ -980,6 +986,9 @@ static void set_pack(void)
     set.clk_src = clkv[0]; set.clk_send = clkv[1];
 #if GM_SET_EXTRA
     memcpy(set.extra, extrav, GM_SET_EXTRA);
+#endif
+#if GM_ANIM && !defined(GM_UI_FILE)
+    set.anim_off = anim_off;
 #endif
 }
 

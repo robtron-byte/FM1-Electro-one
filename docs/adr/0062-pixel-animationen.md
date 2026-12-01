@@ -1,7 +1,7 @@
 # 0062: Pixel-Animationen (eigene Figuren) im Gerüst
 
 - **Status:** angenommen (Boxer vom Nutzer freigegeben, 01.12.2026)
-- **Stand:** 2026-12-01
+- **Stand:** 2026-12-01 (Einbau Gerüst-Firmwares)
 
 ## Kontext
 
@@ -77,3 +77,12 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   - **Update 0.5.7 → 0.5.8** (`FM1_FLASH_STATE`): Nutzdaten des neuen Satzes 31 gleich denen von 0.5.7 (6332 Byte),
     Sound-Bank unverändert, ANIMATION ON; OFF gespeichert und nach dem Neustart ohne Start und Ecke.
   - **Bilder:** `docs/bilder/0062-electro-ecke.png`, `docs/bilder/0062-electro-start.png`.
+- 2026-12-01: Einbau in die Gerüst-Firmwares (Schritte 1, 3, 4 der Arbeitstafel): MONO-101 0.1.9, POLY-8P + MONO-101 0.1.7,
+  JUPI-6 0.1.7, ALPHA ULTRA 0.2.1 bauen mit `GM_ANIM=1`. Ecke nach x 124 verschoben (bei x 184 verdeckte die Figur das
+  „EDITED“ rechts oben). Startanimation: `boxer_start.png` (16 Bilder, 104 × 106, `sprites/spr_boxer_start.h`, 88 kB
+  Flash, gemeinsam mit dk808/dk101), 94 ms je Bild, das letzte steht bis 2 s, darunter Name und Version; jede Taste, Note
+  oder jeder Regler beendet sie und wirkt zugleich. Schalter GLO, SYSTEM, ANIM (Feldart `K_ANIM`), gespeichert im Journal
+  als angehängtes Feld `set.anim_off` (nur Gerüst-Oberfläche; ein älterer Eintrag lädt mit AN), AUS schaltet Ecke und
+  Start ab. Last: Die Figur zeichnet nur der Bedien-Kern; MONO-101 im Messbau mit/ohne Figur 47,2/47,0/25,1 % gegen
+  47,1/47,0/25,1 % (Gesamt/Kern 0/Kern 1), Spitzen gleich. Damit hat der Boxer jede Firmware (eigene Oberflächen
+  siehe die Einträge davor)

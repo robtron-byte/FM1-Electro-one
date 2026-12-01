@@ -39,7 +39,7 @@ Firmware for the M-VAVE FM-1 (version 0.1.6-alpha, shown as `JX+SH`). Four parts
 | FX | REVERB 2 | TYPE | MOD | — | — |
 | GLO | TEMPO | TEMPO | CLOCK | SEND | — |
 | GLO | MIDI | A | B | C | D |
-| GLO | SYSTEM | LEVEL | — | — | — |
+| GLO | SYSTEM | LEVEL | ANIM | — | — |
 | SEL | SOUNDS | — | — | — | — |
 
 PARTS: sound engine per part. MIX: level per part (0–127). MIDI: channel per part (OMNI, 1–16). SYSTEM: LEVEL is the level of the selected part; also version and load of both cores.
@@ -170,3 +170,4 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - No delay or reverb: turn up LEVEL on DELAY or REVERB.
 - Page SYSTEM shows the version and the load; `1K!` means the second core is not running and core 0 computes everything.
 - Rescue: hold **OCT −** while switching on to start only the USB update mode (no sound). This way another firmware can always be installed.
+- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
