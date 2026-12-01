@@ -309,7 +309,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### Animationen (Pixel-Art-Sprites, Wunsch des Nutzers 01.12.)
 
-- **In Arbeit:** frei (Haupt-Chat fertig mit der Geräteseite, 01.12.2026). Der Animationen-Chat
+- **In Arbeit:** Koordinator-Chat „Synth Produktions Werkstatt“ (lokal), seit 01.12.2026: Einbau, Nächste Schritte ab 1.
+  Haupt-Chat fertig mit der Geräteseite. Der Animationen-Chat
   (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
