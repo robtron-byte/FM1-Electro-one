@@ -662,7 +662,7 @@ static void stage_save(void)
 /* Figur oben rechts über dem Bild der Seite (ADR 0062, U17): schlägt im Takt der laufenden Folge (ein Schlag je
  * Viertel, 24 Ticks), steht gestoppt in Deckung. Wird gedreht, zeigt der Kopf Regler und Wert groß: dann macht sie
  * Platz. Gezeichnet vor dem Bild, damit Kurven darüber sichtbar bleiben. */
-enum { AN_X = 188, AN_Y = 28 };
+enum { AN_X = 184, AN_Y = 24 };   /* (52 x 53, bis y 77: über den Kurven) */
 static void anim_corner(void)
 {
     if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;

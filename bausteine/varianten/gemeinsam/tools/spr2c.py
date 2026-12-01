@@ -4,7 +4,8 @@
 Hintergrund. Ergebnis: Palette mit höchstens 15 Farben (Index 0 = transparent) in RGB565 und 4 Bit je Pixel, zwei Pixel
 je Byte (oberes Halbbyte zuerst), als `static const gm_spr_t NAME` (app/gm_sprite.h).
 
-Aufruf: spr2c.py SHEET.png FRAMES NAME AUSGABE.h
+Aufruf: spr2c.py SHEET.png FRAMES NAME AUSGABE.h [BREITExHÖHE]
+Mit BREITExHÖHE wird jedes Bild darauf verkleinert (Lanczos, Alpha hart bei 140), z. B. für die Seitenecke (52x53).
 Mehr als 15 Farben werden auf 15 verkleinert (Pillow, ohne Dithering) und gemeldet."""
 import sys
 from PIL import Image
@@ -14,11 +15,34 @@ def rgb565(r, g, b):
     return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
 
 
-def main(path, frames, name, out):
+def scaled(im, frames, tw, th):
+    """Jedes Bild verkleinern und die Pixel wieder den Farben des Originals zuordnen (die Palette bleibt)."""
+    w = im.width // frames
+    src = sorted({(r, g, b) for r, g, b, a in zip(*[iter(im.tobytes())] * 4) if a >= 128})
+    out = Image.new("RGBA", (tw * frames, th), (0, 0, 0, 0))
+    for f in range(frames):
+        sm = im.crop((f * w, 0, f * w + w, im.height)).resize((tw, th), Image.LANCZOS)
+        px = sm.load()
+        for y in range(th):
+            for x in range(tw):
+                r, g, b, a = px[x, y]
+                if a < 140:
+                    px[x, y] = (0, 0, 0, 0)
+                    continue
+                c = min(src, key=lambda q: (q[0] - r) ** 2 * 3 + (q[1] - g) ** 2 * 4 + (q[2] - b) ** 2 * 2)
+                px[x, y] = (*c, 255)
+        out.paste(sm, (f * tw, 0))
+    return out
+
+
+def main(path, frames, name, out, size=None):
     im = Image.open(path).convert("RGBA")
+    if im.width % frames:
+        sys.exit(f"{path}: Breite {im.width} nicht durch {frames} Bilder teilbar")
+    if size:
+        tw, th = (int(v) for v in size.lower().split("x"))
+        im = scaled(im, frames, tw, th)
     W, H = im.size
-    if W % frames:
-        sys.exit(f"{path}: Breite {W} nicht durch {frames} Bilder teilbar")
     w = W // frames
     if w > 255 or H > 255:
         sys.exit("höchstens 255 x 255 je Bild")
@@ -59,6 +83,6 @@ def main(path, frames, name, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
+    if len(sys.argv) not in (5, 6):
         sys.exit(__doc__)
-    main(sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4])
+    main(sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) == 6 else None)

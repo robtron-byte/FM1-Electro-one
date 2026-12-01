@@ -41,3 +41,8 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
 
 - 2026-12-01: angelegt; Gerüst-Seite mit Platzhalter, im Emulator mit MONO-101 geprüft (check.sh ok, Figur schlägt im
   Takt); Stil-Vorgabe an den Animationen-Chat: Neo-Geo-Machart (größer, 3–4 Schattierungen je Fläche, farbige Umrisse)
+- 2026-12-01: erstes SpriteCook-Muster (`boxer_loop.png`, 8 Bilder à 104 × 106, eigene Figur) in der Seitenecke: `spr2c.py`
+  verkleinert mit Option `52x53` und ordnet die Pixel wieder der Palette des Originals zu (eine neue Quantisierung hatte
+  das Blau der Jacke verloren); Ecke bei x 184, y 24. Im Emulator mit MONO-101 und `GM_ANIM=1`: check.sh ok, Schlag im
+  Takt. Ein vom Nutzer geschicktes Grafikpaket (über 5000 Bilder) enthielt Sprites aus kommerziellen Kampfspielen und
+  wurde nicht übernommen (nur eigene Figuren, siehe Kontext)
