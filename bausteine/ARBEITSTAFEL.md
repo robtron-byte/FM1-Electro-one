@@ -312,6 +312,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **In Arbeit:** Koordinator-Chat „Synth Produktions Werkstatt“ (lokal), seit 01.12.2026: Einbau, Nächste Schritte ab 1.
   **jx8p-Chat (Worktree nervous-shamir-666aca), seit 01.12.2026: Schritte 2–4 für die eigenen Oberflächen DRUM-808
   (dk808), DRUM-808 + MONO-101 (dk101), dann POLY-8P (jx8p); `gm_ui.c` fasst er nicht an.**
+  **Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 01.12.2026: Schritte 2–4 für FM1-Electro (`ui/el_ui.c`),
+  Version 0.5.8; fasst `gm_ui.c`, dk808, dk101 und jx8p nicht an.**
   Haupt-Chat fertig mit der Geräteseite. Der Animationen-Chat
   (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
