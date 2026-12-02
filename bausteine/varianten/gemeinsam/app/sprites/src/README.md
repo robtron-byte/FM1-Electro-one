@@ -20,3 +20,7 @@ Hinweise:
   fest, der Boxer gleitet herein (Versatz −62 … 0, Sprung bis 3 px). Der Firmware-Name steht unter dem Bild (nicht im Sheet).
   Letztes Bild darf länger stehen bleiben (Vorschlag ~0,9 s).
 - Stil und Größe vom Nutzer freigegeben (01.12.2026): „passt so … es muss nicht so klein sein“.
+
+## Effekte (`fx/`)
+
+Effekt-Sheets nach der Auswahl des Nutzers im Effekt-Labor (02.12.2026), je Funktion (Punch-ins, Treffer, Hintergrund, DRIVE, Start, Gespeichert): siehe `fx/README.md` und `fx/zuordnung.json`.
