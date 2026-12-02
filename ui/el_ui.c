@@ -1681,13 +1681,15 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
 /* ---- what is on screen: signatures per region ------------------------------ */
 
 /* ---- Pixel-Animationen (docs/adr/0062) ------------------------------------------ */
-/* The corner figure: top right in the piano roll of the synth pages, behind the notes (drawn before them) so no note
- * is hidden; the playing column's highlight lies under it. The BEAT grid, the overview and the editor have no free
- * corner and stay as they were. */
-enum { ANIM_X = GRID_X + 16 * CELL - 2 - 50 - 2, ANIM_Y = ROLL_Y + 2, ANIM_H = 55 };
+/* The figure (0.6.2): only where nothing else is ever drawn, so it never covers anything. That is the BEAT page's strip
+ * below the accent lane (rows 165-189, above the footer at FOOT_Y - 4), bottom right; the drums play the beat there.
+ * The synth pages' piano roll has octave lines, notes and the playing column everywhere, the overview and the editor
+ * have no free room: no figure there (0.5.8-0.6.1 showed it in the roll's corner, behind the notes). */
+enum { ANIM_W = 23, ANIM_H = 25, ANIM_X = GFX_W - 4 - ANIM_W, ANIM_Y = ACC_Y + 8 + 1 };
 static int anim_corner_on(const el_ui_t *ui)
 {
-    return EL_ANIM && !ui->intro && !ui->engine->option[EL_OPT_ANIM_OFF] && synth_area(ui) && !in_editor(ui) && !ui->options;
+    return EL_ANIM && !ui->intro && !ui->engine->option[EL_OPT_ANIM_OFF] && ui->area == EL_AREA_BEAT && !ui->overview &&
+           !ui->options;
 }
 /* The figure (the ramen cook, 16 pictures for two quarters, the beat pictures 4 and 12) in time with the transport:
  * picture = position within two quarters x 16, so a beat picture lands on every quarter. Stopped: picture 0.
@@ -2116,6 +2118,9 @@ static void draw_beat(el_ui_t *ui, gfx_band_t *b)
         for (unsigned i = 0; i < shown; ++i)
             if ((p->accent >> (base + i)) & 1u) gfx_fill(b, GRID_X + (int)i * CELL, ACC_Y + 1, CELL - 2, 5, AMBER);
     }
+#if EL_ANIM
+    if (anim_corner_on(ui)) el_spr_draw(b, &spr_ramen, anim_frame(ui), ANIM_X, ANIM_Y);   /* the free strip (ADR 0062) */
+#endif
 }
 
 static void draw_intro(el_ui_t *ui, gfx_band_t *b)
@@ -2179,22 +2184,11 @@ static void draw_synth(el_ui_t *ui, gfx_band_t *b)
             }
         /* Few long steps (chord sequences) get wide columns with the chord name. */
         int col = shown && shown < 16 ? (16 * CELL) / (int)shown : CELL;
-#if EL_ANIM   /* the highlights, then the figure, then the notes (on top of both) */
         for (unsigned i = 0; i < shown; ++i) {
             unsigned s = base + i;
             int x = GRID_X + (int)i * col;
             if (s == pos) gfx_fill(b, x, ROLL_Y, col - 2, ROLL_H, 0x2945);
             if (ui->step_mode[ui->area] && s == ui->cursor[ui->area]) gfx_frame(b, x - 1, ROLL_Y, col, ROLL_H, AMBER);
-        }
-        if (anim_corner_on(ui)) el_spr_draw(b, &spr_ramen, anim_frame(ui), ANIM_X, ANIM_Y);
-#endif
-        for (unsigned i = 0; i < shown; ++i) {
-            unsigned s = base + i;
-            int x = GRID_X + (int)i * col;
-#if !EL_ANIM
-            if (s == pos) gfx_fill(b, x, ROLL_Y, col - 2, ROLL_H, 0x2945);
-            if (ui->step_mode[ui->area] && s == ui->cursor[ui->area]) gfx_frame(b, x - 1, ROLL_Y, col, ROLL_H, AMBER);
-#endif
             const st_step_t *st = &p->step[s];
             if (!(st->flags & ST_ON)) continue;
             int16_t notes[MKS_CHORD_NOTES];

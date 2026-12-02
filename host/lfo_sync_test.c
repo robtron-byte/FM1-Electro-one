@@ -2,7 +2,9 @@
  * LFO SYNC auf dem Takt (docs/adr/0064): Mit EL_LFO_LOCK folgt die Phase eines synchronisierten LFOs bei laufendem
  * Transport der Songposition. Geprüft für POLY-8P bzw. MKS-50 (je nach Build) und JUPI-6: Der LFO läuft vor dem Start
  * eine krumme Zeit frei; nach dem Start steht seine Phase an jedem Viertel bei 0 (Teilung 1 Viertel) bzw. an jedem
- * zweiten Viertel (Teilung 2 Viertel), auch nach einem Tempowechsel. Ohne EL_LFO_LOCK wird nur gemeldet. */
+ * zweiten Viertel (Teilung 2 Viertel), auch nach einem Tempowechsel. Ohne EL_LFO_LOCK wird nur gemeldet.
+ * S&H (0.6.2): Mit SYNC springt der gehaltene Wert genau einmal je Notenwert, am Zyklusbeginn (kein Doppelsprung an der
+ * Grenze, wenn die Engine knapp vor der Songposition umbricht). */
 #include "electro.h"
 #include <math.h>
 #include <stdio.h>
@@ -14,6 +16,24 @@
 static el_engine_t engine;
 
 static float *phase_of(syn_part_t *p) { return p->engine == SYN_JP6 ? &p->u.jp6.lfo_phase : &p->u.mks.lfo_phase; }
+static float *held_of(syn_part_t *p) { return p->engine == SYN_JP6 ? &p->u.jp6.lfo_held : &p->u.mks.lfo_held; }
+static void set_sh(syn_part_t *p)
+{
+    if (p->engine == SYN_JP6) p->u.jp6.v[JP_LFO_WAVE] = 5;   /* TRI SINE SAW-UP SAW-DN SQUARE S&H RANDOM */
+#if EL_SYNTH_JX
+    else p->u.mks.v[JX_LFO_SHAPE] = 6;                       /* 0 JX, 1 TRI ... 6 S&H, 7 RANDOM */
+#else
+    else p->u.mks.v[MP_LFO_WAVE] = 5;
+#endif
+}
+/* The song position in LFO cycles (as lfo_lock reads it, without the modulo) */
+static double cycles_now(double quarters_per_cycle)
+{
+    const el_transport_t *t = &engine.transport;
+    double len = t->last_length, part = len > 1.0 ? t->since_step / len : 0.0;
+    if (part > 1.0) part = 1.0;
+    return ((double)(t->step ? t->step - 1u : 0u) + part) * 0.25 / quarters_per_cycle;
+}
 static void set_sync(syn_part_t *p, unsigned div)
 {
     uint8_t *v = p->engine == SYN_JP6 ? p->u.jp6.v : p->u.mks.v;
@@ -79,6 +99,46 @@ int main(void)
             int bad = EL_LFO_LOCK && (w > lim || w2 > lim);
             printf("track %u %s div %u: largest distance from the cycle start %.4f, after a tempo change %.4f%s\n", t,
                    p->engine == SYN_JP6 ? "JUPI-6" : "A", divs[k], (double)w, (double)w2, EL_LFO_LOCK ? (bad ? "  FAIL" : "  ok") : "  (report)");
+            fail |= bad;
+        }
+    }
+    /* S&H with SYNC: one new value per cycle, at the cycle start */
+    for (unsigned t = 0; t < EL_TRACKS; ++t) {
+        syn_part_t *p = &engine.track[t].part;
+        for (unsigned k = 0; k < 2; ++k) {
+            static const uint8_t divs[2] = {8, 10};
+            static const double qpc[2] = {1.0, 2.0};
+            set_sync(p, divs[k]);
+            set_sh(p);
+            el_post(&engine, EL_CMD_STOP, 0, 0);
+            render(3);
+            render(29u + 7u * t + 3u * k);
+            el_post(&engine, EL_CMD_START, 0, 0);
+            render(2);
+            for (unsigned guard = 0; guard < 100000u; ++guard) {   /* to the middle of a cycle */
+                double c = cycles_now(qpc[k]), f = c - (double)(long)c;
+                if (f > 0.4 && f < 0.6) break;
+                render(1);
+            }
+            const unsigned want = 12;
+            double base = (double)(long)cycles_now(qpc[k]), worst = 0.0;
+            float held = *held_of(p);
+            unsigned changes = 0;
+            for (unsigned guard = 0; guard < 400000u && cycles_now(qpc[k]) < base + want + 0.5; ++guard) {
+                if (guard == 3000u) engine.transport.bpm = 97.0f;   /* a tempo change while running */
+                render(1);
+                if (*held_of(p) != held) {
+                    held = *held_of(p);
+                    ++changes;
+                    double c = cycles_now(qpc[k]), f = c - (double)(long)c, d = f < 0.5 ? f : 1.0 - f;
+                    if (d > worst) worst = d;
+                }
+            }
+            engine.transport.bpm = 120.0f;
+            int bad = EL_LFO_LOCK && (changes != want || worst > 0.01);
+            printf("track %u %s S&H div %u: %u new values in %u cycles, largest distance from the cycle start %.4f%s\n", t,
+                   p->engine == SYN_JP6 ? "JUPI-6" : "A", divs[k], changes, want, worst,
+                   EL_LFO_LOCK ? (bad ? "  FAIL" : "  ok") : "  (report)");
             fail |= bad;
         }
     }

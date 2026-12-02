@@ -2,7 +2,7 @@
 
 - **Status:** vorgeschlagen (Gerätetest des Nutzers an POLY-8P + MONO-101, 02.12.2026: „gleich in allen Firmwares“; bis
   zur Bestätigung des Nutzers)
-- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.6.1-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
+- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.6.2-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
 
 ## Kontext
 
@@ -80,6 +80,39 @@ Die Punkte kamen nach dem Paket 0.5.9 dazu. Nach ADR 0035 erhöht jeder neue Tes
   - `check.sh` ok, `make test` ok. Image 388 708 von 581 564 Byte, RAM 74 852 Byte.
   - Last: Die Figur und die Batterie zeichnet die Bedienschleife, nicht der Audio-Takt (wie in 0.5.8 gemessen).
 
+## Nachtrag 0.6.2: S&H im LFO, Figur nur auf freier Fläche
+
+Wunsch des Nutzers (02.12.2026): S&H als LFO-Welle, die mit SYNC auf dem Notenwert springt; die kleine Figur nur auf
+Seiten, wo sie im Takt läuft und nichts verdeckt.
+
+- **S&H war schon da**, in allen drei Synths von FM1-Electro, jeweils hinten in der Liste:
+  - POLY-8P: LFO SHP `JX, TRI, SINE, SAW UP, SAW DN, SQUARE, S&H, RANDOM`. Die JX-Stellung `RANDOM` von LFO WAVE ist
+    ebenfalls Sample & Hold.
+  - JUPI-6 und MKS-50: LFO WAVE `TRI, SINE, SAW UP, SAW DN, SQUARE, S&H, RANDOM`.
+  - Es kommt also keine neue Welle dazu, und die Liste bleibt, wie sie ist. Gespeicherte Sounds und Presets sind
+    unberührt, und die Engine-Dateien ändern sich nicht.
+- **Nachweis S&H mit SYNC** (`host/lfo_sync_test.c`, in `make test`): Teilung 1 und 2 Viertel, mit Tempowechsel, für
+  POLY-8P (RHYTHM, STRINGS) und JUPI-6 (BASS).
+  - Mit `EL_LFO_LOCK`: genau 12 neue Werte in 12 Zyklen, jeweils höchstens 0,0054 Zyklen nach dem Zyklusbeginn. Es gibt
+    keinen Doppelsprung an der Grenze. Der Test schlägt bei falscher Anzahl oder über 0,01 fehl.
+  - Ohne Schalter (nur gemeldet): Die Sprünge liegen bis 0,49 Zyklen neben dem Takt.
+- **Figur:** Die Ecke der Notenrolle war nicht frei. Dort liegen Oktavlinien, Noten, die Spielspalte und der
+  Schrittcursor. Der Koch steht jetzt nur noch auf der **BEAT-Seite**, unten rechts im Streifen unter der Akzentzeile
+  (x 213, y 165, bis über die Fußzeile bei y 190). In diesen Streifen zeichnet sonst nichts.
+  - Größe: `ui/spr_ramen.h` mit 23 × 25 Pixeln, 4 608 Byte statt 22 000 Byte.
+  - Takt wie bisher: zwei Viertel je Durchlauf, ein Spritzer auf jedem Viertel, gestoppt Bild 0.
+  - Von RHYTHM, STRINGS und BASS ist er entfernt. Die Übersicht, der Editor und OPTIONS hatten nie eine Figur.
+  - Die Startanimation bleibt.
+- **Nachweis 0.6.2** (Emulator, Paket ohne Messbau):
+  - Bewegung: BEAT-Seite mit PLAY, vier Bilder im Abstand von 120 ms (ein Sechzehntel bei 126 BPM) zeigen vier
+    verschiedene Posen. Auf RHYTHM ist keine Figur zu sehen. Bild: `docs/bilder/0062-electro-ecke.png`.
+  - Update 0.6.1 → 0.6.2 (`FM1_FLASH_STATE`, 6 s): einmal gespeichert, die Nutzdaten des Satzes 31 sind byte-gleich mit 0.6.1,
+    die Sound-Bank ist unverändert. Danach einmal neu geladen.
+  - `check.sh` ok, `make test` ok. Image 371 364 Byte statt 388 708 Byte, der kleinere Koch spart gut 17 KB.
+- **Verstärker spät ein** (Plattform, Commit e38ade8 des Koordinators): PC6 geht erst nach etwa 0,3 s Stille an.
+  Das verringert das Knacken beim Einschalten (am Gerät noch ungeprüft). Im Emulator (`FM1_GPIO_TRACE`) endet
+  0x50080 mit gesetztem Bit 6, und der Klang spielt.
+
 ## Alternativen
 
 - Die Phase in jeder Engine aus einer übergebenen Position rechnen: ändert die gemeinsamen Engine-Dateien und die
@@ -99,3 +132,4 @@ Die Punkte kamen nach dem Paket 0.5.9 dazu. Nach ADR 0035 erhöht jeder neue Tes
 - 2026-12-02: angelegt (Bau-Chat-Vertretung), umgesetzt in 0.5.9-alpha.
 - 2026-12-02: 0.6.0-alpha: Ramen-Koch statt Boxer (Ecke und Start), Batterieanzeige (Nachtrag oben).
 - 2026-12-02: 0.6.1-alpha: Batterie mit den Schwellen der Original-Firmware (`gm_batt.h` 4c3b60d: drei Striche, `low` = leer); Update 0.6.0 → 0.6.1 im Emulator (Nutzdaten gleich), check.sh, make test ok.
+- 2026-12-02: 0.6.2-alpha: S&H im LFO geprüft (war schon da, Host-Test für SYNC), Ramen-Koch nur noch auf der BEAT-Seite im freien Streifen, Knacken beim Einschalten verringert (Plattform e38ade8, am Gerät noch ungeprüft) (Nachtrag oben).
