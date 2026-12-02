@@ -174,3 +174,4 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   jede Stellung ist ein Vielfaches der Bildbreite, Bild für Bild angehalten kein Sprung.
 - 2026-12-02: Pause zwischen den Durchläufen verkürzt (Nutzer: „zu lang“): ein Viertel der Schleife statt einer ganzen
   (16 Bilder: 0,44 s statt 1,76 s; Boxer 0,22 s).
+- 2026-12-02: Pause ganz entfernt (Nutzer: „Mach die Pause ganz weg“): die Schleife läuft durchgehend, 110 ms je Bild.

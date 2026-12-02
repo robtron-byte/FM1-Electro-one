@@ -169,12 +169,12 @@ function renderDevice() {
 
 // Maskottchen der Firmware (beschreibungen.json Feld "figur", Bilder in figuren/): Standbild und Schleife,
 // in einen Kasten box = [Breite, Höhe] eingepasst (nie vergrößert). Bei prefers-reduced-motion nur das Standbild (CSS).
-// Ablauf (ADR 0054): Schleife zweimal (110 ms je Bild), dann eine kurze Pause (ein Viertel der Schleife) auf Bild 1; ganze Pixel überall
+// Ablauf (ADR 0054): Schleife ohne Pause durchgehend (110 ms je Bild); ganze Pixel überall
 // (Position links ganzzahlig, background-position in ganzen Bildbreiten), damit kein Bild springt oder der Nachbar
 // hereinblitzt. delay versetzt die Karten gegeneinander, damit nicht alle Figuren zugleich anfangen.
 const FIG_MS = 110;
 const figKeys = new Set();
-const figPause = (n) => Math.max(1, Math.round(n / 4));   // Pause in Bildern (Wunsch des Nutzers: kürzer)
+const figPause = () => 0;   // Pause in Bildern nach zwei Durchläufen (Wunsch des Nutzers: keine Pause)
 function figKeyframes(id, n, w) {
   const name = `fig-${id}`;
   if (figKeys.has(name)) return name;
