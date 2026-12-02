@@ -321,7 +321,10 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   **Unterchat Figuren (02.12.2026):** Weg vom Nutzer gewählt: GPT Image 2.6 (Weave) + kiki-pixel-gif + dotomata + pinata.
   pinata nur für lose Teile (Sack, Kette, Bänder, Saum), Körper im Boxer-Stil. Erstes Ergebnis:
   `sprites/src/boxer_loop_pinata.png` (Sack pendelt nach pinata-Physik; Stirnband bleibt wie es ist, Wunsch des Nutzers).
-  Als Nächstes: Taiko-Trommler (Weave-Läufe nur nach Freigabe mit Kostenangabe).
+  **Taiko-Trommler fertig (02.12.):** `sprites/src/taiko_loop.png` (16 Bilder 122 × 112, Trommel fest, zwei Schläge je
+  Durchlauf, Schlagbild Index 4) und `taiko_still.png`; im Effekt-Labor (Version 6). Firmware DRUM-808 übernimmt der Gerätechat.
+  Weave bisher 24 Credits (zwei Standbilder, ein Sheet). Als Nächstes: weitere Figuren (Fahrrad, Kleid, Katze, Astronaut,
+  Roboter, Sushi-Koch, Ramen-Koch), Weave-Läufe nur nach Freigabe mit Kostenangabe.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
 - **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht

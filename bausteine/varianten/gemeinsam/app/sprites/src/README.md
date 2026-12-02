@@ -1,6 +1,6 @@
 # Sprite-Quellen (Animationen, ADR 0062, FEATURES U17)
 
-Alle Figuren sind **eigene Figuren**, mit SpriteCook erzeugt (keine Figuren, Sprites oder Grafiken aus fremden Spielen).
+Alle Figuren sind **eigene Figuren**, mit SpriteCook oder Weave (GPT Image 2.6) erzeugt (keine Figuren, Sprites oder Grafiken aus fremden Spielen).
 Sheets: Bilder waagerecht nebeneinander, gleich groß, Hintergrund transparent (Alpha nur 0 oder 255).
 
 | Datei | Bildgröße | Bilder | Farben | Inhalt | SpriteCook asset_id |
@@ -9,6 +9,9 @@ Sheets: Bilder waagerecht nebeneinander, gleich groß, Hintergrund transparent (
 | `boxer_loop.png` | 104 × 106 | 8 | 15 + transparent | Schlagschleife: Ausholen, Gerade, Sack pendelt, zurück; ein Schlag je Viertel | `2c651a76-a6a9-4119-b855-cf4539ad8536` (aus dem Standbild animiert) |
 | `boxer_start.png` | 104 × 106 | 16 | 15 + transparent | Startanimation (~1,5 s bei 94 ms je Bild): Boxer kommt von links mit kleinen Sprüngen herein, steht, dann ein Schlag (Bilder 9–16 = Schleife) | abgeleitet aus `2c651a76-a6a9-4119-b855-cf4539ad8536` (ohne neue Generierung zusammengesetzt) |
 | `boxer_loop_pinata.png` | 104 × 106 | 8 | 15 + transparent | Wie `boxer_loop.png`, aber der Sack pendelt nach der pinata-Physik (Stoß bei jedem Treffer) | abgeleitet aus `2c651a76-a6a9-4119-b855-cf4539ad8536` (ohne neue Generierung) |
+| `taiko_still.png` | 123 × 108 | 1 | 15 + transparent | Taiko-Trommler „runder Kraftprotz“ mit Trommel, Standbild (Grundfigur, DRUM-808) | Weave GPT Image 2.6, Ausgabe `4de30797-57f4-4557-8fe8-4e4226b26fc4` |
+| `taiko_loop.png` | 122 × 112 | 16 | 15 + transparent | Taiko-Schleife mit fester Trommel: rechter Schlag (Bild 5, Funke), linker Schlag (Bild 13, Funke); zwei Viertel je Durchlauf | Weave GPT Image 2.6, Ausgabe `8f2b9541-7f62-4b90-b68e-435d45ab2fc3` (Sheet), Trommel festgesetzt |
+| `taiko_loop_roh.png` | 122 × 112 | 16 | 15 + transparent | wie `taiko_loop.png`, Trommel so wie GPT sie zeichnet (wackelt leicht) | wie oben |
 | `placeholder_boxer.png` | – | – | – | Platzhalter des Haupt-Chats | – |
 
 Hinweise:
@@ -38,3 +41,12 @@ Effekt-Sheets nach der Auswahl des Nutzers im Effekt-Labor (02.12.2026), je Funk
   `python3 pinata/boxer_sack.py boxer_loop.png pinata/sack_120.json boxer_loop_pinata` (braucht numpy, Pillow, scipy).
   Die Geräte-Header (`spr_boxer.h`, `spr_boxer_start.h`) sind noch aus `boxer_loop.png` erzeugt; Übernahme in die Firmwares
   macht der Animationen-Chat bzw. der Gerätechat.
+- Taiko-Trommler (02.12.2026, vom Nutzer freigegeben): Standbild mit GPT Image 2.6 in Weave (Boxer als Stilvorlage, 8 Credits),
+  dann 4 × 4-Sheet nach kiki-pixel-gif (github.com/Mayzmei/kiki-pixel-gif) mit dem Standbild als Vorlage (2048², 8 Credits).
+  `werkzeuge/sheet2sprite.py`: Schnitt an der leersten Linie (kiki), Pixelraster wie dotomata (github.com/zeikar/dotomata,
+  hier 4,0 px), je Zelle Median, gemeinsame Palette 15 Farben (k-means), ausgerichtet an rechter Kante und Fußlinie.
+  `werkzeuge/taiko_fixdrum.py`: Trommel = häufigste Farbe je Pixel über alle 16 Bilder (`werkzeuge/taiko_trommel_mode.png`),
+  Stockrest auf dem Fell entfernt, Trommler/Stöcke/Funken je Bild darüber; in Bild 5 und 13 rückt die Trommel 1 px nach rechts.
+  Schlagbild 5 (Index 4) liegt auf dem Viertel, Bild 13 ein Viertel später (Effekt-Labor: `beats: 2`). Trefferpunkt im Bild
+  etwa x 0,72 / y 0,55. Für die Geräte-Ecke verkleinern (`spr2c.py … BREITExHÖHE`).
+  `werkzeuge/pixelize.py`: Einzelbild (grüner Hintergrund) auf Pixelraster und 15 Farben.
