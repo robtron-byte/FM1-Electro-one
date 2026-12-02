@@ -24,3 +24,7 @@ Hinweise:
 ## Effekte (`fx/`)
 
 Effekt-Sheets nach der Auswahl des Nutzers im Effekt-Labor (02.12.2026), je Funktion (Punch-ins, Treffer, Hintergrund, DRIVE, Start, Gespeichert): siehe `fx/README.md` und `fx/zuordnung.json`.
+
+## ASCII-Stücke (`ascii/`)
+
+19 animierte ASCII-Stücke (ascii-magic-art) mit fester Verwendung (LFO, Pattern, Pegel, Effekte, Tempo, Laden, Gespeichert, Fehler, Start, Drive, Leerlauf je Firmware): siehe `ascii/README.md` und `ascii/zuordnung.json`.
