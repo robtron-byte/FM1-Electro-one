@@ -135,6 +135,8 @@ static uint32_t layer_t0;
 static int layer_shown(void) { return layer && (layer_used || fm1_ms - layer_t0 > 220u); }
 
 static uint8_t page, sel, saving;               /* the page shown, the part selected, the save dialog open */
+#define GM_BATT_DRAW                            /* the battery (FM1-Electro-one ADR 0064, U19): gm_batt.h of the frame */
+#include "gm_batt.h"
 #define T_PLAY RGB(49, 255, 49)                 /* the transport running: green, as in every firmware (0.3.2) */
 static int8_t oct;
 static const kn_t *cells_now(void);
@@ -1068,6 +1070,10 @@ static void stage_sys(void)
 {
     char b[40], *p;
     static const char *const nm[3] = {"TOTAL ", "CORE 0", "CORE 1"};
+    if (gm_batt.valid) {                        /* the battery's raw value, to set its limits on the unit (gm_batt.h) */
+        p = put(b, "BAT "); fmt_int(p, gm_batt.raw); p += str_len(p); *p++ = ' '; fmt_int(p, gm_batt.pct); p += str_len(p); *p++ = '%'; *p = 0;
+    } else str_cpy(b, "BAT --", sizeof b);
+    QR(236, 25, 1, b, T_DIM);
     p = put(b, "V" APP_VER); while (p < b + 19) *p++ = ' ';   /* the version, then the columns */
     p = put(p, "AVG  PEAK"); *p = 0;
     Q(4, 34, 2, b, T_DIM);
@@ -1279,6 +1285,7 @@ static void draw_footer(uint32_t now)
         else Q(4, 228, 2, pages[page].title, T_INK);
         if (!layer_shown()) for (unsigned i = 0; i < n; i++) R(x0 + (int32_t)i * 14, 230, 8, 5, i == at ? T_INK : T_LINE);
         { char b[8], *p = put(b, "OCT"); if (oct >= 0) *p++ = '+'; fmt_int(p, oct); QR(236, 228, 2, b, oct ? T_INK : T_LINE); }
+        gm_batt_draw(222, 218, now);            /* (bottom right, above OCT: the top shows the four parts, the dots reach x 173) */
     }
     if (now < msg_until) {                      /* a message slides up over the footer */
         uint32_t a = now - msg_t0, b = msg_until - now;
@@ -1699,6 +1706,7 @@ static void app_main(void)
         int32_t e;
         platform_poll();
         now = fm1_ms;
+        gm_batt_poll(now, usb_host_live());
         keys_poll();
         if (tempo_taken) {                      /* the clock's last tempo became TEMPO (docs/adr/0012) */
             char t[24], *q;

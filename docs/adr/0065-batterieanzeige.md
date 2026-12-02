@@ -50,3 +50,6 @@ Plattform spricht ihn nicht.
 - 2026-12-02: angelegt (sh101-Chat), Baustein früh gepusht für die anderen Chats.
 - 2026-12-02: Nummer 0064 → 0065 (0064 hatte die Bau-Chat-Vertretung schon für FM1-Electro vergeben).
 - 2026-12-02: Schwellen der Original-Firmware über fm1-x0x (591/561/531, 3 Striche, leer rot blinkend), statt der Annahme 1:2.
+- 2026-12-02: eingebaut in die eigenen Oberflächen (jx8p-Chat): DRUM-808 0.2.6 und DRUM-808 + MONO-101 0.1.5 in der
+  Kopfzeile zwischen Tempo und PLAY (x 189, y 21), Rohwert „BAT“ in HOME unten rechts; POLY-8P 0.3.2 rechts unten über OCT
+  (x 222, y 218; oben stehen die vier Parts, die Seitenpunkte reichen bis x 173), Rohwert auf SYSTEM oben rechts.

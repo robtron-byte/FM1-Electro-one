@@ -174,6 +174,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 
 ## Tips
 
+- **Battery:** the small battery at the bottom right above OCT shows the charge; while charging it is green and runs, below 10 % it blinks red. SYSTEM shows the raw value at the top right ("BAT …") for setting the limits on the unit.
 - **Animation:** at power-on a little boxer walks in (any key skips it); on the pages with a picture he punches in time in the top right corner and steps aside for a moment after a knob turns. Off: SYSTEM, KNOB 4.
 - Before switching off, stop the transport (PLAY) and wait two seconds so the last state is stored.
 - Something hangs: press OCT − and OCT + together.

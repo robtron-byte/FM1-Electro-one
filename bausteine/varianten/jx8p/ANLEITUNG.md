@@ -174,6 +174,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 
 ## Tipps
 
+- **Batterie:** Die kleine Batterie rechts unten über OCT zeigt den Ladestand; beim Laden ist sie grün und läuft durch, unter 10 % blinkt sie rot. SYSTEM zeigt oben rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
 - **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); auf den Seiten mit Bild boxt er oben rechts im Takt und macht nach dem Drehen eines Reglers kurz Platz. Aus: SYSTEM, KNOB 4.
 - Vor dem Ausschalten den Transport stoppen (PLAY) und zwei Sekunden warten, damit der letzte Stand gesichert ist.
 - Klingt etwas fest: OCT − und OCT + zusammen drücken.

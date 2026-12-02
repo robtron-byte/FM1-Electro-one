@@ -53,6 +53,14 @@ static void PC(int32_t cx, int32_t y, int32_t s, const char *t, uint16_t c) { P(
 /* Farben wie el_ui.c (RGB565) */
 enum { BACK = 0x0000, PANEL = 0x18e3, GRID = 0x2945, TEXT = 0xef5d, DIM = 0x738e, FAINT = 0x4208,
        ACCENTC = 0x07ff, RED = 0xf9a6, AMBER = 0xfd20, GREEN = 0x37e6, BEATC = 0xfb44 };
+/* ---- Batterieanzeige (ADR 0064, U19): gm_batt.h des Gerüsts, 13 × 7 px in der Kopfzeile, Rohwert in HOME */
+static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c) { R(x, y, w, 1, c); R(x, y + h - 1, w, 1, c); R(x, y, 1, h, c); R(x + w - 1, y, 1, h, c); }
+#define T_GREEN GREEN
+#define T_DIM DIM
+#define GM_BATT_DRAW
+#include "gm_batt.h"
+#undef T_GREEN
+#undef T_DIM
 #if defined(DB_COMBO) && DB_COMBO
 static const uint16_t part_color[DB_PARTS] = {0xf8a3, 0xfc40, 0xfd8c, 0xfd8c, 0xfd8c, 0x5e7f, 0x5e7f, 0x5e7f, 0xfc40, 0xfc40};
 #else
@@ -631,6 +639,7 @@ static void draw_header(void)
     P(140, 19, 1, t, TEXT);
     Q(140 + P_W(t, 1) + 3, 21, 1, "BPM", DIM);
     P(206, 19, 1, playing ? "PLAY" : "STOP", playing ? GREEN : DIM);
+    gm_batt_draw(189, 21, ui.now);              /* (zwischen BPM und PLAY, auf jeder Seite) */
 #if !DK_WITH_SH
     Q(206, 5, 1, db_kit_names[db.s.kit_index % DB_KITS], DIM);
 #else
@@ -756,8 +765,14 @@ static void draw_footer(void)
         Q(4, FOOT_Y + 1, 1, title, ui.page == PG_PART && !ui.overview ? part_color[ui.part] : AMBER);
         if (ui.fill_edit) Q(60, FOOT_Y + 1, 1, "FILL EDIT", AMBER);
         if (ui.mute_mode) Q(110, FOOT_Y + 1, 1, "MUTE", RED);
+        if (ui.overview) {   /* HOME: der Rohwert der Batterie zum Ablesen am Gerät (Grenzen in gm_batt.h nachstellen) */
+            char *q = put(t, "BAT ");
+            if (gm_batt.valid) { fmt_int(q, gm_batt.raw); q += str_len(q); *q++ = ' '; fmt_int(q, gm_batt.pct); q += str_len(q); *q++ = '%'; *q = 0; }
+            else str_cpy(q, "--", 4);
+            Q(236 - Q_W(t, 1), FOOT_Y + 1, 1, t, FAINT);
+        }
         if (!us.preview_off) {} else Q(140, FOOT_Y + 1, 1, "NO PREVIEW", DIM);
-        if (db.s.pattern[db.current].swing > 50) { char *q = put(t, "SW "); fmt_int(q, db.s.pattern[db.current].swing); Q(200, FOOT_Y + 1, 1, t, DIM); }
+        if (!ui.overview && db.s.pattern[db.current].swing > 50) { char *q = put(t, "SW "); fmt_int(q, db.s.pattern[db.current].swing); Q(200, FOOT_Y + 1, 1, t, DIM); }
     }
     for (unsigned i = 0; i < 4u; i++) {
         knob_t k = knob_of(i);
@@ -1053,6 +1068,7 @@ static void app_main(void)
         uint32_t rel, pressed;
         platform_poll();
         ui.now = fm1_ms;
+        gm_batt_poll(ui.now, usb_host_live());
         if (tempo_taken) { uint32_t tt = tempo_taken; tempo_taken = 0; us.bpm_x10 = (uint16_t)tt; notice("TEMPO KEPT"); }
         pressed = fm1_input_edges(&rel);
         buttons(pressed, rel, fm1_in.buttons);

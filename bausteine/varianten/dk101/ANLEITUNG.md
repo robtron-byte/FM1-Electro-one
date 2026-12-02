@@ -106,6 +106,7 @@ Kanal 1 spielt die Drums (Noten 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT,
 
 ## Tipps
 
+- **Batterie:** Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand; beim Laden ist sie grün und läuft durch, unter 10 % blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
 - **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); unter dem Raster, in BASS und in HOME boxt er im Takt. **EDIT + OCT+** (in BEAT oder HOME) schaltet die Animation an/aus (wird gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit DRUM-808. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Der Synth rechnet sein Filter hier 2× statt 4× überabgetastet, damit beide Bereiche Platz haben. Der Klang weicht dabei leicht von MONO-101 solo ab, am meisten bei hoher Resonanz.
