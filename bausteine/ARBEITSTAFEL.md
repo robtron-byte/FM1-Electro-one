@@ -271,7 +271,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### FM1-Electro (Gerätebuild, Bau-Chat)
 
-- **In Arbeit:** Bau-Chat-Vertretung (Worktree unruffled-brattain-cc67ca), seit 02.12.2026: Gerätetest-Punkte „gleich in allen Firmwares“ (Animation im Takt, PLAY, Länge bei Variation, LFO SYNC, Farben) für FM1-Electro prüfen/richten
+- **In Arbeit:** frei (Bau-Chat-Vertretung fertig, 02.12.2026: Gerätetest-Punkte in 0.5.9 — Boxer ein Schlag je Viertel, gestoppt in Deckung; LFO SYNC auf dem Takt; PLAY, Längen, Farben waren schon richtig; ADR 0064, N33)
 - **Stand 0.5.7-alpha** (`firmware/FM1_ELECTRO-0.5.7-alpha.fwsc`): JP-6 ohne eigene Distortion (`EL_JP6_DIST` 0, ADR 0057);
   Distortion-Send TUBE zuerst; Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich (`engine/el_live.c`, ADR 0058, N31,
   Test `host/live_test.c`); Versionsabfrage cmd 0x12 (ADR 0060); Speicher nur 0x97000–0x9EFFF + Update-Fenster (ADR 0059);

@@ -65,6 +65,7 @@ Hier steht, **was** an FM1-Electro grundsätzlich entschieden wurde, **warum**, 
 | [0060](0060-versionsabfrage.md) | FM1-Electro: Versionsabfrage cmd 0x12 (Version, Build-Datum; `platform/firmware/src/ota.c` wie im Gerüst), Bauen auf dem Mac über `mac_docker.py` | angenommen | 2026-11-29 |
 | [0061](0061-alpha-ultra-3-stimmen.md) | ALPHA ULTRA mit 3 Stimmen: VCF 2×, DCO 1×, gleich klingende Schalter (FASTDIV, SATTAB, Festkomma-Arp), Kategorie USER | angenommen | 2026-12-01 |
 | [0062](0062-pixel-animationen.md) | Pixel-Animationen mit eigenen Figuren (SpriteCook), `GM_ANIM`, `tools/spr2c.py` | angenommen | 2026-12-01 |
+| [0064](0064-electro-lfo-sync-takt.md) | FM1-Electro: LFO SYNC auf dem Takt, Boxer ein Schlag je Viertel und gestoppt in Deckung (Gerätetest 02.12.) | vorgeschlagen | 2026-12-02 |
 | [0059](0059-electro-eigener-speicher.md) | FM1-Electro schreibt nur 0x97000–0x9EFFF und das Update-Fenster (Emulator-Spur, `EL_STORE_SECT` sperrt den Rest), kein Eintrag im Verzeichnis von ADR 0056 | angenommen | 2026-11-30 |
 | [0058](0058-electro-live-aufnahme.md) | FM1-Electro: Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich (`syn_live.h`, im Takt der Drums), REC/PLAY/N28/EDIT + REC/GLO + ALGORITHM, Satz 30/31, Schalter `EL_LIVE_LOOP` (Standard 1) | angenommen | 2026-11-30 |
 

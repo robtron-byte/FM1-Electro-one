@@ -1689,17 +1689,20 @@ static int anim_corner_on(const el_ui_t *ui)
 {
     return EL_ANIM && !ui->intro && !ui->engine->option[EL_OPT_ANIM_OFF] && synth_area(ui) && !in_editor(ui) && !ui->options;
 }
-/* One punch a quarter in time with the transport (8 pictures a quarter, like the frame-wise PLAY light of the
- * framework); stopped: picture 0, the guard. */
+/* One punch a quarter in time with the transport: the sheet holds two punches (picture 0 left, 4 right), so its 8
+ * pictures take two quarters (one per 16th) and each punch lands on a quarter, left and right in turn. Stopped:
+ * picture 6, both gloves up (the guard). (Gerätetest 02.12.2026: before, 8 pictures a quarter gave two punches a
+ * quarter, and stopped showed picture 0, a punch.) */
+enum { ANIM_GUARD = 6 };
 static unsigned anim_frame(const el_ui_t *ui)
 {
     const el_transport_t *t = &ui->engine->transport;
-    if (!t->running) return 0;
+    if (!t->running) return ANIM_GUARD;
     uint32_t step = t->step ? t->step - 1u : 0u;   /* (step: the next one to fire) */
     float len = t->last_length, ph = len > 1.0f ? t->since_step / len : 0.0f;
     if (ph < 0.0f) ph = 0.0f;
     if (ph > 0.999f) ph = 0.999f;
-    return (unsigned)(((float)(step % 4u) + ph) * 2.0f) % 8u;
+    return (unsigned)((float)(step % 8u) + ph) % 8u;
 }
 static void mix(uint32_t *h, uint32_t v) { *h = (*h ^ v) * 16777619u; }
 

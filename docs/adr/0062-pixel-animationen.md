@@ -77,6 +77,8 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   - **Update 0.5.7 → 0.5.8** (`FM1_FLASH_STATE`): Nutzdaten des neuen Satzes 31 gleich denen von 0.5.7 (6332 Byte),
     Sound-Bank unverändert, ANIMATION ON; OFF gespeichert und nach dem Neustart ohne Start und Ecke.
   - **Bilder:** `docs/bilder/0062-electro-ecke.png`, `docs/bilder/0062-electro-start.png`.
+- 2026-12-02: FM1-Electro 0.5.9 (Gerätetest): Das Boxer-Blatt hat zwei Schläge (Bild 0 und 4). Die 8 Bilder laufen jetzt über
+  zwei Viertel, so kommt ein Schlag je Viertel; gestoppt steht Bild 6 (Deckung) statt Bild 0 (ein Schlag). Siehe ADR 0064.
 - 2026-12-01: Einbau in die Gerüst-Firmwares (Schritte 1, 3, 4 der Arbeitstafel): MONO-101 0.1.9, POLY-8P + MONO-101 0.1.7,
   JUPI-6 0.1.7, ALPHA ULTRA 0.2.1 bauen mit `GM_ANIM=1`. Ecke nach x 124 verschoben (bei x 184 verdeckte die Figur das
   „EDITED“ rechts oben). Startanimation: `boxer_start.png` (16 Bilder, 104 × 106, `sprites/spr_boxer_start.h`, 88 kB

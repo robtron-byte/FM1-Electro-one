@@ -562,10 +562,45 @@ static EL_DSP_CODE void bus_dist(el_engine_t *e, el_bus_t *b);
 static EL_DSP_CODE void bus_post(el_engine_t *e, el_bus_t *b, uint32_t fx_ticks, int split);
 static volatile uint32_t split_pre_ticks, split_dist_ticks;   /* the second core's parts of a split bus */
 static struct { el_engine_t *e; el_bus_t *b, *bus, *split; int pos, n; } synth_args;
+/* LFO SYNC on the beat (Gerätetest 02.12.2026, ADR 0064): while the transport runs, a synced LFO's phase follows the
+ * song position instead of running free at the tempo's rate, so its cycles start on the bar. Stopped: free as before.
+ * The engines' division table (quarters per cycle, the same in MKS-50, JUPI-6, POLY-8P); all of them meet again after
+ * 192 sixteenths (12 bars), so the position is taken modulo that (no float precision lost in a long session).
+ * Switch after ADR 0006: 0 = as before (the bausteine using the engines stay bit-identical); the device builds with 1. */
+#ifndef EL_LFO_LOCK
+#define EL_LFO_LOCK 0
+#endif
+#if EL_LFO_LOCK
+static const float lock_div[14] EL_DSP_DATA = {0.125f, 1.0f / 6, 0.25f, 0.375f, 1.0f / 3, 0.5f, 0.75f, 2.0f / 3,
+                                               1, 1.5f, 2, 4, 8, 16};
+static EL_DSP_CODE void lfo_lock(el_engine_t *e)
+{
+    const el_transport_t *t = &e->transport;
+    if (!t->running) return;
+    float len = t->last_length, part = len > 1.0f ? t->since_step / len : 0.0f;
+    if (part > 1.0f) part = 1.0f;
+    if (part < 0.0f) part = 0.0f;
+    float quarters = ((float)((t->step ? t->step - 1u : 0u) % 192u) + part) * 0.25f;
+    for (unsigned i = 0; i < EL_TRACKS; ++i) {
+        syn_part_t *p = &e->track[i].part;
+        const uint8_t *v = syn_values(p);
+        int jp = p->engine == SYN_JP6;
+        if (!v[jp ? JP_LFO_SYNC : SYN_A_LFO_SYNC]) continue;
+        unsigned d = v[jp ? JP_LFO_DIV : SYN_A_LFO_DIV];
+        float cycles = quarters / lock_div[d < 14 ? d : 13], ph = cycles - (float)(int32_t)cycles;
+        float *lp = jp ? &p->u.jp6.lfo_phase : &p->u.mks.lfo_phase;
+        if (ph < *lp - 0.5f) ph += 1.0f;   /* across a cycle's end: the engine wraps it (a new S&H value) */
+        *lp = ph;
+    }
+}
+#endif
 static EL_DSP_CODE void render_synths(el_engine_t *e, el_bus_t *b, int pos, int n)
 {
     uint32_t pt = prof_now(), t0 = pt;
     float bpm = e->transport.bpm;
+#if EL_LFO_LOCK
+    lfo_lock(e);
+#endif
     /* RHYTHM on its own pair until its distortion send is taken. */
     for (unsigned i = 0; i < EL_TRACKS; ++i) {
         float *l = i == EL_AREA_BASS - 1u ? b->bass_l : i == EL_AREA_RHYTHM - 1u ? b->rhythm_l : b->synth_l;

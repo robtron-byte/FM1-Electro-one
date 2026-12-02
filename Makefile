@@ -128,9 +128,18 @@ build/jx/live_test: host/live_test.c $(ENGINE) $(UI) $(wildcard engine/*.h ui/*.
 	@mkdir -p build/jx
 	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) $(CFLAGS) -o $@ host/live_test.c $(ENGINE) $(UI) -lm
 
-test-jx: build/jx/render_demo build/jx/ui_sim build/jx/jx8p_test build/jx/live_test
+# docs/adr/0064: LFO SYNC on the beat (EL_LFO_LOCK as the device builds it, and once without: reported only)
+build/jx/lfo_sync_test: host/lfo_sync_test.c $(ENGINE) $(wildcard engine/*.h)
+	@mkdir -p build/jx
+	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) -DEL_LFO_LOCK=1 $(CFLAGS) -o $@ host/lfo_sync_test.c $(ENGINE) -lm
+build/jx/lfo_free_test: host/lfo_sync_test.c $(ENGINE) $(wildcard engine/*.h)
+	@mkdir -p build/jx
+	$(CC) $(JX_CPPFLAGS) $(JX_FLAGS) $(CFLAGS) -o $@ host/lfo_sync_test.c $(ENGINE) -lm
+
+test-jx: build/jx/render_demo build/jx/ui_sim build/jx/jx8p_test build/jx/live_test build/jx/lfo_sync_test build/jx/lfo_free_test
 	./build/jx/live_test > build/jx/live_test.log; s=$$?; cat build/jx/live_test.log; \
 	  [ $$s -eq 0 ] && ! grep -q "FAIL" build/jx/live_test.log
+	./build/jx/lfo_sync_test && ./build/jx/lfo_free_test
 	@mkdir -p build/jx/wav build/jx/screens
 	./build/jx/jx8p_test build/jx/wav > build/jx/jx8p_test.log; s=$$?; cat build/jx/jx8p_test.log; \
 	  [ $$s -eq 0 ] && ! grep -q "FAIL" build/jx/jx8p_test.log
