@@ -152,6 +152,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### dk808: TR-808 (DrumKern)
 
+- **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 02.12.2026: Gerätetest-Punkte „gleich in allen Firmwares“
+  (Animation im Takt, PLAY, Länge bei Variation, LFO SYNC, Farben) für DRUM-808, DRUM-808 + MONO-101 und POLY-8P prüfen/richten
 - **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
 - **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.4-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
