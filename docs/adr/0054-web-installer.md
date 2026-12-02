@@ -172,3 +172,5 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   wirkt. Die Karten starten 0,7 s versetzt. Keyframes je Figur mit ganzen Bildbreiten und `step-end`, linke Position
   ganzzahlig (kein `translateX(-50%)` mehr, das bei ungerader Breite einen halben Pixel ergab); im Browser geprüft:
   jede Stellung ist ein Vielfaches der Bildbreite, Bild für Bild angehalten kein Sprung.
+- 2026-12-02: Pause zwischen den Durchläufen verkürzt (Nutzer: „zu lang“): ein Viertel der Schleife statt einer ganzen
+  (16 Bilder: 0,44 s statt 1,76 s; Boxer 0,22 s).

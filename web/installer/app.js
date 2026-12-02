@@ -169,16 +169,17 @@ function renderDevice() {
 
 // Maskottchen der Firmware (beschreibungen.json Feld "figur", Bilder in figuren/): Standbild und Schleife,
 // in einen Kasten box = [Breite, Höhe] eingepasst (nie vergrößert). Bei prefers-reduced-motion nur das Standbild (CSS).
-// Ablauf (ADR 0054): Schleife zweimal (110 ms je Bild), dann eine Schleifenlänge Pause auf Bild 1; ganze Pixel überall
+// Ablauf (ADR 0054): Schleife zweimal (110 ms je Bild), dann eine kurze Pause (ein Viertel der Schleife) auf Bild 1; ganze Pixel überall
 // (Position links ganzzahlig, background-position in ganzen Bildbreiten), damit kein Bild springt oder der Nachbar
 // hereinblitzt. delay versetzt die Karten gegeneinander, damit nicht alle Figuren zugleich anfangen.
 const FIG_MS = 110;
 const figKeys = new Set();
+const figPause = (n) => Math.max(1, Math.round(n / 4));   // Pause in Bildern (Wunsch des Nutzers: kürzer)
 function figKeyframes(id, n, w) {
   const name = `fig-${id}`;
   if (figKeys.has(name)) return name;
   figKeys.add(name);
-  const total = 3 * n, rows = [];
+  const total = 2 * n + figPause(n), rows = [];
   for (let k = 0; k < 2 * n; k++) rows.push(`${(k / total * 100).toFixed(4)}%{background-position:${-(k % n) * w}px 0}`);
   rows.push(`${(2 * n / total * 100).toFixed(4)}%,100%{background-position:0 0}`);
   const st = document.createElement("style");
@@ -201,7 +202,7 @@ function figure(name, box, loop = true, delay = 0) {
     p.style.cssText = `width:${w}px;height:${h}px;left:${Math.floor((box[0] - w) / 2)}px;--s:${s.toFixed(3)};background-image:url("figuren/${src}${BILD_V}")`;
     if (n > 1) {
       p.style.animationName = figKeyframes(src.replace(".png", ""), n, w);
-      p.style.animationDuration = `${3 * n * FIG_MS}ms`;
+      p.style.animationDuration = `${(2 * n + figPause(n)) * FIG_MS}ms`;
       p.style.animationDelay = `${-delay}ms`;
     }
     el.append(p);
