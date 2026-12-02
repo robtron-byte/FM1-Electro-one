@@ -88,6 +88,8 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0063 | Gerüst-Bedienung nach Gerätetest JXSH 0.1.7: PLAY kurz, Farbe je Part, Folgenlänge, Part kopieren, LFO-Sync | vergeben (sh101-Chat) |
 | FEATURES | U18 | PLAY kurz startet/stoppt, Farbe je Part | vergeben (sh101-Chat) |
 | FEATURES | S21 | LFO SYNC mit Notenwerten, im Takt | vergeben (sh101-Chat) |
+| ADR | 0064 | Batterieanzeige in jeder Firmware (`gemeinsam/app/gm_batt.h`) | vergeben (sh101-Chat) |
+| FEATURES | U19 | Batterieanzeige | vergeben (sh101-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
