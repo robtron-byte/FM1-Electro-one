@@ -18,7 +18,7 @@ It adds:
 - the **punch-in effects** of FM1-Electro
 - distortion as a send (TUBE, OD, DIST, RAT), delay and reverb
 
-Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.5-alpha.
+Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.6-alpha.
 
 ## Controls at a glance
 
@@ -143,7 +143,7 @@ An unused fill is made from the groove (a run on snare or clap towards the end o
 | KNOB 2 | amount of variation |
 | KNOB 3 | keep kick / new |
 | white key 1 | variation of the pattern |
-| white key 2 | new pattern in the style |
+| white key 2 | new pattern in the style; a 2-bar pattern keeps its length, the new bar repeats |
 | white key 16 | empty pattern on this slot; in HOME: empty start (all slots empty, INIT KIT) |
 
 Press the same key again within 3 s to confirm. The styles are FM1-Electro's; their tom rows (low, high) play here.

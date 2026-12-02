@@ -18,7 +18,7 @@ Dazu kommen:
 - die **Punch-in-Effekte** von FM1-Electro
 - eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall
 
-Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.5-alpha.
+Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.6-alpha.
 
 ## Überblick der Bedienung
 
@@ -143,7 +143,7 @@ Ein unbenutzter Fill entsteht aus dem Groove (ein Lauf auf Snare oder Clap zum E
 | KNOB 2 | Stärke der Abwandlung |
 | KNOB 3 | Kick behalten / neu |
 | weiße Taste 1 | Variation des Patterns |
-| weiße Taste 2 | neues Pattern im Stil |
+| weiße Taste 2 | neues Pattern im Stil; ein Pattern mit 2 Takten behält seine Länge, der neue Takt wiederholt sich |
 | weiße Taste 16 | leeres Pattern auf diesem Platz; in HOME: leerer Start (alle Plätze leer, INIT KIT) |
 
 Zur Bestätigung dieselbe Taste innerhalb von 3 s noch einmal drücken. Die Stile sind die von FM1-Electro; ihre Tom-Zeilen (tief, hoch) spielen hier mit.

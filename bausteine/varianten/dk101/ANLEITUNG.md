@@ -7,7 +7,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 eine kleine Groovebox mit zwei Bereiche
 - **BEAT** (Taste FX): der Drum-Computer von DRUM-808 mit **10 Instrumenten**: Bass Drum, Snare, Rim Shot, Hand Clap, Cowbell, Cymbal, Open und Closed Hat, tiefes und hohes Tom.
 - **BASS** (Taste LFO): der Mono-Synth MONO-101 mit Step-Sequencer wie beim Original und Arpeggiator.
 
-Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.4-alpha.
+Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.5-alpha.
 
 Dazu fünf Punch-in-Effekte wie in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH und PHASER. Es klingt **immer nur ein Punch-in zur Zeit**, REPEAT kann zusätzlich laufen.
 
@@ -46,7 +46,7 @@ Kurz:
 - **Step halten:** PRESETS Durchläufe (1:1 … 4:4), ALGORITHM Wahrscheinlichkeit, KNOB 2 Velocity.
 - **SELECT:** Platz A–D, am Ende des Patterns. **HOME:** die Plätze groß; einen halten und weitere drücken: Kette.
 - **SEQ:** Fill im nächsten Takt. GLO + SEQ automatisch alle 8/16/32 Takte, EDIT + SEQ Fill bearbeiten.
-- **ARP halten:** Generator. KNOB 1 Stil, KNOB 2 Stärke, KNOB 3 Kick behalten. Weiße Taste 1 zweimal: Variation, 2 zweimal: neu, 16 zweimal: leeres Pattern (in HOME: leerer Start mit INIT KIT).
+- **ARP halten:** Generator. KNOB 1 Stil, KNOB 2 Stärke, KNOB 3 Kick behalten. Weiße Taste 1 zweimal: Variation, 2 zweimal: neu (ein langes Pattern behält seine Länge, der neue Takt wiederholt sich), 16 zweimal: leeres Pattern (in HOME: leerer Start mit INIT KIT).
 - **REC:** Live-Aufnahme, gespielte Instrumente landen auf dem nächsten Sechzehntel. EDIT + REC: Pattern löschen.
 
 ## Punch-in-Effekte
@@ -75,9 +75,12 @@ Die Tasten 6 und 7 (REVERB THROW, TAPE STOP in DRUM-808) sind hier frei.
 | ENVELOPE | ATTACK | DECAY | SUSTAIN | RELEASE |
 | OSC | PULSE | SAW | SUB | NOISE |
 | MOD | RATE | MOD | VCF MOD | WAVE |
+| MOD 2 | SYNC | INVERT | KEY TRIG | SNAP |
 | PERFORM | DRIVE | GLIDE | VCA (GATE/ENV) | VOLUME |
 | FX | DLY SEND | REV SEND | DST SEND | LEVEL |
 | ARP | ARP | MODE | RATE | OCT |
+
+**LFO SYNC** (Seite MOD 2): Mit SYNC an zeigt RATE Notenwerte von 1/16T bis 16 Takte, und der LFO läuft im Tempo und phasengleich zum Takt.
 
 - **Tasten** spielen den Synth (einstimmig), **OCT − / OCT +** die Oktave (−3 bis +3).
 - **PRESETS:** INIT, dann die Werkssounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.

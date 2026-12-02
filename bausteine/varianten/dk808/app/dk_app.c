@@ -78,6 +78,20 @@ static DSPF void sh_set(unsigned i, uint8_t v)  /* (wie jxsh_app.c) */
     sh101_set(&sh, sh_id[i], (float)v / (float)prm_sh[i].max);
 }
 #endif
+#if DK_WITH_SH
+static float dk_ticks;                          /* Songposition in Ticks (24 je Viertel), mit Anteil; gesetzt in dk_pre_c1 */
+/* LFO SYNC des SH-101: die Phase aus der Songposition (die 32 Stufen von sh101.c update_lfo_rate, in Vierteln je Zyklus).
+ * Geht die Phase dabei über das Ende, wird sie über 255 gesetzt, damit der Baustein den Umlauf sieht (S&H). */
+static DSPF void sh_lfo_lock(void)
+{
+    static const float q[32] = {64, 60, 56, 52, 48, 44, 40, 36, 32, 28, 24, 20, 16, 12, 8, 6, 16.0f / 3, 4, 3, 8.0f / 3, 2, 1.5f,
+                                4.0f / 3, 1, 0.75f, 2.0f / 3, 0.5f, 0.375f, 1.0f / 3, 0.25f, 0.1875f, 1.0f / 6};
+    int i = (int)(sh.lfo_rate_param * 31.0f + 0.5f);
+    float per = 24.0f * q[i < 0 ? 0 : i > 31 ? 31 : i], t = dk_ticks - per * (float)(int)(dk_ticks / per);
+    sh101_real target = (sh101_real)(t / per * 255.0f), cur = sh.lfo_phase > 255 ? sh.lfo_phase - 255 : sh.lfo_phase;
+    sh.lfo_phase = target + 128 < cur ? target + 255 : target;
+}
+#endif
 static void kern_boot(void)
 {
     gm_dist_init();
@@ -176,6 +190,9 @@ static DSPF void dk_pre_c1(void)
 #endif
     float tick_len = EL_SR * 60.0f / ((tempo_set < 40.0f ? 40.0f : tempo_set) * 24.0f);
     float ticks = (float)clk_ticks + (ext_follow ? 0.0f : int_acc / tick_len);
+#if DK_WITH_SH
+    dk_ticks = ticks;                           /* (die Songposition für den LFO des SH-101 mit SYNC) */
+#endif
 #if defined(DK_LAST) && DK_LAST
     dk_last_pattern();
 #endif
@@ -194,6 +211,11 @@ static DSPF void kern_render(unsigned p, float *l, float *r, unsigned n)
 #if DK_WITH_SH
     if (p == 1u) {                              /* der SH-101 auf Kern 0 */
         float g = sh_dist * part_level[1];
+        if (sh.tempo != (double)bpm_now) {      /* LFO SYNC folgt dem Tempo (0.1.5): die Rate neu aus dem Tempo */
+            sh.tempo = (double)bpm_now;
+            if (sh.lfo_sync) sh101_set(&sh, SH101_LFO_RATE, sh.lfo_rate_param);
+        }
+        if (sh.lfo_sync && xport == 1) sh_lfo_lock();   /* und läuft phasengleich zum Takt (wie FM1-Electro, ADR 0064) */
         sh101_prepare(&sh);
         for (unsigned i = 0; i < n; i++) { float y = sh101_sample(&sh) * SH_GAIN; l[i] += y; r[i] += y; dist_buf[q][i] += y * g; }
 #if defined(DK_LAST) && DK_LAST

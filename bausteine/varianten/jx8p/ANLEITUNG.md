@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX-8P`.
 
-Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.1-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.2-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 
@@ -40,7 +40,7 @@ Weitere Tasten:
 | HOME | Seiten PLAY und MIX; im Speichern-Dialog: abbrechen | 1 s: die beim Soundwechsel verworfenen Änderungen zurückholen |
 | SEL | Seiten SOUNDS und SETS | |
 | SAVE | Sound speichern (auf SETS: Set speichern); im Dialog: OK | 1 s: Speichern unter |
-| PLAY | Arp-HOLD des Parts an/aus; während einer Live-Aufnahme: Durchgang verwerfen | 0,6 s: Transport START / STOP |
+| PLAY | Transport START / STOP (START grün); während einer Live-Aufnahme: Durchgang verwerfen | |
 | REC | Live-Loop; auf der Seite SEQ: Step-Aufnahme | |
 
 Das Display zeigt oben immer alle vier Parts (Sound, klingende Stimmen, roter Punkt bei ungespeicherten Änderungen), unten den Namen der Seite und die Oktave. SAVE blinkt bei ungespeicherten Änderungen, REC blinkt während einer Aufnahme, PLAY blinkt im Takt, solange der Transport läuft.
@@ -137,7 +137,7 @@ Seite LOOP:
 | 3 LONGER | wie BARS verlängert: REPEAT (Inhalt wiederholen) oder EMPTY (leere Takte) |
 | 4 SHORTER | wie BARS kürzt: START (Anfang behalten) oder END (Ende behalten) |
 
-Der Loop läuft im Tempo (Seite TEMPO oder MIDI-Clock). PLAY halten stoppt den Transport und damit die Loops; START beginnt wieder bei Takt 1. REC bei gestopptem Transport startet ihn neu. Nach dem Einschalten stehen alle Loops auf OFF; die gespeicherten Loops sind noch da, KNOB 1 schaltet sie wieder an.
+Der Loop läuft im Tempo (Seite TEMPO oder MIDI-Clock). PLAY stoppt den Transport und damit die Loops; START beginnt wieder bei Takt 1. REC bei gestopptem Transport startet ihn neu. Nach dem Einschalten stehen alle Loops auf OFF; die gespeicherten Loops sind noch da, KNOB 1 schaltet sie wieder an.
 
 ### Step-Sequencer (Seite SEQ)
 
@@ -149,7 +149,7 @@ Ein Sequencer je Part mit bis zu 64 Schritten. Die Taste SEQ zeigt zuerst LOOP; 
 
 REC auf der Seite SEQ beginnt eine neue Sequenz, sobald eine Taste gespielt wird. REC und noch einmal REC ohne gespielte Taste lässt die bisherige Sequenz stehen („NOTHING RECORDED: SEQ KEPT“). Löschen: **EDIT halten + REC** auf der Seite SEQ („SEQ CLEARED“). Ein Partwechsel (ALGORITHM) beendet die Aufnahme.
 
-KNOB 1 SEQ an/aus, 2 RATE (Notenwert), 3 GATE, 4 SHIFT (Transponieren). Solange die Sequenz spielt, transponieren die Tasten sie (C4 = keine Verschiebung). Sie läuft im Tempo bzw. mit der MIDI-Clock; PLAY halten startet (ab Schritt 1) und stoppt.
+KNOB 1 SEQ an/aus, 2 RATE (Notenwert), 3 GATE, 4 SHIFT (Transponieren). Solange die Sequenz spielt, transponieren die Tasten sie (C4 = keine Verschiebung). Sie läuft im Tempo bzw. mit der MIDI-Clock; PLAY startet (ab Schritt 1) und stoppt.
 
 ### Tempo und Clock (GLO, Seite TEMPO)
 
@@ -175,7 +175,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 ## Tipps
 
 - **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); auf den Seiten mit Bild boxt er oben rechts im Takt und macht nach dem Drehen eines Reglers kurz Platz. Aus: SYSTEM, KNOB 4.
-- Vor dem Ausschalten den Transport stoppen (PLAY halten) und zwei Sekunden warten, damit der letzte Stand gesichert ist.
+- Vor dem Ausschalten den Transport stoppen (PLAY) und zwei Sekunden warten, damit der letzte Stand gesichert ist.
 - Klingt etwas fest: OCT − und OCT + zusammen drücken.
 - Pitch Bend und Modulationsrad werden nicht ausgewertet.
 - Notfall: OCT − beim Einschalten halten startet nur den Update-Modus (kein Klang); dann lässt sich eine Firmware neu aufspielen.

@@ -338,6 +338,20 @@ static void generator_key(unsigned key)
     }
     if (!confirmed(ASK_NEW, "NEW PATTERN? KEY 2 AGAIN")) return;
     db_generate(&g, us.gen_style, us.gen_density, ui.now * 2654435761u + key * 40503u + 1u, us.gen_keep ? &db.s.pattern[db.current] : 0);
+    {   /* die Länge des Platzes bleibt; ist er länger als der neue Takt, wiederholt sich der Takt (keine leere zweite Hälfte) */
+        unsigned bl = g.length ? g.length : 16u, len = db.s.pattern[db.current].length;
+        if (len > bl && len <= DB_STEPS) {
+            for (unsigned st = bl; st < len; st++) {
+                uint32_t from = 1u << (st % bl), to = 1u << st;
+                for (unsigned part = 0; part < DB_PARTS; part++) {
+                    if (us.gen_keep && part == P_BD) continue;   /* (KICK behalten: die Bass Drum des Platzes) */
+                    if (g.hit[part] & from) g.hit[part] |= to; else g.hit[part] &= ~to;
+                    if (g.roll[part] & from) g.roll[part] |= to; else g.roll[part] &= ~to;
+                }
+                if (g.accent & from) g.accent |= to; else g.accent &= ~to;
+            }
+        }
+    }
     g.length = db.s.pattern[db.current].length;
     if (db_post_pattern(db.current, &g, 0) == 0) { notice("NEW BEAT"); keep_later(); } else notice("BUSY, TRY AGAIN");
 }
@@ -778,7 +792,8 @@ static void anim_corner(void)
     if (!ui.overview) return;                   /* (das Raster mit 15 Instrumenten füllt den Bildschirm) */
     y = 56;
 #endif
-    SPR(&spr_boxer, xport == 1 && db.playing ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u, 184, y);
+    /* das Blatt hat zwei Schläge (Bild 0 und 4): die 8 Bilder über zwei Viertel = ein Schlag je Viertel; gestoppt Bild 6 (Deckung) */
+    SPR(&spr_boxer, xport == 1 && db.playing ? (unsigned)(clk_ticks % 48u) * spr_boxer.n / 48u : 6u, 184, y);
 }
 /* Start: der Boxer kommt herein und schlägt (16 Bilder zu 94 ms, das letzte 0,4 s), darunter der Name; jede Taste und
  * jeder Regler überspringt ihn (das Loslassen wird abgewartet, damit nichts davon ins Spiel geht) */

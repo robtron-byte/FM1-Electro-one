@@ -7,7 +7,7 @@ This firmware turns the M-VAVE FM-1 into a small groovebox with two areas at the
 - **BEAT** (button FX): the drum computer of DRUM-808 with **10 instruments**: bass drum, snare, rim shot, hand clap, cowbell, cymbal, open and closed hat, low and high tom.
 - **BASS** (button LFO): the mono synth MONO-101 with a step sequencer as on the original, and an arpeggiator.
 
-Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.4-alpha.
+Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.5-alpha.
 
 Plus five punch-in effects as in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH and PHASER. **Only one punch-in sounds at a time**; REPEAT can run on top.
 
@@ -46,7 +46,7 @@ In short:
 - **Hold a step:** PRESETS passes (1:1 … 4:4), ALGORITHM probability, KNOB 2 velocity.
 - **SELECT:** slot A–D, at the end of the pattern. **HOME:** the slots shown big; hold one and press others: chain.
 - **SEQ:** fill in the next bar. GLO + SEQ automatic every 8/16/32 bars, EDIT + SEQ edit the fill.
-- **Hold ARP:** generator. KNOB 1 style, KNOB 2 amount, KNOB 3 keep kick. White key 1 twice: variation, 2 twice: new, 16 twice: empty pattern (in HOME: empty start with INIT KIT).
+- **Hold ARP:** generator. KNOB 1 style, KNOB 2 amount, KNOB 3 keep kick. White key 1 twice: variation, 2 twice: new (a long pattern keeps its length, the new bar repeats), 16 twice: empty pattern (in HOME: empty start with INIT KIT).
 - **REC:** live recording, played instruments land on the next sixteenth. EDIT + REC: clear the pattern.
 
 ## Punch-in effects
@@ -75,9 +75,12 @@ Keys 6 and 7 (REVERB THROW, TAPE STOP in DRUM-808) are free here.
 | ENVELOPE | ATTACK | DECAY | SUSTAIN | RELEASE |
 | OSC | PULSE | SAW | SUB | NOISE |
 | MOD | RATE | MOD | VCF MOD | WAVE |
+| MOD 2 | SYNC | INVERT | KEY TRIG | SNAP |
 | PERFORM | DRIVE | GLIDE | VCA (GATE/ENV) | VOLUME |
 | FX | DLY SEND | REV SEND | DST SEND | LEVEL |
 | ARP | ARP | MODE | RATE | OCT |
+
+**LFO SYNC** (page MOD 2): with SYNC on, RATE shows note values from 1/16T to 16 bars, and the LFO runs at the tempo, in phase with the bar.
 
 - **Keys** play the synth (one voice), **OCT − / OCT +** the octave (−3 to +3).
 - **PRESETS:** INIT, then the factory sounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.

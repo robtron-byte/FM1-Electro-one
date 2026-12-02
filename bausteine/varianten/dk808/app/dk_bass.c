@@ -10,15 +10,16 @@
  *   SEQ             Sequencer an/aus; EDIT + REC: Folge löschen
  *   ARP             Arpeggiator an/aus (Seite ARP: Modus, Rate, Oktaven, Gate) */
 
-enum { SHP_FILTER, SHP_ENV, SHP_OSC, SHP_MOD, SHP_PERF, SHP_FX, SHP_ARP, SHP_N };
+enum { SHP_FILTER, SHP_ENV, SHP_OSC, SHP_MOD, SHP_MOD2, SHP_PERF, SHP_FX, SHP_ARP, SHP_N };
 enum { SK_P, SK_DLY, SK_REV, SK_DST, SK_LVL, SK_ARP };
 typedef struct { const char *name; uint8_t kind, idx; } shk_t;
-static const char *const shp_names[SHP_N] = {"FILTER", "ENVELOPE", "OSC", "MOD", "PERFORM", "FX", "ARP"};
+static const char *const shp_names[SHP_N] = {"FILTER", "ENVELOPE", "OSC", "MOD", "MOD 2", "PERFORM", "FX", "ARP"};
 static const shk_t shp[SHP_N][4] = {
     {{"CUTOFF", SK_P, P_CUTOFF}, {"RESO", SK_P, P_RESO}, {"ENV", SK_P, P_ENV}, {"KYBD", SK_P, P_KYBD}},
     {{"ATTACK", SK_P, P_ATTACK}, {"DECAY", SK_P, P_DECAY}, {"SUSTAIN", SK_P, P_SUSTAIN}, {"RELEASE", SK_P, P_RELEASE}},
     {{"PULSE", SK_P, P_PULSE}, {"SAW", SK_P, P_SAW}, {"SUB", SK_P, P_SUB}, {"NOISE", SK_P, P_NOISE}},
     {{"RATE", SK_P, P_LFO_RATE}, {"MOD", SK_P, P_MOD}, {"VCF MOD", SK_P, P_VCF_LFO}, {"WAVE", SK_P, P_LFO_WAVE}},
+    {{"SYNC", SK_P, P_LFO_SYNC}, {"INVERT", SK_P, P_LFO_INV}, {"KEY TRIG", SK_P, P_LFO_TRIG}, {"SNAP", SK_P, P_MOD_SNAP}},   /* (wie POLY-8P + MONO-101, 0.1.5) */
     {{"DRIVE", SK_P, P_DRIVE}, {"GLIDE", SK_P, P_GLIDE}, {"VCA", SK_P, P_VCA}, {"VOLUME", SK_P, P_VOLUME}},
     {{"DLY SEND", SK_DLY, 0}, {"REV SEND", SK_REV, 0}, {"DST SEND", SK_DST, 0}, {"LEVEL", SK_LVL, 0}},
     {{"ARP", SK_ARP, ARP_ON}, {"MODE", SK_ARP, ARP_MODE}, {"RATE", SK_ARP, ARP_DIV}, {"OCT", SK_ARP, ARP_OCT}},
@@ -58,7 +59,16 @@ static knob_t bass_knob(unsigned i)
     const shk_t *s = &shp[bs.page % SHP_N][i];
     k.name = s->name;
     switch (s->kind) {
-    case SK_P: k.value = us.sh_v[s->idx]; k.max = prm_sh[s->idx].max; if (prm_sh[s->idx].text) prm_sh[s->idx].text((uint8_t)k.value, k.text); break;
+    case SK_P:
+        k.value = us.sh_v[s->idx]; k.max = prm_sh[s->idx].max;
+        if (s->idx == P_LFO_RATE && us.sh_v[P_LFO_SYNC]) {   /* SYNC: RATE als Notenwert (die 32 Stufen von sh101.c update_lfo_rate) */
+            static const char *const syn[32] = {"16 BARS", "15 BARS", "14 BARS", "13 BARS", "12 BARS", "11 BARS", "10 BARS", "9 BARS",
+                "8 BARS", "7 BARS", "6 BARS", "5 BARS", "4 BARS", "3 BARS", "2 BARS", "6/4", "2/1T", "1 BAR", "1/2.", "1/1T", "1/2",
+                "1/4.", "1/2T", "1/4", "1/8.", "1/4T", "1/8", "1/16.", "1/8T", "1/16", "1/32.", "1/16T"};
+            unsigned i = (k.value * 31u + (unsigned)k.max / 2u) / (unsigned)k.max;
+            str_cpy(k.text, syn[i > 31u ? 31u : i], sizeof k.text);
+        } else if (prm_sh[s->idx].text) prm_sh[s->idx].text((uint8_t)k.value, k.text);
+        break;
     case SK_DLY: k.value = us.sh_send[0]; k.max = 127; break;
     case SK_REV: k.value = us.sh_send[1]; k.max = 127; break;
     case SK_DST: k.value = us.sh_dist; k.max = 127; break;

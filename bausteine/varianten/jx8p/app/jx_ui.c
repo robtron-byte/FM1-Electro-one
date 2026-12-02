@@ -135,6 +135,7 @@ static uint32_t layer_t0;
 static int layer_shown(void) { return layer && (layer_used || fm1_ms - layer_t0 > 220u); }
 
 static uint8_t page, sel, saving;               /* the page shown, the part selected, the save dialog open */
+#define T_PLAY RGB(49, 255, 49)                 /* the transport running: green, as in every firmware (0.3.2) */
 static int8_t oct;
 static const kn_t *cells_now(void);
 static uint8_t touched = 255;                   /* the knob turned last (its cell is lit for a moment) */
@@ -1053,7 +1054,7 @@ static void stage_tempo(void)                   /* the tempo, where it comes fro
     p = put(b, xport == 1 ? "PLAY" : xport == 2 ? "STOP" : "FREE");
     if (grid) { uint32_t bar = clk_ticks / 96u + 1u, beat = clk_ticks / 24u % 4u + 1u; p = put(p, "  "); fmt_int(p, (int32_t)bar); p += str_len(p); *p++ = '.'; fmt_int(p, (int32_t)beat); p += str_len(p); }
     *p = 0;
-    QC(120, 118, 2, b, xport == 1 ? T_SEL : T_DIM);
+    QC(120, 118, 2, b, xport == 1 ? T_PLAY : T_DIM);   /* (PLAY green, all firmwares alike) */
     for (int i = 0; i < 4; i++) R(84 + i * 20, 136, 14, 6, grid && (int)(clk_ticks / 24u % 4u) == i ? T_VIOLET : lit && !grid ? T_VIOLET : T_LINE);
     if (clkv[1]) Q(4, 140, 1, "SENDS CLOCK: USB", T_DIM);
 }
@@ -1191,8 +1192,10 @@ static void draw_save_cells(void)
 static void anim_corner(unsigned stage)
 {
     if (anim_off || stage == ST_HOME || stage == ST_PARTS || stage == ST_BROWSE || stage == ST_SYS || stage == ST_TEMPO ||
-        stage == ST_SETS || stage == ST_VOICE || fm1_ms - t_touch < 1500u) return;
-    SPR(&spr_boxer, xport == 1 ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u, 184, 24);
+        stage == ST_SETS || stage == ST_VOICE || stage == ST_LIVE || stage == ST_CHORD || fm1_ms - t_touch < 1500u) return;
+    /* the sheet has two punches (pictures 0 and 4): its 8 pictures over two quarter notes = one punch a quarter; stopped:
+     * picture 6 (on guard). x 124 as in the frame (ADR 0062): at x 184 it hid "EDITED" */
+    SPR(&spr_boxer, xport == 1 ? (unsigned)(clk_ticks % 48u) * spr_boxer.n / 48u : 6u, 124, 24);
 }
 /* at power-on: the boxer comes in and punches (16 pictures of 94 ms, the last 0.4 s), the name below; any key or knob
  * skips it (and is let go first, so nothing of it plays) */
@@ -1280,7 +1283,7 @@ static void draw_footer(uint32_t now)
     if (now < msg_until) {                      /* a message slides up over the footer */
         uint32_t a = now - msg_t0, b = msg_until - now;
         int32_t up_px = a < 120u ? (int32_t)a * 18 / 120 : b < 120u ? (int32_t)b * 18 / 120 : 18;
-        R(0, 240 - up_px, 240, 18, msg_warn ? T_WARN : T_INK);
+        R(0, 240 - up_px, 240, 18, msg_warn == 2u ? T_PLAY : msg_warn ? T_WARN : T_INK);   /* (2: START, green) */
         QC(120, 244 - up_px, 2, msg, T_BG);
     }
 }
@@ -1452,7 +1455,7 @@ static void lights(void)
     fm1_led_key(BTN_SEQ, !saving && (g == G_SEQ || sq.cfg[sel][SQ_ON]));
     fm1_led_key(BTN_REC, (rec_on || lv_busy()) && (fm1_ms / 300u & 1u));   /* recording: REC blinks */
     /* PLAY: while the transport runs it flashes on the beat; else it shows the arp's HOLD for the part */
-    fm1_led_key(BTN_PLAY, xport == 1 ? clk_ticks % 24u < 4u : arpc[sel][ARP_HOLD]);
+    fm1_led_key(BTN_PLAY, xport == 1 && clk_ticks % 24u < 4u);   /* (blinks in time while it runs; the arp's HOLD: page ARP) */
     fm1_led_key(BTN_SAVE, saving || (up[sel].dirty && (fm1_ms / 400u & 1u)));   /* unsaved: SAVE blinks */
 }
 
@@ -1725,10 +1728,10 @@ static void app_main(void)
                     else if (g) { layer = (uint8_t)g; layer_used = 0; layer_t0 = now; touched = 255; }
                 }
             }
-            if ((cur & m) && !(long_done & m) && i == BTN_PLAY && now - press_t[i] >= 600u && !saving) {
-                long_done |= m;                 /* PLAY held: the transport (docs/adr/0012) */
-                if (ext_follow) msg_set("FOLLOWS MIDI CLOCK", 0);
-                else { xport_req = xport == 1 ? 2 : 1; msg_set(xport == 1 ? "STOP" : clkv[1] ? "START  (SENT TO USB)" : "START", 0); }
+            if ((b & m) && i == BTN_PLAY && !saving) {   /* PLAY: the transport with a short press (0.3.2, all firmwares alike) */
+                if (lv_busy()) { lv_ui_stop(sel); msg_set("PASS DROPPED", 0); }   /* (ADR 0053: STOP drops the take's pass) */
+                else if (ext_follow) msg_set("FOLLOWS MIDI CLOCK", 0);
+                else { xport_req = xport == 1 ? 2 : 1; msg_set(xport == 1 ? "STOP" : clkv[1] ? "START  (SENT TO USB)" : "START", xport == 1 ? 0 : 2); }
             }
             if ((cur & m) && !(long_done & m) && now - press_t[i] >= 1000u && (i == BTN_HOME || i == BTN_SAVE) && !saving) {
                 long_done |= m;
@@ -1772,13 +1775,6 @@ static void app_main(void)
                     if (layer == btn_group(i)) {    /* let go: a tap opens its pages, a hold was its layer */
                         if (!layer_used && now - press_t[i] < 400u && !saving) group_button(layer);
                         layer = 0; touched = 255;
-                    }
-                    break;
-                case BTN_PLAY:                  /* tapped: the arp's HOLD for the selected part */
-                    if (!was_long && !saving && lv_busy()) { lv_ui_stop(sel); msg_set("PASS DROPPED", 0); break; }   /* STOP (ADR 0053) */
-                    if (!was_long && !saving) {
-                        arpc[sel][ARP_HOLD] ^= 1u; ev_put(EV_ARP, sel, ARP_HOLD, arpc[sel][ARP_HOLD]); touch_set();
-                        msg_set(arpc[sel][ARP_HOLD] ? "HOLD ON" : "HOLD OFF", 0);
                     }
                     break;
                 case BTN_HOME: if (!was_long) { if (saving) saving = 0; else group_button(G_HOME); } break;

@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX-8P`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.1-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.2-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 
@@ -40,7 +40,7 @@ Other buttons:
 | HOME | pages PLAY and MIX; in the save dialog: cancel | 1 s: bring back the edits dropped by the last sound change |
 | SEL | pages SOUNDS and SETS | |
 | SAVE | save the sound (on SETS: save a set); in the dialog: OK | 1 s: save as |
-| PLAY | arp HOLD of the part on/off; during a live recording: drop the pass | 0.6 s: transport START / STOP |
+| PLAY | transport START / STOP (START in green); during a live recording: drop the pass | |
 | REC | live loop; on the page SEQ: step recording | |
 
 The top of the display always shows all four parts (sound, sounding voices, a red dot for unsaved changes); the bottom shows the page name and the octave. SAVE blinks while there are unsaved changes, REC blinks while recording, PLAY flashes on the beat while the transport runs.
@@ -137,7 +137,7 @@ Page LOOP:
 | 3 LONGER | how BARS lengthens: REPEAT (repeat the content) or EMPTY (empty bars) |
 | 4 SHORTER | how BARS shortens: START (keep the beginning) or END (keep the end) |
 
-The loop runs at the tempo (page TEMPO or MIDI clock). Holding PLAY stops the transport and with it the loops; START begins again at bar 1. REC with the transport stopped starts it again. After power-on all loops are OFF; the saved loops are still there, KNOB 1 switches them back on.
+The loop runs at the tempo (page TEMPO or MIDI clock). PLAY stops the transport and with it the loops; START begins again at bar 1. REC with the transport stopped starts it again. After power-on all loops are OFF; the saved loops are still there, KNOB 1 switches them back on.
 
 ### Step sequencer (page SEQ)
 
@@ -149,7 +149,7 @@ One sequencer per part with up to 64 steps. The SEQ button shows LOOP first; tap
 
 REC on the page SEQ starts a new sequence as soon as a key is played. REC and REC again without playing a key keeps the old sequence ("NOTHING RECORDED: SEQ KEPT"). To clear: **hold EDIT + REC** on the page SEQ ("SEQ CLEARED"). Changing the part (ALGORITHM) ends the recording.
 
-KNOB 1 SEQ on/off, 2 RATE (note value), 3 GATE, 4 SHIFT (transpose). While the sequence plays, the keys transpose it (C4 = no shift). It runs at the tempo or with the MIDI clock; holding PLAY starts (from step 1) and stops.
+KNOB 1 SEQ on/off, 2 RATE (note value), 3 GATE, 4 SHIFT (transpose). While the sequence plays, the keys transpose it (C4 = no shift). It runs at the tempo or with the MIDI clock; PLAY starts (from step 1) and stops.
 
 ### Tempo and clock (GLO, page TEMPO)
 
@@ -175,7 +175,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 ## Tips
 
 - **Animation:** at power-on a little boxer walks in (any key skips it); on the pages with a picture he punches in time in the top right corner and steps aside for a moment after a knob turns. Off: SYSTEM, KNOB 4.
-- Before switching off, stop the transport (hold PLAY) and wait two seconds so the last state is stored.
+- Before switching off, stop the transport (PLAY) and wait two seconds so the last state is stored.
 - Something hangs: press OCT − and OCT + together.
 - Pitch bend and the modulation wheel are not used.
 - Rescue: holding OCT − while switching on starts only the update mode (no sound); a firmware can then be installed again.
