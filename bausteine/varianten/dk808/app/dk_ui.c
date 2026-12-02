@@ -804,20 +804,32 @@ static int32_t g_ox;                            /* (gm_sprite.h zeichnet mit dem
 #define FIG spr_taiko
 #define FIG_START spr_taiko_start
 #endif
+/* Die Figur nur auf den Seiten im Takt (Wunsch des Nutzers 02.12.): HOME, das Pattern (BEAT) und im BASS die Seite ARP,
+ * jeweils in einem Feld, das die Seite frei lässt (sie verdeckt nichts). Sie bewegt sich, wenn etwas spielt: der
+ * Transport, oder gestoppt bzw. frei ein Arp, eine Folge oder gehaltene Tasten (der Ausgang ist nicht still); still Bild 0 */
+static unsigned anim_frame(unsigned n)
+{
+    uint32_t t;
+    if (xport == 1 && db.playing) t = clk_ticks;   /* (die Songposition: im Takt) */
+    else if (silent_blocks < 200u) t = xport != 2 ? clk_ticks : (uint32_t)((uint64_t)fm1_ms * (uint32_t)(bpm_now * 10.0f) / 25000u);   /* (24 Ticks je Viertel im Tempo) */
+    else return 0;
+    return (unsigned)(t % 48u) * n / 48u;       /* 16 Bilder über zwei Viertel (Schlagbilder 4 und 12): ein Schlag je Viertel */
+}
 static void anim_corner(void)
 {
     int32_t y;
     if (anim_off) return;
 #if DK_WITH_SH
-    if (ui.area == 1u && !ui.overview) y = 29;  /* BASS: oben rechts, über der Folge */
-    else if (!ui.overview) y = 126;             /* BEAT: unter dem Raster (10 Instrumente und Akzent) */
+    if (ui.area == 1u && !ui.overview) {        /* BASS: nur auf der Seite ARP, oben rechts über der Folge */
+        if (bs.page % SHP_N != SHP_ARP) return;
+        y = 29;
+    } else if (!ui.overview) y = 126;           /* BEAT: unter dem Raster (10 Instrumente und Akzent) */
     else y = 56;                                /* HOME: rechts neben den Plätzen */
 #else
     if (!ui.overview) return;                   /* (das Raster mit 15 Instrumenten füllt den Bildschirm) */
     y = 56;
 #endif
-    /* 16 Bilder über zwei Viertel (Schlagbilder 4 und 12), also ein Schlag je Viertel; gestoppt Bild 0 */
-    SPR(&FIG, xport == 1 && db.playing ? (unsigned)(clk_ticks % 48u) * FIG.n / 48u : 0u, 240 - (int32_t)FIG.w, y);
+    SPR(&FIG, anim_frame(FIG.n), 240 - (int32_t)FIG.w, y);
 }
 /* Start: die Figur groß, ihre Schleife einmal (16 Bilder zu 94 ms, das letzte 0,4 s), darunter der Name; jede Taste und
  * jeder Regler überspringt ihn (das Loslassen wird abgewartet, damit nichts davon ins Spiel geht) */

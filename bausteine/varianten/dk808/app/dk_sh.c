@@ -30,7 +30,7 @@ static void t_pwm(uint8_t v, char *b) { static const char *const n[3] = {"ENV", 
 static void t_sub(uint8_t v, char *b) { static const char *const n[3] = {"2OCT25", "2OCT", "1OCT"}; t_put(b, n[v % 3u]); }
 static void t_vca(uint8_t v, char *b) { t_put(b, v ? "ENV" : "GATE"); }
 static void t_trig(uint8_t v, char *b) { static const char *const n[3] = {"LFO", "GATE", "G+TRG"}; t_put(b, n[v % 3u]); }
-static void t_wave(uint8_t v, char *b) { static const char *const n[4] = {"TRI", "SQR", "RAND", "NOISE"}; t_put(b, n[v & 3u]); }
+static void t_wave(uint8_t v, char *b) { static const char *const n[4] = {"TRI", "SQR", "S&H", "NOISE"}; t_put(b, n[v & 3u]); }
 static void t_gmode(uint8_t v, char *b) { static const char *const n[3] = {"AUTO", "OFF", "ON"}; t_put(b, n[v % 3u]); }
 static void t_trans(uint8_t v, char *b) { static const char *const n[3] = {"-1", "0", "+1"}; t_put(b, n[v % 3u]); }
 static void t_fine(uint8_t v, char *b) { int c = ((int)v - 100) / 2; if (c > 0) *b++ = '+'; t_num(b, c); }

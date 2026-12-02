@@ -89,7 +89,8 @@ static DSPF void sh_lfo_lock(void)
     int i = (int)(sh.lfo_rate_param * 31.0f + 0.5f);
     float per = 24.0f * q[i < 0 ? 0 : i > 31 ? 31 : i], t = dk_ticks - per * (float)(int)(dk_ticks / per);
     sh101_real target = (sh101_real)(t / per * 255.0f), cur = sh.lfo_phase > 255 ? sh.lfo_phase - 255 : sh.lfo_phase;
-    sh.lfo_phase = target + 128 < cur ? target + 255 : target;
+    /* ein Umlauf, der noch aussteht (Phase über 255 nach dem letzten Sample), bleibt erhalten: sonst fiele ein S&H-Schritt aus */
+    sh.lfo_phase = target + 128 < cur || (sh.lfo_phase > 255 && target < 128) ? target + 255 : target;
 }
 #endif
 static void kern_boot(void)

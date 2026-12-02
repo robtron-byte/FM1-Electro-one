@@ -279,6 +279,7 @@ static void k_text(const kn_t *k, int v, char *b)
     case K_PARAM:
         if (k_prm(k) == JP_LFO_RATE) fmt_hz(b, jx_lfo_hz(v));   /* (in Hz: the curve is steep) */
         else if (k->param == JP_CHORD) str_cpy(b, chord_names[(v & 7) + 1], 10);
+        else if (k_prm(k) == JP_LFO_WAVE && v == 0) str_cpy(b, "S&H", 10);   /* (the JX's RANDOM: sample & hold; SHAPE RANDOM is the smooth one) */
         else if ((n = jx_param_value_name(k_prm(k), v)) != 0) str_cpy(b, n, 10);
         else if (k->param == JP_DCO2_FINE) { char *p = b; v -= 64; if (v >= 0) *p++ = '+'; fmt_int(p, v); }
         else fmt_int(b, v);
@@ -663,6 +664,16 @@ static void cut_live(int32_t xl, int32_t xc, int32_t y0, int32_t pk, int32_t yb)
     LN(a, y0, xl, y0 - pk, T_GREEN);
     LN(xl, y0 - pk, xl + 22, yb, T_GREEN);
 }
+/* the pixel figure (ADR 0062) only on PLAY, ARP and SEQ, in a box of its own at the right that the page leaves free */
+enum { FIG_X = 194, FIG_W = 240 - FIG_X };
+static int fig_on(void)
+{
+#if GM_ANIM
+    return !anim_off;
+#else
+    return 0;
+#endif
+}
 static void stage_home(void)
 {
     upart_t *u = &up[sel];
@@ -674,9 +685,10 @@ static void stage_home(void)
     Q(4, 34, 2, b, T_DIM);
     draw_sound_line(34);
     P(2, 52, 4, u->name, T_INK);
-    /* the scope */
-    R(0, 120, 240, 1, T_LINE);
-    for (int32_t x = 0; x < 239; x++) {
+    /* the scope (with the figure: left of its box) */
+    int32_t sw = fig_on() ? FIG_X - 4 : 240;
+    R(0, 120, sw, 1, T_LINE);
+    for (int32_t x = 0; x < sw - 1; x++) {
         int32_t y0 = 120 - scope_shot[x] * 28 / 128, y1 = 120 - scope_shot[x + 1] * 28 / 128;
         LN(x, y0, x + 1, y1, T_LIVE);
     }
@@ -959,7 +971,7 @@ static void stage_arp(void)                    /* the pattern's notes, the one p
     if (!n) { PC(120, 84, 2, arpc[sel][ARP_ON] ? "PLAY KEYS" : "ARP OFF", T_LINE); return; }
     {
         int lo = 127, hi = 0;
-        int32_t w = 232 / (int32_t)n;
+        int32_t w = (fig_on() ? FIG_X - 8 : 232) / (int32_t)n;
         for (unsigned i = 0; i < n; i++) { if (arp_view[sel][i] < lo) lo = arp_view[sel][i]; if (arp_view[sel][i] > hi) hi = arp_view[sel][i]; }
         for (unsigned i = 0; i < n; i++) {
             int32_t y = hi > lo ? 132 - (arp_view[sel][i] - lo) * 80 / (hi - lo) : 92;
@@ -1004,7 +1016,7 @@ static void stage_seq(void)
 {
     unsigned n = rec_on && rec_part == sel ? rec_cur : sq.len[sel], at = sq_view_at[sel], cols = n > 16u ? n : 16u;
     int lo = 127, hi = 0;
-    int32_t w = 232 / (int32_t)cols;
+    int32_t w = (fig_on() ? FIG_X - 8 : 232) / (int32_t)cols;
     char b[32], *q;
     if (rec_on && rec_part == sel) { q = put(b, "REC  STEP "); fmt_int(q, (int32_t)rec_cur + 1); q += str_len(q); q = put(q, "  TOP KEY: REST"); *q = 0; Q(4, 34, 2, b, T_ACC); }
     else {
@@ -1015,7 +1027,7 @@ static void stage_seq(void)
         Q(4, 34, 2, b, sq.cfg[sel][SQ_ON] ? T_SEL : T_DIM);
     }
     R(0, 140, 240, 1, T_LINE);
-    if (!n) { PC(120, 84, 2, rec_on && rec_part == sel ? "PLAY THE STEPS" : "REC: RECORD STEPS", T_LINE); return; }
+    if (!n) { PC(120, 60, 2, rec_on && rec_part == sel ? "PLAY THE STEPS" : "REC: RECORD STEPS", T_LINE); return; }   /* (above the figure's box) */
     for (unsigned i = 0; i < n; i++) if (!(sq.flag[sel][i] & SQ_REST)) { if (sq.note[sel][i] < lo) lo = sq.note[sel][i]; if (sq.note[sel][i] > hi) hi = sq.note[sel][i]; }
     for (unsigned i = 0; i < n; i++) {
         int32_t x = 4 + (int32_t)i * w, y;
@@ -1189,19 +1201,29 @@ static void draw_save_cells(void)
     cell(3, "PLACE", b, 0, 0, T_SEL);
 }
 
-/* ---- the pixel figure (FM1-Electro-one ADR 0062, U17): the dancer at the top of the pages with a picture,
- * a punch a quarter note while the transport runs, on guard when stopped; it steps aside for 1.5 s after a knob turns */
+/* ---- the pixel figure (FM1-Electro-one ADR 0062, U17): the dancer only on PLAY, ARP and SEQ, in the box at the right
+ * that these pages leave free (nothing under it), so she never covers anything. She dances a step a quarter note while
+ * something plays: the transport, or (stopped or free) an arp, a sequence, a loop or held keys; still: picture 0 */
 #if GM_ANIM
 #include "gm_sprite.h"
 #include "sprites/spr_kleid.h"                  /* POLY-8P's own figure: the dancer (the user's wish, 02.12.) */
 #include "sprites/spr_kleid_start.h"
+static unsigned anim_frame(unsigned n)
+{
+    uint32_t t;
+    if (xport == 1) t = clk_ticks;              /* (the song position: in time with the bar) */
+    else if (silent_blocks < 200u) t = xport != 2 ? clk_ticks : (uint32_t)((uint64_t)fm1_ms * (uint32_t)(bpm_now * 10.0f) / 25000u);   /* (24 ticks a quarter at the tempo) */
+    else return 0;
+    return (unsigned)(t % 48u) * n / 48u;       /* 16 pictures over two quarter notes (beats on 4 and 12) */
+}
 static void anim_corner(unsigned stage)
 {
-    if (anim_off || stage == ST_HOME || stage == ST_PARTS || stage == ST_BROWSE || stage == ST_SYS || stage == ST_TEMPO ||
-        stage == ST_SETS || stage == ST_VOICE || stage == ST_LIVE || stage == ST_CHORD || fm1_ms - t_touch < 1500u) return;
-    /* 16 pictures over two quarter notes (beats on 4 and 12): one a quarter note; stopped: picture 0. x 124 as in the
-     * frame (ADR 0062): at x 184 it hid "EDITED" */
-    SPR(&spr_kleid, xport == 1 ? (unsigned)(clk_ticks % 48u) * spr_kleid.n / 48u : 0u, 124, 24);
+    int32_t y;
+    if (anim_off) return;
+    if (stage == ST_HOME) y = 95;               /* right of the scope, above the line at 154 */
+    else if (stage == ST_ARP || stage == ST_SEQ) y = 139 - (int32_t)spr_kleid.h;   /* right of the notes, on the line at 140 */
+    else return;
+    SPR(&spr_kleid, anim_frame(spr_kleid.n), FIG_X + (FIG_W - (int32_t)spr_kleid.w) / 2, y);
 }
 /* at power-on: the dancer, her loop once (16 pictures of 94 ms, the last 0.4 s), the name below; any key or knob
  * skips it (and is let go first, so nothing of it plays) */
