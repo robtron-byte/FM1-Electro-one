@@ -90,6 +90,9 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | S21 | LFO SYNC mit Notenwerten, im Takt | vergeben (sh101-Chat) |
 | ADR | 0065 | Batterieanzeige in jeder Firmware (`gemeinsam/app/gm_batt.h`) | vergeben (sh101-Chat) |
 | FEATURES | U19 | Batterieanzeige | vergeben (sh101-Chat) |
+| ADR | 0066 | Gerüst: Figur nur auf HOME/SEQ/ARP (fester Platz), S&H im Takt, Figur auch beim Spielen | vergeben (sh101-Chat) |
+| FEATURES | U20 | Figur auf HOME, SEQ, ARP, bewegt sich auch beim Spielen | vergeben (sh101-Chat) |
+| FEATURES | S22 | LFO S&H in allen Gerüst-Synths, mit SYNC im Notenwert | vergeben (sh101-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -259,6 +262,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
   JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
+- **In Arbeit seit 02.12.2026: sh101-Chat** (Worktree heuristic-easley-bfab0d): LFO S&H, Katze in JXSH, Figur nur auf HOME/SEQ/ARP (ADR 0066, U20, S22).
 - **Stand 02.12.2026 (sh101-Chat, fertig, frei):** Rückmeldung vom Gerät zu JXSH 0.1.7 umgesetzt (ADR 0063, U18, S21) und
   Batterieanzeige (ADR 0065, U19, Baustein `gemeinsam/app/gm_batt.h`). PLAY tippen = Start/Stopp (halten = HOLD), Figur je
   Firmware im Takt (Katze, Sushi-Koch, Roboter, Boxer mit pinata-Sack), NEW/VARY behalten die Länge, JXSH: MONO-101 auf
