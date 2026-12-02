@@ -13,7 +13,7 @@ This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 19
 - **SEL**: the sound list.
 - **OCT −** / **OCT +**: octave −3 to +3. Both together: all notes off.
 - Everywhere: left = less, quieter, shorter; right = more, louder, longer.
-- Short taps for frequent things, long holds for rare ones: hold **PLAY** = start/stop, hold **SAVE** = save as, hold **HOME** for 1 s = bring back the edits of the sound you last left.
+- Short taps for frequent things, long holds for rare ones: tap **PLAY** = start/stop, hold **PLAY** = arp HOLD, hold **SAVE** = save as, hold **HOME** for 1 s = bring back the edits of the sound you last left.
 - The top of the display shows the sound; a dot and `EDITED` mean unsaved changes (SAVE then blinks).
 - Knobs show 0 to 100; switches show their step as a number.
 - The keys play at a fixed velocity of 100; MIDI notes keep their velocity.
@@ -100,7 +100,7 @@ Held buttons:
 - Quantised to 1/16, each note as long as it was held. Recorded are the keys you play and MIDI notes; while the sequencer runs, the keys only transpose and are not recorded.
 - LOOP page: **LOOP** on/off, **BARS** = length (`EMPTY` = 0 = erase the loop, otherwise 1–16), **LONGER** = how lengthening fills (`REPEAT` repeats the content, `EMPTY` leaves it empty), **SHORTER** = what stays when shortening (`START` or `END`).
 - Tapping **SEQ** on the LOOP page switches the loop on/off once it has bars.
-- The loop follows start/stop (hold **PLAY**); start plays it from the beginning.
+- The loop follows start/stop (tap **PLAY**); start plays it from the beginning.
 - REC blinks while recording.
 
 ## Saving
@@ -128,3 +128,9 @@ All effects are part of the sound and come from the sound engine:
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel (CC 1) go to the sound (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
 - Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+
+## New in 0.2.2-alpha
+
+- Tap **PLAY** to start and stop the clock; if the selected part has a sequence that is off, PLAY switches it on too. The `PLAY` message is green. Hold **PLAY** = arp HOLD (the other way round before). During a live recording PLAY still drops the pass.
+- The figure at the top punches in time as soon as a sequence, an arp or a loop plays, even without PLAY; stopped, it stays in guard. The PLAY light then blinks in time.
+- **LFO SYNC**: with SYNC on, RATE shows a note value (16 BAR … 1/16T). The LFO runs in tempo and starts its cycle on the beat (counted from the start).

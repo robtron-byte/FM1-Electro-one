@@ -88,6 +88,23 @@ static void gm_boot(void);
 #define GM_ENG_OK(p, e) 1
 #define GM_ENG_NAME(e) ""
 #endif
+#ifndef GM_ENG_MOVE     /* 1: ein Erzeuger, den GM_ENG_OK nur einem Part erlaubt, zieht beim Umstellen um (ADR 0063) */
+#define GM_ENG_MOVE 0
+#endif
+#ifndef GM_ENG_ACCENT   /* Farbe des Parts im Kopf je Erzeuger (ADR 0063): Standard die Farbe der Firmware */
+#define GM_ENG_ACCENT(e) GM_ACCENT
+#endif
+#ifndef GM_PRM_TEXT     /* eigener Text eines Wertes (v: Sound, p: Wert, x: Stellung, b: Text); 1 = erledigt (ADR 0063) */
+#define GM_PRM_TEXT(v, p, x, b) 0
+#endif
+#ifndef GM_PRM_MAP      /* Regler eines Feldes auf einen anderen Wert legen (ADR 0063: RATE wird bei SYNC zu NOTE) */
+#define GM_PRM_MAP(v, p) (p)
+#endif
+/* GM_LFO_LOCK(q): je Block auf Kern 0, solange der Takt läuft; q = Viertel seit dem Start des Takts (ADR 0063, S21).
+ * Die Variante setzt damit die Phase ihrer LFOs mit SYNC auf den Takt. Standard: nichts. */
+#ifndef GM_LFO_LOCK
+#define GM_LFO_LOCK(q) ((void)0)
+#endif
 /* GM_SET_EXTRA: so viele weitere Einstellungen der Variante (z. B. Distortion global), gespeichert in set, Felder K_EXTRA;
  * die Variante liefert gm_extra_max(i), gm_extra_text(i, v, b), gm_extra_default(i) und bekommt EV_EXTRA im Klang. */
 #ifndef GM_SET_EXTRA
@@ -674,6 +691,11 @@ static DSP void app_audio(int32_t *out, uint32_t n)
                 if (clk_send) midi_out_event(0xFu | 0xF8u << 8);
             }
         } else xport_req = 0;
+        if (xport != 2) {   /* LFO SYNC: Phase am Takt (ADR 0063); intern mit dem Rest bis zum nächsten Tick */
+            float q = (float)clk_ticks * (1.0f / 24.0f);
+            if (!ext_follow) q += int_acc * tempo_set * (1.0f / (EL_SR * 60.0f));   /* (Rest in Samples, keine Division) */
+            GM_LFO_LOCK(q);
+        }
         arp_block(xport == 2 ? 0 : ticks);
         seq_block(xport == 2 ? 0 : ticks);
         lv_block(xport == 2 ? 0 : ticks);

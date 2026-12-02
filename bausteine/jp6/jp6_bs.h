@@ -25,6 +25,7 @@ extern const baustein_t jp6_baustein;
 double jp6_bs_rate(void);
 /* Direkte Aufrufe für Firmwares (dieselben wie über jp6_baustein, dazu Legato wie engine/synth_track.c). */
 size_t jp6_bs_state_size(void);
+void jp6_bs_lfo_lock(void *state, float quarters);   /* LFO SYNC: Phase am Takt (Viertel seit Start) */
 void jp6_bs_init(void *state, double sample_rate);
 void jp6_bs_note_on(void *state, int note, int velocity, int legato);
 void jp6_bs_note_off(void *state, int note);

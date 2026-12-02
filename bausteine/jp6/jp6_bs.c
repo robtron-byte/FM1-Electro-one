@@ -64,6 +64,16 @@ int jp6_bs_get_raw(const void *state, unsigned param)
 }
 void jp6_bs_set_bpm(void *state, double bpm) { ((jp6_bs_t *)state)->bpm = (float)bpm; }
 
+/* LFO SYNC am Takt (FM1-Electro-one ADR 0063): q = Viertel seit dem Start; Längen wie divisions[] in engine/jp6.c */
+void jp6_bs_lfo_lock(void *state, float q)
+{
+    static const float len[14] = {0.125f, 1.0f / 6, 0.25f, 0.375f, 1.0f / 3, 0.5f, 0.75f, 2.0f / 3, 1, 1.5f, 2, 4, 8, 16};
+    jp6_part_t *p = &((jp6_bs_t *)state)->part;
+    if (!p->v[JP_LFO_SYNC]) return;
+    float c = q / len[p->v[JP_LFO_DIV] < 14 ? p->v[JP_LFO_DIV] : 13], t = c - (float)(int)c, cur = p->lfo_phase;
+    if (cur >= 1.0f) cur -= 1.0f;
+    p->lfo_phase = t + 0.5f < cur ? t + 1.0f : t;
+}
 size_t jp6_bs_state_size(void) { return sizeof(jp6_bs_t); }
 
 void jp6_bs_init(void *state, double sample_rate)

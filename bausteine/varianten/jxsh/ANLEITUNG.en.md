@@ -11,7 +11,7 @@ Firmware for the M-VAVE FM-1 (version 0.1.6-alpha, shown as `JX+SH`). Four parts
 - **SELECT** steps through all pages, **PRESETS** chooses the sound of the selected part.
 - **HOME, EDIT, ENV, LFO, FX, ARP, SEQ, GLO, SEL**: tap = the page of this button used last, tap again = its next page. **Hold** (EDIT, ENV, LFO, FX, ARP, SEQ, GLO) puts the four most important values on KNOB 1–4 (`HOLD: …` at the bottom).
 - **OCT −** / **OCT +**: octave −3 to +3. Both together: all notes off (`ALL NOTES OFF`).
-- **PLAY** tap: arp HOLD on/off. **PLAY** hold (0.6 s): start/stop the clock (when following MIDI clock: `FOLLOWS MIDI CLOCK`).
+- **PLAY** tap: start/stop the clock; if the part has a sequence that is off, PLAY switches it on too (green `PLAY` message; when following MIDI clock: `FOLLOWS MIDI CLOCK`). **PLAY** hold (0.6 s): arp HOLD on/off.
 - **REC**: step recording on the SEQUENCER page, live recording (LOOP) everywhere else.
 - **SAVE**: save the sound (see Saving). **HOME** long (1 s): bring back the edits of the sound you last left.
 - Display top: the parts with sound names; small dot = sound edited, light dot = MIDI arriving, bars = sounding voices. Bottom: page name, dots for the pages of this button, octave.
@@ -171,3 +171,12 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - Page SYSTEM shows the version and the load; `1K!` means the second core is not running and core 0 computes everything.
 - Rescue: hold **OCT −** while switching on to start only the USB update mode (no sound). This way another firmware can always be installed.
 - Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+
+## New in 0.1.8-alpha
+
+- Tap **PLAY** to start and stop the clock; if the selected part has a sequence that is off, PLAY switches it on too. The `PLAY` message is green. Hold **PLAY** = arp HOLD (the other way round before). During a live recording PLAY still drops the pass.
+- The figure at the top punches in time as soon as a sequence, an arp or a loop plays, even without PLAY; stopped, it stays in guard. The PLAY light then blinks in time.
+- **LFO SYNC**: with SYNC on, RATE shows a note value; on POLY-8P parts RATE then sets the note value NOTE (1/32 … 4 BAR), on the MONO-101 there are 32 steps (16 BAR … 1/16T). The LFO runs in tempo and starts its cycle on the beat (counted from the start).
+- **NEW** and **VARY** (page PATTERN) keep the length you set: NEW fills a longer sequence with the new 16-step one, VARY changes the first 16 steps. Only an empty sequence gets 16.
+- **Colours**: in the header MONO-101 parts are red, POLY-8P parts turquoise (the selected part filled).
+- **PARTS**: setting the MONO-101 on another part moves it there with its sound (unsaved too) and sequence (`SH-101 TO C`); the former part then plays INIT JX.

@@ -431,6 +431,42 @@ static int jxsh_c1_on(void);
 #define GM_FX_EXTRA(wl, wr) jxsh_c1(wl, wr)
 #define GM_FX_EXTRA_ON() jxsh_c1_on()
 
+/* LFO SYNC (ADR 0063, S21): mit SYNC zeigt RATE den Notenwert (JX: RATE stellt dann NOTE), die Phase steht am Takt.
+ * Farbe je Erzeuger im Kopf: MONO-101 rot, POLY-8P türkis (ADR 0063). */
+#include "gm_sync.h"
+static void sh_lfo_lock(sh101_t *e, float q)   /* LFO SYNC: Phase am Takt (ADR 0063); 32 Stufen wie update_lfo_rate */
+{
+    if (!e->lfo_sync) return;
+    int i = (int)(e->lfo_rate_param * 31.0f + 0.5f);
+    i = i < 0 ? 0 : i > 31 ? 31 : i;
+    e->lfo_phase = (sh101_real)(gm_lock01((float)e->lfo_phase * (1.0f / 255.0f), q, gm_sync32_q[i]) * 255.0f);
+}
+static unsigned jxsh_prm_map(const uint8_t *v, unsigned p) { return !v[ENG] && p == JP_LFO_RATE && v[JP_LFO_SYNC] ? JP_LFO_DIV : p; }
+static int jxsh_prm_text(const uint8_t *v, unsigned p, int x, char *b)
+{
+    if (v[ENG]) {
+        if (p != P_LFO_RATE || !v[P_LFO_SYNC]) return 0;
+        t_put(b, gm_sync32_names[gm_sync32_idx((unsigned)x, C200)]);
+        return 1;
+    }
+    if (p == JP_LFO_DIV) { t_put(b, gm_div14_names[x < 14 ? x : 13]); return 1; }
+    if (p == JP_LFO_SYNC || p == JP_LFO_KEYSYNC) { t_put(b, x ? "ON" : "OFF"); return 1; }
+    return 0;
+}
+static void jxsh_lfo_lock(float q)
+{
+    if (sh_part >= 0) sh_lfo_lock(&eng, q);
+    for (unsigned p = 0; p < GM_PARTS; p++) {
+        jx_part_t *jp = &synth.part[p];
+        if (peng[p] != E_JX || !jp->v[JP_LFO_SYNC]) continue;
+        jp->lfo_phase = gm_lock01(jp->lfo_phase, q, gm_div14_q[jp->v[JP_LFO_DIV] < 14 ? jp->v[JP_LFO_DIV] : 13]);
+    }
+}
+#define GM_ENG_MOVE 1                           /* MONO-101 auf einen anderen Part: zieht mit Sound und Folge um */
+#define GM_ENG_ACCENT(e) ((e) == E_SH ? RGB(255, 60, 40) : RGB(40, 190, 230))
+#define GM_PRM_MAP(v, p) jxsh_prm_map(v, p)
+#define GM_PRM_TEXT(v, p, x, b) jxsh_prm_text(v, p, x, b)
+#define GM_LFO_LOCK(q) jxsh_lfo_lock(q)
 #include "gm_app.c"
 
 static int up_eng_of(unsigned p) { return (int)GM_ENG_OF(up[p].v); }

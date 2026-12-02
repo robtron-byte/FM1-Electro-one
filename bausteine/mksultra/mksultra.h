@@ -85,6 +85,7 @@ void mksultra_aftertouch(void *s, float v);               /* 0..1 */
 void mksultra_sustain(void *s, int on);
 void mksultra_all_notes_off(void *s);
 void mksultra_set_tempo(void *s, float bpm);
+void mksultra_lfo_lock(void *s, float quarters);   /* LFO SYNC: Phase am Takt (Viertel seit Start) */
 /* Parameter in natürlichen Einheiten der Vorlage (Bereich laut mksultra_param_range), Nummer = Reihenfolge PARAMS. */
 void mksultra_set_param(void *s, int id, float value);
 float mksultra_get_param(const void *s, int id);

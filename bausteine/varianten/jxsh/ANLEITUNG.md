@@ -11,7 +11,7 @@ Firmware für das M-VAVE FM-1 (Fassung 0.1.6-alpha, im Display `JX+SH`). Vier Pa
 - **SELECT** blättert durch alle Seiten, **PRESETS** wählt den Sound des gewählten Parts.
 - **HOME, EDIT, ENV, LFO, FX, ARP, SEQ, GLO, SEL**: tippen = die zuletzt benutzte Seite dieser Taste, noch einmal tippen = ihre nächste Seite. **Halten** (EDIT, ENV, LFO, FX, ARP, SEQ, GLO) legt die vier wichtigsten Werte auf KNOB 1–4 (unten `HOLD: …`).
 - **OCT −** / **OCT +**: Oktave −3 bis +3. Beide zusammen: alle Töne aus (`ALL NOTES OFF`).
-- **PLAY** tippen: Arp-HOLD an/aus. **PLAY** halten (0,6 s): Start/Stopp des Takts (folgt das Gerät der MIDI-Clock: `FOLLOWS MIDI CLOCK`).
+- **PLAY** tippen: Start/Stopp des Takts; hat der Part eine Folge, die aus ist, schaltet PLAY sie mit ein (Meldung `PLAY` grün; folgt das Gerät der MIDI-Clock: `FOLLOWS MIDI CLOCK`). **PLAY** halten (0,6 s): Arp-HOLD an/aus.
 - **REC**: auf der Seite SEQUENCER Schrittaufnahme, sonst Live-Aufnahme (LOOP).
 - **SAVE**: Sound speichern (siehe Speichern). **HOME** lang (1 s): die Änderungen des zuletzt verlassenen Sounds zurückholen.
 - Display oben: die Parts mit Soundnamen; kleiner Punkt = Sound geändert, Lichtpunkt = MIDI kommt an, Striche = klingende Stimmen. Unten: Seitenname, Punkte für die Seiten dieser Taste, Oktave.
@@ -130,9 +130,9 @@ Schieberegler-Werte zeigen 0.0–10.0.
 
 ## Sequencer und Live-Aufnahme (LOOP)
 
-**Takt** (GLO, Seite TEMPO): TEMPO 40–240 (Start 120), CLOCK AUTO / INT / MIDI, SEND = MIDI-Clock senden an/aus. PLAY halten startet und stoppt.
+**Takt** (GLO, Seite TEMPO): TEMPO 40–240 (Start 120), CLOCK AUTO / INT / MIDI, SEND = MIDI-Clock senden an/aus. PLAY tippen startet und stoppt.
 
-**Arpeggiator** (ARP, je Part): ARP an/aus, MODE (UP, DOWN, UP/DN, RAND, ORDER), RATE (1/32 bis 1/1), OCT 1–4, GATE 5–100 %, HOLD (auch PLAY tippen).
+**Arpeggiator** (ARP, je Part): ARP an/aus, MODE (UP, DOWN, UP/DN, RAND, ORDER), RATE (1/32 bis 1/1), OCT 1–4, GATE 5–100 %, HOLD (auch PLAY halten).
 
 **Step-Sequencer** (SEQ, je Part, bis 64 Schritte):
 
@@ -195,3 +195,12 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Seite SYSTEM zeigt die Fassung und die Auslastung; `1K!` heißt, der zweite Kern läuft nicht und Kern 0 rechnet alles.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus über USB (kein Klang). So lässt sich jederzeit eine andere Firmware aufspielen.
 - Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.1.8-alpha
+
+- **PLAY** tippen startet und stoppt den Takt; hat der gewählte Part eine Folge, die aus ist, schaltet PLAY sie mit ein. Die Meldung `PLAY` ist grün. **PLAY** halten = Arp-HOLD (bisher umgekehrt). Während einer Live-Aufnahme verwirft PLAY wie bisher den Durchgang.
+- Die Figur oben schlägt im Takt, sobald eine Folge, ein Arp oder eine Schleife spielt, auch ohne PLAY; gestoppt steht sie in Deckung. Das Licht von PLAY blinkt dann im Takt.
+- **LFO SYNC**: Mit SYNC an zeigt RATE einen Notenwert; beim POLY-8P stellt RATE dann den Notenwert NOTE ein (1/32 … 4 BAR), beim MONO-101 sind es 32 Stufen (16 BAR … 1/16T). Der LFO läuft im Tempo und beginnt seine Schwingung am Takt (gezählt ab dem Start).
+- **NEW** und **VARY** (Seite PATTERN) behalten die eingestellte Länge: NEW füllt eine längere Folge mit der neuen 16er-Folge, VARY ändert die ersten 16 Schritte. Nur eine leere Folge bekommt 16.
+- **Farben**: Im Kopf sind MONO-101-Parts rot, POLY-8P-Parts türkis (gewählter Part ausgefüllt).
+- **PARTS**: MONO-101 auf einen anderen Part stellen = er zieht mit Sound (auch ungespeichert) und Folge dorthin um (`SH-101 TO C`); der bisherige Part spielt dann INIT JX.

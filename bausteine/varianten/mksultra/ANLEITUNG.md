@@ -13,7 +13,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 - **SEL**: die Soundliste.
 - **OCT −** / **OCT +**: Oktave −3 bis +3. Beide zusammen: alle Töne aus.
 - Regel überall: links = weniger, leiser, kürzer; rechts = mehr, lauter, länger.
-- Kurz tippen ist für Häufiges, langes Halten für Seltenes: **PLAY** halten = Start/Stop, **SAVE** lang = Speichern unter, **HOME** 1 s halten = Änderungen am zuletzt verlassenen Sound zurückholen.
+- Kurz tippen ist für Häufiges, langes Halten für Seltenes: **PLAY** tippen = Start/Stopp, **PLAY** halten = Arp-HOLD, **SAVE** lang = Speichern unter, **HOME** 1 s halten = Änderungen am zuletzt verlassenen Sound zurückholen.
 - Oben im Display steht der Sound; ein Punkt und `EDITED` zeigen ungespeicherte Änderungen (SAVE blinkt dann).
 - Regler zeigen 0 bis 100; Schalter zeigen ihre Stufe als Zahl.
 - Die Tasten spielen mit fester Anschlagstärke 100; per MIDI mit Anschlag.
@@ -101,7 +101,7 @@ Gehaltene Tasten:
 - Quantisiert fest auf 1/16, jede Note so lang wie gehalten. Aufgenommen werden die gespielten Tasten und MIDI-Noten; läuft der Sequencer, transponieren die Tasten nur und werden nicht aufgenommen.
 - Seite LOOP: **LOOP** an/aus, **BARS** = Länge (`EMPTY` = 0 = Schleife löschen, sonst 1–16), **LONGER** = wie Verlängern füllt (`REPEAT` wiederholt den Inhalt, `EMPTY` lässt leer), **SHORTER** = was beim Kürzen bleibt (`START` oder `END`).
 - **SEQ** tippen auf der Seite LOOP schaltet die Schleife an/aus, sobald sie Takte hat.
-- Die Schleife folgt Start/Stop (**PLAY** halten); Start beginnt sie von vorn.
+- Die Schleife folgt Start/Stop (**PLAY** tippen); Start beginnt sie von vorn.
 - Während der Aufnahme blinkt REC.
 
 ## Bilder oben (Grafik-Kopf)
@@ -141,3 +141,9 @@ Alle Effekte gehören zum Sound und sind die des Klangerzeugers:
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) gehen an den Klang (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
 - Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.2-alpha
+
+- **PLAY** tippen startet und stoppt den Takt; hat der gewählte Part eine Folge, die aus ist, schaltet PLAY sie mit ein. Die Meldung `PLAY` ist grün. **PLAY** halten = Arp-HOLD (bisher umgekehrt). Während einer Live-Aufnahme verwirft PLAY wie bisher den Durchgang.
+- Die Figur oben schlägt im Takt, sobald eine Folge, ein Arp oder eine Schleife spielt, auch ohne PLAY; gestoppt steht sie in Deckung. Das Licht von PLAY blinkt dann im Takt.
+- **LFO SYNC**: Mit SYNC an zeigt RATE einen Notenwert (16 BAR … 1/16T). Der LFO läuft im Tempo und beginnt seine Schwingung am Takt (gezählt ab dem Start).

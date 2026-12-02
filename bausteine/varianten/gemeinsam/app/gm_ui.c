@@ -15,6 +15,8 @@ static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
     R(x, y, w, 1, c); R(x, y + h - 1, w, 1, c); R(x, y, 1, h, c); R(x + w - 1, y, 1, h, c);
 }
 #include "gm_sprite.h"   /* Pixel-Animationen (ADR 0062) */
+#define GM_BATT_DRAW 1
+#include "gm_batt.h"      /* Batterieanzeige (ADR 0064) */
 #if GM_ANIM
 #include "sprites/spr_boxer.h"
 #include "sprites/spr_boxer_start.h"
@@ -166,10 +168,13 @@ static void sx_text(unsigned prm, int v, char *b)
     default: fmt_int(b, v); return;
     }
 }
-static void sx_write(const sp_gen_t *g)   /* 16 Schritte der Zufallsfolge in den gewählten Part */
+/* 16 Schritte der Zufallsfolge in den gewählten Part. Die eingestellte Länge bleibt (ADR 0063); nur eine leere Folge
+ * bekommt 16. NEW (all) füllt eine längere Folge mit Wiederholungen der 16, VARY ändert nur die ersten 16. */
+static void sx_write(const sp_gen_t *g, int all)
 {
-    for (unsigned i = 0; i < SP_STEPS; i++) { sq.note[sel][i] = (uint8_t)(SP_BASE + g->rel[i]); sq.flag[sel][i] = g->flag[i]; }
-    if (sq.len[sel] != SP_STEPS) ev_put(EV_SEQ_LEN, sel, SP_STEPS, 1);
+    unsigned n = sq.len[sel] ? sq.len[sel] : SP_STEPS, end = all && n > SP_STEPS ? n : SP_STEPS;
+    for (unsigned i = 0; i < end && i < SEQ_STEPS; i++) { sq.note[sel][i] = (uint8_t)(SP_BASE + g->rel[i % SP_STEPS]); sq.flag[sel][i] = g->flag[i % SP_STEPS]; }
+    if (!sq.len[sel]) ev_put(EV_SEQ_LEN, sel, SP_STEPS, 1);
     seq_slot_now[sel] = 0;
 }
 static void sx_turn(unsigned prm, int v)
@@ -181,7 +186,7 @@ static void sx_turn(unsigned prm, int v)
         sp_gen_t g;
         char b[24];
         sp_generate(&g, style, &sx_seed);
-        sx_write(&g);
+        sx_write(&g, 1);
         put(put(b, "NEW "), sp_style_names[style])[0] = 0;
         msg_set(sq.cfg[sel][SQ_ON] ? b : "NEW: SEQ TO PLAY", 0);
         break;
@@ -192,7 +197,7 @@ static void sx_turn(unsigned prm, int v)
         for (unsigned k = 0; k < SP_STEPS; k++) if (!(g.flag[k] & SQ_REST)) g.rel[k] = (int8_t)(g.rel[k] < -12 ? -12 : g.rel[k] > 18 ? 18 : g.rel[k]);
         if (!sq.len[sel]) { msg_set("EMPTY: NEW FIRST", 1); return; }
         sp_vary(&g, style, &sx_seed);
-        sx_write(&g);
+        sx_write(&g, 0);
         msg_set("VARIED", 0);
         break;
     }
@@ -241,6 +246,32 @@ static void sx_turn(unsigned prm, int v)
     }
 }
 #endif
+#if GM_ENG_MOVE
+/* Ein Erzeuger, den nur ein Part spielen darf (Kombi: der SH-101), zieht auf Part p um (ADR 0063, U18): p bekommt Sound
+ * und Folge des bisherigen Parts, so wie sie gerade sind (auch ungespeichert); der bisherige Part spielt dann das INIT
+ * des ersten Erzeugers. 1 = umgezogen. */
+static int eng_move(unsigned p, unsigned e)
+{
+    static upart_t mv;
+    static char mb[24];
+    unsigned q = GM_PARTS;
+    for (unsigned i = 0; i < GM_PARTS; i++) if (i != p && GM_ENG_OF(up[i].v) == e) q = i;
+    if (q >= GM_PARTS) return 0;
+    mv = up[q];
+    ev_put(EV_PANIC, q, 0, 0); gm_eng = 0u; load_sound(q, 0, FAC_N - 1u);   /* (zuerst frei machen) */
+    ev_put(EV_PANIC, p, 0, 0); gm_eng = e; load_sound(p, mv.kind, mv.idx);
+    memcpy(up[p].v, mv.v, GM_NP); memcpy(up[p].base, mv.base, GM_NP);
+    str_cpy(up[p].name, mv.name, sizeof up[p].name);
+    up[p].cat = mv.cat; up[p].cat_view = mv.cat_view; up[p].dirty = mv.dirty;
+    push_part(p);
+    for (unsigned i = 0; i < SEQ_STEPS; i++) { sq.note[p][i] = sq.note[q][i]; sq.flag[p][i] = sq.flag[q][i]; }
+    for (unsigned c = 0; c < SQ_N; c++) if (c != SQ_ON) ev_put(EV_SEQ, p, c, sq.cfg[q][c]);
+    ev_put(EV_SEQ_LEN, p, sq.len[q], 1);
+    put(put(put(mb, GM_ENG_NAME(e)), " TO "), (char[2]){(char)('A' + p), 0})[0] = 0;
+    msg_set(mb, 0);
+    return 1;
+}
+#endif
 static uint16_t k_colour(const kn_t *k)
 {
     if (k->kind == K_PARAM) return gm_class_colour[PRMS[k->param].cls % 5u];
@@ -250,7 +281,7 @@ static uint16_t k_colour(const kn_t *k)
 static int k_max(const kn_t *k)
 {
     switch (k->kind) {
-    case K_PARAM: return PRMS[k->param].max;
+    case K_PARAM: return PRMS[GM_PRM_MAP(up[sel].v, k->param)].max;
     case K_ENGINE: return (int)GM_ENGINES - 1;
     case K_CHANP: return 16;
 #if GM_SET_EXTRA
@@ -276,7 +307,7 @@ static int k_max(const kn_t *k)
 static int k_get(const kn_t *k)
 {
     switch (k->kind) {
-    case K_PARAM: return up[sel].v[k->param];
+    case K_PARAM: return up[sel].v[GM_PRM_MAP(up[sel].v, k->param)];
     case K_LEVEL: return up[k->param < GM_PARTS ? k->param : sel].level;
     case K_CHAN: return up[sel].chan;
     case K_ENGINE: return (int)GM_ENG_OF(up[k->param < GM_PARTS ? k->param : sel].v);
@@ -306,7 +337,8 @@ static void k_text(const kn_t *k, int v, char *b)
 {
     switch (k->kind) {
     case K_PARAM:
-        if (PRMS[k->param].text) PRMS[k->param].text((uint8_t)v, b);
+        if (GM_PRM_TEXT(up[sel].v, GM_PRM_MAP(up[sel].v, k->param), v, b)) return;
+        if (PRMS[GM_PRM_MAP(up[sel].v, k->param)].text) PRMS[GM_PRM_MAP(up[sel].v, k->param)].text((uint8_t)v, b);
         else fmt_int(b, v);
         return;
     case K_CHAN: case K_CHANP: if (v) fmt_int(b, v); else str_cpy(b, "OMNI", 8); return;
@@ -359,16 +391,21 @@ static void k_turn(const kn_t *k, int32_t d)
     v = v < 0 ? 0 : v > mx ? mx : v;
     if (v == k_get(k)) return;
     switch (k->kind) {
-    case K_PARAM:
-        up[sel].v[k->param] = (uint8_t)v;
-        ev_put(EV_SET, sel, k->param, (uint32_t)v);
+    case K_PARAM: {
+        unsigned pm = GM_PRM_MAP(up[sel].v, k->param);
+        up[sel].v[pm] = (uint8_t)v;
+        ev_put(EV_SET, sel, pm, (uint32_t)v);
         mark_dirty(sel);
         break;
+    }
     case K_LEVEL: { unsigned p = k->param < GM_PARTS ? k->param : sel; up[p].level = (uint8_t)v; ev_put(EV_LEVEL, p, (uint32_t)v, 0); break; }
     case K_CHAN: up[sel].chan = (uint8_t)v; part_ch[sel] = (uint8_t)v; break;
     case K_CHANP: { unsigned p = k->param < GM_PARTS ? k->param : sel; up[p].chan = (uint8_t)v; part_ch[p] = (uint8_t)v; break; }
     case K_ENGINE: {   /* der Part spielt einen anderen Erzeuger: dessen INIT */
         unsigned p = k->param < GM_PARTS ? k->param : sel;
+#if GM_ENG_MOVE
+        if (!GM_ENG_OK(p, (unsigned)v) && eng_move(p, (unsigned)v)) break;   /* (ADR 0063: der Erzeuger zieht um) */
+#endif
         if (!GM_ENG_OK(p, (unsigned)v)) {   /* abgewiesen (Kombi: nur ein SH-101): sagen, warum */
             static char mb[24];
             put(put(mb, GM_ENG_NAME((unsigned)v)), " IN USE")[0] = 0;
@@ -484,8 +521,8 @@ static void draw_header(void)
     const int32_t w = 240 / GM_PARTS;
     for (unsigned i = 0; i < GM_PARTS; i++) {
         int32_t x = (int32_t)i * w;
-        uint16_t fg = i == sel ? T_BG : T_DIM;
-        if (i == sel) R(x + 1, 1, w - 2, 21, GM_ACCENT); else FRAME(x + 1, 1, w - 2, 21, T_LINE);
+        uint16_t fg = i == sel ? T_BG : T_DIM, acc = GM_ENG_ACCENT(GM_ENG_OF(up[i].v));   /* (ADR 0063: Farbe je Erzeuger) */
+        if (i == sel) R(x + 1, 1, w - 2, 21, acc); else FRAME(x + 1, 1, w - 2, 21, GM_ENGINES > 1u ? acc : T_LINE);
         if (GM_PARTS > 1) { char s[2] = {(char)('A' + i), 0}; P(x + 5, 4, 2, s, fg); Q(x + 20, 8, 1, up[i].name, fg); }
         else { Q(x + 6, 6, 2, GM_TITLE, fg); QR(x + w - 14, 6, 2, up[i].name, fg); }
         if (up[i].dirty) R(x + w - 9, 4, 4, 4, i == sel ? T_BG : T_WARN);
@@ -531,6 +568,12 @@ static void stage_sys(void)
     p = put(p, " GAP "); p = put_n(p, gaps, 0);
     p = put(p, cpu1_ok ? "  2K" : "  1K!"); *p = 0;
     Q(4, 132, 2, b, late_blocks || gaps || !cpu1_ok ? T_WARN : T_DIM);
+    if (gm_batt.valid) {   /* Batterie (ADR 0064): Rohwert zum Nachstellen der Grenzen, Prozent, lädt */
+        p = put(b, "BAT"); p = put_n(p, gm_batt.raw, 5); p = put_n(p, gm_batt.pct, 5); p = put(p, "%");
+        if (gm_batt.charging) p = put(p, " CHARGING");
+        *p = 0;
+        Q(4, 144, 1, b, T_DIM);
+    }
 }
 static void stage_browse(void)
 {
@@ -671,6 +714,26 @@ static void stage_save(void)
     Q(4, 124, 2, "SAVE = OK       HOME = CANCEL", T_DIM);
 }
 #include "gm_viz.c"
+/* Läuft der Takt hörbar? (ADR 0063) Gestartet (PLAY), der MIDI-Clock gefolgt, oder nie gestartet, aber eine Folge, ein
+ * Arp oder eine Schleife spielt (der Takt läuft dann von selbst). Gestoppt: nie. Für PLAY, das Licht und die Figur. */
+static int gm_running(void)
+{
+    if (xport == 2u) return 0;
+    if (xport == 1u || ext_follow) return 1;
+    for (unsigned p = 0; p < GM_PARTS; p++)
+        if ((sq.cfg[p][SQ_ON] && sq.len[p]) || (arpc[p][ARP_ON] && arp[p].nkeys) || (lv_store.p[p].on && lv_store.p[p].bars)) return 1;
+    return 0;
+}
+/* PLAY tippen (ADR 0063): läuft der Takt, hält er an; sonst startet er ab Schritt 1, und hat der gewählte Part eine
+ * Folge, die aus ist, wird sie eingeschaltet (PLAY startet den Sequencer). Die Meldung PLAY ist grün. */
+static void play_tap(void)
+{
+    if (ext_follow) { msg_set("FOLLOWS MIDI CLOCK", 0); return; }
+    if (gm_running()) { xport_req = 2; msg_set("STOP", 0); return; }
+    if (sq.len[sel] && !sq.cfg[sel][SQ_ON]) { kn_t k = SQK("SEQ", SQ_ON); k_turn(&k, 1); }
+    xport_req = 1;
+    msg_set("PLAY", 2);
+}
 #if GM_ANIM
 /* Figur oben rechts über dem Bild der Seite (ADR 0062, U17): schlägt im Takt der laufenden Folge (ein Schlag je
  * Viertel, 24 Ticks), steht gestoppt in Deckung. Wird gedreht, zeigt der Kopf Regler und Wert groß: dann macht sie
@@ -680,7 +743,7 @@ static void anim_corner(void)
 {
     if (anim_off) return;
     if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;
-    unsigned f = xport == 1 ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u;   /* (wie das Licht von PLAY) */
+    unsigned f = gm_running() ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u;   /* (wie das Licht von PLAY) */
     SPR(&spr_boxer, f, AN_X, AN_Y);
 }
 /* Startanimation (ADR 0062, Schritt 3): die große Figur (104 x 106, 16 Bilder je 94 ms, das letzte bleibt stehen), darunter
@@ -752,7 +815,7 @@ static void draw_footer(uint32_t now)
     if (now < msg_until) {
         uint32_t a = now - msg_t0, bb = msg_until - now;
         int32_t up_px = a < 120u ? (int32_t)a * 18 / 120 : bb < 120u ? (int32_t)bb * 18 / 120 : 18;
-        R(0, 240 - up_px, 240, 18, msg_warn ? T_WARN : T_INK);
+        R(0, 240 - up_px, 240, 18, msg_warn == 2u ? T_GREEN : msg_warn ? T_WARN : T_INK);
         QC(120, 244 - up_px, 2, msg, T_BG);
     }
 }
@@ -762,7 +825,9 @@ static void draw_all(uint32_t now)
     g_ox = 0;
     viz_now = now;
     if (start_on) { stage_start(now); return; }   /* (ADR 0062) */
+    gm_batt_poll(now, usb_host_live());
     draw_header();
+    gm_batt_draw(225, 24, now);                 /* (ADR 0064: unter dem Kopf rechts, frei von Reitern und Stimmen) */
     if (saving) { stage_save(); R(0, 154, 240, 1, T_LINE); draw_save_cells(); }
     else if (a < TR_MS && tr_dir) {
         int32_t t = (int32_t)(a * 256u / TR_MS), e = 256 - (256 - t) * (256 - t) / 256, off = 240 * e / 256;
@@ -923,7 +988,7 @@ static void lights(void)
     fm1_led_key(BTN_ARP, !saving && (g == G_ARP || arpc[sel][ARP_ON]));
     fm1_led_key(BTN_SEQ, !saving && (g == G_SEQ || sq.cfg[sel][SQ_ON]));
     fm1_led_key(BTN_REC, (rec_on || lv_busy()) && (fm1_ms / 300u & 1u));
-    fm1_led_key(BTN_PLAY, xport == 1 ? clk_ticks % 24u < 4u : arpc[sel][ARP_HOLD]);
+    fm1_led_key(BTN_PLAY, gm_running() ? clk_ticks % 24u < 4u : arpc[sel][ARP_HOLD]);
     fm1_led_key(BTN_SAVE, saving || (up[sel].dirty && (fm1_ms / 400u & 1u)));
 }
 static unsigned btn_group(uint32_t i)
@@ -1197,8 +1262,8 @@ static void app_main(void)
             }
             if ((cur & m) && !(long_done & m) && i == BTN_PLAY && now - press_t[i] >= 600u && !saving) {
                 long_done |= m;
-                if (ext_follow) msg_set("FOLLOWS MIDI CLOCK", 0);
-                else { xport_req = xport == 1 ? 2 : 1; msg_set(xport == 1 ? "STOP" : "START", 0); }
+                arpc[sel][ARP_HOLD] ^= 1u; ev_put(EV_ARP, sel, ARP_HOLD, arpc[sel][ARP_HOLD]); touch_set();   /* (ADR 0063: Arp-HOLD) */
+                msg_set(arpc[sel][ARP_HOLD] ? "HOLD ON" : "HOLD OFF", 0);
             }
             if ((cur & m) && !(long_done & m) && now - press_t[i] >= 1000u && (i == BTN_HOME || i == BTN_SAVE) && !saving) {
                 long_done |= m;
@@ -1258,10 +1323,7 @@ static void app_main(void)
                     break;
                 case BTN_PLAY:
                     if (!was_long && !saving && lv_busy()) { lv_ui_stop(sel); msg_set("PASS DROPPED", 0); break; }   /* STOP (ADR 0053) */
-                    if (!was_long && !saving) {
-                        arpc[sel][ARP_HOLD] ^= 1u; ev_put(EV_ARP, sel, ARP_HOLD, arpc[sel][ARP_HOLD]); touch_set();
-                        msg_set(arpc[sel][ARP_HOLD] ? "HOLD ON" : "HOLD OFF", 0);
-                    }
+                    if (!was_long && !saving) play_tap();   /* Start/Stopp (ADR 0063) */
                     break;
                 case BTN_HOME: if (!was_long) { if (saving) saving = 0; else group_button(G_HOME); } break;
                 case BTN_SAVE: if (!was_long) { if (saving) dlg_ok(sel); else save_short(sel); } break;

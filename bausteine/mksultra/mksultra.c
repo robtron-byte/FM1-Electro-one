@@ -1192,6 +1192,28 @@ void mksultra_master(void *st, float *l, float *r, int n)
     for (int i = 0; i < n; i++) synth_master(s, &l[i], &r[i]);
 }
 int mksultra_fx_ok(const void *st) { return !((const synth_t *)st)->reverb.failed; }
+/* LFO SYNC am Takt (FM1-Electro-one ADR 0063): q = Viertel seit dem Start des Takts. Nur mit SYNC; setzt die Phase so,
+ * dass ein Zyklus (Stufe wie lfo_set_rate) am Takt beginnt. Liegt das Ziel kurz hinter dem Wrap, wickelt der LFO selbst. */
+void mksultra_lfo_lock(void *st, float q)
+{
+    lfo_t *l = &((synth_t *)st)->lfo;
+    if (!l->sync) return;
+    int32_t k = d2i(floor(31.0 * (double)l->rate_v + 0.5));
+    if (k < 0 || k > 31) return;
+    float c = q * (float)(4.0 * SYNC_MULT[k]), t = c - (float)(int)c;
+#if MKSULTRA_FM1
+    const uint64_t P255 = (uint64_t)255 << 52;
+    uint64_t pf = l->phf > P255 ? l->phf - P255 : l->phf;
+    float cur = (float)(double)(pf >> 20) * (1.0f / (255.0f * 4294967296.0f));
+    if (t + 0.5f < cur) t += 1.0f;
+    l->phf = (uint64_t)((double)t * 255.0 * 4503599627370496.0);
+#else
+    double ph = l->phase > 255.0 ? l->phase - 255.0 : l->phase;
+    if (t + 0.5f < (float)(ph * (1.0 / 255.0))) t += 1.0f;
+    l->phase = (double)t * 255.0;
+#endif
+}
+
 int mksultra_active_voices(const void *st)
 {
     const synth_t *s = (const synth_t *)st;

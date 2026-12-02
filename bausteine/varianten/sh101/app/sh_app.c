@@ -264,6 +264,23 @@ static void sh_last(void)
 }
 #define GM_LAST_NOTES() sh_last()
 #endif
+/* LFO SYNC (ADR 0063, S21): RATE zeigt mit SYNC den Notenwert; die Phase steht am Takt */
+#include "gm_sync.h"
+static void sh_lfo_lock(sh101_t *e, float q)   /* LFO SYNC: Phase am Takt (ADR 0063); 32 Stufen wie update_lfo_rate */
+{
+    if (!e->lfo_sync) return;
+    int i = (int)(e->lfo_rate_param * 31.0f + 0.5f);
+    i = i < 0 ? 0 : i > 31 ? 31 : i;
+    e->lfo_phase = (sh101_real)(gm_lock01((float)e->lfo_phase * (1.0f / 255.0f), q, gm_sync32_q[i]) * 255.0f);
+}
+static int sh_prm_text(const uint8_t *v, unsigned p, int x, char *b)
+{
+    if (p != P_LFO_RATE || !v[P_LFO_SYNC]) return 0;
+    t_put(b, gm_sync32_names[gm_sync32_idx((unsigned)x, C200)]);
+    return 1;
+}
+#define GM_PRM_TEXT(v, p, x, b) sh_prm_text(v, p, x, b)
+#define GM_LFO_LOCK(q) sh_lfo_lock(&eng, q)
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): Werte des Sounds und der Zustand des Bausteins (Phase des LFO, Hüllkurve der Stimme) */

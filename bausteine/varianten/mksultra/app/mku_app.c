@@ -333,6 +333,16 @@ static void mku_last(void)
 }
 #define GM_LAST_NOTES() mku_last()
 #endif
+/* LFO SYNC (ADR 0063, S21): RATE zeigt mit SYNC den Notenwert; die Phase steht am Takt */
+#include "gm_sync.h"
+static int mku_prm_text(const uint8_t *v, unsigned p, int x, char *b)
+{
+    if (p != M_LfoRate || !v[M_LfoSync]) return 0;
+    t_put(b, gm_sync32_names[gm_sync32_idx((unsigned)x, 200u)]);
+    return 1;
+}
+#define GM_PRM_TEXT(v, p, x, b) mku_prm_text(v, p, x, b)
+#define GM_LFO_LOCK(q) do { if (mku_ok) mksultra_lfo_lock(mku, q); } while (0)
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): die Werte des Sounds (Effekte des Bausteins, nicht des Gerüsts) */

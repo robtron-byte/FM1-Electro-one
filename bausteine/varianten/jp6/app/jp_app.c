@@ -187,6 +187,9 @@ static void jp_last(void)
 }
 #define GM_LAST_NOTES() jp_last()
 #endif
+/* LFO SYNC (ADR 0063, S21): mit SYNC stellt RATE den Notenwert (NOTE); die Phase steht am Takt */
+#define GM_PRM_MAP(v, p) ((p) == JP_LFO_RATE && (v)[JP_LFO_SYNC] ? JP_LFO_DIV : (p))
+#define GM_LFO_LOCK(q) do { if (jp_ok) jp6_bs_lfo_lock(eng, q); } while (0)
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): LFO und VCF aus dem Sound; Delay und Hall nimmt das Gerüst aus seinen Effekten */
