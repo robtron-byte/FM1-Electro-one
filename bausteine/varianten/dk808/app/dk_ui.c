@@ -53,7 +53,7 @@ static void PC(int32_t cx, int32_t y, int32_t s, const char *t, uint16_t c) { P(
 /* Farben wie el_ui.c (RGB565) */
 enum { BACK = 0x0000, PANEL = 0x18e3, GRID = 0x2945, TEXT = 0xef5d, DIM = 0x738e, FAINT = 0x4208,
        ACCENTC = 0x07ff, RED = 0xf9a6, AMBER = 0xfd20, GREEN = 0x37e6, BEATC = 0xfb44 };
-/* ---- Batterieanzeige (ADR 0064, U19): gm_batt.h des Gerüsts, 13 × 7 px in der Kopfzeile, Rohwert in HOME */
+/* ---- Batterieanzeige (ADR 0065, U19): gm_batt.h des Gerüsts, 13 × 7 px in der Kopfzeile, Rohwert in HOME */
 static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c) { R(x, y, w, 1, c); R(x, y + h - 1, w, 1, c); R(x, y, 1, h, c); R(x + w - 1, y, 1, h, c); }
 #define T_GREEN GREEN
 #define T_DIM DIM

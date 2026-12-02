@@ -218,7 +218,7 @@ Weitere Noten folgen der Drum-Map des DrumKern. Eine ankommende MIDI-Clock besti
 
 ## Tipps
 
-- **Batterie:** Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand; beim Laden ist sie grün und läuft durch, unter 10 % blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
+- **Batterie:** Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
 - **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); in HOME boxt er rechts neben den Plätzen im Takt. **EDIT + OCT+** schaltet die Animation an/aus (wird gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit der Kombi 808 + 101. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.

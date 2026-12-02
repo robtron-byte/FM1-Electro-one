@@ -135,7 +135,7 @@ static uint32_t layer_t0;
 static int layer_shown(void) { return layer && (layer_used || fm1_ms - layer_t0 > 220u); }
 
 static uint8_t page, sel, saving;               /* the page shown, the part selected, the save dialog open */
-#define GM_BATT_DRAW                            /* the battery (FM1-Electro-one ADR 0064, U19): gm_batt.h of the frame */
+#define GM_BATT_DRAW                            /* the battery (FM1-Electro-one ADR 0065, U19): gm_batt.h of the frame */
 #include "gm_batt.h"
 #define T_PLAY RGB(49, 255, 49)                 /* the transport running: green, as in every firmware (0.3.2) */
 static int8_t oct;

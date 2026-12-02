@@ -158,7 +158,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 - **Fertig 02.12.2026 (jx8p-Chat):** Gerätetest-Punkte „gleich in allen Firmwares“ in DRUM-808 0.2.6, DRUM-808 + MONO-101 0.1.5,
   POLY-8P 0.3.2: eigene Figur (Taiko, Radfahrer, Tänzerin) ein Schlag je Viertel, PLAY kurz und grün, NEW über die ganze
-  Länge, LFO SYNC des SH-101 (MOD 2, Notenwerte, Tempo und Phase), Batterieanzeige (ADR 0064, U19) mit Rohwert.
+  Länge, LFO SYNC des SH-101 (MOD 2, Notenwerte, Tempo und Phase), Batterieanzeige (ADR 0065, U19) mit Rohwert.
 - **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
 - **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.5-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins

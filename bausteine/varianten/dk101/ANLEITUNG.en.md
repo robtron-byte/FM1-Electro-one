@@ -106,7 +106,7 @@ Channel 1 plays the drums (notes 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT
 
 ## Tips
 
-- **Battery:** the small battery in the top line between the tempo and PLAY shows the charge; while charging it is green and runs, below 10 % it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.
+- **Battery:** the small battery in the top line between the tempo and PLAY shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.
 - **Animation:** at power-on a little boxer walks in (any key skips it); below the grid, in BASS and in HOME he punches in time. **EDIT + OCT+** (in BEAT or HOME) turns the animation on/off (saved).
 - This firmware shares the identity FM-1_91 with DRUM-808. Each recognises its saved data by its own storage identity.
 - Here the synth runs its filter at 2× instead of 4× oversampling, so both areas fit. The sound differs slightly from MONO-101 solo, most with high resonance.
