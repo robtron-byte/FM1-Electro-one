@@ -318,6 +318,10 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   OPTIONS → ANIMATION (ADR 0062, Verlauf).**
   Haupt-Chat fertig mit der Geräteseite. Der Animationen-Chat
   (session_01WM34DFK6ceMHZgT4PnGhxQ) macht die Figuren mit SpriteCook.
+  **Unterchat Figuren (02.12.2026):** Weg vom Nutzer gewählt: GPT Image 2.6 (Weave) + kiki-pixel-gif + dotomata + pinata.
+  pinata nur für lose Teile (Sack, Kette, Bänder, Saum), Körper im Boxer-Stil. Erstes Ergebnis:
+  `sprites/src/boxer_loop_pinata.png` (Sack pendelt nach pinata-Physik; Stirnband bleibt wie es ist, Wunsch des Nutzers).
+  Als Nächstes: Taiko-Trommler (Weave-Läufe nur nach Freigabe mit Kostenangabe).
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
 - **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht
