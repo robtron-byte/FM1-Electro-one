@@ -2,10 +2,11 @@
 /* Batterieanzeige (FM1-Electro-one ADR 0065, U19): klein im Kopf jeder Seite, nur auf dem Bedienkern, nie im Audio.
  *
  * Messen: fm1_adc_read(FM1_ADC_BATT) = PB1 über einen Spannungsteiler (fm1_adc.h), 10 Bit. Alle GM_BATT_MS ein Wert aus
- * 8 Lesungen, geglättet (gleitender Mittelwert, 1/4). Das Teilerverhältnis ist nicht dokumentiert (weder im Repository
- * noch in der Plattform von FM1 Open): die Grenzen sind Konstanten zum Nachstellen am Gerät. Annahme: Teiler 1:2,
- * Referenz 3,3 V → 4,15 V voll ≈ 644, 3,40 V leer ≈ 527. Die Seite SYSTEM zeigt den Rohwert (BAT), damit man die
- * Grenzen am Gerät abliest (voll geladen, kurz vor dem Abschalten) und hier einträgt.
+ * 8 Lesungen, geglättet (gleitender Mittelwert, 1/4). Schwellen wie in der Original-Firmware des FM-1, übernommen aus
+ * fm1-x0x (github.com/charlesvestal/fm1-x0x, GPL-3.0, firmware/src/app/plat_fm1.c; dieselben Werte nutzen melodee und
+ * dxsloop): roh ≥ 591 drei Striche (voll), ≥ 561 zwei, ≥ 531 einer, darunter leer. fm1-x0x glättet langsamer
+ * (raw += (b − raw) / 32 je Lesung); hier je 3 s mit 1/4, damit der Anstieg beim Laden nach etwa einer Minute sichtbar wird.
+ * Prozent (nur für SYSTEM und andere Bedienungen): linear von 531 (0 %) bis 620 (100 %), begrenzt.
  *
  * Laden: Den Ladezustand des AC79 (P33-Register CHARGE_FULL_FLAG, LDO5V) liest nur das SDK über den PMU-Bus, den die
  * eigene Plattform nicht spricht. Deshalb: lädt = ein USB-Host ist da (Plattform: usb_host_live(), Aufzählung ohne
@@ -16,15 +17,21 @@
  * -DGM_BATT_TEST=<Prozent> (fest) und -DGM_BATT_TEST_CHG=1 (lädt).
  *
  * Für Firmwares mit eigenem Zeichnen (FM1-Electro): gm_batt_poll(now, usb) aufrufen und gm_batt.pct (0…100),
- * gm_batt.level (0…4), gm_batt.charging, gm_batt.low, gm_batt.valid lesen; gm_batt_draw braucht R/FRAME des Gerüsts. */
+ * gm_batt.level (0…3 Striche), gm_batt.charging, gm_batt.low, gm_batt.valid lesen; gm_batt_draw braucht R/FRAME des Gerüsts. */
 #ifndef GM_BATT_H
 #define GM_BATT_H
 #include <stdint.h>
-#ifndef GM_BATT_RAW_FULL
-#define GM_BATT_RAW_FULL 644                    /* ≈ 4,15 V (Annahme Teiler 1:2, 3,3 V), am Gerät nachstellen */
+#ifndef GM_BATT_RAW_3
+#define GM_BATT_RAW_3 591                       /* drei Striche, voll (Original-Firmware, über fm1-x0x) */
 #endif
-#ifndef GM_BATT_RAW_EMPTY
-#define GM_BATT_RAW_EMPTY 527                   /* ≈ 3,40 V */
+#ifndef GM_BATT_RAW_2
+#define GM_BATT_RAW_2 561                       /* zwei Striche */
+#endif
+#ifndef GM_BATT_RAW_1
+#define GM_BATT_RAW_1 531                       /* ein Strich; darunter leer: rot, blinkt */
+#endif
+#ifndef GM_BATT_RAW_100
+#define GM_BATT_RAW_100 620                     /* 100 % (nur die Prozentangabe) */
 #endif
 #ifndef GM_BATT_MS
 #define GM_BATT_MS 3000u                        /* höchstens alle 3 s messen */
@@ -35,10 +42,7 @@
 #ifndef GM_BATT_RED
 #define GM_BATT_RED RGB(255, 40, 40)            /* fast leer */
 #endif
-#ifndef GM_BATT_LOW
-#define GM_BATT_LOW 10u                         /* unter 10 %: rot und blinkend */
-#endif
-_Static_assert(GM_BATT_RAW_FULL > GM_BATT_RAW_EMPTY, "Batterie: voll über leer");
+_Static_assert(GM_BATT_RAW_100 > GM_BATT_RAW_3 && GM_BATT_RAW_3 > GM_BATT_RAW_2 && GM_BATT_RAW_2 > GM_BATT_RAW_1, "Batterie: Schwellen");
 
 typedef struct {
     uint8_t valid, pct, level, charging, low;
@@ -55,7 +59,7 @@ static void gm_batt_poll(uint32_t now, int usb_live)
     gm_batt_t0 = now ? now : 1u;
 #if defined(GM_BATT_TEST)
     (void)usb_live;
-    gm_batt.valid = 1; gm_batt.pct = (uint8_t)(GM_BATT_TEST); gm_batt.raw = 0;
+    gm_batt.valid = 1; gm_batt.raw = (uint16_t)(GM_BATT_RAW_1 - 1 + (GM_BATT_TEST) * (GM_BATT_RAW_100 - GM_BATT_RAW_1 + 1) / 100);   /* Prozent → Rohwert */
 #ifdef GM_BATT_TEST_CHG
     gm_batt.charging = (uint8_t)(GM_BATT_TEST_CHG);
 #endif
@@ -71,8 +75,6 @@ static void gm_batt_poll(uint32_t now, int usb_live)
         gm_batt.raw = (uint16_t)(gm_batt_avg4 / 4u);
     }
     {
-        int32_t r = gm_batt.raw, p = (r - GM_BATT_RAW_EMPTY) * 100 / (GM_BATT_RAW_FULL - GM_BATT_RAW_EMPTY);
-        gm_batt.pct = (uint8_t)(p < 0 ? 0 : p > 100 ? 100 : p);
     }
     {   /* lädt: USB-Host da oder Anstieg über die letzte Minute */
         unsigned i = gm_batt_hn % 20u;          /* der Platz, der vor 60 s beschrieben wurde */
@@ -82,12 +84,16 @@ static void gm_batt_poll(uint32_t now, int usb_live)
         gm_batt.charging = (uint8_t)(usb_live || (int32_t)gm_batt.raw - (int32_t)old >= GM_BATT_RISE);
     }
 #endif
-    gm_batt.level = (uint8_t)((gm_batt.pct + 12u) / 25u);   /* 0…4 Striche */
-    gm_batt.low = (uint8_t)(gm_batt.pct < GM_BATT_LOW && !gm_batt.charging);
+    {
+        int32_t r = gm_batt.raw, p = (r - GM_BATT_RAW_1) * 100 / (GM_BATT_RAW_100 - GM_BATT_RAW_1);
+        gm_batt.pct = (uint8_t)(p < 0 ? 0 : p > 100 ? 100 : p);
+        gm_batt.level = (uint8_t)(r >= GM_BATT_RAW_3 ? 3 : r >= GM_BATT_RAW_2 ? 2 : r >= GM_BATT_RAW_1 ? 1 : 0);
+    }
+    gm_batt.low = (uint8_t)(gm_batt.level == 0u && !gm_batt.charging);   /* leer: rot, blinkt */
 }
 
 #ifdef GM_BATT_DRAW
-/* 13 × 7 Pixel: Körper 11 × 7, Pol 2 × 3. Füllung in 4 Stufen; lädt: grün und durchlaufend; fast leer: rot, 1 Hz */
+/* 13 × 7 Pixel: Körper 11 × 7, Pol 2 × 3. Füllung in 3 Strichen; lädt: grün und durchlaufend; leer: rot, 1 Hz */
 static void gm_batt_draw(int32_t x, int32_t y, uint32_t now)
 {
     uint16_t c;
@@ -97,10 +103,9 @@ static void gm_batt_draw(int32_t x, int32_t y, uint32_t now)
     if (gm_batt.low && (now / 500u & 1u)) return;           /* blinkt */
     FRAME(x, y, 11, 7, c);
     R(x + 11, y + 2, 2, 3, c);
-    f = gm_batt.charging && gm_batt.level < 4u ? (int32_t)((now / 400u) % (5u - gm_batt.level)) + gm_batt.level : gm_batt.level;
-    if (f > 4) f = 4;
-    if (gm_batt.low && f < 1) f = 1;
-    if (f) R(x + 2, y + 2, f * 7 / 4, 3, c);
+    f = gm_batt.charging && gm_batt.level < 3u ? (int32_t)((now / 400u) % (4u - gm_batt.level)) + gm_batt.level : gm_batt.level;
+    if (f > 3) f = 3;
+    for (int32_t k = 0; k < f; k++) R(x + 2 + k * 3, y + 2, 2, 3, c);   /* Striche 2 px breit, 1 px Abstand */
 }
 #endif
 #endif
