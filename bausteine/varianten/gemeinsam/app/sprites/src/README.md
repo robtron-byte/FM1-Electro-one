@@ -12,6 +12,20 @@ Sheets: Bilder waagerecht nebeneinander, gleich groß, Hintergrund transparent (
 | `taiko_still.png` | 123 × 108 | 1 | 15 + transparent | Taiko-Trommler „runder Kraftprotz“ mit Trommel, Standbild (Grundfigur, DRUM-808) | Weave GPT Image 2.6, Ausgabe `4de30797-57f4-4557-8fe8-4e4226b26fc4` |
 | `taiko_loop.png` | 122 × 112 | 16 | 15 + transparent | Taiko-Schleife mit fester Trommel: rechter Schlag (Bild 5, Funke), linker Schlag (Bild 13, Funke); zwei Viertel je Durchlauf | Weave GPT Image 2.6, Ausgabe `8f2b9541-7f62-4b90-b68e-435d45ab2fc3` (Sheet), Trommel festgesetzt |
 | `taiko_loop_roh.png` | 122 × 112 | 16 | 15 + transparent | wie `taiko_loop.png`, Trommel so wie GPT sie zeichnet (wackelt leicht) | wie oben |
+| `rad_still.png` | 87 × 90 | 1 | 15 + transparent | Radfahrer (808+101), Standbild | Weave GPT Image 2.6, Ausgabe `400ec878-e467-48a1-802c-07b1a6bc97d9` |
+| `rad_loop.png` | 80 × 81 | 16 | 15 + transparent | Radfahrer (808+101): tritt auf der Stelle, zwei Kurbelumdrehungen, Schal flattert, Speedlines in Bild 5/13; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `7eeb5579-7ef8-4438-a2ad-ea3d8e30ab03` (Sheet) |
+| `kleid_still.png` | 72 × 108 | 1 | 15 + transparent | Tänzerin im Kleid (JX-8P), Standbild | Weave GPT Image 2.6, Ausgabe `ee7f51c6-0016-451c-975f-fd2bdd4febd2` |
+| `kleid_loop.png` | 105 × 122 | 16 | 15 + transparent | Tänzerin im Kleid (JX-8P): Retro-Tanz, Pose links (Bild 5) und rechts (Bild 13), Rock schwingt; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `ca90277a-4127-4c97-b277-4ffc97245d36` (Sheet) |
+| `katze_still.png` | 78 × 66 | 1 | 15 + transparent | Katze mit Kopfhörern am Synth (JX+SH), Standbild | Weave GPT Image 2.6, Ausgabe `6cd003dc-db71-435e-b456-050306128bbb` |
+| `katze_loop.png` | 90 × 81 | 16 | 15 + transparent | Katze mit Kopfhörern am Synth (JX+SH): tippt Tasten in Bild 5/13, Noten steigen auf; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `0e337a43-3100-4380-890b-5c6f941e782c` (Sheet) |
+| `astronaut_still.png` | 52 × 62 | 1 | 15 + transparent | Astronaut (MKS-50), Standbild | Weave GPT Image 2.6, Ausgabe `b7b85c03-6c6b-4c8f-a4dc-ac9c9352d2ba` |
+| `astronaut_loop.png` | 65 × 83 | 16 | 15 + transparent | Astronaut (MKS-50): schwebt und winkt, Antennenlicht blinkt in Bild 5/13; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `7063a88b-f32a-4701-8467-b926734230f8` (Sheet) |
+| `roboter_still.png` | 71 × 92 | 1 | 15 + transparent | Spielzeug-Roboter (MKS-ULTRA), Standbild | Weave GPT Image 2.6, Ausgabe `5fe45c9c-555e-4fa9-8c58-7d3232daa16b` |
+| `roboter_loop.png` | 78 × 88 | 16 | 15 + transparent | Spielzeug-Roboter (MKS-ULTRA): Robotertanz, Arm hoch und Augenblitz in Bild 5/13, Antennenfeder wippt nach; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `e8ef05a9-cc8d-4ad2-be07-c6576cffb3b5` (Sheet) |
+| `sushi_still.png` | 101 × 79 | 1 | 15 + transparent | Sushi-Koch (JP-6, neu, Standbild | Weave GPT Image 2.6, Ausgabe `645032c8-a22b-42d0-ad15-0bc33d90b29a` |
+| `sushi_loop.png` | 144 × 131 | 16 | 15 + transparent | Sushi-Koch (JP-6, neu: älter, grauer Bart, blaue Mütze): schneidet Lachs, Scheibe fällt in Bild 5/13; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `f7502df7-85c0-4984-9559-3065e33a9e32` (Sheet) |
+| `ramen_still.png` | 103 × 128 | 1 | 15 + transparent | Ramen-Koch (FM1-ELECTRO), Standbild | Weave GPT Image 2.6, Ausgabe `0110ab23-3fa1-4588-a1c6-0927a7421d2a` |
+| `ramen_loop.png` | 108 × 119 | 16 | 15 + transparent | Ramen-Koch (FM1-ELECTRO): schüttelt das Nudelsieb, Wasserspritzer in Bild 5/13, Dampf; zwei Viertel je Durchlauf, Schlagbild Index 4 | Weave GPT Image 2.6, Ausgabe `baa6d302-7e4a-425f-88af-8696a4d22d05` (Sheet) |
 | `placeholder_boxer.png` | – | – | – | Platzhalter des Haupt-Chats | – |
 
 Hinweise:
@@ -50,3 +64,9 @@ Effekt-Sheets nach der Auswahl des Nutzers im Effekt-Labor (02.12.2026), je Funk
   Schlagbild 5 (Index 4) liegt auf dem Viertel, Bild 13 ein Viertel später (Effekt-Labor: `beats: 2`). Trefferpunkt im Bild
   etwa x 0,72 / y 0,55. Für die Geräte-Ecke verkleinern (`spr2c.py … BREITExHÖHE`).
   `werkzeuge/pixelize.py`: Einzelbild (grüner Hintergrund) auf Pixelraster und 15 Farben.
+- Weitere Figuren (02.12.2026, Nutzer: „mach einfach“): gleicher Weg wie der Taiko-Trommler (Standbild im Boxer-Stil, dann
+  4 × 4-Sheet mit dem Standbild als Vorlage, je 8 Weave-Credits). `werkzeuge/sheet2sprite.py` mit Ausrichtung `right`
+  (feste Requisite rechts: Katze/Synth, Ramen-Topf, Sushi-Theke), `feet` (Rad, Kleid, Roboter) oder `none` (Astronaut
+  schwebt). Höhepunkt jeweils Bild 5 und 13. Der erste Sushi-Koch (Stilprobe vom 01.12.) ließ sich in Weave nicht als
+  Vorlage laden; der neue Sushi-Koch hat bewusst kein Stirnband (Abstand zum Boxer, Wunsch des Nutzers).
+  Größen unterschiedlich (65–144 px breit); für die Geräte-Ecke mit `spr2c.py … BREITExHÖHE` verkleinern.

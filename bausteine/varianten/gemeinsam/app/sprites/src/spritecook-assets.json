@@ -5,5 +5,19 @@
   {"asset_id": "2c651a76-a6a9-4119-b855-cf4539ad8536", "sha12": "61e8bb355867", "file": "boxer_loop_pinata.png", "label": "Boxer Schlagschleife, Sack mit pinata-Pendelphysik, 8 Bilder 104x106, 15 Farben"},
   {"asset_id": "weave:4de30797-57f4-4557-8fe8-4e4226b26fc4", "sha12": "b1a68a4a1341", "file": "taiko_still.png", "label": "Taiko-Trommler Standbild 123x108, 15 Farben (Weave GPT Image 2.6)"},
   {"asset_id": "weave:8f2b9541-7f62-4b90-b68e-435d45ab2fc3", "sha12": "cc9b4a64b9e9", "file": "taiko_loop.png", "label": "Taiko-Schleife, Trommel fest, 16 Bilder 122x112, 15 Farben"},
-  {"asset_id": "weave:8f2b9541-7f62-4b90-b68e-435d45ab2fc3", "sha12": "1debc556784f", "file": "taiko_loop_roh.png", "label": "Taiko-Schleife roh, 16 Bilder 122x112, 15 Farben"}
+  {"asset_id": "weave:8f2b9541-7f62-4b90-b68e-435d45ab2fc3", "sha12": "1debc556784f", "file": "taiko_loop_roh.png", "label": "Taiko-Schleife roh, 16 Bilder 122x112, 15 Farben"},
+  {"asset_id": "weave:400ec878-e467-48a1-802c-07b1a6bc97d9", "sha12": "e687b32f357a", "file": "rad_still.png", "label": "Radfahrer (808+101) still"},
+  {"asset_id": "weave:7eeb5579-7ef8-4438-a2ad-ea3d8e30ab03", "sha12": "40f870bf7b2e", "file": "rad_loop.png", "label": "Radfahrer (808+101) loop"},
+  {"asset_id": "weave:ee7f51c6-0016-451c-975f-fd2bdd4febd2", "sha12": "31c31b66c73f", "file": "kleid_still.png", "label": "Tänzerin im Kleid (JX-8P) still"},
+  {"asset_id": "weave:ca90277a-4127-4c97-b277-4ffc97245d36", "sha12": "a67f669fffc2", "file": "kleid_loop.png", "label": "Tänzerin im Kleid (JX-8P) loop"},
+  {"asset_id": "weave:6cd003dc-db71-435e-b456-050306128bbb", "sha12": "268b59b76c24", "file": "katze_still.png", "label": "Katze mit Kopfhörern am Synth (JX+SH) still"},
+  {"asset_id": "weave:0e337a43-3100-4380-890b-5c6f941e782c", "sha12": "b78d675a5c83", "file": "katze_loop.png", "label": "Katze mit Kopfhörern am Synth (JX+SH) loop"},
+  {"asset_id": "weave:b7b85c03-6c6b-4c8f-a4dc-ac9c9352d2ba", "sha12": "0c1c3785fb8f", "file": "astronaut_still.png", "label": "Astronaut (MKS-50) still"},
+  {"asset_id": "weave:7063a88b-f32a-4701-8467-b926734230f8", "sha12": "1abb5c3969ee", "file": "astronaut_loop.png", "label": "Astronaut (MKS-50) loop"},
+  {"asset_id": "weave:5fe45c9c-555e-4fa9-8c58-7d3232daa16b", "sha12": "83b4abb42ca0", "file": "roboter_still.png", "label": "Spielzeug-Roboter (MKS-ULTRA) still"},
+  {"asset_id": "weave:e8ef05a9-cc8d-4ad2-be07-c6576cffb3b5", "sha12": "3fd03dafb864", "file": "roboter_loop.png", "label": "Spielzeug-Roboter (MKS-ULTRA) loop"},
+  {"asset_id": "weave:645032c8-a22b-42d0-ad15-0bc33d90b29a", "sha12": "f9949b9cc393", "file": "sushi_still.png", "label": "Sushi-Koch (JP-6, neu still"},
+  {"asset_id": "weave:f7502df7-85c0-4984-9559-3065e33a9e32", "sha12": "ff51f861d79e", "file": "sushi_loop.png", "label": "Sushi-Koch (JP-6, neu loop"},
+  {"asset_id": "weave:0110ab23-3fa1-4588-a1c6-0927a7421d2a", "sha12": "9d17f8d3c734", "file": "ramen_still.png", "label": "Ramen-Koch (FM1-ELECTRO) still"},
+  {"asset_id": "weave:baa6d302-7e4a-425f-88af-8696a4d22d05", "sha12": "d2bf07af0002", "file": "ramen_loop.png", "label": "Ramen-Koch (FM1-ELECTRO) loop"}
 ]

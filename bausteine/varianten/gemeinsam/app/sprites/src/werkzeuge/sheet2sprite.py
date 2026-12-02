@@ -1,13 +1,14 @@
 """KI-Sheet (Raster cols x rows, grüner Hintergrund) -> Pixel-Sheet waagerecht, gleich große Bilder, transparent,
 gemeinsame Palette <= N Farben, ausgerichtet an der rechten Kante und Fußlinie (Trommel steht fest).
 Schnitt an der leersten Linie (kiki-pixel-gif), Rastererkennung wie dotomata.
-Aufruf: python3 sheet2sprite.py sheet.png out_prefix [cols rows farben ms]"""
+Aufruf: python3 sheet2sprite.py sheet.png out_prefix [cols rows farben ms right|feet|none]"""
 import sys
 import numpy as np
 from PIL import Image
 inp, out = sys.argv[1:3]
 cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4; rows = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 ncol = int(sys.argv[5]) if len(sys.argv) > 5 else 15; ms = int(sys.argv[6]) if len(sys.argv) > 6 else 110
+mode = sys.argv[7] if len(sys.argv) > 7 else 'right'   # right = rechte Kante (feste Requisite), feet = Fußmitte, none
 rgb = np.array(Image.open(inp).convert('RGB')).astype(np.int16)
 is_bg = (rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])) > 45
 
@@ -70,14 +71,21 @@ C = np.round(C).astype(np.uint8)
 # ausrichten: rechte Kante und unterste Zeile
 anch = []
 for c, o in frames:
-    ys, xs = np.nonzero(o); anch.append((xs.max(), ys.max()))
+    ys, xs = np.nonzero(o)
+    if mode == 'feet':
+        top = ys.max() - (ys.max() - ys.min()) * .25; anch.append((int(np.median(xs[ys >= top])), ys.max()))
+    elif mode == 'none':
+        anch.append((0, 0))
+    else:
+        anch.append((xs.max(), ys.max()))
 L = max(a[0] for a in anch); B = max(a[1] for a in anch)
 placed = []
 for (c, o), (ax, ay) in zip(frames, anch):
     placed.append((c, o, L - ax, B - ay))
 minx = min(dx for *_, dx, _ in placed); miny = min(min(np.nonzero(o)[0]) + dy for _, o, _, dy in placed)
 minx = min(min(np.nonzero(o)[1]) + dx for _, o, dx, _ in placed)
-W = L - minx + 1; H = B - miny + 1
+maxx = max(max(np.nonzero(o)[1]) + dx for _, o, dx, _ in placed); maxy = max(max(np.nonzero(o)[0]) + dy for _, o, _, dy in placed)
+W = maxx - minx + 1; H = maxy - miny + 1
 out_frames = []
 for c, o, dx, dy in placed:
     img = np.zeros((H, W, 4), np.uint8)

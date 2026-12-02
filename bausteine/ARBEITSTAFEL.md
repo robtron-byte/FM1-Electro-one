@@ -323,8 +323,10 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `sprites/src/boxer_loop_pinata.png` (Sack pendelt nach pinata-Physik; Stirnband bleibt wie es ist, Wunsch des Nutzers).
   **Taiko-Trommler fertig (02.12.):** `sprites/src/taiko_loop.png` (16 Bilder 122 × 112, Trommel fest, zwei Schläge je
   Durchlauf, Schlagbild Index 4) und `taiko_still.png`; im Effekt-Labor (Version 6). Firmware DRUM-808 übernimmt der Gerätechat.
-  Weave bisher 24 Credits (zwei Standbilder, ein Sheet). Als Nächstes: weitere Figuren (Fahrrad, Kleid, Katze, Astronaut,
-  Roboter, Sushi-Koch, Ramen-Koch), Weave-Läufe nur nach Freigabe mit Kostenangabe.
+  **Alle Figuren fertig (02.12.):** `sprites/src/<name>_loop.png` (16 Bilder, 15 Farben, Höhepunkt Bild 5/13, zwei Viertel
+  je Durchlauf) und `<name>_still.png` für rad (808+101), kleid (JX-8P), katze (JX+SH), astronaut (MKS-50), roboter
+  (MKS-ULTRA), sushi (JP-6), ramen (FM1-ELECTRO); alle im Effekt-Labor (Version 7). Weave gesamt 144 Credits.
+  Offen: Übernahme in die Firmwares (Gerätechats, verkleinern mit spr2c.py); Nutzer darf Figuren noch umverteilen.
 - **Wunsch:** kleine Kämpfer in Pixel-Art, die im Takt schlagen, auf eine Trommel hauen oder einen Boxsack boxen; für die
   Punch-in-Effekte, die Einstellungsseiten und eine Startanimation; die Bedienung darf nicht leiden.
 - **Nur eigene Figuren:** keine Figuren, Sprites oder Grafiken aus fremden Spielen (Garou, The Last Blade usw.), auch nicht
