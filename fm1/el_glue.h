@@ -12,8 +12,8 @@
 void el_glue_start(void);
 /* Main loop: one pass of the UI (keys, knobs, LEDs, screen). */
 void el_glue_control(const struct fm1_controls *controls, uint32_t now_ms);
-/* Main loop: the battery (gemeinsam/app/gm_batt.h, ADR 0065): valid, percent, charging, nearly empty, raw ADC value. */
-void el_glue_battery(int valid, unsigned pct, int charging, int low, unsigned raw);
+/* Main loop: the battery (gemeinsam/app/gm_batt.h, ADR 0065): valid, percent, bars 0..3, charging, empty, raw ADC value. */
+void el_glue_battery(int valid, unsigned pct, unsigned level, int charging, int low, unsigned raw);
 /* Audio interrupt: adds frames stereo frames (L R ..., Q15, out already zero). */
 void el_glue_render(int32_t *out, unsigned frames);
 /* Main loop, before a firmware update: store everything as SAVE does (N30). */

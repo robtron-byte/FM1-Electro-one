@@ -2,7 +2,7 @@
 
 - **Status:** vorgeschlagen (Gerätetest des Nutzers an POLY-8P + MONO-101, 02.12.2026: „gleich in allen Firmwares“; bis
   zur Bestätigung des Nutzers)
-- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.6.0-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
+- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.6.1-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
 
 ## Kontext
 
@@ -68,11 +68,13 @@ Die Punkte kamen nach dem Paket 0.5.9 dazu. Nach ADR 0035 erhöht jeder neue Tes
     Gerüst-Plattform nach `platform/firmware/src/usb.c` übernommen, mit gleicher Bedeutung.
   - `el_glue_battery` gibt Stand, Laden, fast leer und den Rohwert an die Oberfläche.
   - `ui/el_ui.c` (`draw_battery`) zeichnet 13 × 7 px im Kopf jeder Seite bei x 128, y 19, zwischen dem Namen des Beats
-    (höchstens 10 Zeichen, bis x 64) und dem Tempo (x 150). Die Füllung hat 4 Stufen. Beim Laden ist sie grün und läuft
-    durch; unter 10 % ist sie rot und blinkt einmal je Sekunde. Ohne gültigen Wert ist nichts zu sehen.
+    (höchstens 10 Zeichen, bis x 64) und dem Tempo (x 150). Seit 0.6.1 wie `gm_batt_draw`: drei Striche nach den
+    Schwellen der Original-Firmware (roh ≥ 591 / 561 / 531, `gm_batt.level`). Beim Laden ist sie grün und die Striche
+    laufen; leer und ohne Laden ist sie rot und blinkt einmal je Sekunde. Ohne gültigen Wert ist nichts zu sehen.
   - OPTIONS zeigt oben den Rohwert (`BAT nnn`), zum Einstellen der Grenzen am Gerät.
-  - Im Emulator geprüft mit `EL_APP_CFLAGS="-DGM_BATT_TEST=7"` (rot, blinkt) und
-    `"-DGM_BATT_TEST=60 -DGM_BATT_TEST_CHG=1"` (grün, die Füllung läuft); das Paket baut ohne Testwerte.
+  - Im Emulator geprüft (0.6.1) mit `EL_APP_CFLAGS="-DGM_BATT_TEST=0"` (leer: rot, blinkt),
+    `"-DGM_BATT_TEST=40 -DGM_BATT_TEST_CHG=1"` (grün, die Striche laufen) und `"-DGM_BATT_TEST=50"` (zwei Striche, grau);
+    das Paket baut ohne Testwerte.
 - **Nachweis 0.6.0:**
   - Update 0.5.9 → 0.6.0 (`FM1_FLASH_STATE`): Nutzdaten byte-gleich (6332 Byte), Sound-Bank unverändert.
   - `check.sh` ok, `make test` ok. Image 388 708 von 581 564 Byte, RAM 74 852 Byte.
@@ -96,3 +98,4 @@ Die Punkte kamen nach dem Paket 0.5.9 dazu. Nach ADR 0035 erhöht jeder neue Tes
 
 - 2026-12-02: angelegt (Bau-Chat-Vertretung), umgesetzt in 0.5.9-alpha.
 - 2026-12-02: 0.6.0-alpha: Ramen-Koch statt Boxer (Ecke und Start), Batterieanzeige (Nachtrag oben).
+- 2026-12-02: 0.6.1-alpha: Batterie mit den Schwellen der Original-Firmware (`gm_batt.h` 4c3b60d: drei Striche, `low` = leer); Update 0.6.0 → 0.6.1 im Emulator (Nutzdaten gleich), check.sh, make test ok.

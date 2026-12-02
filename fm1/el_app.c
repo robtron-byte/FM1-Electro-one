@@ -233,7 +233,7 @@ static void app_main(void)
         }
         gm_batt_poll(fm1_ms, usb_host_live());
         c.battery = gm_batt.raw;
-        el_glue_battery(gm_batt.valid, gm_batt.pct, gm_batt.charging, gm_batt.low, gm_batt.raw);
+        el_glue_battery(gm_batt.valid, gm_batt.pct, gm_batt.level, gm_batt.charging, gm_batt.low, gm_batt.raw);
         idle_ok = 1;   /* the screen's DMA waits may read MIDI meanwhile */
         el_glue_control(&c, fm1_ms);
         idle_ok = 0;

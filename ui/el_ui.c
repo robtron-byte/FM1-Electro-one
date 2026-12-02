@@ -1733,8 +1733,8 @@ static void signatures(el_ui_t *ui, uint32_t sig[4])
     for (unsigned a = 1; a < EL_AREAS; ++a) mix(&sig[0], area_slot(ui, a, 0) | area_slot(ui, a, 1) << 4 | a << 8);
     mix(&sig[0], (uint32_t)(e->transport.bpm * 10.0f + 0.5f));
     if (ui->batt_valid)   /* the battery: its state, the blink (1 Hz) and the charging fill (400 ms) */
-        mix(&sig[0], 0xba770000u | (uint32_t)(ui->batt_pct + 12) / 25u | (uint32_t)ui->batt_charging << 4 | (uint32_t)ui->batt_low << 5 |
-                         (ui->batt_low ? (ui->now / 500u & 1u) << 6 : 0u) | (ui->batt_charging ? (ui->now / 400u % 5u) << 8 : 0u));
+        mix(&sig[0], 0xba770000u | (uint32_t)ui->batt_level | (uint32_t)ui->batt_charging << 4 | (uint32_t)ui->batt_low << 5 |
+                         (ui->batt_low ? (ui->now / 500u & 1u) << 6 : 0u) | (ui->batt_charging ? (ui->now / 400u % 4u) << 8 : 0u));
     mix(&sig[1], ui->acc_lane | (uint32_t)ui->mute_mode << 1);
     mix(&sig[1], chord_board(ui) ? 0x0c000000u | track_of(ui)->chord : 0u);
     if (ui->overview && punch_shown(ui))   /* the tiles' animation, ~12 frames a second (N10) */
@@ -2014,21 +2014,21 @@ static void update_leds(el_ui_t *ui)
 /* ---- drawing ------------------------------------------------------------------ */
 
 /* Battery (ADR 0065, U19, the framework's gm_batt.h): 13 x 7 pixels in the header between the beat's name (at most 10
- * characters, up to x 64) and the tempo (x 150), on every page. Fill in 4 steps; charging: green, the fill runs up;
- * below 10 %: red, blinking once a second. Hidden without a valid reading (emulator, no battery). */
+ * characters, up to x 64) and the tempo (x 150), on every page; drawn as gm_batt_draw does. Three bars from the
+ * thresholds of the original firmware (gm_batt.level); charging: green, the bars run up; empty and not charging: red,
+ * blinking once a second. Hidden without a valid reading. */
 enum { BATT_X = 128, BATT_Y = 19 };
 static void draw_battery(el_ui_t *ui, gfx_band_t *b)
 {
     if (!ui->batt_valid) return;
     if (ui->batt_low && (ui->now / 500u & 1u)) return;
     uint16_t c = ui->batt_charging ? GREEN : ui->batt_low ? RED : DIM;
-    int level = (ui->batt_pct + 12) / 25;
-    int f = ui->batt_charging && level < 4 ? (int)((ui->now / 400u) % (unsigned)(5 - level)) + level : level;
-    if (f > 4) f = 4;
-    if (ui->batt_low && f < 1) f = 1;
+    int level = ui->batt_level > 3 ? 3 : ui->batt_level;
+    int f = ui->batt_charging && level < 3 ? (int)((ui->now / 400u) % (unsigned)(4 - level)) + level : level;
+    if (f > 3) f = 3;
     gfx_frame(b, BATT_X, BATT_Y, 11, 7, c);
     gfx_fill(b, BATT_X + 11, BATT_Y + 2, 2, 3, c);
-    if (f) gfx_fill(b, BATT_X + 2, BATT_Y + 2, f * 7 / 4, 3, c);
+    for (int k = 0; k < f; ++k) gfx_fill(b, BATT_X + 2 + k * 3, BATT_Y + 2, 2, 3, c);   /* bars 2 px, 1 px apart */
 }
 static void draw_header(el_ui_t *ui, gfx_band_t *b)
 {

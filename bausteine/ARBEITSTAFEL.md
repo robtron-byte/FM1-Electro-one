@@ -273,7 +273,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### FM1-Electro (Gerätebuild, Bau-Chat)
 
-- **In Arbeit:** frei (Bau-Chat-Vertretung fertig, 02.12.2026: 0.6.0-alpha — Gerätetest-Punkte: LFO SYNC auf dem Takt, Ramen-Koch statt Boxer (Ecke im Takt, Start), Batterieanzeige im Kopf (gm_batt.h), PLAY/Längen/Farben waren schon richtig; ADR 0064, 0065, N33)
+- **In Arbeit:** frei (Bau-Chat-Vertretung fertig, 02.12.2026: 0.6.1-alpha — Gerätetest-Punkte: LFO SYNC auf dem Takt, Ramen-Koch statt Boxer (Ecke im Takt, Start), Batterieanzeige im Kopf (gm_batt.h), PLAY/Längen/Farben waren schon richtig; ADR 0064, 0065, N33)
 - **Stand 0.5.7-alpha** (`firmware/FM1_ELECTRO-0.5.7-alpha.fwsc`): JP-6 ohne eigene Distortion (`EL_JP6_DIST` 0, ADR 0057);
   Distortion-Send TUBE zuerst; Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich (`engine/el_live.c`, ADR 0058, N31,
   Test `host/live_test.c`); Versionsabfrage cmd 0x12 (ADR 0060); Speicher nur 0x97000–0x9EFFF + Update-Fenster (ADR 0059);
