@@ -387,6 +387,12 @@ void fm1_alnk0_irq(void)                       /* via isr_alnk0 (hal/fm1_isr.S) 
     fm1_audio_ack_aux(p);
     if (p & FM1_AUDIO_HALF) {
         int32_t *o = &abuf[fm1_audio_free_half() * HALF_WORDS];
+#ifdef FM1_LATE_UNMUTE
+        {   /* Test gegen das Knacken beim Einschalten: PC6 erst, wenn die Stille schon ~0,3 s läuft */
+            static uint16_t halves;
+            if (halves < 0xFFFFu && ++halves == (uint16_t)(FS * 3u / 10u / HALF_FRAMES + 1u)) fm1__pc_out(6, 1);
+        }
+#endif
         uint32_t i, b;
         for (i = 0; i < HALF_WORDS; i++)
             o[i] = 0;

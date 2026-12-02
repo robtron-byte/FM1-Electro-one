@@ -29,6 +29,11 @@
 #define FM1_IOMAP_CON5 (*(volatile uint32_t *)0x51030u)
 #define FM1_AUDIO_HALF 0x80u      /* CON2 pending: a half buffer is free */
 
+/* PC6 (vermutlich der Verstärker) erst nach ~0,3 s Stille ein, gegen das Knacken beim Einschalten: platform.c
+ * schaltet ihn im Ton-Interrupt. FM1_EARLY_UNMUTE stellt den alten Ablauf her. */
+#if !defined(FM1_EARLY_UNMUTE) && !defined(FM1_LATE_UNMUTE)
+#define FM1_LATE_UNMUTE 1
+#endif
 static void fm1__pc_out(uint32_t bit, int v)   /* codec control lines on PC0/1/2/6 */
 {
     uint32_t m = 1u << bit;
@@ -65,13 +70,17 @@ FM1_INLINE void fm1_audio_init(int32_t *buf, uint32_t half_words, void (*isr)(vo
     FM1_ALNK_CON1 |= 1u << 12;
     FM1_ALNK_CON1 |= 1u << 14;
     FM1_ALNK_ADR3 = (uint32_t)(uintptr_t)buf;
+#ifndef FM1_LATE_UNMUTE
     fm1__pc_out(6, 1);
+#endif
     FM1_ALNK_CON1 &= ~(1u << 15);
     FM1_ALNK_CON2 = 0x0Fu;
     fm1_irq_attach(FM1_IRQ_ALNK0, isr, prio);
     FM1_ALNK_CON0 |= 0x800u;
     fm1_delay_ms(5);
+#ifndef FM1_LATE_UNMUTE
     fm1__pc_out(6, 1);
+#endif
 }
 
 FM1_INLINE uint8_t fm1_audio_pending(void) { return FM1_ALNK_CON2; }
