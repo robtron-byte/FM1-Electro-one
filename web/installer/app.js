@@ -198,13 +198,10 @@ function renderList() {
     lab.className = "fw";
     lab.dataset.kennung = e.kennung;
     const desc = lang === "en" ? e.en : e.de, voices = lang === "en" ? e.stimmen_en : e.stimmen_de;
-    lab.innerHTML = `<div class="media"><img class="pic" alt="" width="112" height="75"><img class="screen" alt="" width="112" height="112"></div>`
+    lab.innerHTML = `<div class="media"><img class="screen" alt="" width="112" height="112"></div>`
       + `<div class="txt"><div class="title"><h3 class="name"></h3><span class="ver"></span></div><p class="model"></p><p class="d"></p><ul class="tags"></ul></div><div class="actions"></div>`;
     const fig = figure(e.name, matchMedia("(max-width:560px)").matches ? [96, 96] : [144, 132]);
     if (fig) lab.querySelector(".media").prepend(fig);
-    const pic = lab.querySelector(".pic");
-    pic.onerror = () => { pic.onerror = null; pic.src = `bilder/allgemein.svg${BILD_V}`; };
-    pic.src = `bilder/${encodeURIComponent(e.name)}.svg${BILD_V}`;
     const scr = lab.querySelector(".screen");   // Display des FM-1 mit dieser Firmware (Emulator); fehlt es, entfällt es
     scr.onerror = () => scr.remove();
     scr.title = lang === "en" ? "The FM-1 screen with this firmware" : "So sieht das Display des FM-1 mit dieser Firmware aus";

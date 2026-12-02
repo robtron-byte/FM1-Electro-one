@@ -129,12 +129,12 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   Step-Tasten in Rot/Orange/Gelb/Weiß, Schrift nur „808“; das Orange gehört zur Nachbildung, die Seite bleibt ohne)
   und Display aus dem Emulator (Seite STEPS mit Pattern).
   **So entstehen Bild und Display für neue Pakete (DK101, DKJXSH …):** Der Chat, der ein neues Paket nach
-  `firmware/` legt, (1) ergänzt in `web/installer/bilder/make_bilder.py` eine Zeichnung `B["<NAME>"]` und lässt das
-  Skript laufen, (2) erzeugt das Display mit `web/installer/bildschirme/make_bildschirme.sh ~/fm1-emu
+  `firmware/` legt, (1) setzt seit 02.12. statt einer Icon-Zeichnung das Feld `figur` in `beschreibungen.json` und
+  lässt `web/installer/figuren/make_figuren.py` laufen, (2) erzeugt das Display mit `web/installer/bildschirme/make_bildschirme.sh ~/fm1-emu
   firmware/<Paket>.fwsc`; soll das Bild eine bestimmte Seite zeigen, legt er `bausteine/varianten/<name>/BILDSCHIRM`
   an (`KEYS='…'` für fm1-emu `--keys`, `MS=…`; Beispiel `dk808/BILDSCHIRM`), (3) trägt Titel, Text, Stimmen und
-  `reihe` in `beschreibungen.json` ein. Fehlt etwas, erscheint das Paket trotzdem (allgemeines Icon, kein Display);
-  `make_site.py` meldet beim Bau „fehlt: Bild/Display“. Automatisch im Pages-Bau geht es nicht, weil dort kein
+  `reihe` in `beschreibungen.json` ein. Fehlt etwas, erscheint das Paket trotzdem (ohne Figur oder Display);
+  `make_site.py` meldet beim Bau „fehlt: Figur/Display“. Automatisch im Pages-Bau geht es nicht, weil dort kein
   Emulator läuft.
 - 2026-11-28: MKS-50 (solo) nicht mehr gelistet (Wunsch des Nutzers, er baut mit MKS Ultra eine neuere): Feld
   `versteckt: true` in `beschreibungen.json`, beachtet in der Live-Liste (`visible`/Filter in `app.js`) und in
@@ -162,3 +162,5 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   das Sheet wird dann nicht geladen. Klein auch in der Zeile „Auf dem FM-1“ nach dem Verbinden und bei einer
   abgelegten eigenen Datei, wenn ihre Kennung genau einer Firmware gehört. Neue Figur: Feld `figur` setzen,
   `make_figuren.py` laufen lassen, einchecken; `make_site.py` meldet fehlende Figuren.
+- 2026-12-02: Die Icons je Firmware (`bilder/*.svg`, Keyboard-Zeichnungen) sind entfernt (Wunsch des Nutzers: „die
+  Symbole können jetzt raus“); die Maskottchen unterscheiden die Firmwares. Auf der Karte stehen Figur und Display-Bild.

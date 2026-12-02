@@ -72,7 +72,6 @@ def main(dest):
     # Browser und GitHub Pages halten Dateien bis zu 10 Minuten im Cache: jede Fassung der Seite bekommt eine eigene
     # Kennung in den Aufrufen (?v=…), damit nach einem Deploy sofort die neuen Skripte und Bilder laden
     v = hashlib.sha256(b"".join((HERE / f).read_bytes() for f in ("index.html", "app.js", "fm1ota.js", "fm1pkg.js", "logik.js"))
-                       + b"".join(f.read_bytes() for f in sorted((HERE / "bilder").glob("*.svg")))
                        + b"".join(f.read_bytes() for f in sorted((HERE / "bildschirme").glob("*.png")))
                        + b"".join(f.read_bytes() for f in sorted((HERE / "figuren").glob("*.png")))).hexdigest()[:10]
     html = (dest / "index.html").read_text(encoding="utf-8").replace('src="app.js"', f'src="app.js?v={v}"')
@@ -92,9 +91,6 @@ def main(dest):
     js = js.replace("const FIGUREN = {};", f"const FIGUREN = {json.dumps(figuren, separators=(',', ':'))};")
     print(f"  Anleitungen: {', '.join(built) or '(keine)'}")
     (dest / "app.js").write_text(js, encoding="utf-8")
-    (dest / "bilder").mkdir(exist_ok=True)
-    for f in (HERE / "bilder").glob("*.svg"):
-        shutil.copy(f, dest / "bilder" / f.name)
     (dest / "figuren").mkdir(exist_ok=True)
     for f in (HERE / "figuren").glob("*.png"):
         shutil.copy(f, dest / "figuren" / f.name)
@@ -118,7 +114,7 @@ def main(dest):
     (dest / ".nojekyll").write_text("")
     for e in items:
         print(f"  {e['titel']:12s} {e['version']:14s} {e['kennung']}  {e['datei']}")
-        for what, path in (("Bild", HERE / "bilder" / f"{e['name']}.svg"), ("Display", HERE / "bildschirme" / f"{e['name']}.png")):
+        for what, path in (("Display", HERE / "bildschirme" / f"{e['name']}.png"),):
             if not path.exists():
                 print(f"    fehlt: {what} ({path.relative_to(ROOT)}), siehe ADR 0054")
         fig = meta.get(e["name"], {}).get("figur")
