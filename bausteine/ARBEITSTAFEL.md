@@ -156,6 +156,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### dk808: TR-808 (DrumKern)
 
+- **In Arbeit (jx8p-Chat, 02.12.2026):** S&H im LFO (POLY-8P, SH-101 der Kombi) und die kleinen Figuren nur auf HOME/PLAY,
+  SEQ/Pattern und ARP, ohne etwas zu verdecken, und bewegt, wenn etwas spielt (DRUM-808, DRUM-808 + MONO-101, POLY-8P).
 - **Fertig 02.12.2026 (jx8p-Chat):** Gerätetest-Punkte „gleich in allen Firmwares“ in DRUM-808 0.2.6, DRUM-808 + MONO-101 0.1.5,
   POLY-8P 0.3.2: eigene Figur (Taiko, Radfahrer, Tänzerin) ein Schlag je Viertel, PLAY kurz und grün, NEW über die ganze
   Länge, LFO SYNC des SH-101 (MOD 2, Notenwerte, Tempo und Phase), Batterieanzeige (ADR 0065, U19) mit Rohwert.
