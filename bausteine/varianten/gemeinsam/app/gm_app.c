@@ -763,7 +763,8 @@ static DSP void app_audio(int32_t *out, uint32_t n)
         out[2u * i] += (int32_t)l;
         out[2u * i + 1u] += (int32_t)r;
         scope_buf[(scope_w + i) & 511u] = (int8_t)((int32_t)l >> 8);
-        if (l > 3.0f || l < -3.0f || r > 3.0f || r < -3.0f) loud = 1;
+        if (l > 16.0f || l < -16.0f || r > 16.0f || r < -16.0f) loud = 1;   /* (ADR 0063: ±16, ≈ −63 dB; ±3 hielt ein
+                                                                       * Rest von ±2 am Ausgang des POLY-8P für Klang) */
     }
     silent_blocks = loud ? 0u : silent_blocks + 1u;
     scope_w += GM_BLOCK;

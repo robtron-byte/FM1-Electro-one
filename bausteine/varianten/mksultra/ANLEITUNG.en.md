@@ -135,4 +135,4 @@ All effects are part of the sound and come from the sound engine:
 - The figure at the top punches in time as soon as a sequence, an arp or a loop plays, even without PLAY; stopped, it stays in guard. The PLAY light then blinks in time.
 - **LFO SYNC**: with SYNC on, RATE shows a note value (16 BAR … 1/16T). The LFO runs in tempo and starts its cycle on the beat (counted from the start).
 - **Figure**: this firmware has its own figure, the toy robot: large at power-on, small at the top of the settings pages in time.
-- **Battery**: a small symbol below the header on the right shows the battery (4 steps). While charging it is green and the fill runs, below 10 % it blinks red. The limits are not yet matched on the device; GLO, SYSTEM shows the reading (BAT).
+- **Battery**: a small symbol below the header on the right shows the battery (3 bars like the original firmware). While charging it is green and the bars run, when it is empty it blinks red. GLO, SYSTEM shows the reading (BAT).

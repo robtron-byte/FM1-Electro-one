@@ -74,6 +74,11 @@ Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, 
   - Anzeige: `GM_PRM_TEXT` (SH-101, MKS Ultra: RATE zeigt mit SYNC den Notenwert der Stufe, `gm_sync.h`),
     `GM_PRM_MAP` (JP-6, POLY-8P: RATE stellt mit SYNC den Wert NOTE ein und zeigt ihn).
 
+- **Pause zum Sichern** (Fund beim Update-Nachweis, Fehlerbehebung): Folgen, Schleifen und der letzte Stand werden nur
+  in einer Spielpause gesichert (etwa 1 s still). „Still“ hieß bisher: Ausgang unter ±3 (von 22 937). Der POLY-8P-Sound
+  SYNTH B 01 hinterlässt nach der Note einen Rest von etwa ±2…4; JXSH 0.1.7 sicherte mit ihm nie (nur SAVE ging).
+  Jetzt gilt ±16 (≈ −63 dB unter Vollaussteuerung) für alle Gerüst-Firmwares (`gm_app.c`).
+
 ## Alternativen
 
 - PLAY-Licht grün: geht nicht, die Tastenlichter sind einfarbig. Stattdessen grüne Meldung im Display.

@@ -181,4 +181,4 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - **Colours**: in the header MONO-101 parts are red, POLY-8P parts turquoise (the selected part filled).
 - **PARTS**: the MONO-101 may now run on two parts, each with its own sound and sequence. Both share the one voice: a new note cuts the sounding one and plays with its own part's sound (the newer note wins). A third MONO-101 is refused (`SH-101 IN USE`). The green bars below the tabs show which part is sounding.
 - **Figure**: this firmware has its own figure, the cat at the synth: large at power-on, small at the top of the settings pages in time.
-- **Battery**: a small symbol below the header on the right shows the battery (4 steps). While charging it is green and the fill runs, below 10 % it blinks red. The limits are not yet matched on the device; GLO, SYSTEM shows the reading (BAT).
+- **Battery**: a small symbol below the header on the right shows the battery (3 bars like the original firmware). While charging it is green and the bars run, when it is empty it blinks red. GLO, SYSTEM shows the reading (BAT).

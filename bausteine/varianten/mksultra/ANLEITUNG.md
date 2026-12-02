@@ -148,4 +148,4 @@ Alle Effekte gehören zum Sound und sind die des Klangerzeugers:
 - Die Figur oben schlägt im Takt, sobald eine Folge, ein Arp oder eine Schleife spielt, auch ohne PLAY; gestoppt steht sie in Deckung. Das Licht von PLAY blinkt dann im Takt.
 - **LFO SYNC**: Mit SYNC an zeigt RATE einen Notenwert (16 BAR … 1/16T). Der LFO läuft im Tempo und beginnt seine Schwingung am Takt (gezählt ab dem Start).
 - **Figur**: Diese Firmware hat ihre eigene Figur, den Spielzeug-Roboter: groß beim Einschalten, klein oben auf den Einstellungsseiten im Takt.
-- **Batterie**: Oben rechts unter dem Kopf zeigt ein kleines Symbol den Akku (4 Stufen). Beim Laden ist es grün und die Füllung läuft durch, unter 10 % blinkt es rot. Die Grenzen sind am Gerät noch nicht abgeglichen; GLO, SYSTEM zeigt den Messwert (BAT).
+- **Batterie**: Oben rechts unter dem Kopf zeigt ein kleines Symbol den Akku (3 Striche wie die Original-Firmware). Beim Laden ist es grün und die Striche laufen durch, ist er leer, blinkt es rot. GLO, SYSTEM zeigt den Messwert (BAT).
