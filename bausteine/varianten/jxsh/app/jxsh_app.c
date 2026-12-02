@@ -340,8 +340,13 @@ static const layer_t layers_jx[NGROUP] = {
 static sh101_t eng __attribute__((section(".pool"), aligned(16)));
 static jx_t synth;
 static uint8_t peng[GM_PARTS];                  /* Erzeuger je Part (Audioseite) */
-static int sh_part = -1;                        /* der Part, der den SH-101 spielt (-1: keiner) */
+static int sh_part = -1;                        /* der Part, dessen Sound die SH-101-Stimme gerade spielt (-1: keiner) */
 static uint8_t eng_v[SH_NP];
+/* Bis zu zwei MONO-101-Parts teilen sich die eine SH-101-Stimme (ADR 0063, Wunsch 02.12., Weg B): jeder Part behält seinen
+ * Sound (sh_val); eine neue Note eines anderen Parts schneidet die Stimme ab und spielt mit dessen Sound (die neuere Note
+ * gewinnt). Zwei eigene Stimmen (Weg A) gingen nur mit weniger als 3 POLY-8P-Stimmen und Ladder 2× (ADR 0063). */
+#define JXSH_SH_PARTS 2u
+static uint8_t sh_val[GM_PARTS][SH_NP];
 static volatile uint8_t xv[GM_SET_EXTRA];       /* Distortion: Modus, Drive, Tone, Level, Sends A–D */
 /* Gain-Staging der Kombi (ADR 0052): gleiche Lautheit bei gleichem MIX. Gemessen im Emulator, je eine Note C, Median der
  * klingenden Werkssounds: JX 44,9 dB, SH 63,4 dB (Abstand 18,5 dB). Aufgeteilt: SH −6 dB, JX +12,5 dB (Sends mit). */
@@ -353,8 +358,9 @@ static int up_eng_of(unsigned p);
 static int jxsh_eng_ok(unsigned p, unsigned e)
 {
     if (e != E_SH) return 1;
-    for (unsigned q = 0; q < GM_PARTS; q++) if (q != p && up_eng_of(q) == E_SH) return 0;   /* nur ein SH-101 (mono) */
-    return 1;
+    unsigned n = 0;
+    for (unsigned q = 0; q < GM_PARTS; q++) n += q != p && up_eng_of(q) == E_SH;   /* höchstens zwei MONO-101-Parts */
+    return n < JXSH_SH_PARTS;
 }
 static void kern_set(unsigned p, unsigned i, uint8_t v);
 static void kern_boot(void)
@@ -393,27 +399,34 @@ static DSPF void kern_load(unsigned p, const uint8_t *v)
 {
     unsigned e = v[ENG] ? E_SH : E_JX;
     if (e != peng[p]) {                         /* der Part spielt jetzt den anderen Erzeuger */
-        if (peng[p] == E_SH) { sh101_all_notes_off(&eng); if (sh_part == (int)p) sh_part = -1; }
+        if (peng[p] == E_SH) { if (sh_part == (int)p) { sh101_all_notes_off(&eng); sh_part = -1; } }
         else jx_all_off(&synth, p);
         peng[p] = (uint8_t)e;
     }
     if (e == E_SH) {
-        sh_part = (int)p;
-        for (unsigned i = 0; i < SH_NP; i++) if (v[i] != eng_v[i]) sh_set(i, v[i]);
+        for (unsigned i = 0; i < SH_NP; i++) sh_val[p][i] = v[i];
+        if (sh_part < 0 || sh_part == (int)p) { sh_part = (int)p; for (unsigned i = 0; i < SH_NP; i++) if (v[i] != eng_v[i]) sh_set(i, v[i]); }
     } else jx_part_load(&synth, p, v);
 }
 static DSPF void kern_set(unsigned p, unsigned i, uint8_t v)
 {
-    if (peng[p] == E_SH) sh_set(i, v);
+    if (peng[p] == E_SH) { if (i < SH_NP) sh_val[p][i] = v; if (sh_part == (int)p) sh_set(i, v); }
     else if (i < JP_COUNT) jx_part_set(&synth, p, i, v);
 }
 static DSPF void kern_on(unsigned p, int note, int vel, int legato)
 {
-    if (peng[p] == E_SH) { if (sh_part == (int)p) sh101_note_on(&eng, note, (float)vel * (1.0f / 127.0f)); }
+    if (peng[p] == E_SH) {
+        if (sh_part != (int)p) {                /* die Stimme wechselt zu diesem Part: abschneiden, seinen Sound laden */
+            sh101_all_notes_off(&eng);
+            for (unsigned i = 0; i < SH_NP; i++) if (sh_val[p][i] != eng_v[i]) sh_set(i, sh_val[p][i]);
+            sh_part = (int)p;
+        }
+        sh101_note_on(&eng, note, (float)vel * (1.0f / 127.0f));
+    }
     else jx_note_on(&synth, p, note, (float)vel * (1.0f / 127.0f), legato);
 }
 static DSPF void kern_off(unsigned p, int note) { if (peng[p] == E_SH) { if (sh_part == (int)p) sh101_note_off(&eng, note); } else jx_note_off(&synth, p, note); }
-static DSPF void kern_all_off(unsigned p) { if (peng[p] == E_SH) sh101_all_notes_off(&eng); else jx_all_off(&synth, p); }
+static DSPF void kern_all_off(unsigned p) { if (peng[p] == E_SH) { if (sh_part == (int)p) sh101_all_notes_off(&eng); } else jx_all_off(&synth, p); }
 static DSPF void kern_bend(unsigned p, float b) { if (peng[p] == E_SH) sh101_pitch_bend(&eng, b); }
 static DSPF void kern_mod(unsigned p, float m) { if (peng[p] == E_SH) sh101_mod_wheel(&eng, m); }
 static DSPF void kern_extra(unsigned i, unsigned v) { if (i < GM_SET_EXTRA) xv[i] = (uint8_t)v; }
@@ -462,11 +475,16 @@ static void jxsh_lfo_lock(float q)
         jp->lfo_phase = gm_lock01(jp->lfo_phase, q, gm_div14_q[jp->v[JP_LFO_DIV] < 14 ? jp->v[JP_LFO_DIV] : 13]);
     }
 }
-#define GM_ENG_MOVE 1                           /* MONO-101 auf einen anderen Part: zieht mit Sound und Folge um */
 #define GM_ENG_ACCENT(e) ((e) == E_SH ? RGB(255, 60, 40) : RGB(40, 190, 230))
 #define GM_PRM_MAP(v, p) jxsh_prm_map(v, p)
 #define GM_PRM_TEXT(v, p, x, b) jxsh_prm_text(v, p, x, b)
 #define GM_LFO_LOCK(q) jxsh_lfo_lock(q)
+/* Figur dieser Firmware (ADR 0062, 0063): Katze am Synth */
+#define GM_SPR_CORNER_H "sprites/spr_katze.h"
+#define GM_SPR_CORNER spr_katze
+#define GM_SPR_START_H "sprites/spr_katze_start.h"
+#define GM_SPR_START spr_katze_start
+#define GM_SPR_Q 2u
 #include "gm_app.c"
 
 static int up_eng_of(unsigned p) { return (int)GM_ENG_OF(up[p].v); }

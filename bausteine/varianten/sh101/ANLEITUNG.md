@@ -137,10 +137,12 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Seite wechseln, wenn SEQ auf seiner Seite an/aus schaltet: **SELECT** drehen.
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) wirken über BEND VCO, BEND VCF, MOD WHL. CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
-- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
 
 ## Neu in 0.2.0-alpha
 
 - **PLAY** tippen startet und stoppt den Takt; hat der gewählte Part eine Folge, die aus ist, schaltet PLAY sie mit ein. Die Meldung `PLAY` ist grün. **PLAY** halten = Arp-HOLD (bisher umgekehrt). Während einer Live-Aufnahme verwirft PLAY wie bisher den Durchgang.
 - Die Figur oben schlägt im Takt, sobald eine Folge, ein Arp oder eine Schleife spielt, auch ohne PLAY; gestoppt steht sie in Deckung. Das Licht von PLAY blinkt dann im Takt.
 - **LFO SYNC**: Mit SYNC an zeigt RATE einen Notenwert (16 BAR … 1/16T). Der LFO läuft im Tempo und beginnt seine Schwingung am Takt (gezählt ab dem Start).
+- **Figur**: Diese Firmware hat ihre eigene Figur, den Boxer (Sack pendelt jetzt natürlicher): groß beim Einschalten, klein oben auf den Einstellungsseiten im Takt.
+- **Batterie**: Oben rechts unter dem Kopf zeigt ein kleines Symbol den Akku (4 Stufen). Beim Laden ist es grün und die Füllung läuft durch, unter 10 % blinkt es rot. Die Grenzen sind am Gerät noch nicht abgeglichen; GLO, SYSTEM zeigt den Messwert (BAT).

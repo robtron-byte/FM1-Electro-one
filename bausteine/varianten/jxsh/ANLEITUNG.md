@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX+SH`.
 
-Firmware für das M-VAVE FM-1 (Fassung 0.1.6-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf höchstens einem Part laufen. Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
+Firmware für das M-VAVE FM-1 (Fassung 0.1.8-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf bis zu zwei Parts laufen; die teilen sich seine eine Stimme (die neuere Note gewinnt). Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
 
 ## Überblick der Bedienung
 
@@ -122,7 +122,7 @@ Schieberegler-Werte zeigen 0.0–10.0.
 
 ## Parts
 
-- Seite **PARTS** (HOME): KNOB 1–4 stellt für Part A–D POLY-8P oder MONO-101 ein. Beim Wechsel lädt der Part den INIT-Sound des neuen Erzeugers. Ein zweiter MONO-101 wird mit `SH-101 IN USE` abgewiesen.
+- Seite **PARTS** (HOME): KNOB 1–4 stellt für Part A–D POLY-8P oder MONO-101 ein. Beim Wechsel lädt der Part den INIT-Sound des neuen Erzeugers. Ein dritter MONO-101 wird mit `SH-101 IN USE` abgewiesen.
 - Die JX-Parts teilen sich 4 Stimmen.
 - Seite **MIX**: Pegel A–D (Start 100). Der MONO-101 ist deutlich lauter als der POLY-8P; mit MIX ausgleichen.
 - Seite **MIDI** (GLO): Empfangskanal je Part, Start A = 1, B = 2, C = 3, D = 4; OMNI = alle Kanäle. MIDI über USB und TRS: Noten, Pitch Bend, CC 1, CC 120/123 (alle Töne aus), Clock, Start/Stop/Continue, Song Position.
@@ -194,7 +194,7 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Kein Delay, kein Hall: auf DELAY bzw. REVERB den LEVEL aufdrehen.
 - Seite SYSTEM zeigt die Fassung und die Auslastung; `1K!` heißt, der zweite Kern läuft nicht und Kern 0 rechnet alles.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus über USB (kein Klang). So lässt sich jederzeit eine andere Firmware aufspielen.
-- Animation: Beim Einschalten boxt kurz eine kleine Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
 
 ## Neu in 0.1.8-alpha
 
@@ -203,4 +203,6 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - **LFO SYNC**: Mit SYNC an zeigt RATE einen Notenwert; beim POLY-8P stellt RATE dann den Notenwert NOTE ein (1/32 … 4 BAR), beim MONO-101 sind es 32 Stufen (16 BAR … 1/16T). Der LFO läuft im Tempo und beginnt seine Schwingung am Takt (gezählt ab dem Start).
 - **NEW** und **VARY** (Seite PATTERN) behalten die eingestellte Länge: NEW füllt eine längere Folge mit der neuen 16er-Folge, VARY ändert die ersten 16 Schritte. Nur eine leere Folge bekommt 16.
 - **Farben**: Im Kopf sind MONO-101-Parts rot, POLY-8P-Parts türkis (gewählter Part ausgefüllt).
-- **PARTS**: MONO-101 auf einen anderen Part stellen = er zieht mit Sound (auch ungespeichert) und Folge dorthin um (`SH-101 TO C`); der bisherige Part spielt dann INIT JX.
+- **PARTS**: Der MONO-101 darf jetzt auf zwei Parts laufen, jeder mit eigenem Sound und eigener Folge. Beide teilen sich die eine Stimme: eine neue Note schneidet die laufende ab und spielt mit dem Sound ihres Parts (die neuere Note gewinnt). Ein dritter MONO-101 wird abgewiesen (`SH-101 IN USE`). Die grünen Striche unter den Reitern zeigen, welcher Part gerade klingt.
+- **Figur**: Diese Firmware hat ihre eigene Figur, die Katze am Synth: groß beim Einschalten, klein oben auf den Einstellungsseiten im Takt.
+- **Batterie**: Oben rechts unter dem Kopf zeigt ein kleines Symbol den Akku (4 Stufen). Beim Laden ist es grün und die Füllung läuft durch, unter 10 % blinkt es rot. Die Grenzen sind am Gerät noch nicht abgeglichen; GLO, SYSTEM zeigt den Messwert (BAT).

@@ -16,10 +16,23 @@ static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
 }
 #include "gm_sprite.h"   /* Pixel-Animationen (ADR 0062) */
 #define GM_BATT_DRAW 1
-#include "gm_batt.h"      /* Batterieanzeige (ADR 0064) */
+#include "gm_batt.h"      /* Batterieanzeige (ADR 0065) */
 #if GM_ANIM
-#include "sprites/spr_boxer.h"
-#include "sprites/spr_boxer_start.h"
+/* Figur je Firmware (ADR 0062, 0063): Ecke und Start; Standard der Boxer. GM_SPR_Q = Viertel je Durchlauf der Ecke
+ * (Boxer 1: 8 Bilder je Viertel; die 16er-Schleifen 2, Schlagbilder 4 und 12) */
+#ifndef GM_SPR_CORNER_H
+#define GM_SPR_CORNER_H "sprites/spr_boxer.h"
+#define GM_SPR_CORNER spr_boxer
+#endif
+#ifndef GM_SPR_START_H
+#define GM_SPR_START_H "sprites/spr_boxer_start.h"
+#define GM_SPR_START spr_boxer_start
+#endif
+#ifndef GM_SPR_Q
+#define GM_SPR_Q 1u
+#endif
+#include GM_SPR_CORNER_H
+#include GM_SPR_START_H
 #endif
 static int32_t P_W(const char *t, int32_t s) { int32_t n = (int32_t)str_len(t); return n ? n * 6 * s - s : 0; }
 static void P(int32_t x, int32_t y, int32_t s, const char *t, uint16_t c)
@@ -246,32 +259,6 @@ static void sx_turn(unsigned prm, int v)
     }
 }
 #endif
-#if GM_ENG_MOVE
-/* Ein Erzeuger, den nur ein Part spielen darf (Kombi: der SH-101), zieht auf Part p um (ADR 0063, U18): p bekommt Sound
- * und Folge des bisherigen Parts, so wie sie gerade sind (auch ungespeichert); der bisherige Part spielt dann das INIT
- * des ersten Erzeugers. 1 = umgezogen. */
-static int eng_move(unsigned p, unsigned e)
-{
-    static upart_t mv;
-    static char mb[24];
-    unsigned q = GM_PARTS;
-    for (unsigned i = 0; i < GM_PARTS; i++) if (i != p && GM_ENG_OF(up[i].v) == e) q = i;
-    if (q >= GM_PARTS) return 0;
-    mv = up[q];
-    ev_put(EV_PANIC, q, 0, 0); gm_eng = 0u; load_sound(q, 0, FAC_N - 1u);   /* (zuerst frei machen) */
-    ev_put(EV_PANIC, p, 0, 0); gm_eng = e; load_sound(p, mv.kind, mv.idx);
-    memcpy(up[p].v, mv.v, GM_NP); memcpy(up[p].base, mv.base, GM_NP);
-    str_cpy(up[p].name, mv.name, sizeof up[p].name);
-    up[p].cat = mv.cat; up[p].cat_view = mv.cat_view; up[p].dirty = mv.dirty;
-    push_part(p);
-    for (unsigned i = 0; i < SEQ_STEPS; i++) { sq.note[p][i] = sq.note[q][i]; sq.flag[p][i] = sq.flag[q][i]; }
-    for (unsigned c = 0; c < SQ_N; c++) if (c != SQ_ON) ev_put(EV_SEQ, p, c, sq.cfg[q][c]);
-    ev_put(EV_SEQ_LEN, p, sq.len[q], 1);
-    put(put(put(mb, GM_ENG_NAME(e)), " TO "), (char[2]){(char)('A' + p), 0})[0] = 0;
-    msg_set(mb, 0);
-    return 1;
-}
-#endif
 static uint16_t k_colour(const kn_t *k)
 {
     if (k->kind == K_PARAM) return gm_class_colour[PRMS[k->param].cls % 5u];
@@ -403,9 +390,6 @@ static void k_turn(const kn_t *k, int32_t d)
     case K_CHANP: { unsigned p = k->param < GM_PARTS ? k->param : sel; up[p].chan = (uint8_t)v; part_ch[p] = (uint8_t)v; break; }
     case K_ENGINE: {   /* der Part spielt einen anderen Erzeuger: dessen INIT */
         unsigned p = k->param < GM_PARTS ? k->param : sel;
-#if GM_ENG_MOVE
-        if (!GM_ENG_OK(p, (unsigned)v) && eng_move(p, (unsigned)v)) break;   /* (ADR 0063: der Erzeuger zieht um) */
-#endif
         if (!GM_ENG_OK(p, (unsigned)v)) {   /* abgewiesen (Kombi: nur ein SH-101): sagen, warum */
             static char mb[24];
             put(put(mb, GM_ENG_NAME((unsigned)v)), " IN USE")[0] = 0;
@@ -568,7 +552,7 @@ static void stage_sys(void)
     p = put(p, " GAP "); p = put_n(p, gaps, 0);
     p = put(p, cpu1_ok ? "  2K" : "  1K!"); *p = 0;
     Q(4, 132, 2, b, late_blocks || gaps || !cpu1_ok ? T_WARN : T_DIM);
-    if (gm_batt.valid) {   /* Batterie (ADR 0064): Rohwert zum Nachstellen der Grenzen, Prozent, lädt */
+    if (gm_batt.valid) {   /* Batterie (ADR 0065): Rohwert zum Nachstellen der Grenzen, Prozent, lädt */
         p = put(b, "BAT"); p = put_n(p, gm_batt.raw, 5); p = put_n(p, gm_batt.pct, 5); p = put(p, "%");
         if (gm_batt.charging) p = put(p, " CHARGING");
         *p = 0;
@@ -743,8 +727,8 @@ static void anim_corner(void)
 {
     if (anim_off) return;
     if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;
-    unsigned f = gm_running() ? (unsigned)(clk_ticks % 24u) * spr_boxer.n / 24u : 0u;   /* (wie das Licht von PLAY) */
-    SPR(&spr_boxer, f, AN_X, AN_Y);
+    unsigned f = gm_running() ? (unsigned)(clk_ticks % (24u * GM_SPR_Q)) * GM_SPR_CORNER.n / (24u * GM_SPR_Q) : 0u;   /* (im Takt; gestoppt Bild 0) */
+    SPR(&GM_SPR_CORNER, f, AN_X + (52 - (int32_t)GM_SPR_CORNER.w) / 2, AN_Y);
 }
 /* Startanimation (ADR 0062, Schritt 3): die große Figur (104 x 106, 16 Bilder je 94 ms, das letzte bleibt stehen), darunter
  * der Name der Firmware; nach 2 s vorbei. Jede Taste, Note und jeder Regler beendet sie und wirkt zugleich wie sonst. */
@@ -754,7 +738,7 @@ static uint32_t start_t0;
 static void stage_start(uint32_t now)
 {
     uint32_t f = (now - start_t0) / ST_ANIM_FRAME;
-    SPR(&spr_boxer_start, f < spr_boxer_start.n ? f : spr_boxer_start.n - 1u, (240 - spr_boxer_start.w) / 2, 40);
+    SPR(&GM_SPR_START, f < GM_SPR_START.n ? f : GM_SPR_START.n - 1u, (240 - GM_SPR_START.w) / 2, 146 - (int32_t)GM_SPR_START.h);
     PC(120, 162, 3, APP_NAME, T_INK);
     QC(120, 196, 2, "V" APP_VER, T_DIM);
 }
@@ -827,7 +811,7 @@ static void draw_all(uint32_t now)
     if (start_on) { stage_start(now); return; }   /* (ADR 0062) */
     gm_batt_poll(now, usb_host_live());
     draw_header();
-    gm_batt_draw(225, 24, now);                 /* (ADR 0064: unter dem Kopf rechts, frei von Reitern und Stimmen) */
+    gm_batt_draw(225, 24, now);                 /* (ADR 0065: unter dem Kopf rechts, frei von Reitern und Stimmen) */
     if (saving) { stage_save(); R(0, 154, 240, 1, T_LINE); draw_save_cells(); }
     else if (a < TR_MS && tr_dir) {
         int32_t t = (int32_t)(a * 256u / TR_MS), e = 256 - (256 - t) * (256 - t) / 256, off = 240 * e / 256;

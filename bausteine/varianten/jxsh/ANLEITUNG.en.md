@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX+SH`.
 
-Firmware for the M-VAVE FM-1 (version 0.1.6-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on at most one part. On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
+Firmware for the M-VAVE FM-1 (version 0.1.8-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on up to two parts; they share its one voice (the newer note wins). On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
 
 ## Operation overview
 
@@ -119,7 +119,7 @@ Slider values show 0.0–10.0.
 
 ## Parts
 
-- Page **PARTS** (HOME): KNOB 1–4 sets POLY-8P or MONO-101 for part A–D. On a change the part loads the INIT sound of the new engine. A second MONO-101 is refused with `SH-101 IN USE`.
+- Page **PARTS** (HOME): KNOB 1–4 sets POLY-8P or MONO-101 for part A–D. On a change the part loads the INIT sound of the new engine. A third MONO-101 is refused with `SH-101 IN USE`.
 - The JX parts share 4 voices.
 - Page **MIX**: levels A–D (start 100). The MONO-101 is much louder than the POLY-8P; balance with MIX.
 - Page **MIDI** (GLO): receive channel per part, start A = 1, B = 2, C = 3, D = 4; OMNI = all channels. MIDI over USB and TRS: notes, pitch bend, CC 1, CC 120/123 (all notes off), clock, start/stop/continue, song position.
@@ -170,7 +170,7 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - No delay or reverb: turn up LEVEL on DELAY or REVERB.
 - Page SYSTEM shows the version and the load; `1K!` means the second core is not running and core 0 computes everything.
 - Rescue: hold **OCT −** while switching on to start only the USB update mode (no sound). This way another firmware can always be installed.
-- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+- Animation: at power-on the figure appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
 
 ## New in 0.1.8-alpha
 
@@ -179,4 +179,6 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - **LFO SYNC**: with SYNC on, RATE shows a note value; on POLY-8P parts RATE then sets the note value NOTE (1/32 … 4 BAR), on the MONO-101 there are 32 steps (16 BAR … 1/16T). The LFO runs in tempo and starts its cycle on the beat (counted from the start).
 - **NEW** and **VARY** (page PATTERN) keep the length you set: NEW fills a longer sequence with the new 16-step one, VARY changes the first 16 steps. Only an empty sequence gets 16.
 - **Colours**: in the header MONO-101 parts are red, POLY-8P parts turquoise (the selected part filled).
-- **PARTS**: setting the MONO-101 on another part moves it there with its sound (unsaved too) and sequence (`SH-101 TO C`); the former part then plays INIT JX.
+- **PARTS**: the MONO-101 may now run on two parts, each with its own sound and sequence. Both share the one voice: a new note cuts the sounding one and plays with its own part's sound (the newer note wins). A third MONO-101 is refused (`SH-101 IN USE`). The green bars below the tabs show which part is sounding.
+- **Figure**: this firmware has its own figure, the cat at the synth: large at power-on, small at the top of the settings pages in time.
+- **Battery**: a small symbol below the header on the right shows the battery (4 steps). While charging it is green and the fill runs, below 10 % it blinks red. The limits are not yet matched on the device; GLO, SYSTEM shows the reading (BAT).

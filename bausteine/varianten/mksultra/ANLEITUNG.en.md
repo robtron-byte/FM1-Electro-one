@@ -127,10 +127,12 @@ All effects are part of the sound and come from the sound engine:
 - To change page when SEQ switches on/off on its page: turn **SELECT**.
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel (CC 1) go to the sound (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
-- Animation: at power-on a small boxer appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+- Animation: at power-on the figure appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
 
 ## New in 0.2.2-alpha
 
 - Tap **PLAY** to start and stop the clock; if the selected part has a sequence that is off, PLAY switches it on too. The `PLAY` message is green. Hold **PLAY** = arp HOLD (the other way round before). During a live recording PLAY still drops the pass.
 - The figure at the top punches in time as soon as a sequence, an arp or a loop plays, even without PLAY; stopped, it stays in guard. The PLAY light then blinks in time.
 - **LFO SYNC**: with SYNC on, RATE shows a note value (16 BAR … 1/16T). The LFO runs in tempo and starts its cycle on the beat (counted from the start).
+- **Figure**: this firmware has its own figure, the toy robot: large at power-on, small at the top of the settings pages in time.
+- **Battery**: a small symbol below the header on the right shows the battery (4 steps). While charging it is green and the fill runs, below 10 % it blinks red. The limits are not yet matched on the device; GLO, SYSTEM shows the reading (BAT).

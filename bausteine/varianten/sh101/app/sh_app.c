@@ -281,6 +281,9 @@ static int sh_prm_text(const uint8_t *v, unsigned p, int x, char *b)
 }
 #define GM_PRM_TEXT(v, p, x, b) sh_prm_text(v, p, x, b)
 #define GM_LFO_LOCK(q) sh_lfo_lock(&eng, q)
+/* Figur dieser Firmware (ADR 0062, 0063): Boxer, Sack pendelt nach pinata */
+#define GM_SPR_CORNER_H "sprites/spr_boxerp.h"
+#define GM_SPR_CORNER spr_boxerp
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): Werte des Sounds und der Zustand des Bausteins (Phase des LFO, Hüllkurve der Stimme) */

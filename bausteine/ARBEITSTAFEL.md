@@ -257,9 +257,12 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
   JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
-- **In Arbeit seit 02.12.2026: sh101-Chat** (Worktree heuristic-easley-bfab0d): Rückmeldung vom Gerät zu JXSH 0.1.7 –
-  Boxer je Part, PLAY kurz, Folgenlänge nach VARIATION, MONO-101-Part kopieren, Farbe je Part, LFO SYNC; Gerüst und alle
-  Gerüst-Firmwares (sh101, jxsh, jp6, mksultra). ADR 0063, U18, S21.
+- **Stand 02.12.2026 (sh101-Chat, fertig, frei):** Rückmeldung vom Gerät zu JXSH 0.1.7 umgesetzt (ADR 0063, U18, S21) und
+  Batterieanzeige (ADR 0065, U19, Baustein `gemeinsam/app/gm_batt.h`). PLAY tippen = Start/Stopp (halten = HOLD), Figur je
+  Firmware im Takt (Katze, Sushi-Koch, Roboter, Boxer mit pinata-Sack), NEW/VARY behalten die Länge, JXSH: MONO-101 auf
+  2 Parts (eine Stimme, die neuere Note gewinnt; zwei Stimmen nur mit < 3 POLY-Stimmen und Ladder 2×), Farbe je Erzeuger,
+  LFO SYNC mit Notenwerten und Phase am Takt. Pakete SH101 0.2.0, JXSH 0.1.8, JP6 0.1.8, MKSULTRA 0.2.2 (= Build,
+  check.sh ok, Update-Nachweis). Offen: Batteriegrenzen am Gerät abgleichen (SYSTEM zeigt BAT); Gerätetest.
 - **Stand 30.11.2026 (sh101-Chat):** ADR 0056 bleibt (Präzisierung: Muss nur bei Updates derselben Firmware). Update-
   Nachweis im Emulator für SH-101, JX + SH, JP-6, MKS Ultra, JX-8P, MKS-50: Sound, Set, Pattern, Loop, letzter Stand
   bleiben (Tabelle in ADR 0056). Pakete aus main neu: SH101 0.1.8, JXSH 0.1.6, JP6 0.1.6, MKSULTRA 0.1.5 (check.sh ok).

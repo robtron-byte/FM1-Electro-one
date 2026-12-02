@@ -343,6 +343,12 @@ static int mku_prm_text(const uint8_t *v, unsigned p, int x, char *b)
 }
 #define GM_PRM_TEXT(v, p, x, b) mku_prm_text(v, p, x, b)
 #define GM_LFO_LOCK(q) do { if (mku_ok) mksultra_lfo_lock(mku, q); } while (0)
+/* Figur dieser Firmware (ADR 0062, 0063): Spielzeug-Roboter */
+#define GM_SPR_CORNER_H "sprites/spr_roboter.h"
+#define GM_SPR_CORNER spr_roboter
+#define GM_SPR_START_H "sprites/spr_roboter_start.h"
+#define GM_SPR_START spr_roboter_start
+#define GM_SPR_Q 2u
 #include "gm_app.c"
 
 /* Grafik-Kopf (ADR 0055): die Werte des Sounds (Effekte des Bausteins, nicht des Gerüsts) */

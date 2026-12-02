@@ -68,7 +68,7 @@ Hier steht, **was** an FM1-Electro grundsätzlich entschieden wurde, **warum**, 
 | [0064](0064-electro-lfo-sync-takt.md) | FM1-Electro: LFO SYNC auf dem Takt, Boxer ein Schlag je Viertel und gestoppt in Deckung (Gerätetest 02.12.) | vorgeschlagen | 2026-12-02 |
 | [0059](0059-electro-eigener-speicher.md) | FM1-Electro schreibt nur 0x97000–0x9EFFF und das Update-Fenster (Emulator-Spur, `EL_STORE_SECT` sperrt den Rest), kein Eintrag im Verzeichnis von ADR 0056 | angenommen | 2026-11-30 |
 | [0058](0058-electro-live-aufnahme.md) | FM1-Electro: Live-Aufnahme nach RK-008 als Schleife je Synth-Bereich (`syn_live.h`, im Takt der Drums), REC/PLAY/N28/EDIT + REC/GLO + ALGORITHM, Satz 30/31, Schalter `EL_LIVE_LOOP` (Standard 1) | angenommen | 2026-11-30 |
-| [0063](0063-geruest-bedienung-play-sync.md) | Gerüst nach Gerätetest JXSH 0.1.7: PLAY tippen = Start/Stopp (halten = HOLD), Figur im Takt sobald etwas spielt, Folgenlänge bleibt bei NEW/VARY, MONO-101 zieht um, Farbe je Erzeuger, LFO SYNC mit Notenwerten und Phase am Takt (`GM_LFO_LOCK`) | angenommen | 2026-12-02 |
+| [0063](0063-geruest-bedienung-play-sync.md) | Gerüst nach Gerätetest JXSH 0.1.7: PLAY tippen = Start/Stopp (halten = HOLD), Figur im Takt sobald etwas spielt, Folgenlänge bleibt bei NEW/VARY, MONO-101 auf 2 Parts (eine Stimme), Figur je Firmware, Farbe je Erzeuger, LFO SYNC mit Notenwerten und Phase am Takt (`GM_LFO_LOCK`) | angenommen | 2026-12-02 |
 | [0065](0065-batterieanzeige.md) | Batterieanzeige in jeder Firmware: `gm_batt.h` (PB1, Grenzen als Konstanten, Laden = USB-Host oder Anstieg, 13 × 7 px, unter 10 % rot blinkend) | angenommen | 2026-12-02 |
 
 Neue Records: `TEMPLATE.md` kopieren, nächste freie Nummer, Zeile in diese Tabelle.

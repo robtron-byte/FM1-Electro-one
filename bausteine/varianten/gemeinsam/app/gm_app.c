@@ -88,9 +88,6 @@ static void gm_boot(void);
 #define GM_ENG_OK(p, e) 1
 #define GM_ENG_NAME(e) ""
 #endif
-#ifndef GM_ENG_MOVE     /* 1: ein Erzeuger, den GM_ENG_OK nur einem Part erlaubt, zieht beim Umstellen um (ADR 0063) */
-#define GM_ENG_MOVE 0
-#endif
 #ifndef GM_ENG_ACCENT   /* Farbe des Parts im Kopf je Erzeuger (ADR 0063): Standard die Farbe der Firmware */
 #define GM_ENG_ACCENT(e) GM_ACCENT
 #endif

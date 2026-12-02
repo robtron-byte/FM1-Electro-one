@@ -1,4 +1,4 @@
-# 0063: Gerüst-Bedienung nach dem Gerätetest JXSH 0.1.7: PLAY tippen, Farbe je Part, Folgenlänge, MONO-101 umziehen, LFO SYNC am Takt
+# 0063: Gerüst-Bedienung nach dem Gerätetest JXSH 0.1.7: PLAY tippen, Figur je Firmware, Farbe je Part, Folgenlänge, zwei MONO-101-Parts, LFO SYNC am Takt
 
 - **Status:** angenommen (Rückmeldung des Nutzers vom Gerät, POLY-8P + MONO-101 0.1.7, über den Koordinator 02.12.2026)
 - **Stand:** 2026-12-02 (umgesetzt in SH101 0.2.0, JXSH 0.1.8, JP6 0.1.8, MKSULTRA 0.2.2; Emulator, check.sh, Update-Nachweis; am Gerät ungeprüft)
@@ -7,10 +7,12 @@
 
 Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, gleich in allen ändern“):
 
-1. Der Boxer (ADR 0062) steht in den Parts nur da, statt im Takt zu schlagen.
+1. Der Boxer (ADR 0062) steht in den Parts nur da, statt im Takt zu schlagen. Nachtrag: je Firmware die eigene Figur
+   (`gemeinsam/app/sprites/src/`): JXSH Katze, JP-6 Sushi-Koch, MKS Ultra Roboter, MONO-101 Boxer mit pinata-Sack.
 2. Der Sequencer soll mit PLAY (kurz) starten und stoppen; die PLAY-Anzeige grün statt rot.
 3. Nach VARIATION springt die eingestellte Länge der Folge auf 16 zurück.
-4. Den MONO-101-Part auf andere Plätze bringen können wie den POLY-8P-Part.
+4. Den MONO-101 mehrfach nutzen und anderen Parts zuweisen. Präzisierung: höchstens 2 MONO-101-Parts; zwei Stimmen,
+   wenn die Last unter 70 % bleibt (A), sonst teilen sich beide eine Stimme, die neuere Note gewinnt (B).
 5. SH-101- und POLY-Part klar unterschiedlich färben.
 6. LFO SYNC: RATE soll Notenwerte zeigen, und der LFO soll wirklich synchron zum Tempo laufen.
 
@@ -38,9 +40,28 @@ Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, 
   **PLAY halten** (0,6 s) = Arp-HOLD. Während einer Live-Aufnahme verwirft PLAY tippen wie bisher den Durchgang.
 - **Länge bleibt**: `sx_write(g, all)` schreibt die 16 Schritte, ohne die Länge zu ändern; nur eine leere Folge bekommt
   16. NEW füllt eine längere Folge mit Wiederholungen, VARY ändert nur die ersten 16.
-- **MONO-101 umziehen** (`GM_ENG_MOVE`, nur JXSH): Wird auf PARTS ein Part auf einen Erzeuger gestellt, den
-  `GM_ENG_OK` nur einem Part erlaubt, zieht er mit Sound (auch ungespeichert) und Folge dorthin um (`SH-101 TO C`); der
-  bisherige Part spielt INIT des ersten Erzeugers (INIT JX). Auslegung des sh101-Chats, beim Koordinator nachgefragt.
+- **Zwei MONO-101-Parts, Weg B** (JXSH, `JXSH_SH_PARTS` 2): Bis zu zwei Parts spielen MONO-101, jeder mit eigenem
+  Sound (`sh_val`, auf der Audioseite) und eigener Folge. Sie teilen sich die eine SH-101-Stimme: eine neue Note eines
+  anderen Parts schneidet die Stimme ab, lädt dessen Sound (nur die geänderten Werte) und spielt (die neuere Note
+  gewinnt). Ein dritter wird abgewiesen (`SH-101 IN USE`). Die Stimmenstriche unter den Reitern zeigen, wer klingt.
+  Weg A (zwei eigene Stimmen) passt nicht, Zahlen aus den Messungen von ADR 0052 und 0049 (Emulator, Effekte hörbar):
+
+  | Fall | Kern 0 | Kern 1 |
+  |---|---|---|
+  | heute: 1 SH (4×) + 4 POLY + Delay, Hall, Distortion | 60 % | 56,5 % |
+  | ein SH-101 (Ladder 4×) allein | ≈ 37 % | – |
+  | Ladder 2× statt 4× (ADR 0049, Klangänderung) | −12 % je SH | – |
+  | A: 2. SH auf Kern 0, beide 4× | ≈ 97 % | 56,5 % |
+  | A: 2. SH auf Kern 0, beide 2× | ≈ 73 % | 56,5 % |
+  | A: 2. SH (2×, ≈ 25 %) auf Kern 1 | 60 % | ≈ 81 %, unter 70 % erst mit etwa 2 POLY-Stimmen |
+
+  A ginge also nur mit Ladder 2× (Schalter, Klang) und weniger als 3 POLY-8P-Stimmen; das entscheidet der Nutzer.
+- **Figur je Firmware** (`GM_SPR_CORNER(_H)`, `GM_SPR_START(_H)`, `GM_SPR_Q`): Ecke etwa 53 px hoch (`spr2c.py … BxH`),
+  im Takt, solange `gm_running()`; 16er-Schleifen über zwei Viertel (Bild = Ticks in 2 Vierteln × 16 / 48), gestoppt
+  Bild 0. Start: die Schleife einmal (94 ms je Bild), höchstens 104 px hoch, Name und Version darunter. JXSH Katze
+  (Ecke 59 × 53, Start 90 × 81), JP-6 Sushi-Koch (58 × 53, 114 × 104), MKS Ultra Roboter (47 × 53, 78 × 88), SH-101 Boxer
+  mit pinata-Sack in der Ecke (52 × 53, 8 Bilder je Viertel), Start wie bisher. Jede Firmware bindet nur ihre Figur ein.
+  Flash (Abbild von 581 564 Byte): SH-101 264 KB, JXSH 295 KB (−15 KB), JP-6 214 KB (+20 KB), MKS Ultra 516 KB (−24 KB).
 - **Farbe je Erzeuger** (`GM_ENG_ACCENT(e)`, Standard `GM_ACCENT`): JXSH MONO-101 rot (wie SH-101 solo), POLY-8P türkis;
   gewählter Part ausgefüllt, die anderen mit Rahmen in ihrer Farbe.
 - **LFO SYNC** (gilt als Fehlerbehebung, kein Schalter nach ADR 0006):
@@ -57,7 +78,8 @@ Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, 
 
 - PLAY-Licht grün: geht nicht, die Tastenlichter sind einfarbig. Stattdessen grüne Meldung im Display.
 - Figur bei fehlender Animation ganz herausnehmen: nicht nötig, sie läuft jetzt im Takt.
-- Zweiter MONO-101 auf einem weiteren Part: zu viel Last (Kern 0 schon 60 %, ADR 0052).
+- MONO-101 umziehen statt zwei Parts (erste Auslegung): verworfen, der Nutzer will ihn mehrfach nutzen.
+- Zwei eigene SH-Stimmen (Weg A): siehe Tabelle, nur mit Klangverlust.
 - LFO-Phase im Kern selbst aus dem Takt rechnen: hätte die Kerne (teils bitgleich zu den Vorlagen) geändert; der Haken
   lässt sie unverändert.
 
@@ -70,4 +92,5 @@ Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, 
 
 ## Verlauf
 
-- 2026-12-02: angelegt (sh101-Chat), umgesetzt in SH101 0.2.0, JXSH 0.1.8, JP6 0.1.8, MKSULTRA 0.2.2.
+- 2026-12-02: angelegt (sh101-Chat), umgesetzt in SH101 0.2.0, JXSH 0.1.8, JP6 0.1.8, MKSULTRA 0.2.2; Figur je Firmware,
+  zwei MONO-101-Parts (Weg B) und Batterieanzeige (ADR 0065) in denselben Fassungen.
