@@ -83,6 +83,9 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0061 | ALPHA ULTRA (MKS Ultra solo) mit 3 Stimmen, VCF 2× | vergeben (Bau-Chat-Vertretung) |
 | ADR | 0062 | Pixel-Animationen (Sprites, eigene Figuren) im Gerüst und in FM1-Electro | vergeben (Haupt-Chat) |
 | FEATURES | U17 | Pixel-Animationen: Start, Punch-ins, Einstellungsseiten | vergeben (Haupt-Chat) |
+| ADR | 0063 | Gerüst-Bedienung nach Gerätetest JXSH 0.1.7: PLAY kurz, Farbe je Part, Folgenlänge, Part kopieren, LFO-Sync | vergeben (sh101-Chat) |
+| FEATURES | U18 | PLAY kurz startet/stoppt, Farbe je Part | vergeben (sh101-Chat) |
+| FEATURES | S21 | LFO SYNC mit Notenwerten, im Takt | vergeben (sh101-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
 
@@ -247,6 +250,9 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
   JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
+- **In Arbeit seit 02.12.2026: sh101-Chat** (Worktree heuristic-easley-bfab0d): Rückmeldung vom Gerät zu JXSH 0.1.7 –
+  Boxer je Part, PLAY kurz, Folgenlänge nach VARIATION, MONO-101-Part kopieren, Farbe je Part, LFO SYNC; Gerüst und alle
+  Gerüst-Firmwares (sh101, jxsh, jp6, mksultra). ADR 0063, U18, S21.
 - **Stand 30.11.2026 (sh101-Chat):** ADR 0056 bleibt (Präzisierung: Muss nur bei Updates derselben Firmware). Update-
   Nachweis im Emulator für SH-101, JX + SH, JP-6, MKS Ultra, JX-8P, MKS-50: Sound, Set, Pattern, Loop, letzter Stand
   bleiben (Tabelle in ADR 0056). Pakete aus main neu: SH101 0.1.8, JXSH 0.1.6, JP6 0.1.6, MKSULTRA 0.1.5 (check.sh ok).
