@@ -1184,7 +1184,7 @@ static void uac_service(void)
 }
 #endif
 
-/* ein USB-Host ist da (aufgezählt, nicht im Ruhezustand): für die Batterieanzeige (FM1-Electro-one ADR 0064) */
+/* ein USB-Host ist da (aufgezählt, nicht im Ruhezustand): für die Batterieanzeige (FM1-Electro-one ADR 0065) */
 static __attribute__((unused)) int usb_host_live(void) { return usb.up && usb.config && !usb.suspended; }
 
 static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */

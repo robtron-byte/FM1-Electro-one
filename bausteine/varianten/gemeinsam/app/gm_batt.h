@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Batterieanzeige (FM1-Electro-one ADR 0064, U19): klein im Kopf jeder Seite, nur auf dem Bedienkern, nie im Audio.
+/* Batterieanzeige (FM1-Electro-one ADR 0065, U19): klein im Kopf jeder Seite, nur auf dem Bedienkern, nie im Audio.
  *
  * Messen: fm1_adc_read(FM1_ADC_BATT) = PB1 über einen Spannungsteiler (fm1_adc.h), 10 Bit. Alle GM_BATT_MS ein Wert aus
  * 8 Lesungen, geglättet (gleitender Mittelwert, 1/4). Das Teilerverhältnis ist nicht dokumentiert (weder im Repository

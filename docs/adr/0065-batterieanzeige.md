@@ -1,4 +1,4 @@
-# 0064: Batterieanzeige in jeder Firmware
+# 0065: Batterieanzeige in jeder Firmware
 
 - **Status:** angenommen (Wunsch des Nutzers, über den Koordinator 02.12.2026)
 - **Stand:** 2026-12-02 (Baustein `gm_batt.h` im Gerüst; Emulator mit Testwerten; am Gerät ungeprüft)
@@ -43,3 +43,4 @@ Plattform spricht ihn nicht.
 ## Verlauf
 
 - 2026-12-02: angelegt (sh101-Chat), Baustein früh gepusht für die anderen Chats.
+- 2026-12-02: Nummer 0064 → 0065 (0064 hatte die Bau-Chat-Vertretung schon für FM1-Electro vergeben).
