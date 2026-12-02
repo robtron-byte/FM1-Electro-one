@@ -70,3 +70,16 @@ Effekt-Sheets nach der Auswahl des Nutzers im Effekt-Labor (02.12.2026), je Funk
   schwebt). Höhepunkt jeweils Bild 5 und 13. Der erste Sushi-Koch (Stilprobe vom 01.12.) ließ sich in Weave nicht als
   Vorlage laden; der neue Sushi-Koch hat bewusst kein Stirnband (Abstand zum Boxer, Wunsch des Nutzers).
   Größen unterschiedlich (65–144 px breit); für die Geräte-Ecke mit `spr2c.py … BREITExHÖHE` verkleinern.
+- Feste Requisite (02.12.2026, Rückmeldung des Nutzers: „Die Animation vom Ramen-Koch ist noch nicht sauber“):
+  `werkzeuge/requisite_fest.py` sucht je Bild den ganzzahligen Versatz (±8 px), bei dem die Requisite im Rechteck am
+  besten auf Bild 0 passt, und schiebt das ganze Bild zurück. Mit `--fest` wird die Requisite danach festgesetzt:
+  häufigste Farbe je Pixel (in mindestens 3/4 der Bilder), Figur, Dampf und Hände bleiben darüber. Größe, Bilderzahl
+  und Schlagbilder (Index 4/12) bleiben gleich. Angewandt:
+  - `ramen_loop.png`: Topf (`58 76 108 119 --fest`). Bild 4/5 waren 6 px, Bild 12 7 px, Bild 13 2 px versetzt
+    (sheet2sprite richtete an der rechten Kante aus, der Spritzer schob sie). 72 Spritzer-Pixel am rechten Rand fallen weg.
+  - `katze_loop.png`: Synth (`40 55 90 81 --fest`), Bild 3/7/11/15 waren 1–2 px versetzt.
+  - `rad_loop.png`: Rad (`0 50 80 81`, nur ausgerichtet; die Speichen drehen sich), 1 px Zittern in 8 Bildern.
+  - `roboter_loop.png`: Füße (`0 74 78 88`, nur ausgerichtet), 1–3 px Zittern.
+  Geprüft und unverändert: Sushi-Koch (Theke steht fest), Taiko (schon fest, Trommel wackelt in den Treffbildern
+  gewollt 1 px), Tänzerin (tanzt mit Schritten, keine feste Requisite), Astronaut (schwebt gewollt), Boxer.
+  Die Geräte-Header aus diesen vier Sheets müssen neu erzeugt werden.

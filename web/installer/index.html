@@ -63,14 +63,13 @@
   /* Maskottchen je Firmware (figuren/, ADR 0054): pixelscharf, steht unten mittig im Kasten; die Schleife läuft mit
      steps() über das Sheet (100 ms je Bild), bei prefers-reduced-motion nur das Standbild */
   .fig { position:relative; flex:none; }
-  .fig > span { position:absolute; left:50%; bottom:0; transform:translateX(-50%) scale(var(--s)); transform-origin:50% 100%;
+  .fig > span { position:absolute; bottom:0; transform:scale(var(--s)); transform-origin:50% 100%;
     background-repeat:no-repeat; background-position:0 0; image-rendering:pixelated; }
   .fig > .loop { display:none; }
   @media (prefers-reduced-motion: no-preference) {
-    .fig > .loop { display:block; animation:figloop calc(var(--n) * 100ms) steps(var(--n)) infinite; }
+    .fig > .loop { display:block; animation-iteration-count:infinite; animation-timing-function:step-end; }
     .fig:has(> .loop) > .still { display:none; }
   }
-  @keyframes figloop { to { background-position:calc(var(--n) * var(--w) * -1px) 0; } }
   .status.withfig { display:flex; align-items:center; gap:12px; }
   .fw .screen { width:112px; height:112px; image-rendering:pixelated; border:2px solid #000; border-radius:4px; background:#000; display:block; }
   .fw .txt { min-width:0; display:flex; flex-direction:column; gap:8px; }

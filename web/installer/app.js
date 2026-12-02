@@ -169,7 +169,25 @@ function renderDevice() {
 
 // Maskottchen der Firmware (beschreibungen.json Feld "figur", Bilder in figuren/): Standbild und Schleife,
 // in einen Kasten box = [Breite, Höhe] eingepasst (nie vergrößert). Bei prefers-reduced-motion nur das Standbild (CSS).
-function figure(name, box, loop = true) {
+// Ablauf (ADR 0054): Schleife zweimal (110 ms je Bild), dann eine Schleifenlänge Pause auf Bild 1; ganze Pixel überall
+// (Position links ganzzahlig, background-position in ganzen Bildbreiten), damit kein Bild springt oder der Nachbar
+// hereinblitzt. delay versetzt die Karten gegeneinander, damit nicht alle Figuren zugleich anfangen.
+const FIG_MS = 110;
+const figKeys = new Set();
+function figKeyframes(id, n, w) {
+  const name = `fig-${id}`;
+  if (figKeys.has(name)) return name;
+  figKeys.add(name);
+  const total = 3 * n, rows = [];
+  for (let k = 0; k < 2 * n; k++) rows.push(`${(k / total * 100).toFixed(4)}%{background-position:${-(k % n) * w}px 0}`);
+  rows.push(`${(2 * n / total * 100).toFixed(4)}%,100%{background-position:0 0}`);
+  const st = document.createElement("style");
+  st.textContent = `@keyframes ${name}{${rows.join("")}}`;
+  document.head.append(st);
+  return name;
+}
+
+function figure(name, box, loop = true, delay = 0) {
   const id = meta[name] && meta[name].figur, f = id && FIGUREN[id];
   if (!f) return null;
   const el = document.createElement("div");
@@ -180,7 +198,12 @@ function figure(name, box, loop = true) {
     const s = Math.min(1, box[0] / w, box[1] / h);
     const p = document.createElement("span");
     p.className = cls;
-    p.style.cssText = `width:${w}px;height:${h}px;--s:${s.toFixed(3)};--n:${n};--w:${w};background-image:url("figuren/${src}${BILD_V}")`;
+    p.style.cssText = `width:${w}px;height:${h}px;left:${Math.floor((box[0] - w) / 2)}px;--s:${s.toFixed(3)};background-image:url("figuren/${src}${BILD_V}")`;
+    if (n > 1) {
+      p.style.animationName = figKeyframes(src.replace(".png", ""), n, w);
+      p.style.animationDuration = `${3 * n * FIG_MS}ms`;
+      p.style.animationDelay = `${-delay}ms`;
+    }
     el.append(p);
   };
   part("still", f.still, `${id}.png`, 1);
@@ -200,7 +223,7 @@ function renderList() {
     const desc = lang === "en" ? e.en : e.de, voices = lang === "en" ? e.stimmen_en : e.stimmen_de;
     lab.innerHTML = `<div class="media"><img class="screen" alt="" width="112" height="112"></div>`
       + `<div class="txt"><div class="title"><h3 class="name"></h3><span class="ver"></span></div><p class="model"></p><p class="d"></p><ul class="tags"></ul></div><div class="actions"></div>`;
-    const fig = figure(e.name, matchMedia("(max-width:560px)").matches ? [96, 96] : [144, 132]);
+    const fig = figure(e.name, matchMedia("(max-width:560px)").matches ? [96, 96] : [144, 132], true, box.children.length * 700);
     if (fig) lab.querySelector(".media").prepend(fig);
     const scr = lab.querySelector(".screen");   // Display des FM-1 mit dieser Firmware (Emulator); fehlt es, entfällt es
     scr.onerror = () => scr.remove();

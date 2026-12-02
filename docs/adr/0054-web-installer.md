@@ -164,3 +164,11 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   `make_figuren.py` laufen lassen, einchecken; `make_site.py` meldet fehlende Figuren.
 - 2026-12-02: Die Icons je Firmware (`bilder/*.svg`, Keyboard-Zeichnungen) sind entfernt (Wunsch des Nutzers: „die
   Symbole können jetzt raus“); die Maskottchen unterscheiden die Firmwares. Auf der Karte stehen Figur und Display-Bild.
+- 2026-12-02: Maskottchen ruhiger und ohne Sprung (Rückmeldung des Nutzers: „wirken zu kurz, der Ramen-Koch springt in
+  einem Bild“). Ursache des Sprungs lag im Sheet (Topf in Bild 4/5/12/13 versetzt), behoben mit
+  `sprites/src/werkzeuge/requisite_fest.py` (auch Katze, Rad, Roboter, siehe README dort). Auf der Seite: Schleife
+  zweimal mit 110 ms je Bild, dann eine Schleifenlänge Pause auf Bild 1 (16 Bilder: 3,5 s Bewegung, 1,8 s Ruhe);
+  Begründung: die Bewegung bleibt flüssig, die Pause nimmt das Endlos-Zappeln, das bei acht Karten zugleich hektisch
+  wirkt. Die Karten starten 0,7 s versetzt. Keyframes je Figur mit ganzen Bildbreiten und `step-end`, linke Position
+  ganzzahlig (kein `translateX(-50%)` mehr, das bei ungerader Breite einen halben Pixel ergab); im Browser geprüft:
+  jede Stellung ist ein Vielfaches der Bildbreite, Bild für Bild angehalten kein Sprung.
