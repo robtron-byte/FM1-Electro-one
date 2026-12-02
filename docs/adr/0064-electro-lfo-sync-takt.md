@@ -2,7 +2,7 @@
 
 - **Status:** vorgeschlagen (Gerätetest des Nutzers an POLY-8P + MONO-101, 02.12.2026: „gleich in allen Firmwares“; bis
   zur Bestätigung des Nutzers)
-- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.5.9-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
+- **Stand:** 2026-12-02 (`firmware/FM1_ELECTRO-0.6.0-alpha.fwsc`, `check.sh` ok; am Gerät ungeprüft)
 
 ## Kontext
 
@@ -49,6 +49,35 @@ Nach dem Gerätetest sollen dieselben Punkte in allen Firmwares gelten. Für FM1
   RHYTHM mit Animation): Spitze 25 %, Maximum 34 %, Kern 1 15 %, keine späten Blöcke. Das ist wie bei 0.5.8 und 0.5.7.
 - `check.sh` ok, `make test` ok.
 
+## Nachtrag 0.6.0: eigene Figur und Batterieanzeige
+
+Die Punkte kamen nach dem Paket 0.5.9 dazu. Nach ADR 0035 erhöht jeder neue Testbuild Z: 0.5.9 → **0.6.0**.
+
+- **Figur:** FM1-ELECTRO bekommt eine eigene Figur, den **Ramen-Koch** (`gemeinsam/app/sprites/src/ramen_loop.png`:
+  16 Bilder, zwei Viertel je Durchlauf, Schlagbilder 4 und 12). Er ersetzt den Boxer.
+  - Ecke: `ui/spr_ramen.h`, 50 × 55, mit `spr2c.py … 50x55` verkleinert, 22 000 Byte. Dasselbe Bildfeld oben rechts in
+    der Notenrolle, hinter den Noten.
+  - Takt: Bild = Position in zwei Vierteln × 16. So liegt ein Schlagbild (Spritzer) auf jedem Viertel. Gestoppt bleibt
+    Bild 0.
+  - Start: `ui/spr_ramen_big.h`, 108 × 119, 102 816 Byte. Die Schleife läuft einmal durch (16 × 120 ms), das letzte
+    Bild bleibt bis 2 s stehen, darunter „FM1-ELECTRO“ und die Version.
+  - Flash: Der Boxer (11 024 + 44 096 Byte) fällt weg. Das Image wächst von 318 auf 388 KB (von 581 KB).
+- **Batterieanzeige** (ADR 0065, gemeinsamer Baustein `gm_batt.h` des sh101-Chats). FM1-Electro hatte keine eigene
+  Abfrage, `fm1/el_app.c` setzte `battery` fest auf 0; der Baustein ist also die bessere (einzige) Lösung.
+  - `fm1/el_app.c` ruft `gm_batt_poll(ms, usb_host_live())` in der Hauptschleife auf. `usb_host_live()` ist aus der
+    Gerüst-Plattform nach `platform/firmware/src/usb.c` übernommen, mit gleicher Bedeutung.
+  - `el_glue_battery` gibt Stand, Laden, fast leer und den Rohwert an die Oberfläche.
+  - `ui/el_ui.c` (`draw_battery`) zeichnet 13 × 7 px im Kopf jeder Seite bei x 128, y 19, zwischen dem Namen des Beats
+    (höchstens 10 Zeichen, bis x 64) und dem Tempo (x 150). Die Füllung hat 4 Stufen. Beim Laden ist sie grün und läuft
+    durch; unter 10 % ist sie rot und blinkt einmal je Sekunde. Ohne gültigen Wert ist nichts zu sehen.
+  - OPTIONS zeigt oben den Rohwert (`BAT nnn`), zum Einstellen der Grenzen am Gerät.
+  - Im Emulator geprüft mit `EL_APP_CFLAGS="-DGM_BATT_TEST=7"` (rot, blinkt) und
+    `"-DGM_BATT_TEST=60 -DGM_BATT_TEST_CHG=1"` (grün, die Füllung läuft); das Paket baut ohne Testwerte.
+- **Nachweis 0.6.0:**
+  - Update 0.5.9 → 0.6.0 (`FM1_FLASH_STATE`): Nutzdaten byte-gleich (6332 Byte), Sound-Bank unverändert.
+  - `check.sh` ok, `make test` ok. Image 388 708 von 581 564 Byte, RAM 74 852 Byte.
+  - Last: Die Figur und die Batterie zeichnet die Bedienschleife, nicht der Audio-Takt (wie in 0.5.8 gemessen).
+
 ## Alternativen
 
 - Die Phase in jeder Engine aus einer übergebenen Position rechnen: ändert die gemeinsamen Engine-Dateien und die
@@ -66,3 +95,4 @@ Nach dem Gerätetest sollen dieselben Punkte in allen Firmwares gelten. Für FM1
 ## Verlauf
 
 - 2026-12-02: angelegt (Bau-Chat-Vertretung), umgesetzt in 0.5.9-alpha.
+- 2026-12-02: 0.6.0-alpha: Ramen-Koch statt Boxer (Ecke und Start), Batterieanzeige (Nachtrag oben).

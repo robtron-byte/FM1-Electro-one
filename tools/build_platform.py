@@ -50,7 +50,8 @@ def build_app():
              f'-DFELUCCA_ID="{b.PRODUCT}"', f'-DAPP_VER="{FULL_VER}"', f'-DAPP_DATE="{APP_DATE}"', *([f'-DAPP_PKG="{APP_PKG}"'] if APP_PKG else []),
              "-DSTORE_MAGIC=0x43454C45u", "-DEL_STORE_SECT=8u",   # docs/adr/0059: flash writes only 0x97000..0x9EFFF + update
              *INC, "-DEL_PLATFORM=1",
-             "-DLCD_BAUD=1"]   # display SPI 60 / 2 = 30 MHz (the platform's 12 MHz: ~77 ms a frame; ST7789 up to ~60 MHz)
+             "-DLCD_BAUD=1",
+             *os.environ.get("EL_APP_CFLAGS", "").split()]   # e.g. -DGM_BATT_TEST=7 (battery test values, ADR 0065)   # display SPI 60 / 2 = 30 MHz (the platform's 12 MHz: ~77 ms a frame; ST7789 up to ~60 MHz)
     eng = ["-O2", "-ffunction-sections", "-fdata-sections", "-fno-common", "-fno-builtin", *FPU, *INC,
            "-DEL_PLATFORM=1", f'-DEL_VERSION="{FULL_VER.upper()}"', "-DEL_ANIM=" + os.environ.get("EL_ANIM", "1"), "-DEL_LFO_LOCK=" + os.environ.get("EL_LFO_LOCK", "1"), "-isystem", str(tc / "pi32v2" / "include"),
            *os.environ.get("EL_EXTRA_CFLAGS", "").split()]   # e.g. A/B switches for a measurement

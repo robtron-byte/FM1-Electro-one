@@ -107,6 +107,9 @@ typedef struct {
     uint8_t intro;
     uint32_t intro_t0;
     uint16_t intro_knob;
+    /* Battery (ADR 0065, gemeinsam/app/gm_batt.h; set by the platform, el_glue_battery): valid 0 hides the symbol */
+    uint8_t batt_valid, batt_pct, batt_charging, batt_low;
+    uint16_t batt_raw;
     uint32_t dirty;                     /* bands waiting to be painted (bit per band) */
     uint8_t paint_next;
     uint32_t now;

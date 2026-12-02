@@ -144,6 +144,15 @@ void el_glue_midi(const uint8_t *message, size_t bytes)
     if (ready) el_midi_input(&engine, message, bytes);
 }
 
+void el_glue_battery(int valid, unsigned pct, int charging, int low, unsigned raw)
+{
+    ui.batt_valid = (uint8_t)(valid != 0);
+    ui.batt_pct = (uint8_t)(pct > 100u ? 100u : pct);
+    ui.batt_charging = (uint8_t)(charging != 0);
+    ui.batt_low = (uint8_t)(low != 0);
+    ui.batt_raw = (uint16_t)raw;
+}
+
 void el_glue_control(const struct fm1_controls *controls, uint32_t now_ms)
 {
     if (!ready) return;

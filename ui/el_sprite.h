@@ -28,6 +28,8 @@ static void el_spr_draw(gfx_band_t *b, const gm_spr_t *s, unsigned f, int x, int
     }
 }
 
-#include "../bausteine/varianten/gemeinsam/app/sprites/spr_boxer.h"   /* 52 x 53, die Ecke */
-#include "spr_boxer_big.h"                                            /* 104 x 106, der Start */
+/* FM1-ELECTROs Figur: der Ramen-Koch (gemeinsam/app/sprites/src/ramen_loop.png, 16 Bilder, zwei Viertel je Durchlauf,
+ * Schlagbilder 4 und 12), erzeugt mit gemeinsam/tools/spr2c.py */
+#include "spr_ramen.h"       /* 50 x 55, die Ecke (spr2c.py … 50x55) */
+#include "spr_ramen_big.h"   /* 108 x 119, der Start */
 #endif

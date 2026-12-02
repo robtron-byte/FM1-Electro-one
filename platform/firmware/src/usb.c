@@ -1176,6 +1176,10 @@ static void uac_service(void)
 }
 #endif
 
+/* a USB host is there (enumerated, not suspended): for the battery display (FM1-Electro-one ADR 0065, as in the
+ * framework's platform, gemeinsam/platform/firmware/src/usb.c) */
+static __attribute__((unused)) int usb_host_live(void) { return usb.up && usb.config && !usb.suspended; }
+
 static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
 {
     uint32_t iu, it, ir;

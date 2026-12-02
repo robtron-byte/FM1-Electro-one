@@ -14,6 +14,8 @@ static void el_before_update(void);
 #define APP_BEFORE_UPDATE el_before_update
 #include "platform.c"
 #include "el_glue.h"
+/* Battery display (ADR 0065, U19): the framework's block, polled here in the main loop, drawn by the UI */
+#include "../bausteine/varianten/gemeinsam/app/gm_batt.h"
 
 uint32_t el_platform_ticks(void) { return fm1_ticks(); }
 
@@ -229,7 +231,9 @@ static void app_main(void)
             int a = fm1_adc_read(FM1_ADC_MASTER);
             c.knob = (uint16_t)(a < 0 ? 1023 : a);
         }
-        c.battery = 0;
+        gm_batt_poll(fm1_ms, usb_host_live());
+        c.battery = gm_batt.raw;
+        el_glue_battery(gm_batt.valid, gm_batt.pct, gm_batt.charging, gm_batt.low, gm_batt.raw);
         idle_ok = 1;   /* the screen's DMA waits may read MIDI meanwhile */
         el_glue_control(&c, fm1_ms);
         idle_ok = 0;

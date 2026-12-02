@@ -1684,25 +1684,24 @@ static void handle_input(el_ui_t *ui, const struct fm1_controls *c)
 /* The corner figure: top right in the piano roll of the synth pages, behind the notes (drawn before them) so no note
  * is hidden; the playing column's highlight lies under it. The BEAT grid, the overview and the editor have no free
  * corner and stay as they were. */
-enum { ANIM_X = GRID_X + 16 * CELL - 2 - 52 - 2, ANIM_Y = ROLL_Y + 2, ANIM_H = 53 };
+enum { ANIM_X = GRID_X + 16 * CELL - 2 - 50 - 2, ANIM_Y = ROLL_Y + 2, ANIM_H = 55 };
 static int anim_corner_on(const el_ui_t *ui)
 {
     return EL_ANIM && !ui->intro && !ui->engine->option[EL_OPT_ANIM_OFF] && synth_area(ui) && !in_editor(ui) && !ui->options;
 }
-/* One punch a quarter in time with the transport: the sheet holds two punches (picture 0 left, 4 right), so its 8
- * pictures take two quarters (one per 16th) and each punch lands on a quarter, left and right in turn. Stopped:
- * picture 6, both gloves up (the guard). (Gerätetest 02.12.2026: before, 8 pictures a quarter gave two punches a
- * quarter, and stopped showed picture 0, a punch.) */
-enum { ANIM_GUARD = 6 };
+/* The figure (the ramen cook, 16 pictures for two quarters, the beat pictures 4 and 12) in time with the transport:
+ * picture = position within two quarters x 16, so a beat picture lands on every quarter. Stopped: picture 0.
+ * (0.5.9 showed the boxer: 8 pictures for two quarters, stopped picture 6.) */
+enum { ANIM_REST = 0, ANIM_FRAMES = 16 };
 static unsigned anim_frame(const el_ui_t *ui)
 {
     const el_transport_t *t = &ui->engine->transport;
-    if (!t->running) return ANIM_GUARD;
+    if (!t->running) return ANIM_REST;
     uint32_t step = t->step ? t->step - 1u : 0u;   /* (step: the next one to fire) */
     float len = t->last_length, ph = len > 1.0f ? t->since_step / len : 0.0f;
     if (ph < 0.0f) ph = 0.0f;
     if (ph > 0.999f) ph = 0.999f;
-    return (unsigned)((float)(step % 8u) + ph) % 8u;
+    return (unsigned)(((float)(step % 8u) + ph) * (ANIM_FRAMES / 8.0f)) % ANIM_FRAMES;
 }
 static void mix(uint32_t *h, uint32_t v) { *h = (*h ^ v) * 16777619u; }
 
@@ -1728,11 +1727,14 @@ static void signatures(el_ui_t *ui, uint32_t sig[4])
     for (unsigned i = 0; i < 4; ++i) sig[i] = 2166136261u;
     /* the corner figure's picture: repaints only its rows (mark_dirty) */
     mix(&sig[3], anim_corner_on(ui) ? 0x100u | anim_frame(ui) : 0u);
-    if (ui->intro) mix(&sig[0], 0x1270u | (ui->now - ui->intro_t0) / 90u << 12);
+    if (ui->intro) mix(&sig[0], 0x1270u | (ui->now - ui->intro_t0) / 120u << 12);
     mix(&sig[0], ui->area | ui->overview << 3 | (uint32_t)playing << 4);
     mix(&sig[0], m->current | (uint32_t)m->next << 8 | (uint32_t)m->kit_index << 16);
     for (unsigned a = 1; a < EL_AREAS; ++a) mix(&sig[0], area_slot(ui, a, 0) | area_slot(ui, a, 1) << 4 | a << 8);
     mix(&sig[0], (uint32_t)(e->transport.bpm * 10.0f + 0.5f));
+    if (ui->batt_valid)   /* the battery: its state, the blink (1 Hz) and the charging fill (400 ms) */
+        mix(&sig[0], 0xba770000u | (uint32_t)(ui->batt_pct + 12) / 25u | (uint32_t)ui->batt_charging << 4 | (uint32_t)ui->batt_low << 5 |
+                         (ui->batt_low ? (ui->now / 500u & 1u) << 6 : 0u) | (ui->batt_charging ? (ui->now / 400u % 5u) << 8 : 0u));
     mix(&sig[1], ui->acc_lane | (uint32_t)ui->mute_mode << 1);
     mix(&sig[1], chord_board(ui) ? 0x0c000000u | track_of(ui)->chord : 0u);
     if (ui->overview && punch_shown(ui))   /* the tiles' animation, ~12 frames a second (N10) */
@@ -1756,6 +1758,7 @@ static void signatures(el_ui_t *ui, uint32_t sig[4])
         for (unsigned i = 0; i < EL_AREAS; ++i) mix(&sig[1], e->midi_channel[i]);
         for (unsigned i = 0; i < EL_OPTIONS; ++i) mix(&sig[1], e->option[i] | i << 8);
         mix(&sig[1], (uint32_t)(int)(-e->mix.gain_reduction_db * 6.0f));
+        mix(&sig[1], ui->batt_raw | (uint32_t)ui->batt_valid << 16);
     }
     mix(&sig[1], (uint32_t)(playing ? ui->show_pos[0] : 0xff) | (uint32_t)m->current << 8);
     if (ui->overview) {
@@ -2010,6 +2013,23 @@ static void update_leds(el_ui_t *ui)
 
 /* ---- drawing ------------------------------------------------------------------ */
 
+/* Battery (ADR 0065, U19, the framework's gm_batt.h): 13 x 7 pixels in the header between the beat's name (at most 10
+ * characters, up to x 64) and the tempo (x 150), on every page. Fill in 4 steps; charging: green, the fill runs up;
+ * below 10 %: red, blinking once a second. Hidden without a valid reading (emulator, no battery). */
+enum { BATT_X = 128, BATT_Y = 19 };
+static void draw_battery(el_ui_t *ui, gfx_band_t *b)
+{
+    if (!ui->batt_valid) return;
+    if (ui->batt_low && (ui->now / 500u & 1u)) return;
+    uint16_t c = ui->batt_charging ? GREEN : ui->batt_low ? RED : DIM;
+    int level = (ui->batt_pct + 12) / 25;
+    int f = ui->batt_charging && level < 4 ? (int)((ui->now / 400u) % (unsigned)(5 - level)) + level : level;
+    if (f > 4) f = 4;
+    if (ui->batt_low && f < 1) f = 1;
+    gfx_frame(b, BATT_X, BATT_Y, 11, 7, c);
+    gfx_fill(b, BATT_X + 11, BATT_Y + 2, 2, 3, c);
+    if (f) gfx_fill(b, BATT_X + 2, BATT_Y + 2, f * 7 / 4, 3, c);
+}
 static void draw_header(el_ui_t *ui, gfx_band_t *b)
 {
     el_engine_t *e = ui->engine;
@@ -2044,6 +2064,7 @@ static void draw_header(el_ui_t *ui, gfx_band_t *b)
         gfx_text(b, 186, 19, ui->overview ? "HOME" : "", AMBER, 1);
     int playing = e->transport.running && m->playing;
     gfx_text(b, 212, 19, playing ? "PLAY" : "STOP", playing ? GREEN : DIM, 1);
+    draw_battery(ui, b);
 }
 
 static void draw_beat(el_ui_t *ui, gfx_band_t *b)
@@ -2100,7 +2121,8 @@ static void draw_beat(el_ui_t *ui, gfx_band_t *b)
 static void draw_intro(el_ui_t *ui, gfx_band_t *b)
 {
 #if EL_ANIM
-    el_spr_draw(b, &spr_boxer_big, (ui->now - ui->intro_t0) / 90u, (GFX_W - 104) / 2, 36);
+    unsigned f = (ui->now - ui->intro_t0) / 120u;   /* the loop once (16 x 120 ms), the last picture stays */
+    el_spr_draw(b, &spr_ramen_big, f < ANIM_FRAMES ? f : ANIM_FRAMES - 1u, (GFX_W - 108) / 2, 34);
     if (gfx_touches(b, 158, 16)) gfx_text(b, (GFX_W - gfx_text_width("FM1-ELECTRO", 2)) / 2, 158, "FM1-ELECTRO", AMBER, 2);
     if (gfx_touches(b, 184, 8)) gfx_text(b, (GFX_W - gfx_text_width("V" EL_VERSION, 1)) / 2, 184, "V" EL_VERSION, DIM, 1);
 #else
@@ -2164,7 +2186,7 @@ static void draw_synth(el_ui_t *ui, gfx_band_t *b)
             if (s == pos) gfx_fill(b, x, ROLL_Y, col - 2, ROLL_H, 0x2945);
             if (ui->step_mode[ui->area] && s == ui->cursor[ui->area]) gfx_frame(b, x - 1, ROLL_Y, col, ROLL_H, AMBER);
         }
-        if (anim_corner_on(ui)) el_spr_draw(b, &spr_boxer, anim_frame(ui), ANIM_X, ANIM_Y);
+        if (anim_corner_on(ui)) el_spr_draw(b, &spr_ramen, anim_frame(ui), ANIM_X, ANIM_Y);
 #endif
         for (unsigned i = 0; i < shown; ++i) {
             unsigned s = base + i;
@@ -2230,6 +2252,11 @@ static void draw_options(el_ui_t *ui, gfx_band_t *b)
 {
     if (gfx_touches(b, 34, 10)) {
         gfx_text(b, 4, 34, "OPTIONS", AMBER, 1);
+        if (ui->batt_valid || ui->batt_raw) {   /* the battery's raw ADC value, to set its limits on the device (ADR 0065) */
+            char bat[12];
+            el_snprintf(bat, sizeof bat, "BAT %u", (unsigned)ui->batt_raw);
+            gfx_text(b, 52, 34, bat, DIM, 1);
+        }
         /* Master compressor gain reduction, 0 .. -12 dB. */
         float gr = ui->engine->mix.enabled ? -ui->engine->mix.gain_reduction_db : 0.0f;
         int w = (int)(dsp_min(gr, 12.0f) * 6.0f);
