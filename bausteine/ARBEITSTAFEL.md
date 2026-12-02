@@ -307,8 +307,8 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 
 ### Web-Installer (Browser, Web MIDI, GitHub Pages)
 
-- **In Arbeit:** Web-Installer-Chat (02.12.2026): Maskottchen je Firmware auf der Seite (Figuren aus
-  `varianten/gemeinsam/app/sprites/src/`, Standbild + sanfte Schleife, Wunsch des Nutzers)
+- **In Arbeit:** frei (Web-Installer-Chat: Maskottchen je Firmware fertig, 02.12.2026; neue Figur: Feld `figur` in
+  `web/installer/beschreibungen.json`, dann `web/installer/figuren/make_figuren.py`)
 - **Stand:** Seite online: https://robtron-byte.github.io/FM1-Electro-one/ (`web/installer/`, ADR 0054, P17). Web MIDI,
   M-UPGRADE wie `platform/tools/fm1_install.py`, Paketprüfung, Liste live aus `firmware/` auf `main` (neueste Version je Firmware,
   Beschreibungen in `beschreibungen.json`). Test `node web/installer/test/test.mjs`: 98 Prüfungen gleich mit Python.

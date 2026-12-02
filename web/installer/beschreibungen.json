@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Titel, Vorbild (vorbild_de/en: das echte Gerät, nach dem der Klang gebaut ist, mit leicht geänderten Namen ohne Herstellernamen, Wunsch des Nutzers 29.11.), Beschreibung (was man bekommt) und Stimmenzahl je Paketname (Dateiname vor der Version). Die Seite liest diese Datei und den Ordner firmware/ direkt aus dem Repository (Zweig main): neue Pakete und Texte erscheinen ohne neues Deploy, je Firmware nur die neueste Version. Ein Name ohne Eintrag hier erscheint trotzdem, nur ohne Beschreibung. Feld reihe: feste Reihenfolge der Liste (kleiner = weiter oben): FM1-Electro 10, Kombis 20–49 (JX-8P + SH-101 20, 808 + 101 21), Solos 50–99 (SH-101 50, JX-8P 60, MKS-50 70, JP-6 80, MKS Ultra 90, 808 95). Nach dem Verbinden steht die installierte Firmware oben. Feld versteckt: true nimmt eine Firmware aus der Liste (Paket bleibt in firmware/, eine abgelegte eigene Datei lässt sich weiter installieren); MKS50 seit 28.11. (Wunsch des Nutzers).",
+  "_hinweis": "Titel, Vorbild (vorbild_de/en: das echte Gerät, nach dem der Klang gebaut ist, mit leicht geänderten Namen ohne Herstellernamen, Wunsch des Nutzers 29.11.), Beschreibung (was man bekommt) und Stimmenzahl je Paketname (Dateiname vor der Version). Die Seite liest diese Datei und den Ordner firmware/ direkt aus dem Repository (Zweig main): neue Pakete und Texte erscheinen ohne neues Deploy, je Firmware nur die neueste Version. Ein Name ohne Eintrag hier erscheint trotzdem, nur ohne Beschreibung. Feld reihe: feste Reihenfolge der Liste (kleiner = weiter oben): FM1-Electro 10, Kombis 20–49 (JX-8P + SH-101 20, 808 + 101 21), Solos 50–99 (SH-101 50, JX-8P 60, MKS-50 70, JP-6 80, MKS Ultra 90, 808 95). Nach dem Verbinden steht die installierte Firmware oben. Feld versteckt: true nimmt eine Firmware aus der Liste (Paket bleibt in firmware/, eine abgelegte eigene Datei lässt sich weiter installieren); MKS50 seit 28.11. (Wunsch des Nutzers). Feld figur: Maskottchen der Firmware (Name aus bausteine/varianten/gemeinsam/app/sprites/src/, Bilder mit web/installer/figuren/make_figuren.py erzeugen).",
   "FM1_ELECTRO": {
     "titel": "FM1-ELECTRO",
     "de": "Eine ganze Groovebox: Drums mit Groove-Generator, dazu Akkorde, Flächen und Bass, Sequencer und Effekte.",
@@ -8,7 +8,8 @@
     "stimmen_en": "drums + 3 STRINGS voices",
     "reihe": 10,
     "vorbild_de": "808-Drumcomputer (1980) + 8P-Poly (1985) + Jupi-6 (1983)",
-    "vorbild_en": "808 drum machine (1980) + 8P poly (1985) + Jupi-6 (1983)"
+    "vorbild_en": "808 drum machine (1980) + 8P poly (1985) + Jupi-6 (1983)",
+    "figur": "ramen"
   },
   "SH101": {
     "titel": "MONO-101",
@@ -18,7 +19,8 @@
     "stimmen_en": "1 voice (mono)",
     "reihe": 50,
     "vorbild_de": "Der kleine graue 101er Mono-Synth (1982)",
-    "vorbild_en": "The little grey 101 mono synth (1982)"
+    "vorbild_en": "The little grey 101 mono synth (1982)",
+    "figur": "boxer"
   },
   "JX8P": {
     "titel": "POLY-8P",
@@ -28,7 +30,8 @@
     "stimmen_en": "4 voices",
     "reihe": 60,
     "vorbild_de": "Der 8P-Analog-Poly mit zwei DCOs (1985)",
-    "vorbild_en": "The 8P analogue poly with two DCOs (1985)"
+    "vorbild_en": "The 8P analogue poly with two DCOs (1985)",
+    "figur": "kleid"
   },
   "MKS50": {
     "titel": "ALPHA-50",
@@ -39,7 +42,8 @@
     "reihe": 70,
     "versteckt": true,
     "vorbild_de": "Das Alpha-Rackmodul „50“ (1986)",
-    "vorbild_en": "The Alpha rack module “50” (1986)"
+    "vorbild_en": "The Alpha rack module “50” (1986)",
+    "figur": "astronaut"
   },
   "JP6": {
     "titel": "JUPI-6",
@@ -49,7 +53,8 @@
     "stimmen_en": "4 voices",
     "reihe": 80,
     "vorbild_de": "Der große Jupi-6 Analog-Poly (1983)",
-    "vorbild_en": "The big Jupi-6 analogue poly (1983)"
+    "vorbild_en": "The big Jupi-6 analogue poly (1983)",
+    "figur": "sushi"
   },
   "MKSULTRA": {
     "titel": "ALPHA ULTRA",
@@ -59,7 +64,8 @@
     "stimmen_en": "3 voices",
     "reihe": 90,
     "vorbild_de": "Der Alpha-Synth von 1985 und sein Rackmodul „50“",
-    "vorbild_en": "The 1985 Alpha synth and its rack module “50”"
+    "vorbild_en": "The 1985 Alpha synth and its rack module “50”",
+    "figur": "roboter"
   },
   "JXSH": {
     "titel": "POLY-8P + MONO-101",
@@ -69,7 +75,8 @@
     "stimmen_en": "4 voices 8P + 1 voice 101",
     "reihe": 20,
     "vorbild_de": "8P-Analog-Poly (1985) + 101er Mono-Synth (1982)",
-    "vorbild_en": "8P analogue poly (1985) + 101 mono synth (1982)"
+    "vorbild_en": "8P analogue poly (1985) + 101 mono synth (1982)",
+    "figur": "katze"
   },
   "DK808": {
     "titel": "DRUM-808",
@@ -79,7 +86,8 @@
     "stimmen_en": "17 instruments",
     "reihe": 95,
     "vorbild_de": "Der 808-Drumcomputer (1980)",
-    "vorbild_en": "The 808 drum machine (1980)"
+    "vorbild_en": "The 808 drum machine (1980)",
+    "figur": "taiko"
   },
   "DK101": {
     "titel": "DRUM-808 + MONO-101",
@@ -87,6 +95,7 @@
     "en": "Drum computer with 10 instruments and punch-in effects, plus a mono bass synth with step sequencer, played like the groovebox.",
     "stimmen_de": "10 Instrumente + 1 Stimme",
     "stimmen_en": "10 instruments + 1 voice",
-    "reihe": 21
+    "reihe": 21,
+    "figur": "rad"
   }
 }

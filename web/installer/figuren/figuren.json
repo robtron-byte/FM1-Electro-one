@@ -1,0 +1,101 @@
+{
+ "astronaut": {
+  "still": [
+   52,
+   62
+  ],
+  "loop": [
+   65,
+   83
+  ],
+  "frames": 16
+ },
+ "boxer": {
+  "still": [
+   95,
+   80
+  ],
+  "loop": [
+   100,
+   98
+  ],
+  "frames": 8
+ },
+ "katze": {
+  "still": [
+   78,
+   66
+  ],
+  "loop": [
+   90,
+   81
+  ],
+  "frames": 16
+ },
+ "kleid": {
+  "still": [
+   72,
+   108
+  ],
+  "loop": [
+   105,
+   122
+  ],
+  "frames": 16
+ },
+ "rad": {
+  "still": [
+   87,
+   90
+  ],
+  "loop": [
+   80,
+   81
+  ],
+  "frames": 16
+ },
+ "ramen": {
+  "still": [
+   103,
+   128
+  ],
+  "loop": [
+   108,
+   119
+  ],
+  "frames": 16
+ },
+ "roboter": {
+  "still": [
+   71,
+   92
+  ],
+  "loop": [
+   78,
+   88
+  ],
+  "frames": 16
+ },
+ "sushi": {
+  "still": [
+   101,
+   79
+  ],
+  "loop": [
+   144,
+   131
+  ],
+  "frames": 16
+ },
+ "taiko": {
+  "still": [
+   123,
+   108
+  ],
+  "loop": [
+   122,
+   112
+  ],
+  "frames": 16
+ }
+}

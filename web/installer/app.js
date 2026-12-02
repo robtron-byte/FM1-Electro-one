@@ -8,6 +8,7 @@ const REPO = "robtron-byte/FM1-Electro-one";
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
 const BILD_V = "";   // make_site.py setzt hier die Fassung ein (Cache)
 const ANLEITUNGEN = [];   // make_site.py setzt die Namen mit Anleitung ein (anleitung/<NAME>.html)
+const FIGUREN = {};   // make_site.py setzt figuren/figuren.json ein: Maskottchen je Figur (Größen, Bildzahl)
 const NAME_RE = /^(.+?)-(\d+\.\d+\.\d+[^/]*)\.fwsc$/;
 
 const $ = (id) => document.getElementById(id);
@@ -159,9 +160,32 @@ function renderDevice() {
       line += ` · ${m().available}: ${verDate(e.version, e.date)} → ` + (c.state === "update" ? m().newer : c.state === "ahead" ? m().ahead : m().current);
     }
     setStatus("devstatus", line, "ok");
+    const fig = e && figure(e.name, [48, 48], false);   // Figur der laufenden Firmware vor der Zeile
+    if (fig) { $("devstatus").prepend(fig); $("devstatus").classList.add("withfig"); }
   }
   else if (/^ota-(FM-1|SMK-37 Pro|SMK-37 Elite|MKE-P37)_9\d\d$/i.test(t)) setStatus("devstatus", m().loader(t), "ok");
   else setStatus("devstatus", m().foreign(t), "bad");
+}
+
+// Maskottchen der Firmware (beschreibungen.json Feld "figur", Bilder in figuren/): Standbild und Schleife,
+// in einen Kasten box = [Breite, Höhe] eingepasst (nie vergrößert). Bei prefers-reduced-motion nur das Standbild (CSS).
+function figure(name, box, loop = true) {
+  const id = meta[name] && meta[name].figur, f = id && FIGUREN[id];
+  if (!f) return null;
+  const el = document.createElement("div");
+  el.className = "fig";
+  el.setAttribute("aria-hidden", "true");
+  el.style.width = `${box[0]}px`; el.style.height = `${box[1]}px`;
+  const part = (cls, [w, h], src, n) => {
+    const s = Math.min(1, box[0] / w, box[1] / h);
+    const p = document.createElement("span");
+    p.className = cls;
+    p.style.cssText = `width:${w}px;height:${h}px;--s:${s.toFixed(3)};--n:${n};--w:${w};background-image:url("figuren/${src}${BILD_V}")`;
+    el.append(p);
+  };
+  part("still", f.still, `${id}.png`, 1);
+  if (loop) part("loop", f.loop, `${id}_loop.png`, f.frames);
+  return el;
 }
 
 function renderList() {
@@ -176,6 +200,8 @@ function renderList() {
     const desc = lang === "en" ? e.en : e.de, voices = lang === "en" ? e.stimmen_en : e.stimmen_de;
     lab.innerHTML = `<div class="media"><img class="pic" alt="" width="112" height="75"><img class="screen" alt="" width="112" height="112"></div>`
       + `<div class="txt"><div class="title"><h3 class="name"></h3><span class="ver"></span></div><p class="model"></p><p class="d"></p><ul class="tags"></ul></div><div class="actions"></div>`;
+    const fig = figure(e.name, matchMedia("(max-width:560px)").matches ? [96, 96] : [144, 132]);
+    if (fig) lab.querySelector(".media").prepend(fig);
     const pic = lab.querySelector(".pic");
     pic.onerror = () => { pic.onerror = null; pic.src = `bilder/allgemein.svg${BILD_V}`; };
     pic.src = `bilder/${encodeURIComponent(e.name)}.svg${BILD_V}`;
@@ -334,6 +360,9 @@ function renderOwn() {
   const card = document.createElement("div");
   card.className = "fw own";
   card.innerHTML = `<div class="txt"><div class="title"><h3 class="name"></h3></div><ul class="tags"><li></li></ul></div><div class="actions"></div>`;
+  const same = list.filter((x) => x.kennung === ownPkg.product);   // eindeutige Kennung: Figur dieser Firmware
+  const fig = same.length === 1 ? figure(same[0].name, [64, 64], false) : null;
+  if (fig) { card.classList.add("withfig"); card.prepend(fig); }
   card.querySelector(".name").textContent = ownPkg.label;
   card.querySelector(".tags li").textContent = lang === "en" ? "your own file, checked" : "eigene Datei, geprüft";
   const btn = document.createElement("button");

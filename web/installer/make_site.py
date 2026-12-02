@@ -73,7 +73,8 @@ def main(dest):
     # Kennung in den Aufrufen (?v=…), damit nach einem Deploy sofort die neuen Skripte und Bilder laden
     v = hashlib.sha256(b"".join((HERE / f).read_bytes() for f in ("index.html", "app.js", "fm1ota.js", "fm1pkg.js", "logik.js"))
                        + b"".join(f.read_bytes() for f in sorted((HERE / "bilder").glob("*.svg")))
-                       + b"".join(f.read_bytes() for f in sorted((HERE / "bildschirme").glob("*.png")))).hexdigest()[:10]
+                       + b"".join(f.read_bytes() for f in sorted((HERE / "bildschirme").glob("*.png")))
+                       + b"".join(f.read_bytes() for f in sorted((HERE / "figuren").glob("*.png")))).hexdigest()[:10]
     html = (dest / "index.html").read_text(encoding="utf-8").replace('src="app.js"', f'src="app.js?v={v}"')
     (dest / "index.html").write_text(html, encoding="utf-8")
     js = (dest / "app.js").read_text(encoding="utf-8")
@@ -86,11 +87,17 @@ def main(dest):
     built = sorted(n for n in names if anleitung.build(n, meta.get(n, {}).get("titel", n), dest,
                                                          screen=(HERE / "bildschirme" / f"{n}.png").exists()))
     js = js.replace("const ANLEITUNGEN = [];", f"const ANLEITUNGEN = {json.dumps(built)};")
+    # Maskottchen (figuren/make_figuren.py, eingecheckt): Größen in app.js, Bilder nach figuren/
+    figuren = json.loads((HERE / "figuren" / "figuren.json").read_text(encoding="utf-8"))
+    js = js.replace("const FIGUREN = {};", f"const FIGUREN = {json.dumps(figuren, separators=(',', ':'))};")
     print(f"  Anleitungen: {', '.join(built) or '(keine)'}")
     (dest / "app.js").write_text(js, encoding="utf-8")
     (dest / "bilder").mkdir(exist_ok=True)
     for f in (HERE / "bilder").glob("*.svg"):
         shutil.copy(f, dest / "bilder" / f.name)
+    (dest / "figuren").mkdir(exist_ok=True)
+    for f in (HERE / "figuren").glob("*.png"):
+        shutil.copy(f, dest / "figuren" / f.name)
     (dest / "bildschirme").mkdir(exist_ok=True)
     for f in (HERE / "bildschirme").glob("*.png"):
         shutil.copy(f, dest / "bildschirme" / f.name)
@@ -114,6 +121,9 @@ def main(dest):
         for what, path in (("Bild", HERE / "bilder" / f"{e['name']}.svg"), ("Display", HERE / "bildschirme" / f"{e['name']}.png")):
             if not path.exists():
                 print(f"    fehlt: {what} ({path.relative_to(ROOT)}), siehe ADR 0054")
+        fig = meta.get(e["name"], {}).get("figur")
+        if not fig or fig not in figuren:
+            print(f"    fehlt: Figur (beschreibungen.json \"figur\", figuren/make_figuren.py), siehe ADR 0054")
     print(f"Seite: {dest} ({len(items)} Pakete)")
 
 

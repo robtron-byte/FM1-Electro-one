@@ -1,7 +1,7 @@
 # 0054: Web-Installer im Browser (Web MIDI, GitHub Pages)
 
 - **Status:** angenommen (vom Nutzer bestätigt am 30.11.2026)
-- **Stand:** 2026-11-28
+- **Stand:** 2026-12-02
 
 ## Kontext
 
@@ -151,3 +151,14 @@ Eine öffentliche Seite `web/installer/` auf GitHub Pages: https://robtron-byte.
   `…`“; keine Hersteller- und Produktnamen im Fließtext (Vorbilder als Gerätebeschreibung mit Jahr). Bezeichnungen,
   die das Display zeigt (Seiten, Kits), bleiben. Der Name des Nutzers steht nicht mehr auf der Seite (MKS Ultra:
   „eigene Presets zuerst“, Display-Bild jetzt mit einem Klang aus BANK A, `mksultra/BILDSCHIRM`).
+- 2026-12-02: Maskottchen je Firmware (Wunsch des Nutzers: „damit man die Firmwares daran unterscheiden kann“). Figur
+  in `beschreibungen.json` (Feld `figur`: MONO-101 Boxer, POLY-8P + MONO-101 Katze, JUPI-6 Sushi-Koch, ALPHA ULTRA
+  Roboter, DRUM-808 Taiko-Trommler, DRUM-808 + MONO-101 Radfahrer, POLY-8P Tänzerin, FM1-ELECTRO Ramen-Koch, ALPHA-50
+  Astronaut). `web/installer/figuren/make_figuren.py` schneidet Standbild und Schleife aus
+  `bausteine/varianten/gemeinsam/app/sprites/src/` zu und speichert sie verlustfrei als Palettenbild (alle 18 Bilder
+  zusammen rund 190 KB; eingecheckt, der Pages-Build braucht kein Pillow), `figuren.json` hält Größen und Bildzahl.
+  Auf der Karte steht die Figur über Icon und Display (Kasten 144 × 132, am Handy 96 × 96, nie vergrößert,
+  pixelscharf), die Schleife läuft mit CSS `steps()` (100 ms je Bild); bei `prefers-reduced-motion` nur das Standbild,
+  das Sheet wird dann nicht geladen. Klein auch in der Zeile „Auf dem FM-1“ nach dem Verbinden und bei einer
+  abgelegten eigenen Datei, wenn ihre Kennung genau einer Firmware gehört. Neue Figur: Feld `figur` setzen,
+  `make_figuren.py` laufen lassen, einchecken; `make_site.py` meldet fehlende Figuren.
