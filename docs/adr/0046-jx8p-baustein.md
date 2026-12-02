@@ -64,3 +64,4 @@ dabei nicht ändern, `make test` im Hauptordner muss grün bleiben, und `engine/
   `SYN_FX_DLY_MAX_S` in `gemeinsam/shared/fx/syn_fx.c`); Speicherformat unverändert.
 - 2026-11-30: JX-8P solo 0.3.0-alpha: INIT neutral (Drift 0) direkt nach EIGENE, EDIT + PRESETS lädt INIT, Hüllkurvenbild
   mit Zeit 0 senkrecht, RAM-Reserve 16,4 KB (Hall-Vorlauf im Pool, `SYN_FX_PRE_ATTR`).
+- 2026-12-02: JX-8P solo 0.3.2: PLAY kurz startet/stoppt (wie ADR 0063), START grün; Figur Tänzerin (ADR 0062)

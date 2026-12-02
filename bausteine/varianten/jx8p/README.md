@@ -14,14 +14,23 @@ aus derselben Portierung der iOS-App; mit einem Part klingen sie **Sample für S
 7 eigenen Presets, geprüft mit `make -C bausteine jx8p` (Ziel `pool`, gehört zu `test`). Mit Stimmen auf zwei Kernen
 ändert sich nur die Reihenfolge der Summen (Rundung, fm1-synths `make cores`: unter −120 dB).
 
-## Stand (01.12.2026)
+## Stand (02.12.2026)
 
 | | |
 |---|---|
-| Firmware | `firmware/JX8P-0.3.1-alpha.fwsc` (Kennung FM-1_97, `STORE_MAGIC` „JX8P“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
+| Firmware | `firmware/JX8P-0.3.2-alpha.fwsc` (Kennung FM-1_97, `STORE_MAGIC` „JX8P“ wie fm1-synths), `tools/fm1-emu/check.sh` ok |
 | Last (Emulator) | 0.2.6 (Pool 4, Delay ≤ 0,6 s), 6 gehaltene Noten auf Part A: Kern 0 höchstens 17 %, Kern 1 höchstens 17 %; keine verspäteten Blöcke. 0.2.5 mit Pool 6: höchstens 23 % je Kern |
 | Speicher (0.3.0) | RAM 79,6 KB von 96 (Reserve 16,4 KB: Hall-Vorlauf per `SYN_FX_PRE_ATTR` im Pool), Pool 328,3 KB von 336 |
 | Am Gerät | 0.2.5 nicht geprüft; die fm1-synths-Fassung 0.2.0 am Gerät: 55 % Spitze (dort ADR 0002) |
+
+## 0.3.2 (02.12.2026, Gerätetest „gleich in allen Firmwares“)
+
+- **PLAY kurz** startet und stoppt den Transport (bisher 0,6 s halten; kurz war ARP HOLD, das bleibt auf der Seite ARP).
+  START als grüne Meldung, PLAY auf der Seite TEMPO grün. Während einer Live-Aufnahme verwirft PLAY wie bisher den Durchgang.
+- **Eigene Figur:** die Tänzerin statt des Boxers (Ecke x 124 wie im Gerüst, sonst verdeckte sie „EDITED“; nicht auf HOME,
+  MIDI, Browser, SYSTEM, TEMPO, SETS, VOICE, LIVE, CHORD), 16 Bilder über zwei Viertel, gestoppt Bild 0; Start groß.
+- **LFO SYNC** war schon richtig: RATE zeigt Notenwerte, Tempo und Phase aus der Songposition (`lfo_lock`).
+- Ein Sequencer mit VARIATION gibt es hier nicht (Punkt Länge entfällt). Batterieanzeige in der Fußzeile.
 
 ## 0.3.1 (01.12.2026)
 

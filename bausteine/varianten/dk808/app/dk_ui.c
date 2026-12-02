@@ -688,7 +688,7 @@ static void draw_home(void)
     QC(120, 40, 2, "PATTERN", DIM);
     for (unsigned s = 0; s < DB_PATTERNS; s++) {
 #if GM_ANIM
-        int x = 4 + (int)s * 45, inchain = 0;   /* (rechts daneben der Boxer) */
+        int x = 4 + (int)s * 45, inchain = 0;   /* (rechts daneben die Figur) */
 #else
         int x = 12 + (int)s * 56, inchain = 0;
 #endif
@@ -771,15 +771,24 @@ static void draw_footer(void)
 }
 enum { DK_BANDS = 240u / GM_BAND_H };
 static uint32_t band_sum[DK_BANDS];
-/* ---- Pixel-Figur (ADR 0062, U17): der Boxer in einer freien Ecke, ein Schlag je Viertel; gestoppt in Deckung */
+/* ---- Pixel-Figur (ADR 0062, U17): die Figur der Firmware in einer freien Ecke, ein Schlag je Viertel; gestoppt Bild 0 */
 #ifndef DK_ANIM_NAME
 #define DK_ANIM_NAME GM_TITLE
 #endif
 #if GM_ANIM
 static int32_t g_ox;                            /* (gm_sprite.h zeichnet mit dem Versatz des Gerüsts; hier immer 0) */
 #include "gm_sprite.h"
-#include "sprites/spr_boxer.h"
-#include "sprites/spr_boxer_start.h"
+#if DK_WITH_SH                                  /* die Figur je Firmware (Wunsch des Nutzers 02.12.): Radfahrer bzw. Taiko-Trommler */
+#include "sprites/spr_rad.h"
+#include "sprites/spr_rad_start.h"
+#define FIG spr_rad
+#define FIG_START spr_rad_start
+#else
+#include "sprites/spr_taiko.h"
+#include "sprites/spr_taiko_start.h"
+#define FIG spr_taiko
+#define FIG_START spr_taiko_start
+#endif
 static void anim_corner(void)
 {
     int32_t y;
@@ -792,10 +801,10 @@ static void anim_corner(void)
     if (!ui.overview) return;                   /* (das Raster mit 15 Instrumenten füllt den Bildschirm) */
     y = 56;
 #endif
-    /* das Blatt hat zwei Schläge (Bild 0 und 4): die 8 Bilder über zwei Viertel = ein Schlag je Viertel; gestoppt Bild 6 (Deckung) */
-    SPR(&spr_boxer, xport == 1 && db.playing ? (unsigned)(clk_ticks % 48u) * spr_boxer.n / 48u : 6u, 184, y);
+    /* 16 Bilder über zwei Viertel (Schlagbilder 4 und 12), also ein Schlag je Viertel; gestoppt Bild 0 */
+    SPR(&FIG, xport == 1 && db.playing ? (unsigned)(clk_ticks % 48u) * FIG.n / 48u : 0u, 240 - (int32_t)FIG.w, y);
 }
-/* Start: der Boxer kommt herein und schlägt (16 Bilder zu 94 ms, das letzte 0,4 s), darunter der Name; jede Taste und
+/* Start: die Figur groß, ihre Schleife einmal (16 Bilder zu 94 ms, das letzte 0,4 s), darunter der Name; jede Taste und
  * jeder Regler überspringt ihn (das Loslassen wird abgewartet, damit nichts davon ins Spiel geht) */
 static void anim_start(void)
 {
@@ -811,7 +820,7 @@ static void anim_start(void)
         for (uint32_t b = 0; b < 240u / GM_BAND_H; b++) {
             cv_begin(240, GM_BAND_H, BACK);
             cv_oy = -(int32_t)(b * GM_BAND_H);
-            SPR(&spr_boxer_start, f, 68, 36);
+            SPR(&FIG_START, f, (240 - (int32_t)FIG_START.w) / 2, 148 - (int32_t)FIG_START.h);
             QC(120, 158, 2, DK_ANIM_NAME, TEXT);
             cv_oy = 0;
             cv_blit(0, b * GM_BAND_H);

@@ -132,3 +132,4 @@ TUBE zuerst. Der Ersatz der 808 in FM1-Electro (`engine/`, ADR 0041) bleibt beim
   (ARP + weiße 16 zweimal; in HOME leerer Start wie S11 in FM1-Electro); Speicherformat unverändert
 - 2026-11-30: 808 solo 0.2.4: neu gepackt (Gerüst von FM1-Electro 0.5.7); gespeicherte Stände wurden nie geladen
   (Blob-Länge 4000 statt der gespeicherten), behoben; alte Stände derselben Form laden
+- 2026-12-02: 808 solo 0.2.6: NEW behält die Länge und wiederholt den neuen Takt; Figur Taiko-Trommler (ADR 0062)

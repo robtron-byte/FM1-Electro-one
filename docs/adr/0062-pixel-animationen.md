@@ -88,3 +88,7 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
   Start ab. Last: Die Figur zeichnet nur der Bedien-Kern; MONO-101 im Messbau mit/ohne Figur 47,2/47,0/25,1 % gegen
   47,1/47,0/25,1 % (Gesamt/Kern 0/Kern 1), Spitzen gleich. Damit hat der Boxer jede Firmware (eigene Oberflächen
   siehe die Einträge davor)
+- 2026-12-02: Eigene Figur je Firmware (Wunsch des Nutzers) in den eigenen Oberflächen (jx8p-Chat): DRUM-808 0.2.6
+  Taiko-Trommler (Ecke 58 × 53, Start 122 × 112), DRUM-808 + MONO-101 0.1.5 Radfahrer (52 × 53, 80 × 81), POLY-8P 0.3.2
+  Tänzerin (46 × 53, 105 × 122; Ecke x 124 wie im Gerüst). 16 Bilder über zwei Viertel (Schlagbilder 4 und 12), gestoppt
+  Bild 0; die Startanimation zeigt die Schleife einmal groß, den Namen darunter. Header in `gemeinsam/app/sprites/`.

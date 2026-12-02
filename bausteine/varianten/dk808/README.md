@@ -5,7 +5,7 @@ Ein Drum-Computer wie der Bereich BEAT von FM1-Electro. Klang: Baustein [`../../
 Feature B20. Paket `firmware/DK808-<Version>.fwsc`, Kennung FM-1_91 (geteilt mit 808 + 101), `STORE_MAGIC` „DK01“.
 Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 
-## Stand (01.12.2026, 0.2.5-alpha)
+## Stand (02.12.2026, 0.2.6-alpha)
 
 | | |
 |---|---|
@@ -14,6 +14,7 @@ Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 | Kerne | Kern 0: alle Instrumente außer OH/CY, Sequencer, Punch-ins; Kern 1: OH, CY, Delay, Hall, Distortion |
 | Last (Emulator, alle Effekte an) | volles Pattern: Kern 0 51,9 %, Kern 1 52,6 %; alle 15 zugleich 63,7 % / 52,9 % (gemeinsame Metallbank, bitgleich) |
 | Speicher | RAM 84,8 KB von 96 (Reserve 11,2 KB), Pool 326,6 KB von 336 |
+| 0.2.6 | Gerätetest-Punkte (02.12.): eigene Figur Taiko-Trommler statt Boxer (Ecke in HOME, Start groß), 16 Bilder über zwei Viertel = ein Schlag je Viertel, gestoppt Bild 0; NEW wiederholt den neuen Takt über ein Pattern mit 2 Takten; PLAY kurz und grün war schon so; Batterieanzeige in der Kopfzeile |
 | 0.2.5 | Pixel-Figur (ADR 0062, U17): Startbild „DRUM-808“, Boxer in HOME rechts neben den Plätzen (das Raster mit 15 Instrumenten füllt den übrigen Bildschirm); EDIT + OCT+ an/aus, gespeichert im Kopf von Blob 1; Last unverändert |
 | 0.2.4 | neu gepackt aus dem Gerüst von FM1-Electro 0.5.7; **Fehler behoben:** gespeicherte Stände wurden beim Start nie geladen (Blob mit Länge 4000 statt der gespeicherten gelesen). Stände aus 0.2.0–0.2.3 laden jetzt (Emulator mit `FM1_FLASH_STATE`: 0.2.3 speichert, 0.2.4 lädt Tempo, Kit, Steps) |
 | Am Gerät | nicht geprüft |

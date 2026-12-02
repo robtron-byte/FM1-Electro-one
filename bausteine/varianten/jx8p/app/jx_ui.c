@@ -1183,21 +1183,21 @@ static void draw_save_cells(void)
     cell(3, "PLACE", b, 0, 0, T_SEL);
 }
 
-/* ---- the pixel figure (FM1-Electro-one ADR 0062, U17): the boxer in the top right corner of the pages with a picture,
+/* ---- the pixel figure (FM1-Electro-one ADR 0062, U17): the dancer at the top of the pages with a picture,
  * a punch a quarter note while the transport runs, on guard when stopped; it steps aside for 1.5 s after a knob turns */
 #if GM_ANIM
 #include "gm_sprite.h"
-#include "sprites/spr_boxer.h"
-#include "sprites/spr_boxer_start.h"
+#include "sprites/spr_kleid.h"                  /* POLY-8P's own figure: the dancer (the user's wish, 02.12.) */
+#include "sprites/spr_kleid_start.h"
 static void anim_corner(unsigned stage)
 {
     if (anim_off || stage == ST_HOME || stage == ST_PARTS || stage == ST_BROWSE || stage == ST_SYS || stage == ST_TEMPO ||
         stage == ST_SETS || stage == ST_VOICE || stage == ST_LIVE || stage == ST_CHORD || fm1_ms - t_touch < 1500u) return;
-    /* the sheet has two punches (pictures 0 and 4): its 8 pictures over two quarter notes = one punch a quarter; stopped:
-     * picture 6 (on guard). x 124 as in the frame (ADR 0062): at x 184 it hid "EDITED" */
-    SPR(&spr_boxer, xport == 1 ? (unsigned)(clk_ticks % 48u) * spr_boxer.n / 48u : 6u, 124, 24);
+    /* 16 pictures over two quarter notes (beats on 4 and 12): one a quarter note; stopped: picture 0. x 124 as in the
+     * frame (ADR 0062): at x 184 it hid "EDITED" */
+    SPR(&spr_kleid, xport == 1 ? (unsigned)(clk_ticks % 48u) * spr_kleid.n / 48u : 0u, 124, 24);
 }
-/* at power-on: the boxer comes in and punches (16 pictures of 94 ms, the last 0.4 s), the name below; any key or knob
+/* at power-on: the dancer, her loop once (16 pictures of 94 ms, the last 0.4 s), the name below; any key or knob
  * skips it (and is let go first, so nothing of it plays) */
 static void anim_start(void)
 {
@@ -1214,7 +1214,7 @@ static void anim_start(void)
             cv_begin(240, 30, T_BG);
             cv_oy = -(int32_t)b * 30;
             g_ox = 0;
-            SPR(&spr_boxer_start, f, 68, 36);
+            SPR(&spr_kleid_start, f, (240 - (int32_t)spr_kleid_start.w) / 2, 150 - (int32_t)spr_kleid_start.h);
             QC(120, 158, 2, "POLY-8P", T_INK);
             cv_oy = 0;
             cv_blit(0, b * 30u);

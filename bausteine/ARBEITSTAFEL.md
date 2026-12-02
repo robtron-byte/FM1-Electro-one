@@ -159,11 +159,11 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
 - **In Arbeit:** jx8p-Chat (Worktree nervous-shamir-666aca), seit 02.12.2026: Gerätetest-Punkte „gleich in allen Firmwares“
   (Animation im Takt, PLAY, Länge bei Variation, LFO SYNC, Farben) für DRUM-808, DRUM-808 + MONO-101 und POLY-8P prüfen/richten
 - **808 + 101 + JX:** verworfen (Entscheidung des Nutzers, 29.11.); Messung in ADR 0049, Code am 30.11. entfernt.
-- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.4-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
+- **Stand 808 + 101 0.1.0 (29.11.2026):** `firmware/DK101-0.1.5-alpha.fwsc` (`varianten/dk101`, FM-1_91, „D101“); 0.1.3: fünf Punch-ins, einer zur Zeit, RS auf Kern 1.
   - 10 Instrumente (`DB_COMBO`), SH-101 mit Ladder 2×, ohne Punch-ins
   - Kern 0: SH-101 + BD/SD/RS/CP, Kern 1: übrige Drums und Effekte; schwerster Fall 66 % / 64 %
   - check.sh ok, Display-Bild und Icon neu (Installer-Reihe 21)
-- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.5-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
+- **Stand 808 solo 0.2.0 (29.11.2026):** `firmware/DK808-0.2.6-alpha.fwsc`, ein Drum-Computer wie BEAT (ADR 0050, B20).
   - eigene App `varianten/dk808/app` (dk_ui.c, dk_beat.c, dk_punch.c)
   - 15 Instrumente (ohne MT/MC), CH auf Kern 0
   - Emulator mit allen Effekten, volles Pattern: Kern 0 51 %, Kern 1 57 %
@@ -231,7 +231,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `jx8p_bs.c` auf `baustein.h`. Alle 74 Presets (7 eigene des Nutzers vorn, dann 64 Werks-Töne und 3 INIT) über den
   Baustein Sample für Sample gleich mit dem Kern, Prüfsummen in `ref/`. Last auf dem PC ≈ 18 ns je Stimme und Sample.
   Eigene Presets: `tools/eigene2c.py` (ADR 0051), gemeinsames Skript `tools/iphone_presets_pull.sh`. ADR 0046, Y14.
-- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.3.1-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s; 0.3.0: INIT, EDIT + PRESETS, RAM-Reserve 16,4 KB) = fm1-synths-Fassung fortgeführt
+- **JX-8P solo** (`varianten/jx8p/`, Y14, ADR 0046): `firmware/JX8P-0.3.2-alpha.fwsc` (Pool 4, Delay ≤ 0,6 s; 0.3.0: INIT, EDIT + PRESETS, RAM-Reserve 16,4 KB) = fm1-synths-Fassung fortgeführt
   (Wahl A: FM-1_97, `STORE_MAGIC` „JX8P“, 4 Parts, Pool 6 Stimmen auf 2 Kernen, SETS; Speicher bleibt), 7 eigene Presets
   angehängt, EIGENE zuerst. Pool-Kern bitgleich mit dem Baustein (`make -C bausteine jx8p`). Emulator ≤ 23 % je Kern.
   **Am Gerät ungeprüft.** (0.1.0 auf dem Gerüst: zurückgezogen.)
