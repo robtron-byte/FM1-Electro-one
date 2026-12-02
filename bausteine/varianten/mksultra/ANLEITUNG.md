@@ -36,7 +36,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 | ENV | ENV (Bild) | T1 | L1 | T2 | L2 |
 | ENV | ENV 2 (Bild) | T3 | L3 | T4 | KEY FLW |
 | ENV | VCA | VCA MODE | LEVEL | AFTERT | |
-| LFO | LFO | RATE | DELAY | WAVE | SYNC |
+| LFO | LFO | RATE | DELAY | WAVE (SINE TRI SAW SQR S&H NOISE) | SYNC |
 | LFO | LFO 2 | TRIGGER | INVERT | | |
 | LFO | CONTROL | BEND | MW VCF | MW PITCH | MW WAH |
 | LFO | GLIDE | MODE | TIME | TIMEMODE | CHORDORG |
@@ -140,7 +140,13 @@ Alle Effekte gehören zum Sound und sind die des Klangerzeugers:
 - Seite wechseln, wenn SEQ auf seiner Seite an/aus schaltet: **SELECT** drehen.
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) gehen an den Klang (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
-- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.3-alpha
+
+- **LFO S&H** (Sample & Hold, ein Zufallswert je Durchlauf): WAVE zeigt jetzt Namen statt Zahlen (SINE TRI SAW SQR S&H NOISE). Mit SYNC springt S&H genau einmal je Notenwert (vorher konnte es am Schlag doppelt springen). Gespeicherte Sounds behalten ihre Welle.
+- **Figur**: nur noch auf HOME, SEQ und ARP, unten rechts auf freiem Platz; auf den anderen Seiten nicht mehr. Sie bewegt sich jetzt auch, wenn nur Tasten gespielt werden (vorher nur mit Folge, Arp, Schleife oder PLAY: deshalb stand sie beim Spielen still).
+- **Knacken beim Einschalten verringert** (der Verstärker schaltet erst nach etwa 0,3 s Stille ein; am Gerät noch ungeprüft).
 
 ## Neu in 0.2.2-alpha
 

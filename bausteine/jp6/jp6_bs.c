@@ -72,6 +72,7 @@ void jp6_bs_lfo_lock(void *state, float q)
     if (!p->v[JP_LFO_SYNC]) return;
     float c = q / len[p->v[JP_LFO_DIV] < 14 ? p->v[JP_LFO_DIV] : 13], t = c - (float)(int)c, cur = p->lfo_phase;
     if (cur >= 1.0f) cur -= 1.0f;
+    if (t > cur + 0.75f) return;                /* knapp voraus, schon gewickelt: S&H nicht doppelt (ADR 0066) */
     p->lfo_phase = t + 0.5f < cur ? t + 1.0f : t;
 }
 size_t jp6_bs_state_size(void) { return sizeof(jp6_bs_t); }

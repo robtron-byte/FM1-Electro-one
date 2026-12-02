@@ -99,3 +99,5 @@ Der Nutzer meldete vom Gerät („falls das auch in anderen Firmwares vorkommt, 
 
 - 2026-12-02: angelegt (sh101-Chat), umgesetzt in SH101 0.2.0, JXSH 0.1.8, JP6 0.1.8, MKSULTRA 0.2.2; Figur je Firmware,
   zwei MONO-101-Parts (Weg B) und Batterieanzeige (ADR 0065) in denselben Fassungen.
+- 2026-12-02: Platz der Figur (oben über dem Bild der Einstellungsseiten) ersetzt durch ADR 0066: nur HOME, SEQ, ARP
+  unten rechts; sie bewegt sich auch beim Spielen. Der Lock (`GM_LFO_LOCK`) geht nicht mehr zurück über den Wrap (S&H).

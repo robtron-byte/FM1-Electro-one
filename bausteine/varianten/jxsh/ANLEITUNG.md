@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX+SH`.
 
-Firmware für das M-VAVE FM-1 (Fassung 0.1.8-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf bis zu zwei Parts laufen; die teilen sich seine eine Stimme (die neuere Note gewinnt). Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
+Firmware für das M-VAVE FM-1 (Fassung 0.1.9-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf bis zu zwei Parts laufen; die teilen sich seine eine Stimme (die neuere Note gewinnt). Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
 
 ## Überblick der Bedienung
 
@@ -63,7 +63,7 @@ PARTS: Klangerzeuger je Part. MIX: Pegel je Part (0–127). MIDI: Kanal je Part 
 | ENV | ENV-1 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV-2 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV KEY | 1 KEY | 2 KEY | SNAP | RETRIG |
-| LFO | LFO | RATE | DELAY | WAVE | SYNC |
+| LFO | LFO | RATE | DELAY | WAVE (RANDOM = S&H, SQUARE, SINE) | SYNC |
 | LFO | LFO | SHAPE | KEYSYNC | — | — |
 | FX | CHORUS | CHORUS | MODE | DELAY | REVERB |
 | FX | CHORUS | RATE | — | — | — |
@@ -88,7 +88,7 @@ JX-Werte erscheinen als Zahlen. VOICE MODE: 2 = Mono, 3 = Unison, 0 und 1 spiele
 | ENV | ENV | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | VCA | VCA | TRIGGER | DECLICK | — |
 | ENV | VELOCITY | VEL VCA | VEL VCF | — | — |
-| LFO | LFO | RATE | WAVE | MOD | VCF MOD |
+| LFO | LFO | RATE | WAVE (TRI SQR S&H NOISE) | MOD | VCF MOD |
 | LFO | LFO 2 | SYNC | INVERT | KEY TRIG | SNAP |
 | LFO | CONTROL | BEND VCO | BEND VCF | MOD WHL | — |
 | LFO | GLIDE | GLIDE | MODE | LINEAR | TRANSP |
@@ -194,7 +194,13 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Kein Delay, kein Hall: auf DELAY bzw. REVERB den LEVEL aufdrehen.
 - Seite SYSTEM zeigt die Fassung und die Auslastung; `1K!` heißt, der zweite Kern läuft nicht und Kern 0 rechnet alles.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus über USB (kein Klang). So lässt sich jederzeit eine andere Firmware aufspielen.
-- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie); auf den Einstellungsseiten schlägt sie oben im Takt und macht beim Drehen Platz. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+- Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.1.9-alpha
+
+- **LFO S&H** (Sample & Hold, ein Zufallswert je Durchlauf): MONO-101: WAVE S&H (vorher RAND); POLY-8P: WAVE RANDOM und SHAPE S&H. Mit SYNC springt S&H genau einmal je Notenwert (vorher konnte es am Schlag doppelt springen). Gespeicherte Sounds behalten ihre Welle.
+- **Figur**: nur noch auf HOME, SEQ und ARP, unten rechts auf freiem Platz; auf den anderen Seiten nicht mehr. Sie bewegt sich jetzt auch, wenn nur Tasten gespielt werden (vorher nur mit Folge, Arp, Schleife oder PLAY: deshalb stand sie beim Spielen still).
+- **Knacken beim Einschalten verringert** (der Verstärker schaltet erst nach etwa 0,3 s Stille ein; am Gerät noch ungeprüft).
 
 ## Neu in 0.1.8-alpha
 

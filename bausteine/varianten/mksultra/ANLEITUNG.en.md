@@ -36,7 +36,7 @@ This firmware turns the M-VAVE FM-1 into the ALPHA ULTRA, a recreation of the 19
 | ENV | ENV (picture) | T1 | L1 | T2 | L2 |
 | ENV | ENV 2 (picture) | T3 | L3 | T4 | KEY FLW |
 | ENV | VCA | VCA MODE | LEVEL | AFTERT | |
-| LFO | LFO | RATE | DELAY | WAVE | SYNC |
+| LFO | LFO | RATE | DELAY | WAVE (SINE TRI SAW SQR S&H NOISE) | SYNC |
 | LFO | LFO 2 | TRIGGER | INVERT | | |
 | LFO | CONTROL | BEND | MW VCF | MW PITCH | MW WAH |
 | LFO | GLIDE | MODE | TIME | TIMEMODE | CHORDORG |
@@ -127,7 +127,13 @@ All effects are part of the sound and come from the sound engine:
 - To change page when SEQ switches on/off on its page: turn **SELECT**.
 - MIDI over USB and TRS: channel under GLO, TEMPO, MIDI CH (`OMNI` = all). Pitch bend and mod wheel (CC 1) go to the sound (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` follows an incoming MIDI clock, `INT` never, `MIDI` always; SEND outputs the clock.
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
-- Animation: at power-on the figure appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+- Animation: at power-on the figure appears briefly (any button, note or knob skips it). Small, it sits at the bottom right of HOME, SEQ and ARP in its own space that covers nothing (if the steps or arp bars reach that far, it stays away). It moves in time as soon as a sequence, an arp, a loop or PLAY runs, and also while you play keys. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+
+## New in 0.2.3-alpha
+
+- **LFO S&H** (sample & hold, one random value per cycle): WAVE now shows names instead of numbers (SINE TRI SAW SQR S&H NOISE). With SYNC, S&H steps exactly once per note value (before, it could step twice on the beat). Saved sounds keep their wave.
+- **Figure**: only on HOME, SEQ and ARP, at the bottom right in free space; no longer on the other pages. It now also moves when you only play keys (before, only with a sequence, arp, loop or PLAY: that is why it stood still while playing).
+- **Less click at power-on** (the amplifier switches on only after about 0.3 s of silence; not yet checked on the device).
 
 ## New in 0.2.2-alpha
 

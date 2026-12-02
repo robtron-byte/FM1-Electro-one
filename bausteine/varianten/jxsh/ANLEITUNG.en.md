@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX+SH`.
 
-Firmware for the M-VAVE FM-1 (version 0.1.8-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on up to two parts; they share its one voice (the newer note wins). On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
+Firmware for the M-VAVE FM-1 (version 0.1.9-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on up to two parts; they share its one voice (the newer note wins). On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
 
 ## Operation overview
 
@@ -60,7 +60,7 @@ PARTS: sound engine per part. MIX: level per part (0–127). MIDI: channel per p
 | ENV | ENV-1 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV-2 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV KEY | 1 KEY | 2 KEY | SNAP | RETRIG |
-| LFO | LFO | RATE | DELAY | WAVE | SYNC |
+| LFO | LFO | RATE | DELAY | WAVE (RANDOM = S&H, SQUARE, SINE) | SYNC |
 | LFO | LFO | SHAPE | KEYSYNC | — | — |
 | FX | CHORUS | CHORUS | MODE | DELAY | REVERB |
 | FX | CHORUS | RATE | — | — | — |
@@ -85,7 +85,7 @@ JX values are shown as numbers. VOICE MODE: 2 = mono, 3 = unison, 0 and 1 play p
 | ENV | ENV | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | VCA | VCA | TRIGGER | DECLICK | — |
 | ENV | VELOCITY | VEL VCA | VEL VCF | — | — |
-| LFO | LFO | RATE | WAVE | MOD | VCF MOD |
+| LFO | LFO | RATE | WAVE (TRI SQR S&H NOISE) | MOD | VCF MOD |
 | LFO | LFO 2 | SYNC | INVERT | KEY TRIG | SNAP |
 | LFO | CONTROL | BEND VCO | BEND VCF | MOD WHL | — |
 | LFO | GLIDE | GLIDE | MODE | LINEAR | TRANSP |
@@ -129,7 +129,7 @@ Slider values show 0.0–10.0.
 
 **Clock** (GLO, page TEMPO): TEMPO 40–240 (start 120), CLOCK AUTO / INT / MIDI, SEND = send MIDI clock on/off. Hold PLAY to start and stop.
 
-**Arpeggiator** (ARP, per part): ARP on/off, MODE (UP, DOWN, UP/DN, RAND, ORDER), RATE (1/32 to 1/1), OCT 1–4, GATE 5–100 %, HOLD (also tap PLAY).
+**Arpeggiator** (ARP, per part): ARP on/off, MODE (UP, DOWN, UP/DN, RAND, ORDER), RATE (1/32 to 1/1), OCT 1–4, GATE 5–100 %, HOLD (also hold PLAY).
 
 **Step sequencer** (SEQ, per part, up to 64 steps):
 
@@ -170,7 +170,13 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - No delay or reverb: turn up LEVEL on DELAY or REVERB.
 - Page SYSTEM shows the version and the load; `1K!` means the second core is not running and core 0 computes everything.
 - Rescue: hold **OCT −** while switching on to start only the USB update mode (no sound). This way another firmware can always be installed.
-- Animation: at power-on the figure appears briefly (any button, note or knob skips it); on the settings pages it punches in time at the top and makes room while you turn a knob. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+- Animation: at power-on the figure appears briefly (any button, note or knob skips it). Small, it sits at the bottom right of HOME, SEQ and ARP in its own space that covers nothing (if the steps or arp bars reach that far, it stays away). It moves in time as soon as a sequence, an arp, a loop or PLAY runs, and also while you play keys. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+
+## New in 0.1.9-alpha
+
+- **LFO S&H** (sample & hold, one random value per cycle): MONO-101: WAVE S&H (was RAND); POLY-8P: WAVE RANDOM and SHAPE S&H. With SYNC, S&H steps exactly once per note value (before, it could step twice on the beat). Saved sounds keep their wave.
+- **Figure**: only on HOME, SEQ and ARP, at the bottom right in free space; no longer on the other pages. It now also moves when you only play keys (before, only with a sequence, arp, loop or PLAY: that is why it stood still while playing).
+- **Less click at power-on** (the amplifier switches on only after about 0.3 s of silence; not yet checked on the device).
 
 ## New in 0.1.8-alpha
 

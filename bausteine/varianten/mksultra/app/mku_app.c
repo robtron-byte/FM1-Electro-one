@@ -38,6 +38,7 @@ static void t_num(char *b, int v)
     *b = 0;
 }
 static void t_int(uint8_t v, char *b) { t_num(b, v); }
+static void t_lfow(uint8_t v, char *b) { static const char *const n[6] = {"SINE", "TRI", "SAW", "SQR", "S&H", "NOISE"}; t_put(b, n[v % 6u]); }
 static void t_pct(uint8_t v, char *b) { t_num(b, v / 2); }                 /* 0..100 */
 static void t_bip(uint8_t v, char *b) { t_num(b, (int)v - 100); }          /* -100..100 */
 static void t_db(uint8_t v, char *b) { int d = ((int)v * 48 + 100) / 200 - 24; if (d > 0) *b++ = '+'; t_num(b, d); }
@@ -93,7 +94,7 @@ static const gm_param_t gm_params[GM_NP] = {
     {"VOICES", 11, C_AMP, t_voices},  /* 41 NumberOfVoices */
     {"MODE", 2, C_AMP, t_int},  /* 42 PortamentoMode */
     {"TIME", 200, C_AMP, t_pct},  /* 43 PortamentoTime */
-    {"WAVE", 5, C_MOD, t_int},  /* 44 LfoWaveform */
+    {"WAVE", 5, C_MOD, t_lfow}, /* 44 LfoWaveform (Baustein: SINE TRI SAW RECT S&H NOISE) */
     {"SYNC", 1, C_MOD, t_onoff},  /* 45 LfoSync */
     {"TRIGGER", 1, C_MOD, t_onoff},  /* 46 LfoTrigger */
     {"INVERT", 1, C_MOD, t_onoff},  /* 47 LfoInvert */

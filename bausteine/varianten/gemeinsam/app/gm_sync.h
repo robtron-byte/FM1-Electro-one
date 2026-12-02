@@ -26,7 +26,11 @@ static inline float gm_lock01(float cur, float q, float len_q)   /* len_q > 0 (T
 {
     float c = q * (1.0f / len_q);
     float t = c - (float)(int)c;
+    float c0 = cur;
     if (cur >= 1.0f) cur -= 1.0f;
-    return t + 0.5f < cur ? t + 1.0f : t;
+    if (t + 0.5f < cur) return t + 1.0f;       /* Kern hinterher: über den Wrap */
+    if (t > cur + 0.75f) return c0;             /* Kern knapp voraus und schon gewickelt: nicht zurück über den Wrap,
+                                                 * sonst sieht Sample & Hold zwei Wraps (ADR 0066); holt beim nächsten Wrap auf */
+    return t;
 }
 #endif

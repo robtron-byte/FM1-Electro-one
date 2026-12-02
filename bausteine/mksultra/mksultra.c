@@ -1205,10 +1205,12 @@ void mksultra_lfo_lock(void *st, float q)
     const uint64_t P255 = (uint64_t)255 << 52;
     uint64_t pf = l->phf > P255 ? l->phf - P255 : l->phf;
     float cur = (float)(double)(pf >> 20) * (1.0f / (255.0f * 4294967296.0f));
+    if (t > cur + 0.75f) return;                /* knapp voraus, schon gewickelt: S&H nicht doppelt (ADR 0066) */
     if (t + 0.5f < cur) t += 1.0f;
     l->phf = (uint64_t)((double)t * 255.0 * 4503599627370496.0);
 #else
     double ph = l->phase > 255.0 ? l->phase - 255.0 : l->phase;
+    if (t > (float)(ph * (1.0 / 255.0)) + 0.75f) return;
     if (t + 0.5f < (float)(ph * (1.0 / 255.0))) t += 1.0f;
     l->phase = (double)t * 255.0;
 #endif

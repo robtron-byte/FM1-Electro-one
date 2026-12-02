@@ -33,6 +33,11 @@ static void FRAME(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
 #endif
 #include GM_SPR_CORNER_H
 #include GM_SPR_START_H
+enum { AN_X = 180, AN_W = 60, AN_Y = 100, AN_KEY_MS = 1500u };   /* Platz der Figur (ADR 0066): bis 60 × 53 */
+#define anim_shown() (!anim_off)
+#else
+enum { AN_X = 240 };
+#define anim_shown() 0
 #endif
 static int32_t P_W(const char *t, int32_t s) { int32_t n = (int32_t)str_len(t); return n ? n * 6 * s - s : 0; }
 static void P(int32_t x, int32_t y, int32_t s, const char *t, uint16_t c)
@@ -528,7 +533,7 @@ static void stage_home(void)
         *p = 0;
         QC(120, 68, 2, b, T_DIM);
     }
-    for (int32_t x = 0; x < 239; x++) {
+    for (int32_t x = 0, xe = anim_shown() ? AN_X - 4 : 239; x < xe; x++) {   /* (Platz der Figur frei, ADR 0066) */
         int32_t y0 = 116 - scope_shot[x] / 4, y1 = 116 - scope_shot[x + 1] / 4;
         LN(x, y0, x + 1, y1, T_LIVE);
     }
@@ -719,16 +724,28 @@ static void play_tap(void)
     msg_set("PLAY", 2);
 }
 #if GM_ANIM
-/* Figur oben rechts über dem Bild der Seite (ADR 0062, U17): schlägt im Takt der laufenden Folge (ein Schlag je
- * Viertel, 24 Ticks), steht gestoppt in Deckung. Wird gedreht, zeigt der Kopf Regler und Wert groß: dann macht sie
- * Platz. Gezeichnet vor dem Bild, damit Kurven darüber sichtbar bleiben. */
-enum { AN_X = 124, AN_Y = 24 };   /* (52 x 53, bis y 77: über den Kurven; links von EDITED ab x 180) */
-static void anim_corner(void)
+/* Figur unten rechts auf HOME, SEQ und ARP (ADR 0062, 0063, 0066): ein fester Platz AN_X…239 × AN_Y…152, den diese
+ * Seiten freihalten (HOME: das Oszilloskop endet davor; SEQ und ARP: nur solange Schritte und Balken ihn nicht
+ * erreichen, sonst bleibt die Figur weg). Sie schlägt im Takt, sobald etwas spielt (Folge, Arp, Schleife, PLAY), und
+ * auch, solange Tasten gehalten werden (bis 1,5 s danach); sonst steht sie (Bild 0). */
+static uint32_t an_key_t;
+static unsigned anim_frame(uint32_t now)
 {
-    if (anim_off) return;
-    if (viz_hot < 4u && viz_hot_pg == page && viz_now - viz_hot_t < VZ_HOT_MS) return;
-    unsigned f = gm_running() ? (unsigned)(clk_ticks % (24u * GM_SPR_Q)) * GM_SPR_CORNER.n / (24u * GM_SPR_Q) : 0u;   /* (im Takt; gestoppt Bild 0) */
-    SPR(&GM_SPR_CORNER, f, AN_X + (52 - (int32_t)GM_SPR_CORNER.w) / 2, AN_Y);
+    int keys;
+    if (fm1_in.notes) an_key_t = now ? now : 1u;
+    keys = an_key_t && now - an_key_t < AN_KEY_MS;
+    if (gm_running() || (keys && xport != 2u))  /* (der Takt läuft: im Takt) */
+        return (unsigned)(clk_ticks % (24u * GM_SPR_Q)) * GM_SPR_CORNER.n / (24u * GM_SPR_Q);
+    if (keys) {                                 /* gestoppt, aber Tasten: im Tempo */
+        float q = (float)(now % 960000u) * bpm_now * (1.0f / 60000.0f);
+        return (unsigned)(q * (float)GM_SPR_CORNER.n * (1.0f / (float)GM_SPR_Q)) % GM_SPR_CORNER.n;
+    }
+    return 0u;
+}
+static void anim_corner(int fits)
+{
+    if (anim_off || !fits) return;
+    SPR(&GM_SPR_CORNER, anim_frame(fm1_ms), AN_X + (AN_W - (int32_t)GM_SPR_CORNER.w) / 2, AN_Y);
 }
 /* Startanimation (ADR 0062, Schritt 3): die große Figur (104 x 106, 16 Bilder je 94 ms, das letzte bleibt stehen), darunter
  * der Name der Firmware; nach 2 s vorbei. Jede Taste, Note und jeder Regler beendet sie und wirkt zugleich wie sonst. */
@@ -750,7 +767,7 @@ static void start_check(uint32_t now)
     if (any) start_on = 0;
 }
 #else
-#define anim_corner() ((void)0)
+#define anim_corner(fits) ((void)0)
 #define start_on 0
 #define start_check(now) ((void)0)
 #define stage_start(now) ((void)0)
@@ -759,15 +776,14 @@ static void draw_page(unsigned pi, int live)
 {
     const page_t *pg = &pages[pi];
     switch (pg->stage) {
-    case ST_HOME: stage_home(); break;
+    case ST_HOME: stage_home(); if (live) anim_corner(1); break;
     case ST_SYS: stage_sys(); break;
     case ST_BROWSE: stage_browse(); break;
-    case ST_ARP: stage_arp(); break;
-    case ST_SEQ: stage_seq(); break;
+    case ST_ARP: stage_arp(); if (live) anim_corner(!arpc[sel][ARP_ON] || arp_view_n[sel] <= 19u); break;   /* (Balken 6 + i · 9) */
+    case ST_SEQ: stage_seq(); if (live) anim_corner((rec_on && rec_part == sel ? rec_cur : sq.len[sel]) <= 43u); break;   /* (Schritt 43: x 169…181, Reihe 3) */
     case ST_LIVE: stage_live(); break;
     case ST_TEMPO: stage_tempo(); break;
     default:
-        if (live) anim_corner();                /* Pixel-Figur (ADR 0062), nur ohne Gleiten */
         if (viz_stage(pg)) break;               /* Grafik-Kopf (ADR 0055) */
         if (pg->stage >= ST_USER && kern_stage(pg->stage, sel)) break;
         if (live && viz_value(pg)) break;       /* sonst: gerade gedreht, Regler und Wert groß */

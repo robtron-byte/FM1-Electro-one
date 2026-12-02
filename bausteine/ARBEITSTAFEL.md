@@ -262,7 +262,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   DK808 (Verzeichnis 0xA7000, Pool 0xA8000–0xDFFFF, alte Orte und FM1-Electro nur lesen); INIT je Firmware bzw. Erzeuger
   (EDIT + PRESETS), Hüllkurvenbilder mit Zeit 0 senkrecht. Pakete SH101 0.1.7, JXSH 0.1.5, JP6 0.1.5, MKSULTRA 0.1.4,
   JX8P 0.3.0 (jx8p-Chat, 30.11.), MKS50 0.2.9, DK808 0.2.3, DK101 0.1.1 (= Build, check.sh). Am Gerät ungeprüft.
-- **In Arbeit seit 02.12.2026: sh101-Chat** (Worktree heuristic-easley-bfab0d): LFO S&H, Katze in JXSH, Figur nur auf HOME/SEQ/ARP (ADR 0066, U20, S22).
+- **Stand 02.12.2026 (sh101-Chat, fertig, frei):** SH101 0.2.1, JXSH 0.1.9, JP6 0.1.9, MKSULTRA 0.2.3 (ADR 0066, U20, S22): LFO S&H benannt und mit SYNC einmal je Notenwert, Figur nur HOME/SEQ/ARP unten rechts und auch beim Spielen, Verstärker spät an (e38ade8). Update-Nachweis und check.sh nach dem letzten Build auf Wunsch nicht gelaufen (make test und Emulator-Sicht vor dem Rebase ok).
 - **Stand 02.12.2026 (sh101-Chat, fertig, frei):** Rückmeldung vom Gerät zu JXSH 0.1.7 umgesetzt (ADR 0063, U18, S21) und
   Batterieanzeige (ADR 0065, U19, Baustein `gemeinsam/app/gm_batt.h`). PLAY tippen = Start/Stopp (halten = HOLD), Figur je
   Firmware im Takt (Katze, Sushi-Koch, Roboter, Boxer mit pinata-Sack), NEW/VARY behalten die Länge, JXSH: MONO-101 auf
