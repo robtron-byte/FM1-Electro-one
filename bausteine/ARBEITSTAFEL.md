@@ -83,7 +83,7 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | ADR | 0061 | ALPHA ULTRA (MKS Ultra solo) mit 3 Stimmen, VCF 2× | vergeben (Bau-Chat-Vertretung) |
 | ADR | 0062 | Pixel-Animationen (Sprites, eigene Figuren) im Gerüst und in FM1-Electro | vergeben (Haupt-Chat) |
 | FEATURES | U17 | Pixel-Animationen: Start, Punch-ins, Einstellungsseiten | vergeben (Haupt-Chat) |
-| ADR | 0063 | FM1-Electro: LFO SYNC phasengleich zum Takt (Gerätetest 02.12.) | vergeben (Bau-Chat-Vertretung) |
+| ADR | 0064 | FM1-Electro: LFO SYNC phasengleich zum Takt (Gerätetest 02.12.) | vergeben (Bau-Chat-Vertretung) |
 | FEATURES | N33 | FM1-Electro: LFO SYNC auf dem Takt | vergeben (Bau-Chat-Vertretung) |
 | ADR | 0063 | Gerüst-Bedienung nach Gerätetest JXSH 0.1.7: PLAY kurz, Farbe je Part, Folgenlänge, Part kopieren, LFO-Sync | vergeben (sh101-Chat) |
 | FEATURES | U18 | PLAY kurz startet/stoppt, Farbe je Part | vergeben (sh101-Chat) |
