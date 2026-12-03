@@ -1,0 +1,101 @@
+{
+  "_hinweis": "Titel, Vorbild (vorbild_de/en: das echte Gerät, nach dem der Klang gebaut ist, mit leicht geänderten Namen ohne Herstellernamen, Wunsch des Nutzers 29.11.), Beschreibung (was man bekommt) und Stimmenzahl je Paketname (Dateiname vor der Version). Die Seite liest diese Datei und den Ordner firmware/ direkt aus dem Repository (Zweig main): neue Pakete und Texte erscheinen ohne neues Deploy, je Firmware nur die neueste Version. Ein Name ohne Eintrag hier erscheint trotzdem, nur ohne Beschreibung. Feld reihe: feste Reihenfolge der Liste (kleiner = weiter oben): FM1-Electro 10, Kombis 20–49 (JX-8P + SH-101 20, 808 + 101 21), Solos 50–99 (SH-101 50, JX-8P 60, MKS-50 70, JP-6 80, MKS Ultra 90, 808 95). Nach dem Verbinden steht die installierte Firmware oben. Feld versteckt: true nimmt eine Firmware aus der Liste (Paket bleibt in firmware/, eine abgelegte eigene Datei lässt sich weiter installieren); MKS50 seit 28.11. (Wunsch des Nutzers). Feld figur: Maskottchen der Firmware (Name aus bausteine/varianten/gemeinsam/app/sprites/src/, Bilder mit web/installer/figuren/make_figuren.py erzeugen).",
+  "FM1_ELECTRO": {
+    "titel": "FM1-ELECTRO",
+    "de": "Eine ganze Groovebox: Drums mit Groove-Generator, dazu Akkorde, Flächen und Bass, Sequencer und Effekte.",
+    "en": "A whole groovebox: drums with a groove generator plus chords, pads and bass, sequencer and effects.",
+    "stimmen_de": "Drums + 3 Stimmen STRINGS",
+    "stimmen_en": "drums + 3 STRINGS voices",
+    "reihe": 10,
+    "vorbild_de": "808-Drumcomputer (1980) + 8P-Poly (1985) + Jupi-6 (1983)",
+    "vorbild_en": "808 drum machine (1980) + 8P poly (1985) + Jupi-6 (1983)",
+    "figur": "ramen"
+  },
+  "SH101": {
+    "titel": "MONO-101",
+    "de": "Ein Bass- und Lead-Synth: Sub-Oszillator, Filter, Arpeggiator, Step-Sequencer, Drive, Delay und Hall.",
+    "en": "A bass and lead synth: sub oscillator, filter, arpeggiator, step sequencer, drive, delay and reverb.",
+    "stimmen_de": "1 Stimme (mono)",
+    "stimmen_en": "1 voice (mono)",
+    "reihe": 50,
+    "vorbild_de": "Der kleine graue 101er Mono-Synth (1982)",
+    "vorbild_en": "The little grey 101 mono synth (1982)",
+    "figur": "boxer"
+  },
+  "JX8P": {
+    "titel": "POLY-8P",
+    "de": "Flächen, Pads und Bässe: 4 Parts gleichzeitig, Chorus, Arpeggiator, Sequencer, deine eigenen Presets zuerst.",
+    "en": "Pads, strings and basses: 4 parts at once, chorus, arpeggiator, sequencer, your own presets first.",
+    "stimmen_de": "4 Stimmen",
+    "stimmen_en": "4 voices",
+    "reihe": 60,
+    "vorbild_de": "Der 8P-Analog-Poly mit zwei DCOs (1985)",
+    "vorbild_en": "The 8P analogue poly with two DCOs (1985)",
+    "figur": "kleid"
+  },
+  "MKS50": {
+    "titel": "ALPHA-50",
+    "de": "4 Parts, deine eigenen Presets zuerst.",
+    "en": "4 parts, your own presets first.",
+    "stimmen_de": "4 Stimmen",
+    "stimmen_en": "4 voices",
+    "reihe": 70,
+    "versteckt": true,
+    "vorbild_de": "Das Alpha-Rackmodul „50“ (1986)",
+    "vorbild_en": "The Alpha rack module “50” (1986)",
+    "figur": "astronaut"
+  },
+  "JP6": {
+    "titel": "JUPI-6",
+    "de": "Fette Flächen und Leads: zwei VCOs mit Sync und Cross-Mod, Filter LP/BP/HP, Arpeggiator, Sequencer.",
+    "en": "Fat pads and leads: two VCOs with sync and cross-mod, LP/BP/HP filter, arpeggiator, sequencer.",
+    "stimmen_de": "4 Stimmen",
+    "stimmen_en": "4 voices",
+    "reihe": 80,
+    "vorbild_de": "Der große Jupi-6 Analog-Poly (1983)",
+    "vorbild_en": "The big Jupi-6 analogue poly (1983)",
+    "figur": "sushi"
+  },
+  "MKSULTRA": {
+    "titel": "ALPHA ULTRA",
+    "de": "Drei Stimmen: DCO mit Sub und Rauschen, Filter mit Hochpass, 213 Klänge, deine eigenen Presets zuerst.",
+    "en": "Three voices: DCO with sub and noise, filter with high-pass, 213 sounds, your own presets first.",
+    "stimmen_de": "3 Stimmen",
+    "stimmen_en": "3 voices",
+    "reihe": 90,
+    "vorbild_de": "Der Alpha-Synth von 1985 und sein Rackmodul „50“",
+    "vorbild_en": "The 1985 Alpha synth and its rack module “50”",
+    "figur": "roboter"
+  },
+  "JXSH": {
+    "titel": "POLY-8P + MONO-101",
+    "de": "Flächen und Bass zusammen: 4 Parts, jeder als 8P oder 101, Distortion, Sequencer und Live-Loop.",
+    "en": "Pads and bass together: 4 parts, each an 8P or a 101, distortion, sequencer and live loop.",
+    "stimmen_de": "4 Stimmen 8P + 1 Stimme 101",
+    "stimmen_en": "4 voices 8P + 1 voice 101",
+    "reihe": 20,
+    "vorbild_de": "8P-Analog-Poly (1985) + 101er Mono-Synth (1982)",
+    "vorbild_en": "8P analogue poly (1985) + 101 mono synth (1982)",
+    "figur": "katze"
+  },
+  "DK808": {
+    "titel": "DRUM-808",
+    "de": "Drum-Machine mit allen 17 Instrumenten, 16 Steps je Instrument, Akzent, Distortion, Delay und Hall.",
+    "en": "Drum machine with all 17 instruments, 16 steps per instrument, accent, distortion, delay and reverb.",
+    "stimmen_de": "17 Instrumente",
+    "stimmen_en": "17 instruments",
+    "reihe": 95,
+    "vorbild_de": "Der 808-Drumcomputer (1980)",
+    "vorbild_en": "The 808 drum machine (1980)",
+    "figur": "taiko"
+  },
+  "DK101": {
+    "titel": "DRUM-808 + MONO-101",
+    "de": "Drum-Computer mit 10 Instrumenten und Punch-in-Effekten, dazu ein Mono-Bass-Synth mit Step-Sequencer, bedient wie die Groovebox.",
+    "en": "Drum computer with 10 instruments and punch-in effects, plus a mono bass synth with step sequencer, played like the groovebox.",
+    "stimmen_de": "10 Instrumente + 1 Stimme",
+    "stimmen_en": "10 instruments + 1 voice",
+    "reihe": 21,
+    "figur": "rad"
+  }
+}

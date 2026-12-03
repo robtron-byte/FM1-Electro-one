@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRUM-808 + MONO-101: Anleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<style>
+  /* wie der Installer: Farben aus gm_theme.h, Pixelschrift nur für Überschriften */
+  :root { --bg:#f3f2ee; --ink:#151517; --mute:#5c5c63; --line:#d9d8d2; --acc:#6b3fd1; --th:#ecebe6; --px:"Silkscreen", ui-monospace, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --ink:#ededeb; --mute:#a2a2a9; --line:#303034; --acc:#a878ff; --th:#1b1b1e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:21px/1.3 "VT323", ui-monospace, monospace; }
+  b { font-weight:400; color:var(--acc); }
+  main { max-width:780px; margin:0 auto; padding:16px 16px 48px; }
+  nav { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  nav a { color:var(--acc); }
+  button { font:400 12px/1 var(--px); min-height:36px; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  h1 { font:400 28px/1.2 var(--px); margin:16px 0 8px; } h2 { font:400 19px/1.3 var(--px); margin:32px 0 8px; border-bottom:2px solid var(--acc); padding-bottom:8px; }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  .tw { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:20px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; } th { background:var(--th); }
+  code { font-size:.92em; background:var(--th); padding:0 4px; border-radius:4px; }
+  .pic { float:right; width:150px; height:150px; image-rendering:pixelated; border:3px solid #111; border-radius:6px; margin:0 0 8px 12px; }
+  .meta { color:var(--mute); font-size:18px; }
+  [hidden] { display:none !important; }
+  @media (max-width:520px) { .pic { width:110px; height:110px; } }
+  @media print { nav { display:none; } body { font-size:14pt; background:#fff; color:#000; } main { max-width:none; padding:0; }
+    h2 { break-after:avoid; } table, tr { break-inside:avoid; } .pic { border-color:#000; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../" id="back">← Installer</a><span><button type="button" id="print">Drucken</button> <button type="button" id="lang">English</button></span></nav>
+  <img class="pic" src="../bildschirme/DK101.png" alt="" onerror="this.remove()">
+  <article lang="de" id="de"><h1>DRUM-808 + MONO-101</h1>
+<p>Im Display heißen die Bereiche <code>BEAT</code> und <code>BASS</code>.</p>
+<p>Diese Firmware macht aus dem M-VAVE FM-1 eine kleine Groovebox mit zwei Bereichen im selben Tempo, bedient wie in FM1-Electro:</p>
+<ul><li><b>BEAT</b> (Taste FX): der Drum-Computer von DRUM-808 mit <b>10 Instrumenten</b>: Bass Drum, Snare, Rim Shot, Hand Clap, Cowbell, Cymbal, Open und Closed Hat, tiefes und hohes Tom.</li><li><b>BASS</b> (Taste LFO): der Mono-Synth MONO-101 mit Step-Sequencer wie beim Original und Arpeggiator.</li></ul>
+<p>Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.6-alpha.</p>
+<p>Dazu fünf Punch-in-Effekte wie in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH und PHASER. Es klingt <b>immer nur ein Punch-in zur Zeit</b>, REPEAT kann zusätzlich laufen.</p>
+<h2>Überblick der Bedienung</h2>
+<div class="tw"><table><thead><tr><th>Bedienelement</th><th>BEAT</th><th>BASS</th></tr></thead><tbody><tr><td>FX / LFO</td><td>BEAT / BASS; noch einmal: nächste Regler-Seite</td><td></td></tr><tr><td>PLAY</td><td>Start / Stop (beide Bereiche)</td><td></td></tr><tr><td>KNOB 1–4</td><td>LEVEL und Regler des Instruments; FX blättert: SENDS, DIST, DELAY, REVERB</td><td>die Regler der Seite (LFO blättert)</td></tr><tr><td>PRESETS</td><td>Kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT)</td><td>Sound (INIT, dann 14 Werkssounds)</td></tr><tr><td>SELECT</td><td>Pattern-Platz A–D</td><td>Pattern-Platz der Drums A–D</td></tr><tr><td>ALGORITHM</td><td>Tempo; GLO + ALGORITHM Länge; EDIT + ALGORITHM Swing</td><td>Tempo</td></tr><tr><td>Tasten</td><td>schwarz 1–10 Instrument, weiß 1–16 Steps</td><td>spielen den Synth</td></tr><tr><td>REC</td><td>Live-Aufnahme ins Pattern</td><td>Step-Aufnahme</td></tr><tr><td>SEQ</td><td>Fill (halten: jeden Takt)</td><td>Sequencer an/aus</td></tr><tr><td>ARP</td><td>gehalten: Generator</td><td>Arpeggiator an/aus</td></tr><tr><td>OCT − / OCT +</td><td>Step-Seite / Vorschau</td><td>Oktave</td></tr><tr><td>HOME</td><td>Plätze A–D, Pegel und Sends der Drums; schwarze Tasten 5, 8–11: Punch-ins</td><td></td></tr><tr><td>SAVE</td><td>alles speichern</td><td></td></tr></tbody></table></div>
+<p>Links drehen ist weniger, rechts mehr; ein Regler startet am aktuellen Wert. Was passiert, steht kurz unten im Display.</p>
+<h2>BEAT</h2>
+<p>Wie DRUM-808 (dort ausführlich), mit diesen Unterschieden:</p>
+<ul><li>Die <b>schwarzen Tasten 1–10</b> sind die zehn Instrumente: BD, SD, RS, CP, CB, CY, OH, CH, LT, HT. Die 11. schwarze Taste ist die Akzent-Zeile.</li><li>Ohne Congas, Laser Gun, Claves und Maracas, weil Kern 1 sonst zu voll wäre.</li></ul>
+<p>Kurz:</p>
+<ul><li><b>Weiße Tasten 1–16:</b> Steps des gewählten Instruments setzen oder löschen.</li><li><b>EDIT + weiß:</b> Akzent. <b>GLO + weiß:</b> 32tel-Roll.</li><li><b>EDIT + schwarz:</b> Instrument löschen. <b>GLO + schwarz:</b> stumm.</li><li><b>GLO tippen:</b> Mute-Modus.</li><li><b>Step halten:</b> PRESETS Durchläufe (1:1 … 4:4), ALGORITHM Wahrscheinlichkeit, KNOB 2 Velocity.</li><li><b>SELECT:</b> Platz A–D, am Ende des Patterns. <b>HOME:</b> die Plätze groß; einen halten und weitere drücken: Kette.</li><li><b>SEQ:</b> Fill im nächsten Takt. GLO + SEQ automatisch alle 8/16/32 Takte, EDIT + SEQ Fill bearbeiten.</li><li><b>ARP halten:</b> Generator. KNOB 1 Stil, KNOB 2 Stärke, KNOB 3 Kick behalten. Weiße Taste 1 zweimal: Variation, 2 zweimal: neu (ein langes Pattern behält seine Länge, der neue Takt wiederholt sich), 16 zweimal: leeres Pattern (in HOME: leerer Start mit INIT KIT).</li><li><b>REC:</b> Live-Aufnahme, gespielte Instrumente landen auf dem nächsten Sechzehntel. EDIT + REC: Pattern löschen.</li></ul>
+<h2>Punch-in-Effekte</h2>
+<p>Wie in DRUM-808: In <b>HOME</b> die schwarze Taste halten. Solange sie gehalten wird, klingt der Effekt; loslassen beendet ihn. Solange einer gehalten wird, stellen die <b>weißen Tasten 1–6</b> seinen Wert ein.</p>
+<p><b>Ein Punch-in zur Zeit:</b> Wer einen zweiten drückt, ersetzt den ersten (damit beide Rechenkerne Luft behalten). REPEAT läuft im Sequencer und kann zu einem anderen dazukommen.</p>
+<div class="tw"><table><thead><tr><th>Taste</th><th>Effekt</th><th>weiße Tasten</th></tr></thead><tbody><tr><td>5</td><td>STUTTER: die Summe im Notenwert zerhackt</td><td>1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>8</td><td>REPEAT: ein Step des Takts wiederholt sich jedes Sechzehntel</td><td>1–16: der Step (erst damit beginnt es)</td></tr><tr><td>9</td><td>DELAY: Dub-Echo, losgelassen klingt es aus</td><td>1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>10</td><td>BITCRUSH: weniger Bits und Rate</td><td>1–6: 12 10 8 6 5 4 Bit</td></tr><tr><td>11</td><td>PHASER: Sweep je Länge</td><td>1–6: 1/4 1/2 1 2 4 8 Takte</td></tr></tbody></table></div>
+<p>Die Tasten 6 und 7 (REVERB THROW, TAPE STOP in DRUM-808) sind hier frei.</p>
+<h2>BASS</h2>
+<p><b>LFO</b> wählt BASS; LFO noch einmal blättert die Seiten:</p>
+<div class="tw"><table><thead><tr><th>Seite</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody><tr><td>FILTER</td><td>CUTOFF</td><td>RESO</td><td>ENV</td><td>KYBD</td></tr><tr><td>ENVELOPE</td><td>ATTACK</td><td>DECAY</td><td>SUSTAIN</td><td>RELEASE</td></tr><tr><td>OSC</td><td>PULSE</td><td>SAW</td><td>SUB</td><td>NOISE</td></tr><tr><td>MOD</td><td>RATE</td><td>MOD</td><td>VCF MOD</td><td>WAVE</td></tr><tr><td>MOD 2</td><td>SYNC</td><td>INVERT</td><td>KEY TRIG</td><td>SNAP</td></tr><tr><td>PERFORM</td><td>DRIVE</td><td>GLIDE</td><td>VCA (GATE/ENV)</td><td>VOLUME</td></tr><tr><td>FX</td><td>DLY SEND</td><td>REV SEND</td><td>DST SEND</td><td>LEVEL</td></tr><tr><td>ARP</td><td>ARP</td><td>MODE</td><td>RATE</td><td>OCT</td></tr></tbody></table></div>
+<p><b>LFO SYNC</b> (Seite MOD 2): Mit SYNC an zeigt RATE Notenwerte von 1/16T bis 16 Takte, und der LFO läuft im Tempo und phasengleich zum Takt. WAVE: TRI, SQR, S&amp;H (Sample &amp; Hold), NOISE; mit SYNC springt S&amp;H genau einmal je Notenwert.</p>
+<ul><li><b>Tasten</b> spielen den Synth (einstimmig), <b>OCT − / OCT +</b> die Oktave (−3 bis +3).</li><li><b>PRESETS:</b> INIT, dann die Werkssounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.</li><li><b>Step-Aufnahme wie beim Original:</b> REC, dann ist jede Taste ein Step. Eine Taste, die gedrückt wird, während die vorige noch gehalten ist, wird gebunden. Die letzte Taste der Klaviatur ist eine Pause. GLO + Taste macht die Note davor einen Step länger. REC beendet die Aufnahme, die Folge spielt dann. Wer REC und noch einmal REC drückt, ohne eine Taste zu spielen, behält die alte Folge; <b>EDIT + REC</b> löscht sie.</li><li><b>SEQ:</b> Sequencer an/aus. Läuft er, transponieren die Tasten die Folge.</li><li><b>ARP:</b> Arpeggiator an/aus; Einstellungen auf der Seite ARP.</li></ul>
+<h2>Effekte</h2>
+<ul><li><b>Distortion als Send:</b> DST SEND je Bereich (BEAT: Seite SENDS, BASS: Seite FX). MODE, DRIVE, TONE und LEVEL auf der Seite DIST von BEAT.</li><li><b>Delay und Hall:</b> die Sends je Bereich; TIME, FEEDBACK usw. auf den Seiten DELAY und REVERB von BEAT. Ab Werk ist beides zu. Delay höchstens 0,6 s.</li></ul>
+<h2>Speichern</h2>
+<ul><li><b>Speicher je Firmware:</b> Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen alles wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.</li><li><b>MEMORY FULL</b> beim Einschalten: Alle Speicherbereiche sind belegt. <b>OCT −/+</b> wählt eine andere Firmware, deren Daten frei werden dürfen, <b>SAVE</b> zweimal gibt sie frei (sie startet danach leer). <b>HOME</b> startet ohne Speichern.</li><li><b>SAVE:</b> alles speichern: die Pattern-Plätze mit allen Step-Werten, Fills, Kit, Synth-Sound, Folge des Synths, Tempo und Effekte.</li><li>Von selbst wird 2 s nach einer Änderung gespeichert, wenn gestoppt ist.</li></ul>
+<h2>MIDI</h2>
+<p>Kanal 1 spielt die Drums (Noten 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT, 46 OH, 49 CY, 56 CB), Kanal 2 den Synth. Eine ankommende MIDI-Clock bestimmt Tempo und Start/Stop.</p>
+<h2>Tipps</h2>
+<ul><li><b>Batterie:</b> Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.</li><li><b>Animation:</b> Beim Einschalten fährt der Radfahrer einmal groß (jede Taste überspringt ihn); danach klein nur unter dem Raster (BEAT), in HOME und in BASS auf der Seite ARP, jeweils in einem freien Feld (er verdeckt nichts). Er tritt im Takt, solange etwas spielt (Transport, Arp, Folge oder gehaltene Tasten); still steht er. <b>EDIT + OCT+</b> (in BEAT oder HOME) schaltet die Animation ein/aus (gespeichert).</li><li>Diese Firmware teilt sich die Kennung FM-1_91 mit DRUM-808. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.</li><li>Der Synth rechnet sein Filter hier 2× statt 4× überabgetastet, damit beide Bereiche Platz haben. Der Klang weicht dabei leicht von MONO-101 solo ab, am meisten bei hoher Resonanz.</li><li>Rettung: <b>OCT −</b> beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.</li></ul></article>
+  <article lang="en" id="en" hidden><h1>DRUM-808 + MONO-101</h1>
+<p>On the display the areas are called <code>BEAT</code> and <code>BASS</code>.</p>
+<p>This firmware turns the M-VAVE FM-1 into a small groovebox with two areas at the same tempo, played as in FM1-Electro:</p>
+<ul><li><b>BEAT</b> (button FX): the drum computer of DRUM-808 with <b>10 instruments</b>: bass drum, snare, rim shot, hand clap, cowbell, cymbal, open and closed hat, low and high tom.</li><li><b>BASS</b> (button LFO): the mono synth MONO-101 with a step sequencer as on the original, and an arpeggiator.</li></ul>
+<p>Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.6-alpha.</p>
+<p>Plus five punch-in effects as in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH and PHASER. <b>Only one punch-in sounds at a time</b>; REPEAT can run on top.</p>
+<h2>Controls at a glance</h2>
+<div class="tw"><table><thead><tr><th>Control</th><th>BEAT</th><th>BASS</th></tr></thead><tbody><tr><td>FX / LFO</td><td>BEAT / BASS; again: next knob page</td><td></td></tr><tr><td>PLAY</td><td>start / stop (both areas)</td><td></td></tr><tr><td>KNOB 1–4</td><td>LEVEL and knobs of the instrument; FX steps: SENDS, DIST, DELAY, REVERB</td><td>the knobs of the page (LFO steps)</td></tr><tr><td>PRESETS</td><td>kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT)</td><td>sound (INIT, then 14 factory sounds)</td></tr><tr><td>SELECT</td><td>pattern slot A–D</td><td>the drums' pattern slot A–D</td></tr><tr><td>ALGORITHM</td><td>tempo; GLO + ALGORITHM length; EDIT + ALGORITHM swing</td><td>tempo</td></tr><tr><td>keys</td><td>black 1–10 instrument, white 1–16 steps</td><td>play the synth</td></tr><tr><td>REC</td><td>live recording into the pattern</td><td>step recording</td></tr><tr><td>SEQ</td><td>fill (held: every bar)</td><td>sequencer on/off</td></tr><tr><td>ARP</td><td>held: generator</td><td>arpeggiator on/off</td></tr><tr><td>OCT − / OCT +</td><td>step page / preview</td><td>octave</td></tr><tr><td>HOME</td><td>slots A–D, level and sends of the drums; black keys 5, 8–11: punch-ins</td><td></td></tr><tr><td>SAVE</td><td>save everything</td><td></td></tr></tbody></table></div>
+<p>Turning left is less, right is more; a knob starts from the current value. What happens is shown briefly at the bottom of the display.</p>
+<h2>BEAT</h2>
+<p>As DRUM-808 (described in full there), with these differences:</p>
+<ul><li>The <b>black keys 1–10</b> are the ten instruments: BD, SD, RS, CP, CB, CY, OH, CH, LT, HT. The 11th black key is the accent row.</li><li>No congas, laser gun, claves or maracas, because core 1 would be too full.</li></ul>
+<p>In short:</p>
+<ul><li><b>White keys 1–16:</b> set or clear steps of the selected instrument.</li><li><b>EDIT + white:</b> accent. <b>GLO + white:</b> 32nd roll.</li><li><b>EDIT + black:</b> clear the instrument. <b>GLO + black:</b> mute.</li><li><b>Tap GLO:</b> mute mode.</li><li><b>Hold a step:</b> PRESETS passes (1:1 … 4:4), ALGORITHM probability, KNOB 2 velocity.</li><li><b>SELECT:</b> slot A–D, at the end of the pattern. <b>HOME:</b> the slots shown big; hold one and press others: chain.</li><li><b>SEQ:</b> fill in the next bar. GLO + SEQ automatic every 8/16/32 bars, EDIT + SEQ edit the fill.</li><li><b>Hold ARP:</b> generator. KNOB 1 style, KNOB 2 amount, KNOB 3 keep kick. White key 1 twice: variation, 2 twice: new (a long pattern keeps its length, the new bar repeats), 16 twice: empty pattern (in HOME: empty start with INIT KIT).</li><li><b>REC:</b> live recording, played instruments land on the next sixteenth. EDIT + REC: clear the pattern.</li></ul>
+<h2>Punch-in effects</h2>
+<p>As in DRUM-808: in <b>HOME</b>, hold the black key. While it is held its effect sounds; letting go ends it. While one is held, <b>white keys 1–6</b> set its value.</p>
+<p><b>One punch-in at a time:</b> pressing a second one replaces the first (so both processor cores keep some headroom). REPEAT runs in the sequencer and can come on top of another one.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>Effect</th><th>white keys</th></tr></thead><tbody><tr><td>5</td><td>STUTTER: the mix chopped in the note value</td><td>1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>8</td><td>REPEAT: one step of the bar repeats every sixteenth</td><td>1–16: the step (it starts with that)</td></tr><tr><td>9</td><td>DELAY: dub echo, rings out when let go</td><td>1–6: 1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>10</td><td>BITCRUSH: fewer bits and rate</td><td>1–6: 12 10 8 6 5 4 bit</td></tr><tr><td>11</td><td>PHASER: one sweep per length</td><td>1–6: 1/4 1/2 1 2 4 8 bars</td></tr></tbody></table></div>
+<p>Keys 6 and 7 (REVERB THROW, TAPE STOP in DRUM-808) are free here.</p>
+<h2>BASS</h2>
+<p><b>LFO</b> selects BASS; LFO again steps through the pages:</p>
+<div class="tw"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody><tr><td>FILTER</td><td>CUTOFF</td><td>RESO</td><td>ENV</td><td>KYBD</td></tr><tr><td>ENVELOPE</td><td>ATTACK</td><td>DECAY</td><td>SUSTAIN</td><td>RELEASE</td></tr><tr><td>OSC</td><td>PULSE</td><td>SAW</td><td>SUB</td><td>NOISE</td></tr><tr><td>MOD</td><td>RATE</td><td>MOD</td><td>VCF MOD</td><td>WAVE</td></tr><tr><td>MOD 2</td><td>SYNC</td><td>INVERT</td><td>KEY TRIG</td><td>SNAP</td></tr><tr><td>PERFORM</td><td>DRIVE</td><td>GLIDE</td><td>VCA (GATE/ENV)</td><td>VOLUME</td></tr><tr><td>FX</td><td>DLY SEND</td><td>REV SEND</td><td>DST SEND</td><td>LEVEL</td></tr><tr><td>ARP</td><td>ARP</td><td>MODE</td><td>RATE</td><td>OCT</td></tr></tbody></table></div>
+<p><b>LFO SYNC</b> (page MOD 2): with SYNC on, RATE shows note values from 1/16T to 16 bars, and the LFO runs at the tempo, in phase with the bar. WAVE: TRI, SQR, S&amp;H (sample &amp; hold), NOISE; with SYNC, S&amp;H steps exactly once per note value.</p>
+<ul><li><b>Keys</b> play the synth (one voice), <b>OCT − / OCT +</b> the octave (−3 to +3).</li><li><b>PRESETS:</b> INIT, then the factory sounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.</li><li><b>Step recording as on the original:</b> REC, then every key is a step. A key pressed while the one before is still held is tied. The last key of the keyboard is a rest. GLO + key makes the note before one step longer. REC ends the recording and the sequence plays. REC and REC again without playing a key keeps the old sequence; <b>EDIT + REC</b> clears it.</li><li><b>SEQ:</b> sequencer on/off. While it runs, the keys transpose the sequence.</li><li><b>ARP:</b> arpeggiator on/off; settings on the page ARP.</li></ul>
+<h2>Effects</h2>
+<ul><li><b>Distortion as a send:</b> DST SEND per area (BEAT: page SENDS, BASS: page FX). MODE, DRIVE, TONE and LEVEL on BEAT's page DIST.</li><li><b>Delay and reverb:</b> the sends per area; TIME, FEEDBACK and so on on BEAT's pages DELAY and REVERB. Both are closed from the factory. Delay at most 0.6 s.</li></ul>
+<h2>Saving</h2>
+<ul><li><b>Storage per firmware:</b> this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.</li><li><b>MEMORY FULL</b> at power-on: all storage areas are taken. <b>OCT −/+</b> picks another firmware whose data may go, <b>SAVE</b> twice releases it (it then starts empty). <b>HOME</b> starts without saving.</li><li><b>SAVE:</b> save everything: the pattern slots with all step values, fills, kit, synth sound, the synth's sequence, tempo and effects.</li><li>It also saves by itself 2 s after a change, while stopped.</li></ul>
+<h2>MIDI</h2>
+<p>Channel 1 plays the drums (notes 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT, 46 OH, 49 CY, 56 CB), channel 2 the synth. Incoming MIDI clock sets tempo and start/stop.</p>
+<h2>Tips</h2>
+<ul><li><b>Battery:</b> the small battery in the top line between the tempo and PLAY shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.</li><li><b>Animation:</b> at power-on the cyclist rides once in large size (any key skips it); then, small, only below the grid (BEAT), in HOME and on BASS's page ARP, each time in a free spot (he covers nothing). He pedals in time while something plays (transport, arp, sequence or held keys); otherwise he stands still. <b>EDIT + OCT+</b> (in BEAT or HOME) turns the animation on/off (saved).</li><li>This firmware shares the identity FM-1_91 with DRUM-808. Each recognises its saved data by its own storage identity.</li><li>Here the synth runs its filter at 2× instead of 4× oversampling, so both areas fit. The sound differs slightly from MONO-101 solo, most with high resonance.</li><li>Rescue: holding <b>OCT −</b> at power-on starts only the update mode (no sound), to install a firmware again.</li></ul></article>
+  <p class="meta" id="src">Quelle: bausteine/varianten/dk101/ANLEITUNG.md</p>
+</main>
+<script>
+  const hasEn = true;
+  let lang = new URLSearchParams(location.search).get("lang") || (function () { try { return localStorage.getItem("fm1lang"); } catch (_) { return null; } })() || (navigator.language.startsWith("de") ? "de" : "en");
+  function show() {
+    if (!hasEn) lang = "de";
+    document.getElementById("de").hidden = lang !== "de";
+    document.getElementById("en").hidden = lang !== "en";
+    document.documentElement.lang = lang;
+    document.getElementById("lang").textContent = lang === "de" ? "English" : "Deutsch";
+    document.getElementById("lang").hidden = !hasEn;
+    document.getElementById("print").textContent = lang === "de" ? "Drucken" : "Print";
+    document.getElementById("back").textContent = lang === "de" ? "← Zum Installer" : "← Back to the installer";
+  }
+  document.getElementById("lang").onclick = () => { lang = lang === "de" ? "en" : "de"; try { localStorage.setItem("fm1lang", lang); } catch (_) {} show(); };
+  document.getElementById("print").onclick = () => print();
+  show();
+</script>
+</body>
+</html>

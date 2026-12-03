@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRUM-808: Anleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<style>
+  /* wie der Installer: Farben aus gm_theme.h, Pixelschrift nur für Überschriften */
+  :root { --bg:#f3f2ee; --ink:#151517; --mute:#5c5c63; --line:#d9d8d2; --acc:#6b3fd1; --th:#ecebe6; --px:"Silkscreen", ui-monospace, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --ink:#ededeb; --mute:#a2a2a9; --line:#303034; --acc:#a878ff; --th:#1b1b1e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:21px/1.3 "VT323", ui-monospace, monospace; }
+  b { font-weight:400; color:var(--acc); }
+  main { max-width:780px; margin:0 auto; padding:16px 16px 48px; }
+  nav { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  nav a { color:var(--acc); }
+  button { font:400 12px/1 var(--px); min-height:36px; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  h1 { font:400 28px/1.2 var(--px); margin:16px 0 8px; } h2 { font:400 19px/1.3 var(--px); margin:32px 0 8px; border-bottom:2px solid var(--acc); padding-bottom:8px; }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  .tw { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:20px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; } th { background:var(--th); }
+  code { font-size:.92em; background:var(--th); padding:0 4px; border-radius:4px; }
+  .pic { float:right; width:150px; height:150px; image-rendering:pixelated; border:3px solid #111; border-radius:6px; margin:0 0 8px 12px; }
+  .meta { color:var(--mute); font-size:18px; }
+  [hidden] { display:none !important; }
+  @media (max-width:520px) { .pic { width:110px; height:110px; } }
+  @media print { nav { display:none; } body { font-size:14pt; background:#fff; color:#000; } main { max-width:none; padding:0; }
+    h2 { break-after:avoid; } table, tr { break-inside:avoid; } .pic { border-color:#000; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../" id="back">← Installer</a><span><button type="button" id="print">Drucken</button> <button type="button" id="lang">English</button></span></nav>
+  <img class="pic" src="../bildschirme/DK808.png" alt="" onerror="this.remove()">
+  <article lang="de" id="de"><h1>DRUM-808</h1>
+<p>Im Display heißt die Firmware <code>TR-808</code>.</p>
+<p>Diese Firmware macht aus dem M-VAVE FM-1 einen Drum-Computer. Er wird bedient wie der Bereich <b>BEAT</b> von FM1-Electro, hat aber <b>15 Instrumente</b> des DrumKern:</p>
+<ul><li>Bass Drum, Laser Gun, Snare, Rim Shot, Hand Clap, Cowbell</li><li>zwei Toms (tief, hoch), zwei Congas (tief, hoch)</li><li>Closed und Open Hi-Hat, Cymbal</li><li>Claves, Maracas</li></ul>
+<p>Dazu kommen:</p>
+<ul><li>vier Pattern-Plätze A–D mit bis zu zwei Takten</li><li>Akzent, 32tel-Rolls, Swing, Fills</li><li>ein Generator für neue Grooves</li><li>Live-Aufnahme</li><li>die <b>Punch-in-Effekte</b> von FM1-Electro</li><li>eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall</li></ul>
+<p>Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.7-alpha.</p>
+<h2>Überblick der Bedienung</h2>
+<div class="tw"><table><thead><tr><th>Bedienelement</th><th>Aufgabe</th></tr></thead><tbody><tr><td>PLAY</td><td>Start / Stop</td></tr><tr><td>REC</td><td>Live-Aufnahme an/aus (EDIT + REC: Pattern löschen; REC 1 s halten: löschen und neu aufnehmen)</td></tr><tr><td>SELECT</td><td>Pattern-Platz A–D (wechselt am Ende des Patterns); GLO + SELECT: Instrument wählen, ohne es zu spielen</td></tr><tr><td>ALGORITHM</td><td>Tempo (1 BPM pro Raste); GLO + ALGORITHM: Länge 1 oder 2 Takte; EDIT + ALGORITHM: Swing (50–75)</td></tr><tr><td>PRESETS</td><td>Kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT); EDIT + PRESETS: Werksklang des Kits</td></tr><tr><td>KNOB 1–4</td><td>LEVEL und die drei Regler des gewählten Instruments</td></tr><tr><td>FX</td><td>nächste Regler-Seite: Instrument, SENDS, DIST, DELAY, REVERB</td></tr><tr><td>HOME</td><td>Übersicht: Plätze, Pegel und Sends</td></tr><tr><td>SEQ</td><td>Fill im nächsten Takt (gehalten: jeden Takt)</td></tr><tr><td>ARP gehalten</td><td>Generator</td></tr><tr><td>OCT + / OCT −</td><td>Vorschau an/aus / Step-Seite 1–16 und 17–32</td></tr><tr><td>OCT − und OCT + zusammen</td><td>alles still</td></tr><tr><td>SAVE</td><td>alles speichern</td></tr><tr><td>EDIT, GLO</td><td>Umschalttasten (halten + andere Taste); GLO kurz getippt: Mute-Modus</td></tr></tbody></table></div>
+<p>Grundregeln wie in FM1-Electro: Links drehen ist weniger, leiser, kürzer, zurück; rechts mehr, lauter, länger, weiter. Kurz drücken ist für Häufiges, EDIT oder GLO halten + Taste für Seltenes. Was passiert, steht kurz unten im Display.</p>
+<h2>Das Display</h2>
+<p>Der Startbildschirm ist das Pattern: oben der Platz (A–D), der Name des Grooves, Tempo, Kit und PLAY/STOP. Darunter das Raster mit allen 15 Instrumenten und der Akzent-Zeile (AC). Das gewählte Instrument ist hervorgehoben, der laufende Step markiert. Die Zeichen im Raster:</p>
+<ul><li>großes Feld: Akzent auf diesem Step</li><li>dunkler Punkt: 32tel-Roll</li><li>weißer Strich oben: Bedingung oder Wahrscheinlichkeit</li><li>gelber Strich unten: eigene Velocity</li><li><code>M</code>: stummes Instrument</li></ul>
+<p>Unten stehen die vier Regler der aktuellen Seite.</p>
+<h2>Tasten</h2>
+<p><b>Schwarze Tasten 1–10</b> wählen ein Instrument und spielen es: BD, SD, RS, CP, CB, CY, OH, CH, LG (Laser Gun), CL (Claves). Die <b>11. schwarze Taste</b> wählt die Akzent-Zeile. Die übrigen fünf Instrumente (LT, HT, LC, HC, MA) wählt <b>GLO + SELECT</b>, dort sind alle 15 erreichbar.</p>
+<p><b>Weiße Tasten 1–16</b> setzen oder löschen die Steps des gewählten Instruments (bei zwei Takten: OCT − schaltet die Seite 1–16 / 17–32 um).</p>
+<ul><li><b>EDIT + weiße Taste:</b> Akzent auf dem Step.</li><li><b>GLO + weiße Taste:</b> 32tel-Roll.</li><li><b>EDIT + schwarze Taste:</b> das Instrument löschen.</li><li><b>GLO + schwarze Taste:</b> das Instrument stumm / laut.</li><li><b>GLO kurz tippen:</b> Mute-Modus. Dann schalten die schwarzen Tasten stumm/laut. Ihr Licht: voll = spielt und hat Schläge, schwach = nichts aufgenommen, blinkend = stumm. GLO noch einmal tippen beendet ihn.</li></ul>
+<p><b>Step halten:</b></p>
+<div class="tw"><table><thead><tr><th>Regler</th><th>Wirkung</th></tr></thead><tbody><tr><td>PRESETS</td><td>Durchläufe: 1:1, 1:2, 2:2, 1:4, 2:4, 3:4, 4:4</td></tr><tr><td>ALGORITHM</td><td>Wahrscheinlichkeit 100 … 10 %</td></tr><tr><td>KNOB 2</td><td>Velocity in 7 Stufen (der Step klingt zur Probe)</td></tr></tbody></table></div>
+<p>Ein leerer Step wird beim Drücken gesetzt. Ein gesetzter Step geht beim Loslassen aus, wenn dabei nichts gedreht wurde. Eine Tonhöhe je Step gibt es hier nicht: Der DrumKern hat dafür keinen Eingang.</p>
+<p><b>Vorschau (OCT +):</b> Aus, wählt eine schwarze Taste nur das Instrument. Bei laufender Aufnahme nimmt sie dann ohne Ton auf.</p>
+<h2>Regler-Seiten (FX)</h2>
+<div class="tw"><table><thead><tr><th>Seite</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody><tr><td>Instrument (z. B. BD)</td><td>LEVEL</td><td>TONE / TUNE / DEPTH</td><td>DECAY</td><td>SWEEP / SNAPPY / BP FREQ</td></tr><tr><td>SENDS</td><td>DLY SEND</td><td>REV SEND</td><td>DST SEND</td><td>LEVEL</td></tr><tr><td>DIST</td><td>MODE (TUBE OD DIST RAT)</td><td>DRIVE</td><td>TONE</td><td>LEVEL</td></tr><tr><td>DELAY</td><td>TIME (bis 600 MS)</td><td>FEEDBACK</td><td>TONE</td><td>LEVEL</td></tr><tr><td>REVERB</td><td>SIZE</td><td>DECAY</td><td>DAMP</td><td>LEVEL</td></tr></tbody></table></div>
+<p>Die Regler der Instrumente sind die des DrumKern:</p>
+<div class="tw"><table><thead><tr><th>Instrument</th><th>Regler</th></tr></thead><tbody><tr><td>BD</td><td>TONE DECAY SWEEP</td></tr><tr><td>LG</td><td>DEPTH DECAY SWEEP</td></tr><tr><td>SD</td><td>TONE DECAY SNAPPY</td></tr><tr><td>RS</td><td>TUNE DECAY</td></tr><tr><td>CP</td><td>TONE REVERB</td></tr><tr><td>Toms</td><td>TUNE DECAY SNAPPY</td></tr><tr><td>Congas</td><td>TUNE DECAY</td></tr><tr><td>CH, OH, CY</td><td>TONE DECAY BP FREQ</td></tr><tr><td>CL</td><td>TUNE DECAY</td></tr><tr><td>MA</td><td>TONE</td></tr><tr><td>CB</td><td>TUNE DECAY</td></tr></tbody></table></div>
+<p>Ein Regler startet am aktuellen Wert. Schnell gedreht macht er größere Schritte.</p>
+<h2>Kits</h2>
+<p><b>PRESETS</b> wechselt das Kit; es gilt für alle Plätze:</p>
+<ul><li><b>TR-808:</b> der Werksklang des DrumKern.</li><li><b>ELECTRO:</b> längere Bassdrum, knackige Snare, kurze Hats.</li><li><b>MIAMI:</b> lange, tiefe Bassdrum, dunklere Snare.</li><li><b>KRAFT:</b> kurze, klickige Bassdrum, hohe Snare.</li><li><b>INIT KIT:</b> der Startpunkt für einen eigenen Klang: alle Instrumente gleich laut, alle Regler in der Mitte. Gedrehte Regler gelten, solange es gewählt ist, und SAVE speichert sie mit. Wer ein anderes Kit wählt und zurückkommt, findet es wieder neutral.</li></ul>
+<p>Jedes Kit merkt sich, wie es zuletzt eingestellt war. <b>EDIT + PRESETS</b> holt den Werksklang des Kits zurück.</p>
+<h2>Plätze, Länge, Swing</h2>
+<ul><li><b>SELECT:</b> Platz A–D. Der neue Platz beginnt am Ende des laufenden Patterns; im Kopf blinkt er gelb, bis er spielt.</li><li><b>HOME:</b> die Plätze groß. Weiße Tasten 1–4 wählen A–D. Einen Platz halten und weitere dazu drücken ergibt eine <b>Kette</b> (bis 4, z. B. <code>A&gt;B&gt;B</code>). Ein leerer Platz bekommt dabei eine Kopie. Ein einfacher Druck auf einen Platz löst die Kette. Schwarze Taste 1: alles stumm / laut.</li><li><b>GLO + ALGORITHM:</b> Länge 1 oder 2 Takte. Wird ein Pattern länger, wiederholt sich der erste Takt.</li><li><b>EDIT + ALGORITHM:</b> Swing 50 (gerade) bis 75.</li></ul>
+<h2>Fills</h2>
+<ul><li><b>SEQ tippen:</b> Im nächsten Takt spielt der Fill des Platzes.</li><li><b>SEQ halten:</b> Fill jeden Takt, solange gehalten.</li><li><b>GLO + SEQ:</b> Fill von selbst alle 8 / 16 / 32 Takte / aus.</li><li><b>EDIT + SEQ:</b> Fill bearbeiten. Die Step-Tasten 1–16 zeigen dann seinen Takt; EDIT + SEQ noch einmal beendet das.</li></ul>
+<p>Ein unbenutzter Fill entsteht aus dem Groove (ein Lauf auf Snare oder Clap zum Ende des Takts).</p>
+<h2>Generator</h2>
+<p><b>ARP halten:</b></p>
+<div class="tw"><table><thead><tr><th>Regler / Taste</th><th>Wirkung</th></tr></thead><tbody><tr><td>KNOB 1</td><td>Stil (ELECTRO, BRONX 82, NUMBERS, TRANS EUR, TOUR, COMPUTER, ROTHER, MIAMI, RECKLESS, BOOM BASS, DROWNED, ROBOT, PERFECT, EGYPT, FREAKY, LOVE)</td></tr><tr><td>KNOB 2</td><td>Stärke der Abwandlung</td></tr><tr><td>KNOB 3</td><td>Kick behalten / neu</td></tr><tr><td>weiße Taste 1</td><td>Variation des Patterns</td></tr><tr><td>weiße Taste 2</td><td>neues Pattern im Stil; ein Pattern mit 2 Takten behält seine Länge, der neue Takt wiederholt sich</td></tr><tr><td>weiße Taste 16</td><td>leeres Pattern auf diesem Platz; in HOME: leerer Start (alle Plätze leer, INIT KIT)</td></tr></tbody></table></div>
+<p>Zur Bestätigung dieselbe Taste innerhalb von 3 s noch einmal drücken. Die Stile sind die von FM1-Electro; ihre Tom-Zeilen (tief, hoch) spielen hier mit.</p>
+<h2>Punch-in-Effekte</h2>
+<p>Wie in FM1-Electro: In <b>HOME</b> die <b>schwarzen Tasten 5–11</b> halten. Solange eine gehalten wird, klingt ihr Effekt; loslassen beendet ihn. Mehrere gehen zugleich. Solange einer gehalten wird, stellen die <b>weißen Tasten 1–6</b> seinen Wert ein (die Tasten zeigen den Wert). Im Display stehen die gehaltenen Effekte als Kacheln mit ihrem Wert.</p>
+<div class="tw"><table><thead><tr><th>Taste</th><th>Effekt</th><th>weiße Tasten 1–6</th></tr></thead><tbody><tr><td>5</td><td>STUTTER: die Summe im Notenwert zerhackt</td><td>1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>6</td><td>REVERB THROW: die Summe blendet über zwei Schläge in den Hall aus</td><td>–</td></tr><tr><td>7</td><td>TAPE STOP: das Band bleibt stehen</td><td>1/16 1/8 3/16 1/4 3/8 1/2</td></tr><tr><td>8</td><td>REPEAT: ein Step des Takts wiederholt sich jedes Sechzehntel</td><td>weiße Taste 1–16 = der Step (erst damit beginnt es)</td></tr><tr><td>9</td><td>DELAY: Dub-Echo, losgelassen klingt es aus</td><td>1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>10</td><td>BITCRUSH: weniger Bits und Rate</td><td>12 10 8 6 5 4 Bit</td></tr><tr><td>11</td><td>PHASER: Sweep je Länge</td><td>1/4 1/2 1 2 4 8 Takte</td></tr></tbody></table></div>
+<p>REVERB THROW öffnet den Hall, auch wenn er ab Werk zu ist; 4 s nach dem Loslassen gilt wieder die eigene Einstellung.</p>
+<h2>Live-Aufnahme</h2>
+<ul><li><b>REC:</b> Aufnahme an. Läuft das Pattern (PLAY), landen gespielte Instrumente auf dem nächsten Sechzehntel, und zwar die schwarzen Tasten und MIDI-Noten. Ein kräftiger Schlag (Velocity über 90 %) setzt einen Akzent. <b>REC</b> noch einmal: aus.</li><li><b>REC 1 s halten:</b> Pattern löschen und neu aufnehmen.</li><li><b>EDIT + REC:</b> das Pattern löschen.</li></ul>
+<h2>MIDI</h2>
+<p>Noten über USB und TRS auf allen Kanälen:</p>
+<div class="tw"><table><thead><tr><th>Note</th><th>Instrument</th></tr></thead><tbody><tr><td>36</td><td>BD</td></tr><tr><td>37</td><td>RS</td></tr><tr><td>38</td><td>SD</td></tr><tr><td>39</td><td>CP</td></tr><tr><td>41</td><td>LT</td></tr><tr><td>42</td><td>CH</td></tr><tr><td>43</td><td>HT</td></tr><tr><td>46</td><td>OH</td></tr><tr><td>49</td><td>CY</td></tr><tr><td>56</td><td>CB</td></tr><tr><td>58</td><td>LG</td></tr><tr><td>62</td><td>HC</td></tr><tr><td>64</td><td>LC</td></tr><tr><td>70</td><td>MA</td></tr><tr><td>75</td><td>CL</td></tr></tbody></table></div>
+<p>Weitere Noten folgen der Drum-Map des DrumKern. Eine ankommende MIDI-Clock bestimmt Tempo und Start/Stop.</p>
+<h2>Speichern</h2>
+<ul><li><b>Speicher je Firmware:</b> Diese Firmware hat ihren eigenen Speicherbereich. Wer mit dem Web-Installer zwischen den Firmwares wechselt, findet beim Zurückkommen alles wieder. Beim ersten Start dieser Fassung werden die Stände der vorigen Fassung übernommen.</li><li><b>MEMORY FULL</b> beim Einschalten: Alle Speicherbereiche sind belegt. <b>OCT −/+</b> wählt eine andere Firmware, deren Daten frei werden dürfen, <b>SAVE</b> zweimal gibt sie frei (sie startet danach leer). <b>HOME</b> startet ohne Speichern.</li><li><b>SAVE:</b> alles speichern, nämlich die Plätze A–D mit allen Step-Werten, die Fills, das Kit mit seinen Einstellungen, Tempo, Effekte und Generator.</li><li>Von selbst wird 2 s nach einer Änderung gespeichert, aber nur, wenn gestoppt ist (das Schreiben setzt den Klang kurz aus). Vor dem Ausschalten also anhalten und kurz warten.</li><li>Stände der Fassung 0.1.0 werden nicht übernommen; 0.2.0 beginnt mit dem Grundgroove (ROTHER auf Platz A).</li></ul>
+<h2>Effekte</h2>
+<ul><li><b>Distortion als Send:</b> DST SEND (Seite SENDS) schickt die 808 in die Distortion. MODE TUBE, OD, DIST oder RAT, dazu DRIVE, TONE und LEVEL (Seite DIST). In HOME mit EDIT gehalten: KNOB 1 der Send, PRESETS der Modus.</li><li><b>Delay und Hall:</b> DLY SEND und REV SEND (Seite SENDS), dazu die Seiten DELAY und REVERB. Ab Werk ist beides zu. Delay höchstens 0,6 s.</li></ul>
+<h2>Wo 808 solo von BEAT abweicht</h2>
+<ul><li><b>17 → 15 Instrumente statt 10:</b> Die schwarzen Tasten 1–10 sind dieselben wie in BEAT, nur LG (Laser Gun) und CL (Claves) liegen auf den Plätzen von ZAP und PULSE. Die übrigen fünf (Toms, Congas, Maracas) wählt GLO + SELECT, weil es nicht mehr Tasten gibt. Mid Tom und Mid Conga sind gestrichen (Wunsch des Nutzers): Das spart Rechenzeit und Auswahl.</li><li><b>FX statt vier Bereichstasten:</b> 808 solo hat nur einen Bereich. FX blättert durch Instrument, SENDS, DIST, DELAY und REVERB, die in FM1-Electro unter HOME + GLO / EDIT liegen. SEL, ENV und LFO haben keine Aufgabe.</li><li><b>HOME:</b> Statt der vier Bereiche zeigt HOME die Plätze A–D. KNOB 1–4 sind Pegel und Sends der 808; die Punch-ins liegen wie dort auf den schwarzen Tasten 5–11.</li><li><b>Keine Tonhöhe je Step</b> (KNOB 1 beim gehaltenen Step): Der DrumKern hat dafür keinen Eingang.</li><li><b>Kein OPTIONS-Menü:</b> MIDI hört auf allen Kanälen, die Clock folgt einer ankommenden MIDI-Clock.</li><li><b>Kits:</b> Die vier Kits sind Abwandlungen des DrumKern-Klangs, kein PO-12.</li></ul>
+<h2>Tipps</h2>
+<ul><li><b>Batterie:</b> Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.</li><li><b>Animation:</b> Beim Einschalten trommelt der Taiko-Trommler einmal groß (jede Taste überspringt ihn); danach trommelt er klein in HOME rechts neben den Plätzen, wo er nichts verdeckt, im Takt, solange etwas spielt (Transport, gehaltene Pads oder Tasten); still steht er. <b>EDIT + OCT+</b> schaltet die Animation ein/aus (gespeichert).</li><li>Diese Firmware teilt sich die Kennung FM-1_91 mit der Kombi 808 + 101. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.</li><li>Rettung: <b>OCT −</b> beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.</li></ul></article>
+  <article lang="en" id="en" hidden><h1>DRUM-808</h1>
+<p>On the display the firmware is called <code>TR-808</code>.</p>
+<p>This firmware turns the M-VAVE FM-1 into a drum computer. It is played like the <b>BEAT</b> area of FM1-Electro, but with <b>15 instruments</b> of the DrumKern:</p>
+<ul><li>bass drum, laser gun, snare, rim shot, hand clap, cowbell</li><li>two toms (low, high), two congas (low, high)</li><li>closed and open hi-hat, cymbal</li><li>claves, maracas</li></ul>
+<p>It adds:</p>
+<ul><li>four pattern slots A–D of up to two bars</li><li>accent, 32nd rolls, swing, fills</li><li>a generator for new grooves</li><li>live recording</li><li>the <b>punch-in effects</b> of FM1-Electro</li><li>distortion as a send (TUBE, OD, DIST, RAT), delay and reverb</li></ul>
+<p>Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.7-alpha.</p>
+<h2>Controls at a glance</h2>
+<div class="tw"><table><thead><tr><th>Control</th><th>Does</th></tr></thead><tbody><tr><td>PLAY</td><td>start / stop</td></tr><tr><td>REC</td><td>live recording on/off (EDIT + REC: clear the pattern; hold REC 1 s: clear and record anew)</td></tr><tr><td>SELECT</td><td>pattern slot A–D (switches at the end of the pattern); GLO + SELECT: pick an instrument without playing it</td></tr><tr><td>ALGORITHM</td><td>tempo (1 BPM per detent); GLO + ALGORITHM: length 1 or 2 bars; EDIT + ALGORITHM: swing (50–75)</td></tr><tr><td>PRESETS</td><td>kit (TR-808, ELECTRO, MIAMI, KRAFT, INIT KIT); EDIT + PRESETS: the kit's factory sound</td></tr><tr><td>KNOB 1–4</td><td>LEVEL and the three knobs of the selected instrument</td></tr><tr><td>FX</td><td>next knob page: instrument, SENDS, DIST, DELAY, REVERB</td></tr><tr><td>HOME</td><td>overview: slots, level and sends</td></tr><tr><td>SEQ</td><td>fill in the next bar (held: every bar)</td></tr><tr><td>ARP held</td><td>generator</td></tr><tr><td>OCT + / OCT −</td><td>preview on/off / step page 1–16 and 17–32</td></tr><tr><td>OCT − and OCT + together</td><td>all silent</td></tr><tr><td>SAVE</td><td>save everything</td></tr><tr><td>EDIT, GLO</td><td>shift buttons (hold + another button); GLO tapped: mute mode</td></tr></tbody></table></div>
+<p>The basic rules are as in FM1-Electro: turning left is less, quieter, shorter, back; right is more, louder, longer, on. A short press is for common things, holding EDIT or GLO + a button for rare ones. What happens is shown briefly at the bottom of the display.</p>
+<h2>The display</h2>
+<p>The start screen is the pattern: at the top the slot (A–D), the groove's name, tempo, kit and PLAY/STOP. Below it the grid with all 15 instruments and the accent row (AC). The selected instrument is highlighted and the running step marked. The marks in the grid:</p>
+<ul><li>big field: accent on this step</li><li>dark dot: 32nd roll</li><li>white line at the top: condition or probability</li><li>yellow line at the bottom: own velocity</li><li><code>M</code>: muted instrument</li></ul>
+<p>At the bottom are the four knobs of the current page.</p>
+<h2>Keys</h2>
+<p><b>Black keys 1–10</b> pick an instrument and play it: BD, SD, RS, CP, CB, CY, OH, CH, LG (laser gun), CL (claves). The <b>11th black key</b> picks the accent row. The other five instruments (LT, HT, LC, HC, MA) are picked with <b>GLO + SELECT</b>, which reaches all 15.</p>
+<p><b>White keys 1–16</b> set or clear the steps of the selected instrument (with two bars, OCT − switches between page 1–16 and 17–32).</p>
+<ul><li><b>EDIT + white key:</b> accent on the step.</li><li><b>GLO + white key:</b> 32nd roll.</li><li><b>EDIT + black key:</b> clear the instrument.</li><li><b>GLO + black key:</b> mute / unmute the instrument.</li><li><b>Tap GLO:</b> mute mode. The black keys then mute and unmute. Their light: full = plays and has hits, faint = nothing recorded, blinking = muted. Tap GLO again to leave it.</li></ul>
+<p><b>Hold a step:</b></p>
+<div class="tw"><table><thead><tr><th>Control</th><th>Does</th></tr></thead><tbody><tr><td>PRESETS</td><td>passes: 1:1, 1:2, 2:2, 1:4, 2:4, 3:4, 4:4</td></tr><tr><td>ALGORITHM</td><td>probability 100 … 10 %</td></tr><tr><td>KNOB 2</td><td>velocity in 7 levels (the step sounds as a check)</td></tr></tbody></table></div>
+<p>An empty step is set when pressed. A set step goes off when you let go, unless something was turned meanwhile. There is no pitch per step here: the DrumKern has no input for it.</p>
+<p><b>Preview (OCT +):</b> When it is off, a black key only picks the instrument. While recording, the key then records without a sound.</p>
+<h2>Knob pages (FX)</h2>
+<div class="tw"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody><tr><td>instrument (e.g. BD)</td><td>LEVEL</td><td>TONE / TUNE / DEPTH</td><td>DECAY</td><td>SWEEP / SNAPPY / BP FREQ</td></tr><tr><td>SENDS</td><td>DLY SEND</td><td>REV SEND</td><td>DST SEND</td><td>LEVEL</td></tr><tr><td>DIST</td><td>MODE (TUBE OD DIST RAT)</td><td>DRIVE</td><td>TONE</td><td>LEVEL</td></tr><tr><td>DELAY</td><td>TIME (up to 600 MS)</td><td>FEEDBACK</td><td>TONE</td><td>LEVEL</td></tr><tr><td>REVERB</td><td>SIZE</td><td>DECAY</td><td>DAMP</td><td>LEVEL</td></tr></tbody></table></div>
+<p>The instruments' knobs are those of the DrumKern:</p>
+<div class="tw"><table><thead><tr><th>Instrument</th><th>Knobs</th></tr></thead><tbody><tr><td>BD</td><td>TONE DECAY SWEEP</td></tr><tr><td>LG</td><td>DEPTH DECAY SWEEP</td></tr><tr><td>SD</td><td>TONE DECAY SNAPPY</td></tr><tr><td>RS</td><td>TUNE DECAY</td></tr><tr><td>CP</td><td>TONE REVERB</td></tr><tr><td>toms</td><td>TUNE DECAY SNAPPY</td></tr><tr><td>congas</td><td>TUNE DECAY</td></tr><tr><td>CH, OH, CY</td><td>TONE DECAY BP FREQ</td></tr><tr><td>CL</td><td>TUNE DECAY</td></tr><tr><td>MA</td><td>TONE</td></tr><tr><td>CB</td><td>TUNE DECAY</td></tr></tbody></table></div>
+<p>A knob starts from the current value; turning fast takes bigger steps.</p>
+<h2>Kits</h2>
+<p><b>PRESETS</b> changes the kit; it applies to all slots:</p>
+<ul><li><b>TR-808:</b> the DrumKern's factory sound.</li><li><b>ELECTRO:</b> longer kick, snappy snare, short hats.</li><li><b>MIAMI:</b> long, deep kick, darker snare.</li><li><b>KRAFT:</b> short, clicky kick, high snare.</li><li><b>INIT KIT:</b> the starting point for a sound of your own: all instruments equally loud, all knobs centred. Turned knobs apply while it is selected, and SAVE stores them. Choosing another kit and coming back finds it neutral again.</li></ul>
+<p>Each kit remembers how it was last set. <b>EDIT + PRESETS</b> brings back the kit's factory sound.</p>
+<h2>Slots, length, swing</h2>
+<ul><li><b>SELECT:</b> slot A–D. The new slot starts at the end of the running pattern; until then it blinks yellow in the header.</li><li><b>HOME:</b> the slots shown big. White keys 1–4 pick A–D. Hold a slot and press others to make a <b>chain</b> (up to 4, e.g. <code>A&gt;B&gt;B</code>); an empty slot gets a copy. A single press on a slot ends the chain. Black key 1: everything muted / unmuted.</li><li><b>GLO + ALGORITHM:</b> length 1 or 2 bars. When a pattern gets longer, its first bar repeats.</li><li><b>EDIT + ALGORITHM:</b> swing 50 (straight) to 75.</li></ul>
+<h2>Fills</h2>
+<ul><li><b>Tap SEQ:</b> the slot's fill plays in the next bar.</li><li><b>Hold SEQ:</b> fill every bar while held.</li><li><b>GLO + SEQ:</b> fill by itself every 8 / 16 / 32 bars / off.</li><li><b>EDIT + SEQ:</b> edit the fill. Step keys 1–16 then show its bar; EDIT + SEQ again ends it.</li></ul>
+<p>An unused fill is made from the groove (a run on snare or clap towards the end of the bar).</p>
+<h2>Generator</h2>
+<p><b>Hold ARP:</b></p>
+<div class="tw"><table><thead><tr><th>Knob / key</th><th>Does</th></tr></thead><tbody><tr><td>KNOB 1</td><td>style (ELECTRO, BRONX 82, NUMBERS, TRANS EUR, TOUR, COMPUTER, ROTHER, MIAMI, RECKLESS, BOOM BASS, DROWNED, ROBOT, PERFECT, EGYPT, FREAKY, LOVE)</td></tr><tr><td>KNOB 2</td><td>amount of variation</td></tr><tr><td>KNOB 3</td><td>keep kick / new</td></tr><tr><td>white key 1</td><td>variation of the pattern</td></tr><tr><td>white key 2</td><td>new pattern in the style; a 2-bar pattern keeps its length, the new bar repeats</td></tr><tr><td>white key 16</td><td>empty pattern on this slot; in HOME: empty start (all slots empty, INIT KIT)</td></tr></tbody></table></div>
+<p>Press the same key again within 3 s to confirm. The styles are FM1-Electro's; their tom rows (low, high) play here.</p>
+<h2>Punch-in effects</h2>
+<p>As in FM1-Electro: in <b>HOME</b>, hold <b>black keys 5–11</b>. While a key is held its effect sounds; letting go ends it. Several work at once. While one is held, <b>white keys 1–6</b> set its value (the keys show the value). The display shows the held effects as tiles with their value.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>Effect</th><th>white keys 1–6</th></tr></thead><tbody><tr><td>5</td><td>STUTTER: the mix chopped in the note value</td><td>1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>6</td><td>REVERB THROW: the mix fades into the reverb over two beats</td><td>–</td></tr><tr><td>7</td><td>TAPE STOP: the tape comes to a halt</td><td>1/16 1/8 3/16 1/4 3/8 1/2</td></tr><tr><td>8</td><td>REPEAT: one step of the bar repeats every sixteenth</td><td>white key 1–16 = the step (it starts with that)</td></tr><tr><td>9</td><td>DELAY: dub echo, rings out when let go</td><td>1/4 1/8 1/8T 1/16 1/16T 1/32</td></tr><tr><td>10</td><td>BITCRUSH: fewer bits and rate</td><td>12 10 8 6 5 4 bit</td></tr><tr><td>11</td><td>PHASER: one sweep per length</td><td>1/4 1/2 1 2 4 8 bars</td></tr></tbody></table></div>
+<p>REVERB THROW opens the reverb even when it is closed from the factory; 4 s after letting go, your own setting applies again.</p>
+<h2>Live recording</h2>
+<ul><li><b>REC:</b> recording on. While the pattern runs (PLAY), the instruments you play land on the next sixteenth, both black keys and MIDI notes. A strong hit (velocity above 90 %) sets an accent. <b>REC</b> again: off.</li><li><b>Hold REC 1 s:</b> clear the pattern and record anew.</li><li><b>EDIT + REC:</b> clear the pattern.</li></ul>
+<h2>MIDI</h2>
+<p>Notes over USB and TRS on all channels:</p>
+<div class="tw"><table><thead><tr><th>Note</th><th>Instrument</th></tr></thead><tbody><tr><td>36</td><td>BD</td></tr><tr><td>37</td><td>RS</td></tr><tr><td>38</td><td>SD</td></tr><tr><td>39</td><td>CP</td></tr><tr><td>41</td><td>LT</td></tr><tr><td>42</td><td>CH</td></tr><tr><td>43</td><td>HT</td></tr><tr><td>46</td><td>OH</td></tr><tr><td>49</td><td>CY</td></tr><tr><td>56</td><td>CB</td></tr><tr><td>58</td><td>LG</td></tr><tr><td>62</td><td>HC</td></tr><tr><td>64</td><td>LC</td></tr><tr><td>70</td><td>MA</td></tr><tr><td>75</td><td>CL</td></tr></tbody></table></div>
+<p>Other notes follow the DrumKern drum map. Incoming MIDI clock sets tempo and start/stop.</p>
+<h2>Saving</h2>
+<ul><li><b>Storage per firmware:</b> this firmware has its own storage area. Switching between firmwares with the web installer keeps everything: coming back, you find your sounds, sequences, loops and last state again. On the first start of this version the data of the previous version is taken over.</li><li><b>MEMORY FULL</b> at power-on: all storage areas are taken. <b>OCT −/+</b> picks another firmware whose data may go, <b>SAVE</b> twice releases it (it then starts empty). <b>HOME</b> starts without saving.</li><li><b>SAVE:</b> save everything: slots A–D with all step values, the fills, the kit with its settings, tempo, effects and generator.</li><li>It also saves by itself 2 s after a change, but only while stopped (writing makes the sound drop out briefly). So stop and wait a moment before switching off.</li><li>States of version 0.1.0 are not taken over; 0.2.0 starts with the basic groove (ROTHER on slot A).</li></ul>
+<h2>Effects</h2>
+<ul><li><b>Distortion as a send:</b> DST SEND (page SENDS) sends the 808 into the distortion. MODE TUBE, OD, DIST or RAT, plus DRIVE, TONE and LEVEL (page DIST). In HOME with EDIT held: KNOB 1 the send, PRESETS the mode.</li><li><b>Delay and reverb:</b> DLY SEND and REV SEND (page SENDS), plus the pages DELAY and REVERB. Both are closed from the factory. Delay at most 0.6 s.</li></ul>
+<h2>Where 808 solo differs from BEAT</h2>
+<ul><li><b>15 instruments instead of 10:</b> black keys 1–10 are the same as in BEAT, only LG (laser gun) and CL (claves) take the places of ZAP and PULSE. The other five (toms, congas, maracas) are picked with GLO + SELECT, because there are no more keys. Mid tom and mid conga are left out (the user's wish): that saves processing time and choices.</li><li><b>FX instead of four area buttons:</b> 808 solo has one area. FX steps through instrument, SENDS, DIST, DELAY and REVERB, which in FM1-Electro sit under HOME + GLO / EDIT. SEL, ENV and LFO have no job.</li><li><b>HOME:</b> instead of the four areas, HOME shows slots A–D. KNOB 1–4 are the 808's level and sends; the punch-ins are on black keys 5–11 as there.</li><li><b>No pitch per step</b> (KNOB 1 on a held step): the DrumKern has no input for it.</li><li><b>No OPTIONS menu:</b> MIDI listens on all channels, the clock follows incoming MIDI clock.</li><li><b>Kits:</b> the four kits are variations of the DrumKern sound, no PO-12.</li></ul>
+<h2>Tips</h2>
+<ul><li><b>Battery:</b> the small battery in the top line between the tempo and PLAY shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.</li><li><b>Animation:</b> at power-on the taiko drummer plays once in large size (any key skips it); then, small, in HOME next to the slots where he covers nothing, he drums in time while something plays (transport, held pads or keys); otherwise he stands still. <b>EDIT + OCT+</b> turns the animation on/off (saved).</li><li>This firmware shares the identity FM-1_91 with the 808 + 101 combo. Each recognises its saved data by its own storage identity.</li><li>Rescue: holding <b>OCT −</b> at power-on starts only the update mode (no sound), to install a firmware again.</li></ul></article>
+  <p class="meta" id="src">Quelle: bausteine/varianten/dk808/ANLEITUNG.md</p>
+</main>
+<script>
+  const hasEn = true;
+  let lang = new URLSearchParams(location.search).get("lang") || (function () { try { return localStorage.getItem("fm1lang"); } catch (_) { return null; } })() || (navigator.language.startsWith("de") ? "de" : "en");
+  function show() {
+    if (!hasEn) lang = "de";
+    document.getElementById("de").hidden = lang !== "de";
+    document.getElementById("en").hidden = lang !== "en";
+    document.documentElement.lang = lang;
+    document.getElementById("lang").textContent = lang === "de" ? "English" : "Deutsch";
+    document.getElementById("lang").hidden = !hasEn;
+    document.getElementById("print").textContent = lang === "de" ? "Drucken" : "Print";
+    document.getElementById("back").textContent = lang === "de" ? "← Zum Installer" : "← Back to the installer";
+  }
+  document.getElementById("lang").onclick = () => { lang = lang === "de" ? "en" : "de"; try { localStorage.setItem("fm1lang", lang); } catch (_) {} show(); };
+  document.getElementById("print").onclick = () => print();
+  show();
+</script>
+</body>
+</html>
