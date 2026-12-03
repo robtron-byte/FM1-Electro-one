@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX-8P`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.2-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.3-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 
@@ -88,7 +88,7 @@ In the order SELECT steps through them (the sound pages follow the original's pa
 Notes:
 
 - WAVE: NOISE, SQUARE, PULSE, SAW. X-MOD: OFF, SYNC1, SYNC2, XMOD. ENV modes: 2 DOWN, 2 UP, 1 DOWN, 1 UP. VCA MODE: GATE or ENV2.
-- LFO RATE is shown in Hz; with SYNC on, RATE sets a note value. LFO WAVE: RANDOM, SQUARE, SINE.
+- LFO RATE is shown in Hz; with SYNC on, RATE sets a note value. LFO WAVE: S&H (sample & hold, "RANDOM" on the JX-8P), SQUARE, SINE; with SYNC, S&H steps once per note value.
 - CHORD: OFF or a chord (m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5); one key then plays the whole chord. MODE: POLY, CHORD, MONO, UNISON.
 - ARP MODE: UP, DOWN, UP/DN, RAND, ORDER; OCTAVES 1–4.
 - MIDI channels: OMNI or 1–16, factory setting A = 1, B = 2, C = 3, D = 4.
@@ -175,7 +175,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (follow an incoming MIDI clock, else own tempo)
 ## Tips
 
 - **Battery:** the small battery at the bottom right above OCT shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. SYSTEM shows the raw value at the top right ("BAT …") for setting the limits on the unit.
-- **Animation:** at power-on a little boxer walks in (any key skips it); on the pages with a picture he punches in time in the top right corner and steps aside for a moment after a knob turns. Off: SYSTEM, KNOB 4.
+- **Animation:** at power-on the dancer dances once in large size (any key skips it); then, small, only on the pages PLAY, ARP and SEQ, at the right in a free spot (scope and notes make room, she covers nothing). She dances in time while something plays (transport, arp, sequence, loop or held keys); otherwise she stands still. SYSTEM: ANIM ON/OFF (saved).
 - Before switching off, stop the transport (PLAY) and wait two seconds so the last state is stored.
 - Something hangs: press OCT − and OCT + together.
 - Pitch bend and the modulation wheel are not used.

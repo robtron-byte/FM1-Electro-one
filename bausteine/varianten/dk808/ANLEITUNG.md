@@ -18,7 +18,7 @@ Dazu kommen:
 - die **Punch-in-Effekte** von FM1-Electro
 - eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall
 
-Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.6-alpha.
+Beide Rechenkerne arbeiten: Kern 0 spielt die meisten Instrumente und die Punch-ins, Kern 1 Open Hat, Becken, Delay, Hall und Distortion. Fassung 0.2.7-alpha.
 
 ## Überblick der Bedienung
 
@@ -219,6 +219,6 @@ Weitere Noten folgen der Drum-Map des DrumKern. Eine ankommende MIDI-Clock besti
 ## Tipps
 
 - **Batterie:** Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
-- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); in HOME boxt er rechts neben den Plätzen im Takt. **EDIT + OCT+** schaltet die Animation an/aus (wird gespeichert).
+- **Animation:** Beim Einschalten trommelt der Taiko-Trommler einmal groß (jede Taste überspringt ihn); danach trommelt er klein in HOME rechts neben den Plätzen, wo er nichts verdeckt, im Takt, solange etwas spielt (Transport, gehaltene Pads oder Tasten); still steht er. **EDIT + OCT+** schaltet die Animation ein/aus (gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit der Kombi 808 + 101. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.

@@ -7,7 +7,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 eine kleine Groovebox mit zwei Bereiche
 - **BEAT** (Taste FX): der Drum-Computer von DRUM-808 mit **10 Instrumenten**: Bass Drum, Snare, Rim Shot, Hand Clap, Cowbell, Cymbal, Open und Closed Hat, tiefes und hohes Tom.
 - **BASS** (Taste LFO): der Mono-Synth MONO-101 mit Step-Sequencer wie beim Original und Arpeggiator.
 
-Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.5-alpha.
+Dazu eine Distortion als Send (TUBE, OD, DIST, RAT), Delay und Hall. Kern 0 rechnet den Mono-Synth mit Bass Drum, Snare und Clap und die Punch-ins, Kern 1 die übrigen Drums und die Effekte. Fassung 0.1.6-alpha.
 
 Dazu fünf Punch-in-Effekte wie in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH und PHASER. Es klingt **immer nur ein Punch-in zur Zeit**, REPEAT kann zusätzlich laufen.
 
@@ -80,7 +80,7 @@ Die Tasten 6 und 7 (REVERB THROW, TAPE STOP in DRUM-808) sind hier frei.
 | FX | DLY SEND | REV SEND | DST SEND | LEVEL |
 | ARP | ARP | MODE | RATE | OCT |
 
-**LFO SYNC** (Seite MOD 2): Mit SYNC an zeigt RATE Notenwerte von 1/16T bis 16 Takte, und der LFO läuft im Tempo und phasengleich zum Takt.
+**LFO SYNC** (Seite MOD 2): Mit SYNC an zeigt RATE Notenwerte von 1/16T bis 16 Takte, und der LFO läuft im Tempo und phasengleich zum Takt. WAVE: TRI, SQR, S&H (Sample & Hold), NOISE; mit SYNC springt S&H genau einmal je Notenwert.
 
 - **Tasten** spielen den Synth (einstimmig), **OCT − / OCT +** die Oktave (−3 bis +3).
 - **PRESETS:** INIT, dann die Werkssounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.
@@ -107,7 +107,7 @@ Kanal 1 spielt die Drums (Noten 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT,
 ## Tipps
 
 - **Batterie:** Die kleine Batterie in der Kopfzeile zwischen Tempo und PLAY zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. HOME zeigt unten rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
-- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); unter dem Raster, in BASS und in HOME boxt er im Takt. **EDIT + OCT+** (in BEAT oder HOME) schaltet die Animation an/aus (wird gespeichert).
+- **Animation:** Beim Einschalten fährt der Radfahrer einmal groß (jede Taste überspringt ihn); danach klein nur unter dem Raster (BEAT), in HOME und in BASS auf der Seite ARP, jeweils in einem freien Feld (er verdeckt nichts). Er tritt im Takt, solange etwas spielt (Transport, Arp, Folge oder gehaltene Tasten); still steht er. **EDIT + OCT+** (in BEAT oder HOME) schaltet die Animation ein/aus (gespeichert).
 - Diese Firmware teilt sich die Kennung FM-1_91 mit DRUM-808. Jede erkennt ihre gespeicherten Daten an einer eigenen Speicherkennung.
 - Der Synth rechnet sein Filter hier 2× statt 4× überabgetastet, damit beide Bereiche Platz haben. Der Klang weicht dabei leicht von MONO-101 solo ab, am meisten bei hoher Resonanz.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.

@@ -18,7 +18,7 @@ It adds:
 - the **punch-in effects** of FM1-Electro
 - distortion as a send (TUBE, OD, DIST, RAT), delay and reverb
 
-Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.6-alpha.
+Both cores work: core 0 plays most instruments and the punch-ins, core 1 the open hat, cymbal, delay, reverb and distortion. Version 0.2.7-alpha.
 
 ## Controls at a glance
 
@@ -219,6 +219,6 @@ Other notes follow the DrumKern drum map. Incoming MIDI clock sets tempo and sta
 ## Tips
 
 - **Battery:** the small battery in the top line between the tempo and PLAY shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.
-- **Animation:** at power-on a little boxer walks in (any key skips it); in HOME he punches in time next to the slots. **EDIT + OCT+** turns the animation on/off (saved).
+- **Animation:** at power-on the taiko drummer plays once in large size (any key skips it); then, small, in HOME next to the slots where he covers nothing, he drums in time while something plays (transport, held pads or keys); otherwise he stands still. **EDIT + OCT+** turns the animation on/off (saved).
 - This firmware shares the identity FM-1_91 with the 808 + 101 combo. Each recognises its saved data by its own storage identity.
 - Rescue: holding **OCT −** at power-on starts only the update mode (no sound), to install a firmware again.

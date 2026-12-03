@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX-8P`.
 
-Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.2-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
+Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassung 0.3.3-alpha), fortgeführt aus der fm1-synths-Firmware. Vier Parts (A–D) spielen gleichzeitig, jeder mit eigenem Sound, Pegel und MIDI-Kanal; sie teilen sich einen Pool von **4 Stimmen**. Dazu Arpeggiator, Akkord-Modus, Step-Sequencer, Live-Loop, Delay, Hall und 8 Sets. Wer von der fm1-synths-Fassung aktualisiert, behält eigene Sounds, Sets, Sequenzen und den letzten Stand.
 
 ## Überblick der Bedienung
 
@@ -88,7 +88,7 @@ In der Reihenfolge, in der SELECT sie durchblättert (die Klangseiten wie auf de
 Hinweise:
 
 - WAVE: NOISE, SQUARE, PULSE, SAW. X-MOD: OFF, SYNC1, SYNC2, XMOD. ENV-Modi: 2 DOWN, 2 UP, 1 DOWN, 1 UP. VCA MODE: GATE oder ENV2.
-- LFO RATE wird in Hz angezeigt; mit SYNC an stellt RATE einen Notenwert ein. LFO WAVE: RANDOM, SQUARE, SINE.
+- LFO RATE wird in Hz angezeigt; mit SYNC an stellt RATE einen Notenwert ein. LFO WAVE: S&H (Sample & Hold, am JX-8P „RANDOM“), SQUARE, SINE; mit SYNC springt S&H einmal je Notenwert.
 - CHORD: OFF oder ein Akkord (m7, SUS2, MIN, 5+8, SUS4, 7TH, MAJ, m7b5); eine Taste spielt dann den ganzen Akkord. MODE: POLY, CHORD, MONO, UNISON.
 - ARP MODE: UP, DOWN, UP/DN, RAND, ORDER; OCTAVES 1–4.
 - MIDI-Kanäle: OMNI oder 1–16, ab Werk A = 1, B = 2, C = 3, D = 4.
@@ -175,7 +175,7 @@ TEMPO 40–240 BPM. SOURCE: AUTO (einer ankommenden MIDI-Clock folgen, sonst eig
 ## Tipps
 
 - **Batterie:** Die kleine Batterie rechts unten über OCT zeigt den Ladestand in 3 Strichen; beim Laden ist sie grün und läuft durch, leer blinkt sie rot. SYSTEM zeigt oben rechts den Rohwert („BAT …“) zum Einstellen der Grenzen am Gerät.
-- **Animation:** Beim Einschalten kommt ein kleiner Boxer herein (jede Taste überspringt ihn); auf den Seiten mit Bild boxt er oben rechts im Takt und macht nach dem Drehen eines Reglers kurz Platz. Aus: SYSTEM, KNOB 4.
+- **Animation:** Beim Einschalten tanzt die Tänzerin einmal groß (jede Taste überspringt sie); danach klein nur auf den Seiten PLAY, ARP und SEQ, rechts in einem freien Feld (Scope und Noten machen ihr Platz, sie verdeckt nichts). Sie tanzt im Takt, solange etwas spielt (Transport, Arp, Folge, Loop oder gehaltene Tasten); still steht sie. SYSTEM: ANIM ON/OFF (gespeichert).
 - Vor dem Ausschalten den Transport stoppen (PLAY) und zwei Sekunden warten, damit der letzte Stand gesichert ist.
 - Klingt etwas fest: OCT − und OCT + zusammen drücken.
 - Pitch Bend und Modulationsrad werden nicht ausgewertet.

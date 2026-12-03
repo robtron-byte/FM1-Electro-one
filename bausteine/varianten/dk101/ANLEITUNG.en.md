@@ -7,7 +7,7 @@ This firmware turns the M-VAVE FM-1 into a small groovebox with two areas at the
 - **BEAT** (button FX): the drum computer of DRUM-808 with **10 instruments**: bass drum, snare, rim shot, hand clap, cowbell, cymbal, open and closed hat, low and high tom.
 - **BASS** (button LFO): the mono synth MONO-101 with a step sequencer as on the original, and an arpeggiator.
 
-Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.5-alpha.
+Plus distortion as a send (TUBE, OD, DIST, RAT), delay and reverb. Core 0 runs the mono synth with bass drum, snare and clap plus the punch-ins, core 1 the other drums and the effects. Version 0.1.6-alpha.
 
 Plus five punch-in effects as in DRUM-808: STUTTER, REPEAT, DELAY, BITCRUSH and PHASER. **Only one punch-in sounds at a time**; REPEAT can run on top.
 
@@ -80,7 +80,7 @@ Keys 6 and 7 (REVERB THROW, TAPE STOP in DRUM-808) are free here.
 | FX | DLY SEND | REV SEND | DST SEND | LEVEL |
 | ARP | ARP | MODE | RATE | OCT |
 
-**LFO SYNC** (page MOD 2): with SYNC on, RATE shows note values from 1/16T to 16 bars, and the LFO runs at the tempo, in phase with the bar.
+**LFO SYNC** (page MOD 2): with SYNC on, RATE shows note values from 1/16T to 16 bars, and the LFO runs at the tempo, in phase with the bar. WAVE: TRI, SQR, S&H (sample & hold), NOISE; with SYNC, S&H steps exactly once per note value.
 
 - **Keys** play the synth (one voice), **OCT − / OCT +** the octave (−3 to +3).
 - **PRESETS:** INIT, then the factory sounds SAW BASS, SUB BASS, ACID, PULSE BASS, SQUELCH, LEAD, PWM LEAD, WHISTLE, PLUCK, BLIP, AUTO TRIG, NOISE HAT, SIREN, RANDOM.
@@ -107,7 +107,7 @@ Channel 1 plays the drums (notes 36 BD, 37 RS, 38 SD, 39 CP, 41 LT, 42 CH, 43 HT
 ## Tips
 
 - **Battery:** the small battery in the top line between the tempo and PLAY shows the charge in 3 bars; while charging it is green and runs, when empty it blinks red. HOME shows the raw value at the bottom right ("BAT …") for setting the limits on the unit.
-- **Animation:** at power-on a little boxer walks in (any key skips it); below the grid, in BASS and in HOME he punches in time. **EDIT + OCT+** (in BEAT or HOME) turns the animation on/off (saved).
+- **Animation:** at power-on the cyclist rides once in large size (any key skips it); then, small, only below the grid (BEAT), in HOME and on BASS's page ARP, each time in a free spot (he covers nothing). He pedals in time while something plays (transport, arp, sequence or held keys); otherwise he stands still. **EDIT + OCT+** (in BEAT or HOME) turns the animation on/off (saved).
 - This firmware shares the identity FM-1_91 with DRUM-808. Each recognises its saved data by its own storage identity.
 - Here the synth runs its filter at 2× instead of 4× oversampling, so both areas fit. The sound differs slightly from MONO-101 solo, most with high resonance.
 - Rescue: holding **OCT −** at power-on starts only the update mode (no sound), to install a firmware again.

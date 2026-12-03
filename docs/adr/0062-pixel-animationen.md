@@ -95,3 +95,4 @@ in einem ähnlichen Stil, weil die Firmwares öffentlich verteilt werden.
 - 2026-12-02: FM1-Electro 0.6.2-alpha: Der Ramen-Koch steht nur noch dort, wo nichts anderes gezeichnet wird: auf der
   BEAT-Seite unten rechts unter der Akzentzeile, 23 × 25 Pixel. In der Notenrolle lag er über Oktavlinien und der Spielspalte
   (Wunsch des Nutzers: nie etwas verdecken). Takt unverändert; siehe ADR 0064, Nachtrag 0.6.2
+- 2026-12-03: DRUM-808 0.2.7, DRUM-808 + MONO-101 0.1.6, POLY-8P 0.3.3: Figur nur auf HOME/PLAY, Pattern bzw. SEQ und ARP, in einem freien Feld (verdeckt nichts, wie ADR 0066); bewegt sich, wenn etwas spielt, auch gestoppt (Ausgang nicht still); LFO-Welle S&H sichtbar benannt (war RANDOM/RAND); SH-101 der Kombi mit SYNC: kein S&H-Schritt fällt mehr aus. Knacken beim Einschalten verringert (Plattform e38ade8, am Gerät noch ungeprüft). Update-Nachweis, make test und Emulator-Prüfung (check.sh) nicht gelaufen (Wunsch des Nutzers: schneller ausliefern).
