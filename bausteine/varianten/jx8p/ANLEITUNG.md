@@ -20,7 +20,7 @@ Firmware für das M-VAVE FM-1 mit dem Klang des 8P-Analog-Polys von 1985 (Fassun
 
 Seitentasten (EDIT, ENV, LFO, FX, ARP, SEQ, GLO):
 
-- **tippen** öffnet die Seiten der Taste; noch einmal tippen: die nächste Seite. Von einer anderen Taste kommend erscheint die Seite, die dort zuletzt offen war.
+- **tippen** öffnet die Seiten der Taste; noch einmal tippen: die nächste Seite. Von einer anderen Taste kommend erscheint immer ihre erste Seite (dort steht das Wichtigste, beim EDIT der Filter).
 - **halten** legt die vier wichtigsten Werte sofort auf KNOB 1–4, egal welche Seite gerade zu sehen ist (Fußzeile „HOLD: …“). Loslassen: die Regler gehören wieder der Seite.
 
 | Taste halten | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
@@ -53,34 +53,34 @@ In der Reihenfolge, in der SELECT sie durchblättert (die Klangseiten wie auf de
 |---|---|---|---|---|---|
 | HOME | PLAY | CUTOFF | RESO | ENV | RELEASE (ENV-2) |
 | HOME | MIX | Pegel A | Pegel B | Pegel C | Pegel D |
+| EDIT | VCF | CUTOFF | RESO | ENV | HPF |
+| EDIT | VCF 2 | LFO | KEY | ENV MD | DYNA |
 | EDIT | DCO-1 | RANGE | WAVE | TUNE | LFO |
 | EDIT | DCO-2 | RANGE | WAVE | X-MOD | TUNE |
-| EDIT | DCO-2 | FINE | LFO | | |
+| EDIT | DCO-2 FINE | FINE | LFO | | |
 | EDIT | DCO ENV | DCO-1 | DCO-2 | ENV | DYNA |
 | EDIT | MIXER | DCO-1 | DCO-2 | ENV | ENV MD |
-| EDIT | VCF | CUTOFF | RESO | ENV | HPF |
-| EDIT | VCF | LFO | KEY | ENV MD | DYNA |
-| EDIT | VCA | LEVEL | MODE | DYNA | VOLUME |
 | ENV | ENV-1 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV-2 | ATTACK | DECAY | SUSTAIN | RELEASE |
+| ENV | VCA | LEVEL | MODE | DYNA | VOLUME |
 | ENV | ENV KEY | 1 KEY | 2 KEY | SNAP | RETRIG |
 | LFO | LFO | RATE | DELAY | WAVE | SYNC |
-| LFO | LFO | SHAPE | KEYSYNC | | |
+| LFO | LFO 2 | SHAPE | KEYSYNC | | |
 | FX | CHORUS | CHORUS | MODE | DELAY (Send) | REVERB (Send) |
-| FX | CHORUS | RATE | | | |
+| FX | CHORUS 2 | RATE | | | |
 | FX | DELAY | TIME | FEEDBK | TONE | LEVEL |
-| FX | DELAY | SYNC | PING | MOD | |
+| FX | DELAY 2 | SYNC | PING | MOD | |
 | FX | REVERB | SIZE | DECAY | DAMP | LEVEL |
-| FX | REVERB | TYPE | MOD | | |
+| FX | REVERB 2 | TYPE | MOD | | |
 | ARP | ARP | ARP | MODE | RATE | OCTAVES |
-| ARP | ARP | GATE | HOLD | TEMPO | |
+| ARP | ARP 2 | GATE | HOLD | TEMPO | |
 | ARP | CHORD | CHORD | MODE | | |
-| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | SEQ | SEQ | SEQ | RATE | GATE | SHIFT |
+| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
+| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
+| GLO | VOICE 2 | UNI DET | DRIFT | | |
 | GLO | TEMPO | TEMPO | SOURCE | SEND | |
 | GLO | MIDI | Kanal A | Kanal B | Kanal C | Kanal D |
-| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
-| GLO | VOICE | UNI DET | DRIFT | | |
 | GLO | SYSTEM | TEST | SOUND | CORES | ANIMATION |
 | SEL | SOUNDS | GROUP | | | |
 | SEL | SETS | SET | LOAD | | |

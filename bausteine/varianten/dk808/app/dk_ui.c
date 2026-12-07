@@ -918,7 +918,7 @@ static void buttons(uint32_t pressed, uint32_t released, uint32_t cur)
     }
 #if DK_WITH_SH
     if (pressed & (1u << BTN_LFO)) {   /* BASS wie in FM1-Electro (die vierte Bereichstaste) */
-        if (ui.overview || ui.area != 1u) { ui.overview = 0; ui.area = 1; if (ui.fill_edit) { ui.fill_edit = 0; db_post(DB_FILL_EDIT, 0, 0, 0, 0); } }
+        if (ui.overview || ui.area != 1u) { ui.overview = 0; ui.area = 1; bs.page = 0; if (ui.fill_edit) { ui.fill_edit = 0; db_post(DB_FILL_EDIT, 0, 0, 0, 0); } }   /* (immer die erste Seite: FILTER, ADR 0067) */
         else bs.page = (uint8_t)((bs.page + 1u) % SHP_N);
     }
     if (pressed & ((1u << BTN_SEL) | (1u << BTN_ENV))) notice("FX = BEAT, LFO = BASS");

@@ -9,7 +9,7 @@ Firmware for the M-VAVE FM-1 (version 0.1.9-alpha, shown as `JX+SH`). Four parts
 - **ALGORITHM** selects the part (A–D, highlighted at the top of the display). Keys, knobs and pages always act on the selected part; the pages follow its sound engine (POLY-8P or MONO-101).
 - **KNOB 1–4** set the four fields at the bottom of the display. Left = less, right = more; a knob starts at the current value; turning fast takes bigger steps.
 - **SELECT** steps through all pages, **PRESETS** chooses the sound of the selected part.
-- **HOME, EDIT, ENV, LFO, FX, ARP, SEQ, GLO, SEL**: tap = the page of this button used last, tap again = its next page. **Hold** (EDIT, ENV, LFO, FX, ARP, SEQ, GLO) puts the four most important values on KNOB 1–4 (`HOLD: …` at the bottom).
+- **HOME, EDIT, ENV, LFO, FX, ARP, SEQ, GLO, SEL**: tap = the first page of this button (the important values are there; on EDIT the filter), tap again = its next page. Both engines have the same order; when the part changes engine, you stay in the same area at the same position. **Hold** (EDIT, ENV, LFO, FX, ARP, SEQ, GLO) puts the four most important values on KNOB 1–4 (`HOLD: …` at the bottom).
 - **OCT −** / **OCT +**: octave −3 to +3. Both together: all notes off (`ALL NOTES OFF`).
 - **PLAY** tap: start/stop the clock; if the part has a sequence that is off, PLAY switches it on too (green `PLAY` message; when following MIDI clock: `FOLLOWS MIDI CLOCK`). **PLAY** hold (0.6 s): arp HOLD on/off.
 - **REC**: step recording on the SEQUENCER page, live recording (LOOP) everywhere else.
@@ -29,14 +29,14 @@ Firmware for the M-VAVE FM-1 (version 0.1.9-alpha, shown as `JX+SH`). Four parts
 |---|---|---|---|---|---|
 | HOME | PARTS | A | B | C | D |
 | HOME | MIX | A | B | C | D |
-| SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
-| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
-| FX | DIST | MODE | DRIVE | TONE | LEVEL |
-| FX | DIST SEND | A | B | C | D |
 | FX | DELAY | TIME | FEEDBK | TONE | LEVEL |
 | FX | DELAY 2 | SYNC | NOTE | PING | MOD |
 | FX | REVERB | SIZE | DECAY | DAMP | LEVEL |
 | FX | REVERB 2 | TYPE | MOD | — | — |
+| FX | DIST | MODE | DRIVE | TONE | LEVEL |
+| FX | DIST SEND | A | B | C | D |
+| SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
+| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | GLO | TEMPO | TEMPO | CLOCK | SEND | — |
 | GLO | MIDI | A | B | C | D |
 | GLO | SYSTEM | LEVEL | ANIM | — | — |
@@ -49,25 +49,25 @@ PARTS: sound engine per part. MIX: level per part (0–127). MIDI: channel per p
 | Button | Page | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
 | HOME | PLAY | CUTOFF | RESO | ENV | RELEASE (ENV-2) |
+| EDIT | VCF | CUTOFF | RESO | ENV | HPF |
+| EDIT | VCF 2 | LFO | KEY | ENV MD | DYNA |
 | EDIT | DCO-1 | RANGE | WAVE | TUNE | LFO |
 | EDIT | DCO-2 | RANGE | WAVE | X-MOD | TUNE |
-| EDIT | DCO-2 | FINE | LFO | — | — |
+| EDIT | DCO-2 FINE | FINE | LFO | — | — |
 | EDIT | DCO ENV | DCO-1 | DCO-2 | ENV | DYNA |
 | EDIT | MIXER | DCO-1 | DCO-2 | ENV | ENV MD |
-| EDIT | VCF | CUTOFF | RESO | ENV | HPF |
-| EDIT | VCF | LFO | KEY | ENV MD | DYNA |
-| EDIT | VCA | LEVEL | MODE | DYNA | VOLUME |
 | ENV | ENV-1 | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | ENV-2 | ATTACK | DECAY | SUSTAIN | RELEASE |
+| ENV | VCA | LEVEL | MODE | DYNA | VOLUME |
 | ENV | ENV KEY | 1 KEY | 2 KEY | SNAP | RETRIG |
 | LFO | LFO | RATE | DELAY | WAVE (RANDOM = S&H, SQUARE, SINE) | SYNC |
-| LFO | LFO | SHAPE | KEYSYNC | — | — |
+| LFO | LFO 2 | SHAPE | KEYSYNC | — | — |
 | FX | CHORUS | CHORUS | MODE | DELAY | REVERB |
-| FX | CHORUS | RATE | — | — | — |
+| FX | CHORUS 2 | RATE | — | — | — |
 | ARP | ARP | ARP | MODE | RATE | OCTAVES |
-| ARP | ARP | GATE | HOLD | TEMPO | — |
+| ARP | ARP 2 | GATE | HOLD | TEMPO | — |
 | GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
-| GLO | VOICE | UNI DET | DRIFT | — | — |
+| GLO | VOICE 2 | UNI DET | DRIFT | — | — |
 
 JX values are shown as numbers. VOICE MODE: 2 = mono, 3 = unison, 0 and 1 play polyphonically.
 
@@ -76,11 +76,11 @@ JX values are shown as numbers. VOICE MODE: 2 = mono, 3 = unison, 0 and 1 play p
 | Button | Page | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
 |---|---|---|---|---|---|
 | HOME | PLAY | CUTOFF | RESO | ENV | DECAY |
+| EDIT | VCF | CUTOFF | RESO | ENV | KYBD |
+| EDIT | VCF 2 | VCF MOD | SLOPE | ENV FULL | RES COMP |
 | EDIT | VCO | RANGE | MOD | PW | PWM SRC |
 | EDIT | SOURCE | PULSE | SAW | SUB | NOISE |
 | EDIT | SOURCE 2 | SUB OCT | WHITE | FINE | FLOOR |
-| EDIT | VCF | CUTOFF | RESO | ENV | KYBD |
-| EDIT | VCF 2 | VCF MOD | SLOPE | ENV FULL | RES COMP |
 | EDIT | FM + DRIVE | FM SRC | FM AMT | DRIVE | VOLUME |
 | ENV | ENV | ATTACK | DECAY | SUSTAIN | RELEASE |
 | ENV | VCA | VCA | TRIGGER | DECLICK | — |
@@ -88,10 +88,10 @@ JX values are shown as numbers. VOICE MODE: 2 = mono, 3 = unison, 0 and 1 play p
 | LFO | LFO | RATE | WAVE (TRI SQR S&H NOISE) | MOD | VCF MOD |
 | LFO | LFO 2 | SYNC | INVERT | KEY TRIG | SNAP |
 | LFO | CONTROL | BEND VCO | BEND VCF | MOD WHL | — |
-| LFO | GLIDE | GLIDE | MODE | LINEAR | TRANSP |
+| FX | SENDS | DLY SEND | REV SEND | — | — |
 | ARP | ARP | ARP | MODE | RATE | OCT |
 | ARP | ARP 2 | GATE | HOLD | — | — |
-| FX | SENDS | DLY SEND | REV SEND | — | — |
+| GLO | GLIDE | GLIDE | MODE | LINEAR | TRANSP |
 
 Slider values show 0.0–10.0.
 

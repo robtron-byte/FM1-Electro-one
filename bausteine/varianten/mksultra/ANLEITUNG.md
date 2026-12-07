@@ -24,12 +24,12 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 |---|---|---|---|---|---|
 | HOME | PLAY (Name, Oszilloskop) | CUTOFF | RESO | ENV | RELEASE |
 | HOME | PERFORM | VOLUME | GLIDE | OCTAVE | CHORUS |
-| EDIT | DCO | PULSE | SAW | SUB | RANGE |
-| EDIT | DCO 2 | SUB LVL | NOISE | PWM | PWM RATE |
-| EDIT | DCO MOD | LFO | ENV | ENV MODE | AFTERT |
 | EDIT | VCF | CUTOFF | RESO | ENV | KYBD |
 | EDIT | VCF 2 | LFO | ENV MODE | HPF | AFTERT |
 | EDIT | VCF 3 | BOOST | BOOST HZ | NO DC | LEVEL |
+| EDIT | DCO | PULSE | SAW | SUB | RANGE |
+| EDIT | DCO 2 | SUB LVL | NOISE | PWM | PWM RATE |
+| EDIT | DCO MOD | LFO | ENV | ENV MODE | AFTERT |
 | EDIT | SPECIAL | SAW VOL | PLS VOL | SYNC | TUNE |
 | EDIT | SPECIAL 2 | FINE | ENV | LFO | |
 | EDIT | UNISON | UNISON | DETUNE | SPREAD | R-ROBIN |
@@ -39,7 +39,6 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 | LFO | LFO | RATE | DELAY | WAVE (SINE TRI SAW SQR S&H NOISE) | SYNC |
 | LFO | LFO 2 | TRIGGER | INVERT | | |
 | LFO | CONTROL | BEND | MW VCF | MW PITCH | MW WAH |
-| LFO | GLIDE | MODE | TIME | TIMEMODE | CHORDORG |
 | FX | CHORUS + EQ | CHORUS | RATE | EQ FREQ | EQ GAIN |
 | FX | DELAY | MIX | TIME | FEEDBK | SYNC |
 | FX | DELAY 2 | SPREAD | TONE | EQ Q | |
@@ -47,6 +46,7 @@ Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Al
 | ARP | ARP | MODE | RATE | RANGE | SYNC |
 | SEQ | SEQUENCER | SEQ | RATE | GATE | SHIFT |
 | SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
+| GLO | GLIDE | MODE | TIME | TIMEMODE | CHORDORG |
 | GLO | TEMPO | TEMPO | CLOCK (AUTO INT MIDI) | SEND | MIDI CH |
 | GLO | VOICES | VOICES | FINE | BEND | LEVEL |
 | GLO | SYSTEM (Version, Last) | LEVEL | ANIM | | |

@@ -20,7 +20,7 @@ The rule everywhere: left = less / back, right = more / forward. A knob starts a
 
 Page buttons (EDIT, ENV, LFO, FX, ARP, SEQ, GLO):
 
-- **tap** opens the button's pages; tap again: its next page. Coming from another button, the page last open there comes back.
+- **tap** opens the button's pages; tap again: its next page. Coming from another button, its first page always opens (the important values are there; on EDIT the filter).
 - **hold** puts the four most important values on KNOB 1–4 at once, whatever page is shown (footer "HOLD: …"). Let go: the knobs belong to the page again.
 
 | Hold button | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
@@ -53,30 +53,30 @@ In the order SELECT steps through them:
 |---|---|---|---|---|---|
 | HOME | PLAY | CUTOFF | RESO | ENV | RELEASE |
 | HOME | MIX | level A | level B | level C | level D |
-| EDIT | OSC | PULSE | SAW | SUB | RANGE |
-| EDIT | OSC | SUB LVL | NOISE | PW | PWM RT |
-| EDIT | OSC | LFO | ENV | ENV MD | |
 | EDIT | FILTER | CUTOFF | RESO | ENV | KEY |
-| EDIT | FILTER | LFO | ENV MD | HPF | |
-| EDIT | AMP | LEVEL | MODE | VOLUME | |
+| EDIT | FILTER 2 | LFO | ENV MD | HPF | |
+| EDIT | OSC | PULSE | SAW | SUB | RANGE |
+| EDIT | OSC 2 | SUB LVL | NOISE | PW | PWM RT |
+| EDIT | OSC 3 | LFO | ENV | ENV MD | |
 | ENV | ENV | T1 | L1 | T2 | L2 |
-| ENV | ENV | T3 | L3 | T4 | KEY |
+| ENV | ENV 2 | T3 | L3 | T4 | KEY |
+| ENV | AMP | LEVEL | MODE | VOLUME | |
 | LFO | LFO | RATE | DELAY | WAVE | SYNC |
-| LFO | LFO | KEYSYNC | | | |
+| LFO | LFO 2 | KEYSYNC | | | |
 | FX | CHORUS | CHORUS | RATE | DELAY (send) | REVERB (send) |
 | FX | DELAY | TIME | FEEDBK | TONE | LEVEL |
-| FX | DELAY | SYNC | PING | MOD | |
+| FX | DELAY 2 | SYNC | PING | MOD | |
 | FX | REVERB | SIZE | DECAY | DAMP | LEVEL |
-| FX | REVERB | TYPE | MOD | | |
+| FX | REVERB 2 | TYPE | MOD | | |
 | ARP | ARP | ARP | MODE | RATE | OCTAVES |
-| ARP | ARP | GATE | HOLD | TEMPO | |
+| ARP | ARP 2 | GATE | HOLD | TEMPO | |
 | ARP | CHORD | CHORD | MODE | | |
-| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | SEQ | SEQ | SEQ | RATE | GATE | SHIFT |
+| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
+| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
+| GLO | VOICE 2 | RETRIG | UNI DET | DRIFT | |
 | GLO | TEMPO | TEMPO | SOURCE | SEND | |
 | GLO | MIDI | channel A | channel B | channel C | channel D |
-| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
-| GLO | VOICE | RETRIG | UNI DET | DRIFT | |
 | GLO | SYNC | DETUNE | SYNC | SYN ENV | |
 | GLO | SYSTEM | (display: version, load per core, voices) | | | |
 | SEL | SOUNDS | GROUP | | | |

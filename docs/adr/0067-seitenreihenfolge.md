@@ -1,4 +1,4 @@
-# 0067: Seitenreihenfolge im Gerüst (Filter zuerst, Bereiche je Engine gleich), Tasten ohne Seitengedächtnis
+# 0067: Seitenreihenfolge in allen Firmwares außer FM1-Electro (Filter zuerst, Bereiche gleich), Tasten ohne Seitengedächtnis
 
 - **Status:** vorgeschlagen (noch nicht gebaut: im Container fehlten Toolchain, SDK und Emulator)
 - **Stand:** 2026-12-07
@@ -17,7 +17,13 @@ von EDIT, Glide beim MONO-101 unter LFO, beim POLY-8P unter GLO, die Sends des M
   der letzten wieder die erste (`group_button`, kein `grp_last` mehr). Nach dem Einschalten kommt weiter die zuletzt
   offene Seite (Speicher wie bisher). Wechselt der gewählte Part den Erzeuger (Part oder Sound einer anderen Engine),
   bleibt man im selben Bereich an derselben Stelle (`page_follow_engine`).
-- **JXSH, beide Engines gleich aufgebaut:** HOME (PLAY, PARTS, MIX) · EDIT (VCF, VCF 2, dann Klangquellen) · ENV
+- **Alle Firmwares außer FM1-Electro** (Wunsch des Nutzers: „bei allen, außer bei der Electro-Firmware, da kann es so
+  bleiben“): MONO-101, JUPI-6, ALPHA ULTRA, POLY-8P + MONO-101 (Gerüst), POLY-8P und ALPHA-50 (eigene Oberfläche, gleiche
+  Tastenlogik), DRUM-808 + MONO-101 (LFO = BASS öffnet immer FILTER; BEAT öffnete schon immer die Instrument-Seite).
+  Die Seitentabellen ordnet `bausteine/varianten/gemeinsam/tools/seiten_ordnen.py` nach einer Regel (POLY-8P solo wegen
+  einer `#if`-Seite zeilenweise nach derselben Regel); die Seitentabellen der Anleitungen (de/en) sind mit derselben Regel
+  umgeordnet, die Sätze zum Seitengedächtnis angepasst.
+- **Regel:** HOME (PLAY, PARTS, MIX) · EDIT (VCF, VCF 2, dann Klangquellen) · ENV
   (Hüllkurven, VCA, Rest) · LFO · FX (Sends des Parts bzw. CHORUS mit den Sends, DELAY, REVERB, DIST) · ARP · SEQ ·
   GLO (VOICE mit Glide, TEMPO, MIDI, SYSTEM) · SOUNDS. SELECT läuft in dieser Reihenfolge. Doppelte Seitennamen
   nummeriert (VCF 2, LFO 2, CHORUS 2, VOICE 2, DCO-2 FINE).
@@ -28,9 +34,10 @@ von EDIT, Glide beim MONO-101 unter LFO, beim POLY-8P unter GLO, die Sends des M
 
 ## Folgen
 
-- Offen: Gerätebuild JXSH (neue Version), check.sh; dieselbe Ordnung für SH101, JP6, MKSULTRA (eigene Seitentabellen)
-  und für die eigenen Oberflächen (JX8P, MKS50, DK808/DK101, FM1-Electro).
+- Offen: Gerätebuilds aller betroffenen Firmwares (je neue Version), check.sh, Blick im Emulator; dann auf `main`.
+- FM1-Electro bleibt, wie es ist.
 
 ## Verlauf
 
 - 2026-12-07: angelegt; Umbau auf Zweig `claude/peaceful-franklin-1yx468` (auf `main` 4548806), noch nicht gebaut
+- 2026-12-07: auf alle Firmwares außer FM1-Electro ausgedehnt (Wunsch des Nutzers), Anleitungen nachgeführt; noch nicht gebaut

@@ -74,30 +74,30 @@ typedef struct { uint8_t group, stage; const char *title; kn_t k[4]; } page_t;
 static const page_t pages[] = {
     {G_HOME, ST_HOME, "PLAY", {PRM("CUTOFF", MP_CUTOFF), PRM("RESO", MP_RESO), PRM("ENV", MP_VCF_ENV), PRM("RELEASE", MP_T4)}},
     {G_HOME, ST_PARTS, "MIX", {{"A", K_LEVEL, 0}, {"B", K_LEVEL, 1}, {"C", K_LEVEL, 2}, {"D", K_LEVEL, 3}}},
-    {G_EDIT, ST_OSC, "OSC", {PRM("PULSE", MP_PULSE), PRM("SAW", MP_SAW), PRM("SUB", MP_SUB), PRM("RANGE", MP_RANGE)}},
-    {G_EDIT, ST_OSC, "OSC", {PRM("SUB LVL", MP_SUB_LEVEL), PRM("NOISE", MP_NOISE), PRM("PW", MP_PW), PRM("PWM RT", MP_PWM_RATE)}},
-    {G_EDIT, ST_OSC, "OSC", {PRM("LFO", MP_DCO_LFO), PRM("ENV", MP_DCO_ENV), PRM("ENV MD", MP_DCO_ENV_MODE), NO}},
     {G_EDIT, ST_FILTER, "FILTER", {PRM("CUTOFF", MP_CUTOFF), PRM("RESO", MP_RESO), PRM("ENV", MP_VCF_ENV), PRM("KEY", MP_VCF_KEY)}},
-    {G_EDIT, ST_FILTER, "FILTER", {PRM("LFO", MP_VCF_LFO), PRM("ENV MD", MP_VCF_ENV_MODE), PRM("HPF", MP_HPF), NO}},
-    {G_EDIT, ST_AMP, "AMP", {PRM("LEVEL", MP_VCA_LEVEL), PRM("MODE", MP_VCA_ENV_MODE), PRM("VOLUME", MP_VOLUME), NO}},
+    {G_EDIT, ST_FILTER, "FILTER 2", {PRM("LFO", MP_VCF_LFO), PRM("ENV MD", MP_VCF_ENV_MODE), PRM("HPF", MP_HPF), NO}},
+    {G_EDIT, ST_OSC, "OSC", {PRM("PULSE", MP_PULSE), PRM("SAW", MP_SAW), PRM("SUB", MP_SUB), PRM("RANGE", MP_RANGE)}},
+    {G_EDIT, ST_OSC, "OSC 2", {PRM("SUB LVL", MP_SUB_LEVEL), PRM("NOISE", MP_NOISE), PRM("PW", MP_PW), PRM("PWM RT", MP_PWM_RATE)}},
+    {G_EDIT, ST_OSC, "OSC 3", {PRM("LFO", MP_DCO_LFO), PRM("ENV", MP_DCO_ENV), PRM("ENV MD", MP_DCO_ENV_MODE), NO}},
     {G_ENV, ST_ENV, "ENV", {PRM("T1", MP_T1), PRM("L1", MP_L1), PRM("T2", MP_T2), PRM("L2", MP_L2)}},
-    {G_ENV, ST_ENV, "ENV", {PRM("T3", MP_T3), PRM("L3", MP_L3), PRM("T4", MP_T4), PRM("KEY", MP_ENV_KEY)}},
+    {G_ENV, ST_ENV, "ENV 2", {PRM("T3", MP_T3), PRM("L3", MP_L3), PRM("T4", MP_T4), PRM("KEY", MP_ENV_KEY)}},
+    {G_ENV, ST_AMP, "AMP", {PRM("LEVEL", MP_VCA_LEVEL), PRM("MODE", MP_VCA_ENV_MODE), PRM("VOLUME", MP_VOLUME), NO}},
     {G_LFO, ST_LFO, "LFO", {PRM("RATE", MP_LFO_RATE), PRM("DELAY", MP_LFO_DELAY), PRM("WAVE", MP_LFO_WAVE), PRM("SYNC", MP_LFO_SYNC)}},
-    {G_LFO, ST_LFO, "LFO", {PRM("KEYSYNC", MP_LFO_KEYSYNC), NO, NO, NO}},
+    {G_LFO, ST_LFO, "LFO 2", {PRM("KEYSYNC", MP_LFO_KEYSYNC), NO, NO, NO}},
     {G_FX, ST_CHORUS, "CHORUS", {PRM("CHORUS", MP_CHORUS), PRM("RATE", MP_CHORUS_RATE), PRM("DELAY", MP_DELAY_SEND), PRM("REVERB", MP_REVERB_SEND)}},
     {G_FX, ST_DELAY, "DELAY", {FXK("TIME", FX_DLY_TIME), FXK("FEEDBK", FX_DLY_FB), FXK("TONE", FX_DLY_TONE), FXK("LEVEL", FX_DLY_LEVEL)}},
-    {G_FX, ST_DELAY, "DELAY", {FXK("SYNC", FX_DLY_SYNC), FXK("PING", FX_DLY_PING), FXK("MOD", FX_DLY_MOD), NO}},
+    {G_FX, ST_DELAY, "DELAY 2", {FXK("SYNC", FX_DLY_SYNC), FXK("PING", FX_DLY_PING), FXK("MOD", FX_DLY_MOD), NO}},
     {G_FX, ST_REVERB, "REVERB", {FXK("SIZE", FX_REV_SIZE), FXK("DECAY", FX_REV_DECAY), FXK("DAMP", FX_REV_DAMP), FXK("LEVEL", FX_REV_LEVEL)}},
-    {G_FX, ST_REVERB, "REVERB", {FXK("TYPE", FX_REV_TYPE), FXK("MOD", FX_REV_MOD), NO, NO}},
+    {G_FX, ST_REVERB, "REVERB 2", {FXK("TYPE", FX_REV_TYPE), FXK("MOD", FX_REV_MOD), NO, NO}},
     {G_ARP, ST_ARP, "ARP", {ARK("ARP", ARP_ON), ARK("MODE", ARP_MODE), ARK("RATE", ARP_DIV), ARK("OCTAVES", ARP_OCT)}},
-    {G_ARP, ST_ARP, "ARP", {ARK("GATE", ARP_GATE), ARK("HOLD", ARP_HOLD), {"TEMPO", K_TEMPO, 0}, NO}},
+    {G_ARP, ST_ARP, "ARP 2", {ARK("GATE", ARP_GATE), ARK("HOLD", ARP_HOLD), {"TEMPO", K_TEMPO, 0}, NO}},
     {G_ARP, ST_CHORD, "CHORD", {{"CHORD", K_CHORD, 0}, PRM("MODE", MP_KEY_MODE), NO, NO}},
-    {G_SEQ, ST_LIVE, "LOOP", {LVK("LOOP", LV_SET_ON), LVK("BARS", LV_SET_BARS), LVK("LONGER", LV_SET_GROW), LVK("SHORTER", LV_SET_CUT)}},
     {G_SEQ, ST_SEQ, "SEQ", {SQK("SEQ", SQ_ON), SQK("RATE", SQ_DIV), SQK("GATE", SQ_GATE), SQK("SHIFT", SQ_SHIFT)}},
+    {G_SEQ, ST_LIVE, "LOOP", {LVK("LOOP", LV_SET_ON), LVK("BARS", LV_SET_BARS), LVK("LONGER", LV_SET_GROW), LVK("SHORTER", LV_SET_CUT)}},
+    {G_GLO, ST_VOICE, "VOICE", {PRM("MODE", MP_KEY_MODE), PRM("GLIDE", MP_PORTA), PRM("TIME", MP_PORTA_TIME), PRM("SHIFT", MP_KEY_SHIFT)}},
+    {G_GLO, ST_VOICE, "VOICE 2", {PRM("RETRIG", MP_ENV_RETRIG), PRM("UNI DET", MP_UNISON_DETUNE), PRM("DRIFT", MP_DRIFT), NO}},
     {G_GLO, ST_TEMPO, "TEMPO", {{"TEMPO", K_TEMPO, 0}, {"SOURCE", K_CLK, 0}, {"SEND", K_CLK, 1}, NO}},
     {G_GLO, ST_PARTS, "MIDI", {{"A", K_CHAN, 0}, {"B", K_CHAN, 1}, {"C", K_CHAN, 2}, {"D", K_CHAN, 3}}},
-    {G_GLO, ST_VOICE, "VOICE", {PRM("MODE", MP_KEY_MODE), PRM("GLIDE", MP_PORTA), PRM("TIME", MP_PORTA_TIME), PRM("SHIFT", MP_KEY_SHIFT)}},
-    {G_GLO, ST_VOICE, "VOICE", {PRM("RETRIG", MP_ENV_RETRIG), PRM("UNI DET", MP_UNISON_DETUNE), PRM("DRIFT", MP_DRIFT), NO}},
     {G_GLO, ST_NAME, "SYNC", {PRM("DETUNE", MP_PULSE_DETUNE), PRM("SYNC", MP_PULSE_SYNC), PRM("SYN ENV", MP_PULSE_ENV), NO}},
     {G_GLO, ST_SYS, "SYSTEM", {NO, NO, NO, NO}},
     {G_SEL, ST_BROWSE, "SOUNDS", {{"GROUP", K_CAT, 0}, NO, NO, NO}},
@@ -146,23 +146,21 @@ static uint8_t tr_from;
 static int8_t tr_dir;
 static uint32_t tr_t0;
 #define TR_MS 150u
-static uint8_t grp_last[NGROUP];                /* each group's page shown last (0: none yet): a button brings it back */
 static void goto_page(unsigned p, int dir)
 {
     if (p == page || p >= NPAGE) return;
-    grp_last[pages[p].group] = (uint8_t)(p + 1u);
     tr_from = page; tr_dir = (int8_t)(dir ? dir : p > page ? 1 : -1); tr_t0 = fm1_ms;
     page = (uint8_t)p;
     touched = 255;
 }
-static void group_button(unsigned g)            /* its page as left (first: its first); on one of its pages already: its next */
+/* A button always opens its group's first page (the important values are there, ADR 0067; no memory per group, wish
+ * of the user 07.12.); on one of its pages already: its next, after the last the first again. */
+static void group_button(unsigned g)
 {
     unsigned first = NPAGE, next = NPAGE;
     for (unsigned i = 0; i < NPAGE; i++) if (pages[i].group == g) { if (first == NPAGE) first = i; if (i > page && next == NPAGE) next = i; }
-    if (pages[page].group != g) {               /* from another group: the page left there (else its first) */
-        unsigned last = grp_last[g] ? grp_last[g] - 1u : first;
-        goto_page(last < NPAGE && pages[last].group == g ? last : first, 0);
-    }
+    if (first == NPAGE) return;
+    if (pages[page].group != g) goto_page(first, 0);
     else goto_page(next < NPAGE ? next : first, 1);
 }
 
@@ -1512,7 +1510,6 @@ static void app_main(void)
         jr_saved = st;
         if (have == 0) {                         /* the page and the unsaved changes, after the sounds below */
             page = st.page < NPAGE ? st.page : 0;
-            grp_last[pages[page].group] = (uint8_t)(page + 1u);
         }
         jr_now.page = (uint8_t)(have == 0 ? 1 : 0);   /* (a flag for below: restore the sounds' values) */
     }

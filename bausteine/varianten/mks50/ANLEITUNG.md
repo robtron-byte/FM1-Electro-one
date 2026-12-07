@@ -20,7 +20,7 @@ Firmware für das M-VAVE FM-1 mit dem Klang des Alpha-Rackmoduls „50“ von 19
 
 Seitentasten (EDIT, ENV, LFO, FX, ARP, SEQ, GLO):
 
-- **tippen** öffnet die Seiten der Taste; noch einmal tippen: die nächste Seite. Von einer anderen Taste kommend erscheint die Seite, die dort zuletzt offen war.
+- **tippen** öffnet die Seiten der Taste; noch einmal tippen: die nächste Seite. Von einer anderen Taste kommend erscheint immer ihre erste Seite (dort steht das Wichtigste, beim EDIT der Filter).
 - **halten** legt die vier wichtigsten Werte sofort auf KNOB 1–4, egal welche Seite gerade zu sehen ist (Fußzeile „HOLD: …“). Loslassen: die Regler gehören wieder der Seite.
 
 | Taste halten | KNOB 1 | KNOB 2 | KNOB 3 | KNOB 4 |
@@ -53,30 +53,30 @@ In der Reihenfolge, in der SELECT sie durchblättert:
 |---|---|---|---|---|---|
 | HOME | PLAY | CUTOFF | RESO | ENV | RELEASE |
 | HOME | MIX | Pegel A | Pegel B | Pegel C | Pegel D |
-| EDIT | OSC | PULSE | SAW | SUB | RANGE |
-| EDIT | OSC | SUB LVL | NOISE | PW | PWM RT |
-| EDIT | OSC | LFO | ENV | ENV MD | |
 | EDIT | FILTER | CUTOFF | RESO | ENV | KEY |
-| EDIT | FILTER | LFO | ENV MD | HPF | |
-| EDIT | AMP | LEVEL | MODE | VOLUME | |
+| EDIT | FILTER 2 | LFO | ENV MD | HPF | |
+| EDIT | OSC | PULSE | SAW | SUB | RANGE |
+| EDIT | OSC 2 | SUB LVL | NOISE | PW | PWM RT |
+| EDIT | OSC 3 | LFO | ENV | ENV MD | |
 | ENV | ENV | T1 | L1 | T2 | L2 |
-| ENV | ENV | T3 | L3 | T4 | KEY |
+| ENV | ENV 2 | T3 | L3 | T4 | KEY |
+| ENV | AMP | LEVEL | MODE | VOLUME | |
 | LFO | LFO | RATE | DELAY | WAVE | SYNC |
-| LFO | LFO | KEYSYNC | | | |
+| LFO | LFO 2 | KEYSYNC | | | |
 | FX | CHORUS | CHORUS | RATE | DELAY (Send) | REVERB (Send) |
 | FX | DELAY | TIME | FEEDBK | TONE | LEVEL |
-| FX | DELAY | SYNC | PING | MOD | |
+| FX | DELAY 2 | SYNC | PING | MOD | |
 | FX | REVERB | SIZE | DECAY | DAMP | LEVEL |
-| FX | REVERB | TYPE | MOD | | |
+| FX | REVERB 2 | TYPE | MOD | | |
 | ARP | ARP | ARP | MODE | RATE | OCTAVES |
-| ARP | ARP | GATE | HOLD | TEMPO | |
+| ARP | ARP 2 | GATE | HOLD | TEMPO | |
 | ARP | CHORD | CHORD | MODE | | |
-| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
 | SEQ | SEQ | SEQ | RATE | GATE | SHIFT |
+| SEQ | LOOP | LOOP | BARS | LONGER | SHORTER |
+| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
+| GLO | VOICE 2 | RETRIG | UNI DET | DRIFT | |
 | GLO | TEMPO | TEMPO | SOURCE | SEND | |
 | GLO | MIDI | Kanal A | Kanal B | Kanal C | Kanal D |
-| GLO | VOICE | MODE | GLIDE | TIME | SHIFT |
-| GLO | VOICE | RETRIG | UNI DET | DRIFT | |
 | GLO | SYNC | DETUNE | SYNC | SYN ENV | |
 | GLO | SYSTEM | (Anzeige: Version, Last je Kern, Stimmen) | | | |
 | SEL | SOUNDS | GROUP | | | |
