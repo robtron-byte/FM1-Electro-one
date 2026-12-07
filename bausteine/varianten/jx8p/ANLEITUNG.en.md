@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX-8P`.
 
-Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.3-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
+Firmware for the M-VAVE FM-1 with the sound of the 1985 8P analogue poly (version 0.3.4-alpha), continued from the fm1-synths firmware. Four parts (A–D) play at once, each with its own sound, level and MIDI channel; they share a pool of **4 voices**. Also on board: arpeggiator, chord mode, step sequencer, live loop, delay, reverb and 8 sets. Updating from the fm1-synths version keeps your own sounds, sets, sequences and the last state.
 
 ## Controls at a glance
 

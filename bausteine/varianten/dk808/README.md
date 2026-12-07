@@ -5,7 +5,7 @@ Ein Drum-Computer wie der Bereich BEAT von FM1-Electro. Klang: Baustein [`../../
 Feature B20. Paket `firmware/DK808-<Version>.fwsc`, Kennung FM-1_91 (geteilt mit 808 + 101), `STORE_MAGIC` „DK01“.
 Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 
-## Stand (02.12.2026, 0.2.7-alpha)
+## Stand (02.12.2026, 0.2.8-alpha)
 
 | | |
 |---|---|

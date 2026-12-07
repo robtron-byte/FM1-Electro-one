@@ -5,7 +5,7 @@ zehn Instrumenten, BASS (Taste LFO) der SH-101 mit Step-Aufnahme und Arpeggiator
 [ADR 0049](../../../docs/adr/0049-kombis-808.md), Feature P15. Paket `firmware/DK101-<Version>.fwsc`, Kennung FM-1_91
 (geteilt mit 808 solo), `STORE_MAGIC` „D101“. Bedienung: [ANLEITUNG.md](ANLEITUNG.md).
 
-## Stand (02.12.2026, 0.1.6-alpha)
+## Stand (02.12.2026, 0.1.7-alpha)
 
 | | |
 |---|---|
