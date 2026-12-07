@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JX+SH`.
 
-Firmware für das M-VAVE FM-1 (Fassung 0.1.9-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf bis zu zwei Parts laufen; die teilen sich seine eine Stimme (die neuere Note gewinnt). Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
+Firmware für das M-VAVE FM-1 (Fassung 0.2.0-alpha, im Display `JX+SH`). Vier Parts A–D; jeder Part spielt entweder den **POLY-8P** oder den **MONO-101**. Alle JX-Parts teilen sich einen Pool von **4 Stimmen**; der MONO-101 ist **monophon** und darf auf bis zu zwei Parts laufen; die teilen sich seine eine Stimme (die neuere Note gewinnt). Dazu kommen eine gemeinsame Distortion mit Send je Part, Delay und Hall, je Part ein Arpeggiator, ein Step-Sequencer und eine Live-Schleife (LOOP).
 
 ## Überblick der Bedienung
 
@@ -195,6 +195,10 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - Seite SYSTEM zeigt die Fassung und die Auslastung; `1K!` heißt, der zweite Kern läuft nicht und Kern 0 rechnet alles.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus über USB (kein Klang). So lässt sich jederzeit eine andere Firmware aufspielen.
 - Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.0-alpha
+
+- **Seitenreihenfolge**: das Wichtige zuerst, auf der Filterseite steht der Filter vorn; jede Taste öffnet immer ihre erste Seite; beim Wechsel des Parts (oder des Klangerzeugers) bleibt die Anzeige im selben Bereich.
 
 ## Neu in 0.1.9-alpha
 

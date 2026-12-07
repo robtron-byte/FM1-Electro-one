@@ -1,6 +1,6 @@
 # 0067: Seitenreihenfolge in allen Firmwares außer FM1-Electro (Filter zuerst, Bereiche gleich), Tasten ohne Seitengedächtnis
 
-- **Status:** vorgeschlagen (noch nicht gebaut: im Container fehlten Toolchain, SDK und Emulator)
+- **Status:** angenommen (gebaut und im Emulator geprüft für die Gerüst-Firmwares; Gerät offen)
 - **Stand:** 2026-12-07
 
 ## Kontext
@@ -41,3 +41,5 @@ von EDIT, Glide beim MONO-101 unter LFO, beim POLY-8P unter GLO, die Sends des M
 
 - 2026-12-07: angelegt; Umbau auf Zweig `claude/peaceful-franklin-1yx468` (auf `main` 4548806), noch nicht gebaut
 - 2026-12-07: auf alle Firmwares außer FM1-Electro ausgedehnt (Wunsch des Nutzers), Anleitungen nachgeführt; noch nicht gebaut
+- 2026-12-07: angenommen; gebaut als SH101 0.2.2, JXSH 0.2.0, JP6 0.2.0, MKSULTRA 0.2.4 (sh101-Chat): ohne Compilerfehler,
+  check.sh ok, JXSH EDIT öffnet mit VCF (CUTOFF, RESO, ENV, HPF); kein Update-Nachweis (Wunsch des Koordinators).

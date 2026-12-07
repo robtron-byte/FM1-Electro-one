@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `MKS ULTRA`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **drei Stimmen**. Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.2.0-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen ALPHA ULTRA, einen Nachbau des Alpha-Synths von 1985 und seines Rackmoduls „50“, mit DCO, Sub-Oszillator, Rauschen, Filter mit Hochpass, Hüllkurve mit vier Zeiten und drei Pegeln, LFO, Unisono, Chorus, EQ, Delay, Hall und Arpeggiator des Klangerzeugers. Diese Fassung spielt **drei Stimmen**. Dazu kommen Step-Sequencer und Live-Aufnahme (LOOP). Fassung 0.2.4-alpha.
 
 ## Überblick der Bedienung
 
@@ -141,6 +141,10 @@ Alle Effekte gehören zum Sound und sind die des Klangerzeugers:
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) gehen an den Klang (BEND, MW VCF, MW PITCH, MW WAH). CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
 - Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.4-alpha
+
+- **Seitenreihenfolge**: das Wichtige zuerst, auf der Filterseite steht der Filter vorn; jede Taste öffnet immer ihre erste Seite; beim Wechsel des Parts (oder des Klangerzeugers) bleibt die Anzeige im selben Bereich.
 
 ## Neu in 0.2.3-alpha
 

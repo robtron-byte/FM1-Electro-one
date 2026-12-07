@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `SH-101`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen MONO-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.1.8-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen MONO-101: einen monofonen Synthesizer (eine Stimme) mit VCO, Sub-Oszillator, Rauschen, Filter, Hüllkurve, LFO, Glide, Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Distortion, Delay und Hall. Fassung 0.2.2-alpha.
 
 ## Überblick der Bedienung
 
@@ -138,6 +138,10 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad (CC 1) wirken über BEND VCO, BEND VCF, MOD WHL. CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
 - Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.2-alpha
+
+- **Seitenreihenfolge**: das Wichtige zuerst, auf der Filterseite steht der Filter vorn; jede Taste öffnet immer ihre erste Seite; beim Wechsel des Parts (oder des Klangerzeugers) bleibt die Anzeige im selben Bereich.
 
 ## Neu in 0.2.1-alpha
 

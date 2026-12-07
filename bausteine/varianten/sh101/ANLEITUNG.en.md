@@ -126,6 +126,10 @@ Held keys and tied steps play legato; with GLIDE mode AUTO they glide like on th
 - Rescue: hold **OCT −** while switching on to start only the update mode (no sound) and install a firmware again.
 - Animation: at power-on the figure appears briefly (any button, note or knob skips it). Small, it sits at the bottom right of HOME, SEQ and ARP in its own space that covers nothing (if the steps or arp bars reach that far, it stays away). It moves in time as soon as a sequence, an arp, a loop or PLAY runs, and also while you play keys. Switch it off or on under GLO, SYSTEM, ANIM (saved).
 
+## New in 0.2.2-alpha
+
+- **Page order**: the important things first, the filter leads its page; each button always opens its first page; switching the part (or the sound engine) stays in the same area.
+
 ## New in 0.2.1-alpha
 
 - **LFO S&H** (sample & hold, one random value per cycle): MONO-101: WAVE S&H (was RAND). With SYNC, S&H steps exactly once per note value (before, it could step twice on the beat). Saved sounds keep their wave.

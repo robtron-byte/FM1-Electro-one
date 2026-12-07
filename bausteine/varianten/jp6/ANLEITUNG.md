@@ -2,7 +2,7 @@
 
 Im Display heißt die Firmware `JP-6`.
 
-Diese Firmware macht aus dem M-VAVE FM-1 einen JUPI-6 nach dem großen Analog-Poly von 1983: zwei VCOs mit Cross-Mod und Sync, Filter (Tiefpass, Bandpass, Hochpass) und zusätzlichem Hochpass (HPF), zwei Hüllkurven, LFO, Chorus, Akkord- und Unisono-Modus. **4 Stimmen**. Dazu Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Delay und Hall. Keine Distortion. Fassung 0.1.6-alpha.
+Diese Firmware macht aus dem M-VAVE FM-1 einen JUPI-6 nach dem großen Analog-Poly von 1983: zwei VCOs mit Cross-Mod und Sync, Filter (Tiefpass, Bandpass, Hochpass) und zusätzlichem Hochpass (HPF), zwei Hüllkurven, LFO, Chorus, Akkord- und Unisono-Modus. **4 Stimmen**. Dazu Arpeggiator, Step-Sequencer, Live-Aufnahme (LOOP), Delay und Hall. Keine Distortion. Fassung 0.2.0-alpha.
 
 ## Überblick der Bedienung
 
@@ -138,6 +138,10 @@ Seiten ohne Bild zeigen ihren Namen; beim Drehen erscheint dort für 1,5 s groß
 - MIDI über USB und TRS: Kanal unter GLO, TEMPO, MIDI CH (`OMNI` = alle). Pitch Bend und Modulationsrad haben keine Wirkung. CLOCK `AUTO` folgt einer eingehenden MIDI-Clock, `INT` nie, `MIDI` immer; SEND gibt die Clock aus.
 - Rettung: **OCT −** beim Einschalten halten startet nur den Update-Modus (kein Klang), um eine Firmware neu aufzuspielen.
 - Animation: Beim Einschalten erscheint kurz die Figur (jede Taste, Note oder jeder Regler überspringt sie). Klein steht sie unten rechts auf HOME, SEQ und ARP, auf einem eigenen Platz, der nichts verdeckt (reichen die Schritte oder Arp-Balken bis dorthin, bleibt sie weg). Sie schlägt im Takt, sobald eine Folge, ein Arp, eine Schleife oder PLAY läuft, und auch, solange Tasten gespielt werden. Aus- und einschalten unter GLO, SYSTEM, ANIM (gespeichert).
+
+## Neu in 0.2.0-alpha
+
+- **Seitenreihenfolge**: das Wichtige zuerst, auf der Filterseite steht der Filter vorn; jede Taste öffnet immer ihre erste Seite; beim Wechsel des Parts (oder des Klangerzeugers) bleibt die Anzeige im selben Bereich.
 
 ## Neu in 0.1.9-alpha
 

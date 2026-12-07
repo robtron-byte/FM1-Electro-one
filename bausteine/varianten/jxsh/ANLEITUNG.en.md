@@ -2,7 +2,7 @@
 
 On the display the firmware is called `JX+SH`.
 
-Firmware for the M-VAVE FM-1 (version 0.1.9-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on up to two parts; they share its one voice (the newer note wins). On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
+Firmware for the M-VAVE FM-1 (version 0.2.0-alpha, shown as `JX+SH`). Four parts A–D; each part plays either the **POLY-8P** or the **MONO-101**. All JX parts share a pool of **4 voices**; the MONO-101 is **monophonic** and may run on up to two parts; they share its one voice (the newer note wins). On top: one shared distortion with a send per part, delay and reverb, and per part an arpeggiator, a step sequencer and a live loop (LOOP).
 
 ## Operation overview
 
@@ -171,6 +171,10 @@ Quantised fixed to 1/16, each note as long as held. Page LOOP: LOOP on/off (also
 - Page SYSTEM shows the version and the load; `1K!` means the second core is not running and core 0 computes everything.
 - Rescue: hold **OCT −** while switching on to start only the USB update mode (no sound). This way another firmware can always be installed.
 - Animation: at power-on the figure appears briefly (any button, note or knob skips it). Small, it sits at the bottom right of HOME, SEQ and ARP in its own space that covers nothing (if the steps or arp bars reach that far, it stays away). It moves in time as soon as a sequence, an arp, a loop or PLAY runs, and also while you play keys. Switch it off or on under GLO, SYSTEM, ANIM (saved).
+
+## New in 0.2.0-alpha
+
+- **Page order**: the important things first, the filter leads its page; each button always opens its first page; switching the part (or the sound engine) stays in the same area.
 
 ## New in 0.1.9-alpha
 
