@@ -99,24 +99,37 @@ static uint8_t tr_from;
 static int8_t tr_dir;
 static uint32_t tr_t0;
 #define TR_MS 150u
-static uint8_t grp_last[NGROUP];
 static void goto_page(unsigned p, int dir)
 {
     if (p == page || p >= NPAGE) return;
-    grp_last[pages[p].group] = (uint8_t)(p + 1u);
     tr_from = page; tr_dir = (int8_t)(dir ? dir : p > page ? 1 : -1); tr_t0 = fm1_ms;
     page = (uint8_t)p;
     touched = 255;
 }
+/* Eine Taste öffnet immer die erste Seite ihres Bereichs (dort steht das Wichtigste, ADR 0067); auf einer ihrer Seiten
+ * die nächste, nach der letzten wieder die erste. Kein Gedächtnis je Bereich (Wunsch des Nutzers 07.12.). */
 static void group_button(unsigned g)
 {
     unsigned first = NPAGE, next = NPAGE;
     for (unsigned i = 0; i < NPAGE; i++) if (pages[i].group == g) { if (first == NPAGE) first = i; if (i > page && next == NPAGE) next = i; }
     if (first == NPAGE) return;
-    if (pages[page].group != g) {
-        unsigned last = grp_last[g] ? grp_last[g] - 1u : first;
-        goto_page(last < NPAGE && pages[last].group == g ? last : first, 0);
-    } else goto_page(next < NPAGE ? next : first, 1);
+    if (pages[page].group != g) goto_page(first, 0);
+    else goto_page(next < NPAGE ? next : first, 1);
+}
+/* Spielt der gewählte Part einen anderen Erzeuger (anderer Part oder Sound einer anderen Engine), bleibt man im selben
+ * Bereich an derselben Stelle (2. Seite von EDIT bleibt 2. Seite von EDIT), statt auf einer fremden Seite zu landen. */
+static unsigned pg_eng = 0xffu;
+static void page_follow_engine(void)
+{
+    unsigned e = SEL_ENG;
+    if (pg_eng == 0xffu || e == pg_eng) { pg_eng = e; return; }
+    const page_t *op = GM_PAGES_E(pg_eng);
+    unsigned on = (unsigned)GM_NPAGE_E(pg_eng), g = page < on ? op[page].group : G_HOME, k = 0, first = NPAGE, hit = NPAGE, n = 0;
+    for (unsigned i = 0; i < page && i < on; i++) if (op[i].group == g) k++;
+    for (unsigned i = 0; i < NPAGE; i++) if (pages[i].group == g) { if (first == NPAGE) first = i; if (n++ == k) hit = i; }
+    page = (uint8_t)(hit < NPAGE ? hit : first < NPAGE ? first : 0);
+    pg_eng = e;
+    touched = 255;
 }
 
 /* ---- Werte der Reglerfelder */
@@ -1172,7 +1185,6 @@ static void app_main(void)
     if (!have && st.set.ver == SET_VER) {
         set = st.set;
         page = st.page < NPAGE ? st.page : 0;
-        grp_last[pages[page].group] = (uint8_t)(page + 1u);
     } else {
         have = -1;
         memset(&set, 0, sizeof set);
@@ -1335,7 +1347,7 @@ static void app_main(void)
             if (rec_on) seq_rec(0);
             int s = (int)sel + e;
             sel = (uint8_t)(s < 0 ? 0 : s >= (int)GM_PARTS ? GM_PARTS - 1 : s);
-            if (page >= NPAGE) { page = 0; touched = 255; }   /* (anderer Erzeuger: andere Seiten) */
+            page_follow_engine();                    /* (anderer Erzeuger: gleicher Bereich, gleiche Stelle) */
             touch_set();
         }
         if ((e = fm1_enc_take(ENC_SELECT)) != 0 && !saving) {
@@ -1375,6 +1387,7 @@ static void app_main(void)
                 if (kn->kind != K_NONE) { k_turn(kn, enc_fast(k, e, k_max(kn), now)); if (!layer) viz_touch(k); }
             }
         }
+        page_follow_engine();                        /* (auch nach einem Sound einer anderen Engine) */
         lights();
         if (now - t_stats >= 500u) {
             uint32_t f = irq_save(), n = meas.blocks;

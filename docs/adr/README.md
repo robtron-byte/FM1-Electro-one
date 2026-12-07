@@ -71,5 +71,6 @@ Hier steht, **was** an FM1-Electro grundsätzlich entschieden wurde, **warum**, 
 | [0063](0063-geruest-bedienung-play-sync.md) | Gerüst nach Gerätetest JXSH 0.1.7: PLAY tippen = Start/Stopp (halten = HOLD), Figur im Takt sobald etwas spielt, Folgenlänge bleibt bei NEW/VARY, MONO-101 auf 2 Parts (eine Stimme), Figur je Firmware, Farbe je Erzeuger, LFO SYNC mit Notenwerten und Phase am Takt (`GM_LFO_LOCK`) | angenommen | 2026-12-02 |
 | [0065](0065-batterieanzeige.md) | Batterieanzeige in jeder Firmware: `gm_batt.h` (PB1, Grenzen als Konstanten, Laden = USB-Host oder Anstieg, 13 × 7 px, unter 10 % rot blinkend) | angenommen | 2026-12-02 |
 | [0066](0066-figur-seiten-sh-im-takt.md) | Figur nur auf HOME, SEQ und ARP (fester Platz unten rechts, verdeckt nichts), bewegt sich auch beim Spielen; LFO S&H in allen Gerüst-Synths sichtbar benannt, mit SYNC genau ein Sprung je Notenwert | angenommen | 2026-12-02 |
+| [0067](0067-seitenreihenfolge.md) | Gerüst: Seitenreihenfolge (Filter zuerst, Engines gleich), Tasten öffnen ihre erste Seite | vorgeschlagen | 2026-12-07 |
 
 Neue Records: `TEMPLATE.md` kopieren, nächste freie Nummer, Zeile in diese Tabelle.
