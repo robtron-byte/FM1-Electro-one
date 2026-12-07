@@ -92,6 +92,8 @@ wenn“, was man nicht anfasst). Neue Bausteine beginnen mit einer Kopie von `_v
 | FEATURES | U19 | Batterieanzeige | vergeben (sh101-Chat) |
 | ADR | 0066 | Gerüst: Figur nur auf HOME/SEQ/ARP (fester Platz), S&H im Takt, Figur auch beim Spielen | vergeben (sh101-Chat) |
 | FEATURES | U20 | Figur auf HOME, SEQ, ARP, bewegt sich auch beim Spielen | vergeben (sh101-Chat) |
+| ADR | 0067 | Gerüst: Seitenreihenfolge (Filter zuerst, Bereiche je Engine gleich), Taste öffnet immer ihre erste Seite | vergeben (Haupt-Chat) |
+| FEATURES | U21 | Seitenreihenfolge und Tasten ohne Seitengedächtnis | vergeben (Haupt-Chat) |
 | FEATURES | S22 | LFO S&H in allen Gerüst-Synths, mit SYNC im Notenwert | vergeben (sh101-Chat) |
 
 ## Koordination (Koordinator-Chat "Synth Produktions Werkstatt", 28.11.2026)
@@ -254,6 +256,7 @@ Der Koordinator vergibt die Aufträge (höchstens zwei Chats gleichzeitig), nimm
   `ref/`. Last auf dem PC ≈ 13 ns je Stimme und Sample (12 VCO 01 ≈ 23 ns). ADR 0048, Y16.
 - **JP-6 solo** (`varianten/jp6/`, Y16, ADR 0048): `firmware/JP6-0.1.5-alpha.fwsc`, Gerüst, FM-1_92 („JP01“), 4 Stimmen,
   ohne Distortion (`JP6_BS_DIST=0`), Delay ≤ 0,6 s, 5 eigene Presets vorn. Emulator ≤ 41 % (Kern 0). **Am Gerät ungeprüft.**
+- **Seitenreihenfolge (Wunsch des Nutzers 07.12.):** In Arbeit: Haupt-Chat, seit 07.12.2026 (Gerüst `gm_ui.c` group_button, Seitentabellen JXSH; ADR 0067, U21).
 - **In Arbeit:** sh101-Chat (Worktree heuristic-easley-bfab0d), seit 28.11.2026. **Stand:** `firmware/JXSH-0.1.5-alpha.fwsc`
   (FM-1_99): Gerüst mit `GM_ENGINES` (abwärtskompatibel, SH-101/MKS Ultra/JP-6 bauen), Seiten PARTS/MIX/MIDI, ein SH-101,
   JX-Pool 4 auf Kern 1, Distortion global + Send je Part, eigene Presets vorn, Sequencer und LOOP des Gerüsts. Emulator:
